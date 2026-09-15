@@ -39,6 +39,12 @@ export function Hero() {
       ([{ gsap }, { ScrollTrigger }]) => {
         gsap.registerPlugin(ScrollTrigger)
         ctx = gsap.context(() => {
+          // Respect reduced-motion: reveal the finished state, skip the
+          // entrance. Matches the pattern in MarqueeText.
+          const prefersReduced = window.matchMedia(
+            '(prefers-reduced-motion: reduce)',
+          ).matches
+
           const nguyenLetters =
             line1Ref.current?.querySelectorAll('.hero-letter')
           const minhLetters = line2Ref.current?.querySelectorAll('.hero-letter')
@@ -60,6 +66,17 @@ export function Hero() {
           // GSAP now owns visibility — release the CSS pre-hide so the
           // timeline below can reveal elements in order.
           sectionRef.current?.setAttribute('data-hero-ready', '')
+
+          // Reduced motion: show the finished state at once, no entrance.
+          if (prefersReduced) {
+            gsap.set([...hideTargets, sceneRef.current].filter(Boolean), {
+              autoAlpha: 1,
+              x: 0,
+              y: 0,
+              rotateX: 0,
+            })
+            return
+          }
 
           const tl = gsap.timeline({ defaults: { ease: 'expo.out' } })
 
