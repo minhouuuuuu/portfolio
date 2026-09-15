@@ -6,6 +6,8 @@ export const metadata: Metadata = {
   title: 'Crystal Morphing',
   description:
     'WebGPU crystal morphing experiment — Voronoi displacement, TSL shaders, dissolve animation.',
+  alternates: { canonical: '/donut' },
+  openGraph: { url: '/donut' },
 }
 
 export default function DonutPage() {

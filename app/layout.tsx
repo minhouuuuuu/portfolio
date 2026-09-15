@@ -8,7 +8,10 @@ import { LenisProvider } from '@/components/providers/LenisProvider'
 import { LoaderProvider } from '@/components/providers/LoaderContext'
 import { CustomCursor } from '@/components/layout/CustomCursor'
 
-const BASE_URL = 'https://www.nguyen-minh.dev'
+// The site is served on the apex domain; the `www.` host resolves too, so
+// canonicals must name the apex or every page declares a canonical on an
+// origin that merely mirrors it.
+const BASE_URL = 'https://nguyen-minh.dev'
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
