@@ -69,62 +69,62 @@ export const CASE_STUDIES: CaseStudy[] = [
     gallery: ['/photo/askar-2.png', '/photo/askar-3.png'],
     liveUrl: 'https://askar-site.vercel.app/',
     metaDescription:
-      'Disintermediating a Kyrgyz family trekking agency from platforms taking 40-60% commission — a full scoping pass plus a content architecture built to degrade safely.',
+      'How I scoped a site for a Kyrgyz family trekking agency losing 40-60% of each booking to platforms, and built a content layer that keeps working when the CMS does not.',
 
     problem: {
       en: [
-        'A family-run trekking agency in Kyrgyzstan — Askar the guide, Aizhan handling contacts and bookings, the wider family running logistics, yurts and horses — was losing 40-60% of every booking to OTA platforms (Kalpak, Indy Guide, GetYourGuide). Their existing site was a generic Wix template: a "built on Wix" banner, leftover Russian text nobody had cleaned up, tours with no listed price, and no real booking path.',
-        'The obvious fix looks like "build a booking site." The scoping work said otherwise: nine risks were scored by criticality before a line of code was written, and the two highest were not technical. R4 ("stale content — wrong prices/currency") scored 16/25, and R3 ("poor conversion — visitors who never contact") scored 15/25. Both point at the same root cause: trust, not payment friction, is what stops a family from wiring money to a stranger for a multi-week trek abroad.',
+        "A family-run trekking agency in Kyrgyzstan was losing 40-60% of every booking to OTA platforms (Kalpak, Indy Guide, GetYourGuide). Askar is the guide, Aizhan handles contacts and bookings, and the rest of the family runs logistics, yurts and horses. Their site was a generic Wix template with a \"built on Wix\" banner, leftover Russian text nobody had cleaned up, tours with no listed price, and no way to actually book.",
+        "The obvious answer was a booking site. Before writing any code I scored nine risks by criticality, and the two highest weren't technical: R4 (\"stale content: wrong prices or currency\") at 16/25 and R3 (\"poor conversion: visitors who never get in touch\") at 15/25. Both come down to trust. A family about to wire money to a stranger for a multi-week trek abroad hesitates because they don't know the seller, and a payment form does nothing about that.",
       ],
       fr: [
-        "Une agence de trek familiale kirghize — Askar le guide, Aizhan qui gère les contacts et réservations, le reste de la famille pour la logistique, les yourtes et les chevaux — perdait 40 à 60 % de chaque réservation au profit de plateformes OTA (Kalpak, Indy Guide, GetYourGuide). Leur site existant était un template Wix générique : bannière « built on Wix », restes de texte en russe jamais nettoyés, des tours sans prix affiché, et aucun vrai parcours de réservation.",
-        "La solution évidente ressemble à « construire un site de réservation ». Le travail de cadrage a dit autre chose : neuf risques ont été cotés par criticité avant la moindre ligne de code, et les deux plus élevés n'étaient pas techniques. R4 (« contenu obsolète — prix/devises faux ») cotait 16/25, et R3 (« mauvaise conversion — visiteurs qui ne contactent jamais ») cotait 15/25. Les deux pointent vers la même cause racine : c'est la confiance, pas le frein au paiement, qui empêche une famille de virer de l'argent à un inconnu pour un trek de plusieurs semaines à l'étranger.",
+        "Une agence de trek familiale au Kirghizistan perdait 40 à 60 % de chaque réservation au profit des plateformes OTA (Kalpak, Indy Guide, GetYourGuide). Askar est le guide, Aizhan gère les contacts et les réservations, le reste de la famille s'occupe de la logistique, des yourtes et des chevaux. Leur site était un template Wix générique : bannière « built on Wix », restes de texte en russe jamais nettoyés, des tours sans prix, et aucun moyen de réserver vraiment.",
+        "La réponse évidente, c'était un site de réservation. Avant d'écrire du code, j'ai coté neuf risques par criticité, et les deux plus élevés n'étaient pas techniques : R4 (« contenu obsolète : prix ou devises faux ») à 16/25 et R3 (« mauvaise conversion : visiteurs qui ne prennent jamais contact ») à 15/25. Les deux reviennent à la confiance. Une famille qui doit virer de l'argent à un inconnu pour un trek de plusieurs semaines à l'étranger hésite parce qu'elle ne connaît pas le vendeur, et un formulaire de paiement n'y change rien.",
       ],
     },
     forWho: {
-      en: 'Askar and Aizhan directly — a small agency owner-operator who needed to own the customer relationship again, without pretending to be a bigger company than it is. Four personas shaped the scope: Tom, a budget backpacker afraid of being scammed abroad; Lena, a solo photographer who needs to see quality visuals and know the horse-riding difficulty before booking; Marc & Léa, a first-time-on-horseback couple who need to be reassured in their own language and currency; and Dmitry, an experienced rider who wants elevation profiles and group size, not marketing copy.',
-      fr: "Askar et Aizhan directement — les propriétaires-opérateurs d'une petite agence qui avaient besoin de reprendre la relation client, sans prétendre être une entreprise plus grande qu'elle ne l'est. Quatre personas ont façonné le périmètre : Tom, un routard au budget serré qui craint l'arnaque à l'étranger ; Lena, photographe solo qui a besoin de voir des visuels de qualité et de connaître le niveau de difficulté à cheval avant de réserver ; Marc & Léa, un couple qui monte à cheval pour la première fois et a besoin d'être rassuré dans sa langue et sa devise ; et Dmitry, cavalier expérimenté qui veut un profil d'élévation et une taille de groupe, pas du texte marketing.",
+      en: "Askar and Aizhan, who run a small agency themselves and wanted the customer relationship back without pretending to be a bigger company. Four personas set the scope. Tom is a budget backpacker afraid of being scammed abroad. Lena, a solo photographer, wants good photos and the horse-riding difficulty before she books. Marc and Léa have never ridden a horse and need reassurance in their own language and currency. Dmitry is an experienced rider who wants elevation profiles and group size, not marketing copy.",
+      fr: "Askar et Aizhan, qui font tourner une petite agence eux-mêmes et voulaient récupérer la relation client sans se faire passer pour une plus grosse entreprise. Quatre personas ont fixé le périmètre. Tom, routard au budget serré, a peur de se faire arnaquer à l'étranger. Lena, photographe en solo, veut de belles images et connaître la difficulté à cheval avant de réserver. Marc et Léa ne sont jamais montés à cheval et ont besoin d'être rassurés dans leur langue et leur devise. Dmitry, cavalier expérimenté, veut un profil d'élévation et la taille du groupe, pas du texte marketing.",
     },
 
     decisions: [
       {
         decision: {
-          en: 'No online payment. Booking routes through a pre-filled WhatsApp deep-link instead.',
+          en: 'No online payment. Booking goes through a pre-filled WhatsApp link.',
           fr: 'Pas de paiement en ligne. La réservation passe par un lien WhatsApp pré-rempli.',
         },
         why: {
-          en: 'If the real friction is trust, adding a payment form does not remove it — it just adds a second thing to trust (the site, and the transaction). Every "Book" button on the tours page opens WhatsApp with the message already written ("Hi! I\'m interested in the 3-day tour…"), so the family can answer questions, sound human, and close the sale the way trust actually gets built for this kind of purchase — with mailto and tel as the fallback channels for anyone who avoids WhatsApp.',
-          fr: "Si le vrai frein est la confiance, ajouter un formulaire de paiement ne le supprime pas — ça ajoute une deuxième chose à faire confiance (le site, et la transaction). Chaque bouton « Réserver » sur la page tours ouvre WhatsApp avec le message déjà écrit (« Hi! I'm interested in the 3-day tour… »), pour que la famille puisse répondre aux questions, sonner humain, et conclure la vente de la façon dont la confiance se construit réellement pour ce type d'achat — avec mailto et tel en canaux de repli pour qui évite WhatsApp.",
+          en: "A payment form doesn't fix a trust problem. It adds a second thing to trust: first the site, then the transaction. Every \"Book\" button on the tours page opens WhatsApp with the message already written (\"Hi! I'm interested in the 3-day tour…\"), so the family can answer questions, sound like people, and close the sale the way this kind of purchase usually gets closed. Email and phone links are there for anyone who avoids WhatsApp.",
+          fr: "Un formulaire de paiement ne règle pas un problème de confiance. Il ajoute une deuxième chose à laquelle faire confiance : d'abord le site, ensuite la transaction. Chaque bouton « Réserver » de la page des tours ouvre WhatsApp avec le message déjà écrit (« Hi! I'm interested in the 3-day tour… »). La famille peut répondre aux questions, parler comme des gens normaux, et conclure la vente comme ce genre d'achat se conclut d'habitude. Des liens mailto et tel restent là pour ceux qui évitent WhatsApp.",
         },
       },
       {
         decision: {
-          en: 'A content layer that degrades field by field: Sanity CMS → static JSON fallback if no project ID is configured, English fallback per string.',
-          fr: 'Une couche de contenu qui dégrade champ par champ : CMS Sanity → repli JSON statique si aucun identifiant de projet n\'est configuré, repli anglais par chaîne.',
+          en: 'A content layer that degrades field by field: Sanity CMS first, static JSON if no project ID is configured, English when a translation is missing.',
+          fr: "Une couche de contenu qui se dégrade champ par champ : le CMS Sanity d'abord, du JSON statique si aucun identifiant de projet n'est configuré, l'anglais quand une traduction manque.",
         },
         why: {
-          en: 'A single missing field, or the CMS being entirely unreachable, should never take down a page. If `NEXT_PUBLIC_SANITY_PROJECT_ID` is unset, the Sanity client is simply `null` and the app reads straight from the JSON files in `src/i18n/messages/` instead — the site works even with zero CMS configured, which matters for a family with no technical staff who might misconfigure or forget to renew something.',
-          fr: "Un seul champ manquant, ou le CMS entièrement injoignable, ne doit jamais faire tomber une page. Si `NEXT_PUBLIC_SANITY_PROJECT_ID` n'est pas défini, le client Sanity vaut simplement `null` et l'app lit directement les fichiers JSON de `src/i18n/messages/` à la place — le site fonctionne même sans aucun CMS configuré, ce qui compte pour une famille sans personnel technique qui pourrait mal configurer ou oublier de renouveler quelque chose.",
+          en: "A missing field, or a CMS that can't be reached at all, should never take a page down. If `NEXT_PUBLIC_SANITY_PROJECT_ID` is unset, the Sanity client is `null` and the app reads the JSON files in `src/i18n/messages/` instead, so the site runs even with no CMS configured. That matters for a family with no technical staff, who might misconfigure something or forget to renew it.",
+          fr: "Un champ manquant, ou un CMS complètement injoignable, ne doit jamais faire tomber une page. Si `NEXT_PUBLIC_SANITY_PROJECT_ID` n'est pas défini, le client Sanity vaut `null` et l'app lit les fichiers JSON de `src/i18n/messages/` à la place : le site tourne même sans CMS configuré. Ça compte pour une famille sans personne de technique, qui peut mal configurer quelque chose ou oublier un renouvellement.",
         },
       },
       {
         decision: {
-          en: '11 languages, fully localized — not just UI strings. Every tour, review and page section is translated, with prices converted to 11 currencies via the native `Intl.NumberFormat` API rather than a third-party library.',
-          fr: "11 langues, entièrement localisées — pas seulement les chaînes d'interface. Chaque tour, avis et section de page est traduit, avec les prix convertis en 11 devises via l'API native `Intl.NumberFormat` plutôt qu'une bibliothèque tierce.",
+          en: "11 languages, fully localized: every tour, review and page section is translated, not only the UI strings. Prices show in 11 currencies through the native `Intl.NumberFormat` API, with no third-party library.",
+          fr: "11 langues, entièrement localisées : chaque tour, avis et section de page est traduit, pas seulement l'interface. Les prix s'affichent en 11 devises via l'API native `Intl.NumberFormat`, sans bibliothèque tierce.",
         },
         why: {
-          en: "Persona Marc & Léa's actual blocker was language and price, not the tour itself — a visitor who cannot read the itinerary or understand the cost in their own currency will not contact a stranger to ask. `en.json` alone runs 582 lines of real content, not boilerplate. Currency values themselves are hardcoded (see \"what I'd redo\") — a trade-off made under the project's time budget, not a technical limit.",
-          fr: "Le vrai frein du persona Marc & Léa était la langue et le prix, pas le tour lui-même — un visiteur qui ne peut ni lire l'itinéraire ni comprendre le coût dans sa devise ne va pas contacter un inconnu pour demander. Le seul fichier `en.json` compte 582 lignes de vrai contenu, pas du texte générique. Les valeurs de devise elles-mêmes sont codées en dur (voir « ce que je referais ») — un arbitrage pris sous la contrainte de temps du projet, pas une limite technique.",
+          en: "For Marc and Léa, the blocker was language and price, not the tour. Someone who can't read the itinerary or work out the cost in their own currency won't write to a stranger to ask. `en.json` alone is 582 lines of actual content. The currency values themselves are hardcoded (see \"what I'd redo\"), a call I made to fit the time budget, not a technical limit.",
+          fr: "Pour Marc et Léa, le frein était la langue et le prix, pas le tour lui-même. Quelqu'un qui ne peut pas lire l'itinéraire ni comprendre le prix dans sa devise n'écrira pas à un inconnu pour demander. Le seul fichier `en.json` fait 582 lignes de vrai contenu. Les valeurs de devise, elles, sont codées en dur (voir « ce que je referais ») : un choix fait pour tenir le budget temps, pas une limite technique.",
         },
       },
       {
         decision: {
-          en: 'One aggregated GROQ projection (`ALL_CONTENT_QUERY`), resolved once with a 60-second revalidation and a `sanity` cache tag, instead of scattered per-page queries.',
-          fr: "Une projection GROQ agrégée (`ALL_CONTENT_QUERY`), résolue une seule fois avec une revalidation de 60 secondes et un tag de cache `sanity`, plutôt que des requêtes éparpillées par page.",
+          en: 'One aggregated GROQ projection (`ALL_CONTENT_QUERY`), fetched once with 60-second revalidation and a `sanity` cache tag, instead of separate queries on each page.',
+          fr: "Une seule projection GROQ agrégée (`ALL_CONTENT_QUERY`), récupérée une fois avec une revalidation de 60 secondes et un tag de cache `sanity`, au lieu de requêtes séparées sur chaque page.",
         },
         why: {
-          en: 'Every page needs a subset of the same shared content (nav, footer, locale strings, homepage sections). Resolving it once avoids duplicate CMS calls per route and keeps the data shape consistent everywhere it is consumed — and the cache tag means a content edit in the Sanity Studio invalidates cleanly instead of waiting out a blind TTL.',
-          fr: "Chaque page a besoin d'un sous-ensemble du même contenu partagé (nav, footer, chaînes de locale, sections de la home). Le résoudre une fois évite les appels CMS dupliqués par route et garde une forme de donnée cohérente partout où elle est consommée — et le tag de cache signifie qu'une édition de contenu dans le Studio Sanity invalide proprement plutôt que d'attendre un TTL aveugle.",
+          en: "Every page needs part of the same shared content: nav, footer, locale strings, homepage sections. Fetching it once avoids duplicate CMS calls on each route and gives every consumer the same data shape. With the cache tag, an edit in Sanity Studio can invalidate exactly that content instead of waiting for a fixed TTL to expire.",
+          fr: "Chaque page a besoin d'une partie du même contenu partagé : nav, footer, chaînes de langue, sections de la home. Le récupérer une fois évite des appels CMS en double sur chaque route, et tout le code reçoit la même forme de données. Grâce au tag de cache, une modification dans le Studio Sanity invalide précisément ce contenu, sans attendre l'expiration d'un TTL fixe.",
         },
       },
     ],
@@ -136,28 +136,28 @@ export const CASE_STUDIES: CaseStudy[] = [
           fr: "Pas d'intégration de paiement en ligne (voir décisions ci-dessus).",
         },
         reason: {
-          en: 'Building it would have solved a problem the client did not have — R3 and R4 in the risk register are both about trust and content freshness, not payment friction — while leaving the real one untouched.',
-          fr: "L'intégrer aurait résolu un problème que le client n'avait pas — R3 et R4 dans le registre des risques portent tous deux sur la confiance et la fraîcheur du contenu, pas sur le frein au paiement — en laissant le vrai problème intact.",
+          en: "It would have solved a problem the client didn't have. R3 and R4 in the risk register are about trust and stale content, and a payment integration would have left both exactly where they were.",
+          fr: "Ça aurait résolu un problème que le client n'avait pas. R3 et R4 dans le registre des risques portent sur la confiance et le contenu obsolète, et une intégration de paiement les aurait laissés exactement où ils étaient.",
         },
       },
       {
         choice: {
           en: 'No custom booking backend, no database, no transactional system at all.',
-          fr: 'Aucun backend de réservation sur-mesure, aucune base de données, aucun système transactionnel.',
+          fr: 'Aucun backend de réservation sur mesure, aucune base de données, aucun système transactionnel.',
         },
         reason: {
-          en: 'The feasibility review concluded the residual risk was functional, not technical: WhatsApp/mailto/tel are channels the family already operates daily. Building a reservation database would have added a system to maintain for a volume of bookings a TPE (very small business) with no marketing staff does not need yet.',
-          fr: "L'avis de faisabilité a conclu que le risque résiduel était fonctionnel, pas technique : WhatsApp/mailto/tel sont des canaux que la famille utilise déjà au quotidien. Construire une base de données de réservation aurait ajouté un système à maintenir pour un volume de réservations qu'une TPE sans équipe marketing n'a pas encore besoin de gérer.",
+          en: "The feasibility review found the remaining risk was functional, not technical: the family already uses WhatsApp, email and phone every day. A reservation database would have been one more system to maintain, for a booking volume that a very small business with no marketing staff doesn't have yet.",
+          fr: "L'avis de faisabilité a conclu que le risque restant était fonctionnel, pas technique : la famille utilise déjà WhatsApp, l'email et le téléphone tous les jours. Une base de réservations aurait été un système de plus à maintenir, pour un volume qu'une TPE sans équipe marketing n'a pas encore.",
         },
       },
       {
         choice: {
-          en: 'Prices are versioned in code, not editable through the CMS.',
-          fr: 'Les prix sont versionnés dans le code, pas éditables depuis le CMS.',
+          en: "Prices are versioned in code and can't be edited from the CMS.",
+          fr: 'Les prix sont versionnés dans le code et ne se modifient pas depuis le CMS.',
         },
         reason: {
-          en: "The rest of the content architecture is built so a non-technical owner can edit anything, with the CMS→JSON fallback absorbing failure at every field. Prices are the one exception — a scope call made under the project's 36-person-day time budget, not a technical constraint. It breaks the architecture's own principle: the client cannot change a price without asking me to ship a code change, and R4 (stale content, scored 16/25) is precisely the risk this leaves unmitigated for the one field that changes most often.",
-          fr: "Le reste de l'architecture de contenu est construit pour qu'un propriétaire non technique puisse tout éditer, avec le repli CMS→JSON qui absorbe l'échec à chaque champ. Les prix sont la seule exception — un arbitrage de périmètre pris sous la contrainte des 36 jours-homme du projet, pas une contrainte technique. Ça rompt le principe même de l'architecture : le client ne peut pas changer un prix sans me demander de livrer un changement de code, et R4 (contenu obsolète, coté 16/25) est précisément le risque que ça laisse non traité pour le champ qui change le plus souvent.",
+          en: "Everything else in the content architecture can be edited by a non-technical owner, with the CMS→JSON fallback catching failures field by field. Prices are the exception. I left them out of the CMS to fit the project's 36 person-day budget, not because of a technical constraint, and it breaks the architecture's own rule: the client can't change a price without asking me to ship code. R4 (stale content, 16/25) stays open for the field that changes most often.",
+          fr: "Tout le reste de l'architecture de contenu est modifiable par un propriétaire non technique, avec le repli CMS→JSON qui rattrape les échecs champ par champ. Les prix font exception. Je les ai laissés hors du CMS pour tenir le budget de 36 jours-homme, pas pour une raison technique, et ça casse la règle de l'architecture elle-même : le client ne peut pas changer un prix sans me demander de livrer du code. R4 (contenu obsolète, 16/25) reste ouvert pour le champ qui change le plus souvent.",
         },
       },
     ],
@@ -177,13 +177,13 @@ export const CASE_STUDIES: CaseStudy[] = [
       },
     ],
     wouldMeasureBody: {
-      en: "The site is not yet carrying real booking traffic, so these are the metrics I'd track once it does, not results I already have. The control-indicator table drawn up during scoping already names them: click-through rate to WhatsApp against total visits, LCP under 2.5s via Speed Insights, and uptime via an external monitor — with a conversion target of 3-5% flagged explicitly as a number to validate with the client, not invented from nowhere. What matters is that a click-through number with no conversation-to-booking rate next to it would prove nothing about whether the trust hypothesis (R3/R4) was actually right.",
-      fr: "Le site ne porte pas encore de vrai trafic de réservation — ce sont donc les métriques que je suivrais une fois que ce sera le cas, pas des résultats déjà en main. Le tableau d'indicateurs de contrôle établi au cadrage les nomme déjà : taux de clic vers WhatsApp rapporté aux visites totales, LCP sous 2,5 s via Speed Insights, et disponibilité via un moniteur externe — avec une cible de conversion de 3 à 5 % explicitement signalée comme un chiffre à valider avec le client, pas inventé. Ce qui compte, c'est qu'un chiffre de clics sans taux de transformation en réservation à côté ne prouverait rien sur la justesse réelle de l'hypothèse de confiance (R3/R4).",
+      en: "The site doesn't carry real booking traffic yet, so these are the metrics I'd track once it does. I don't have results. The control table from the scoping phase already lists them: WhatsApp click-through against total visits, LCP under 2.5s in Speed Insights, and uptime from an external monitor. It also sets a 3-5% conversion target, marked as a number to check with the client. Click-through on its own wouldn't tell me much, though. Without the share of those conversations that turn into bookings, it says nothing about whether the trust hypothesis (R3/R4) was right.",
+      fr: "Le site n'a pas encore de vrai trafic de réservation, donc ce sont les métriques que je suivrais une fois que ce sera le cas. Je n'ai pas de résultats. Le tableau d'indicateurs du cadrage les liste déjà : taux de clic vers WhatsApp rapporté aux visites, LCP sous 2,5 s dans Speed Insights, et disponibilité via un moniteur externe. Il fixe aussi une cible de conversion de 3 à 5 %, notée comme un chiffre à valider avec le client. Le taux de clic seul ne dirait pas grand-chose : sans la part de ces conversations qui finissent en réservation, il ne dit rien sur la justesse de l'hypothèse de confiance (R3/R4).",
     },
 
     wouldRedo: {
-      en: "I'd make prices editable in the CMS behind a structured field with validation, not free text — the same discipline already applied to every other piece of content. The current setup means the client has to message me to change a price, which quietly reintroduces the dependency the whole project was built to remove, and is exactly the failure mode R4 was scored against in the first place.",
-      fr: "Je rendrais les prix éditables dans le CMS derrière un champ structuré avec validation, pas du texte libre — la même discipline déjà appliquée à tout le reste du contenu. Le montage actuel oblige le client à me contacter pour changer un prix, ce qui réintroduit discrètement la dépendance que tout le projet visait à supprimer, et c'est exactement le mode de défaillance contre lequel R4 avait été coté au départ.",
+      en: "I'd make prices editable in the CMS through a structured, validated field rather than free text, like every other piece of content. Right now the client has to message me to change a price. That brings back the dependency the project was meant to remove, and it's exactly the failure R4 was scored against.",
+      fr: "Je rendrais les prix modifiables dans le CMS avec un champ structuré et validé plutôt que du texte libre, comme le reste du contenu. Aujourd'hui, le client doit m'écrire pour changer un prix. Ça recrée la dépendance que le projet devait supprimer, et c'est précisément le risque contre lequel R4 avait été coté.",
     },
   },
   {
@@ -192,8 +192,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     titleStroke: 'CASE STUDY',
     year: '2025',
     client: {
-      en: 'Agency client — Izhak Interact',
-      fr: 'Client agence — Izhak Interact',
+      en: 'Agency client · Izhak Interact',
+      fr: 'Client agence · Izhak Interact',
     },
     role: {
       en: 'Front-end & data pipeline',
@@ -205,62 +205,62 @@ export const CASE_STUDIES: CaseStudy[] = [
     gallery: ['/photo/licorne-2.png', '/photo/licorne-3.png'],
     liveUrl: 'https://www.brasserielicorne.com/',
     metaDescription:
-      'Turning 51,000+ denormalized CSV rows into 2,250 linked, geolocated retailer records for an industrial brewery — under a 40-second cron budget, after reverting a fragile ERP integration.',
+      'Turning 51,000+ denormalized CSV rows into 2,250 linked, geolocated retailer records for an industrial brewery, in cron batches capped at 40 seconds, after reverting a fragile ERP integration.',
 
     problem: {
       en: [
-        'An Alsatian industrial brewery (190 employees, 750,000 hL/year, brand Licorne under the KarlsBräu group) needed to show thousands of retail points of sale on their WordPress site, filterable by product reference — a custom "revendeur" (retailer) post type with no built-in archive, driven entirely by custom WP_Query calls rather than WordPress\' native archive system.',
-        'The data arrived as two denormalized CSVs from the supplier\'s ERP (Solvnet) — 19,696 rows (CHR: cafés/hotels/restaurants) plus 31,418 rows (GMS: large retail) — one row per (retailer, product) pair, so a single retailer could span dozens of consecutive rows. Neither file fit inside a single HTTP request. Products were named in free text with no shared identifier across systems, and there were no geographic coordinates anywhere in the source data.',
+        "An industrial brewery in Alsace (190 employees, 750,000 hL a year, the Licorne brand, part of the KarlsBräu group) wanted thousands of points of sale on its WordPress site, filterable by product. They live in a custom \"revendeur\" (retailer) post type with no archive, queried entirely through custom WP_Query calls instead of WordPress's native archive system.",
+        "The data came from the supplier's ERP (Solvnet) as two denormalized CSVs: 19,696 rows for CHR (cafés, hotels, restaurants) and 31,418 rows for GMS (large retail). Each row is one (retailer, product) pair, so a single retailer can span dozens of consecutive rows. Neither file fit in a single HTTP request. Products were named in free text with no identifier shared between systems, and the source data had no coordinates at all.",
       ],
       fr: [
-        "Une brasserie industrielle alsacienne (190 salariés, 750 000 hL/an, marque Licorne au sein du groupe KarlsBräu) avait besoin d'afficher plusieurs milliers de points de vente sur son site WordPress, filtrables par référence produit — un type de contenu personnalisé « revendeur », sans archive native, entièrement piloté par des requêtes WP_Query sur mesure plutôt que par le système d'archive natif de WordPress.",
-        "La donnée arrivait en deux CSV dénormalisés depuis l'ERP du fournisseur (Solvnet) — 19 696 lignes (CHR : cafés-hôtels-restaurants) plus 31 418 lignes (GMS : grandes surfaces) — une ligne par couple (revendeur, produit), donc un même revendeur pouvait s'étaler sur des dizaines de lignes consécutives. Aucun des deux fichiers ne tenait dans une seule requête HTTP. Les produits étaient nommés en texte libre sans identifiant partagé entre systèmes, et aucune coordonnée géographique n'existait dans la donnée source.",
+        "Une brasserie industrielle alsacienne (190 salariés, 750 000 hL par an, marque Licorne, groupe KarlsBräu) voulait afficher plusieurs milliers de points de vente sur son site WordPress, filtrables par produit. Ils sont stockés dans un type de contenu personnalisé « revendeur », sans archive, interrogé uniquement par des requêtes WP_Query sur mesure plutôt que par le système d'archive natif de WordPress.",
+        "La donnée sortait de l'ERP du fournisseur (Solvnet) en deux CSV dénormalisés : 19 696 lignes pour le CHR (cafés, hôtels, restaurants) et 31 418 lignes pour la GMS (grandes surfaces). Chaque ligne correspond à un couple (revendeur, produit), donc un même revendeur peut s'étaler sur des dizaines de lignes consécutives. Aucun des deux fichiers ne tenait dans une seule requête HTTP. Les produits étaient nommés en texte libre, sans identifiant commun entre les systèmes, et la source ne contenait aucune coordonnée géographique.",
       ],
     },
     forWho: {
-      en: 'A marketing team that needed the retailer map to just work, without ever touching a database or a WP-Cron schedule themselves — an admin screen with one upload button and a "delete all retailers" reset, nothing more.',
-      fr: "Une équipe marketing qui avait besoin que la carte des revendeurs fonctionne, sans jamais avoir à toucher une base de données ou une planification WP-Cron elle-même — un écran d'administration avec un bouton d'upload et une réinitialisation « supprimer tous les revendeurs », rien de plus.",
+      en: 'A marketing team that needed the retailer map to work without ever touching a database or a WP-Cron schedule. They get an admin screen with an upload button and a "delete all retailers" reset, and nothing else.',
+      fr: "Une équipe marketing qui voulait que la carte des revendeurs marche sans jamais toucher à une base de données ni à une planification WP-Cron. Elle a un écran d'administration avec un bouton d'upload et un bouton « supprimer tous les revendeurs », rien d'autre.",
     },
 
     decisions: [
       {
         decision: {
-          en: "Aggregate at parse time, deduplicate on two levels using the client's external key (`reseller_id`) — never a content hash.",
-          fr: "Agrégation au moment du parsing, dédoublonnement à deux niveaux sur la clé externe du client (`reseller_id`) — jamais un hash de contenu.",
+          en: "Aggregate at parse time and deduplicate on two levels using the client's external key (`reseller_id`), never a content hash.",
+          fr: "Agrégation au moment du parsing et dédoublonnement à deux niveaux sur la clé externe du client (`reseller_id`), jamais sur un hash du contenu.",
         },
         why: {
-          en: '19,696 + 31,418 raw rows collapse to 2,250 distinct retailers this way: intra-file, the first row for an ID creates the record and every following row for the same ID only appends its product to a running list; inter-import, a single SQL query with two INNER JOINs loads every existing retailer once per run so the plugin knows whether to create or update, rather than issuing one query per row.',
-          fr: "19 696 + 31 418 lignes brutes se réduisent ainsi à 2 250 revendeurs distincts : en intra-fichier, la première ligne d'un identifiant crée l'enregistrement et chaque ligne suivante pour le même identifiant ne fait qu'ajouter son produit à une liste en cours ; en inter-import, une seule requête SQL à deux INNER JOIN charge tous les revendeurs existants une fois par exécution pour savoir s'il faut créer ou mettre à jour, plutôt qu'une requête par ligne.",
+          en: "This is how 19,696 + 31,418 raw rows become 2,250 distinct retailers. Within a file, the first row for an ID creates the record and every later row with that ID only adds its product to a running list. Across imports, one SQL query with two INNER JOINs loads every existing retailer once per run, so the plugin knows whether to create or update without sending one query per row.",
+          fr: "C'est comme ça que 19 696 + 31 418 lignes brutes deviennent 2 250 revendeurs distincts. Dans un même fichier, la première ligne d'un identifiant crée l'enregistrement, et les suivantes avec le même identifiant ajoutent seulement leur produit à une liste. D'un import à l'autre, une seule requête SQL avec deux INNER JOIN charge tous les revendeurs existants une fois par exécution : le plugin sait s'il doit créer ou mettre à jour sans lancer une requête par ligne.",
         },
       },
       {
         decision: {
-          en: 'Batches of 300 rows, orchestrated by a self-rescheduling WP-Cron job under a 40-second budget per run, with parsed CSV data and the existing-retailer index carried between runs via transients.',
-          fr: 'Des lots de 300 lignes, orchestrés par une tâche WP-Cron auto-replanifiée sous un budget de 40 secondes par exécution, avec la donnée CSV déjà parsée et l\'index des revendeurs existants transportés entre exécutions via des transients.',
+          en: 'Batches of 300 rows, run by a WP-Cron job that reschedules itself with a 40-second budget per run. The parsed CSV and the existing-retailer index are passed between runs through transients.',
+          fr: "Des lots de 300 lignes, traités par une tâche WP-Cron qui se replanifie elle-même avec un budget de 40 secondes par exécution. Le CSV parsé et l'index des revendeurs existants passent d'une exécution à l'autre via des transients.",
         },
         why: {
-          en: "The full import cannot run inside one request or one cron invocation without hitting PHP's execution limits. Chunking it and persisting progress between runs — while re-forcing WP-Cron via `spawn_cron()` so the job does not wait for organic site traffic — turns a single fragile operation into a resumable sequence with no `set_time_limit()` or raised `memory_limit` anywhere: the chunking itself is what works around the ceiling, not raising it.",
-          fr: "L'import complet ne peut pas tenir dans une seule requête ou une seule invocation cron sans dépasser les limites d'exécution de PHP. Le découper et persister la progression entre les exécutions — en re-forçant WP-Cron via `spawn_cron()` pour que la tâche n'attende pas un trafic organique du site — transforme une opération fragile unique en une séquence reprenable, sans aucun `set_time_limit()` ni `memory_limit` relevé : c'est le découpage lui-même qui contourne le plafond, pas son relèvement.",
+          en: "The whole import can't fit in one request or one cron run without hitting PHP's execution limits. Splitting it into chunks and saving progress between runs makes it resumable, and `spawn_cron()` forces the next run so the job doesn't wait for visitors to trigger WP-Cron. There's no `set_time_limit()` and no raised `memory_limit` anywhere: the chunking is what keeps each run under the ceiling.",
+          fr: "L'import complet ne tient pas dans une requête ou une exécution cron sans dépasser les limites d'exécution de PHP. Le découper et sauvegarder la progression entre les exécutions le rend reprenable, et `spawn_cron()` force l'exécution suivante pour que la tâche n'attende pas qu'un visiteur déclenche WP-Cron. Il n'y a aucun `set_time_limit()` ni `memory_limit` relevé dans le code : c'est le découpage qui garde chaque exécution sous le plafond.",
         },
       },
       {
         decision: {
-          en: 'Product matching by tokenized, normalized string comparison with prefix fallback; geocoding that never overwrites an existing coordinate.',
-          fr: "Correspondance produit par comparaison de chaînes tokenisées et normalisées, avec repli par préfixe ; géocodage qui n'écrase jamais une coordonnée existante.",
+          en: 'Product matching by tokenized, normalized string comparison with a prefix fallback, and geocoding that never overwrites an existing coordinate.',
+          fr: "Correspondance produit par comparaison de chaînes tokenisées et normalisées, avec repli par préfixe, et un géocodage qui n'écrase jamais une coordonnée existante.",
         },
         why: {
-          en: 'Free-text product labels like "Licorne Black - 50 cl" and "Licorne Black - 75 cl" cannot be joined on an exact match — the resolver strips accents, lowercases, splits on separators, then matches by equality OR by prefix (`strpos($inputToken, $mappedToken) === 0`) against a per-segment mapping field on each product. And once a retailer has been geocoded once, a `meta_query` selects only rows with a missing latitude/longitude for re-geocoding — re-running the import must never silently degrade or replace a correct coordinate with a worse one.',
-          fr: "Des libellés produit en texte libre comme « Licorne Black - 50 cl » et « Licorne Black - 75 cl » ne peuvent pas être joints par correspondance exacte — le résolveur retire les accents, met en minuscule, découpe sur les séparateurs, puis compare par égalité OU par préfixe (`strpos($inputToken, $mappedToken) === 0`) contre un champ de correspondance par segment sur chaque produit. Et une fois qu'un revendeur a été géocodé, une `meta_query` ne sélectionne que les lignes à latitude/longitude manquante pour un nouveau géocodage — relancer l'import ne doit jamais dégrader silencieusement ou remplacer une bonne coordonnée par une moins bonne.",
+          en: "Free-text labels like \"Licorne Black - 50 cl\" and \"Licorne Black - 75 cl\" can't be joined on an exact match. The resolver strips accents, lowercases, splits on separators, then matches by equality or by prefix (`strpos($inputToken, $mappedToken) === 0`) against a per-segment mapping field on each product. Once a retailer has been geocoded, a `meta_query` only picks rows with a missing latitude or longitude for another pass, so re-running the import can't replace a correct coordinate with a worse one.",
+          fr: "Des libellés en texte libre comme « Licorne Black - 50 cl » et « Licorne Black - 75 cl » ne se joignent pas par correspondance exacte. Le résolveur retire les accents, passe en minuscules, découpe sur les séparateurs, puis compare par égalité ou par préfixe (`strpos($inputToken, $mappedToken) === 0`) avec un champ de correspondance par segment sur chaque produit. Une fois un revendeur géocodé, une `meta_query` ne reprend que les lignes sans latitude ou longitude, donc relancer l'import ne peut pas remplacer une bonne coordonnée par une moins bonne.",
         },
       },
       {
         decision: {
-          en: 'A Leaflet map with canvas-rendered clustering (`preferCanvas: true`, `chunkedLoading: true`), filtering and free-text search done entirely client-side against `data-*` attributes.',
-          fr: 'Une carte Leaflet en clusters rendus sur canvas (`preferCanvas: true`, `chunkedLoading: true`), filtrage et recherche texte entièrement côté client contre des attributs `data-*`.',
+          en: 'A Leaflet map with canvas-rendered clustering (`preferCanvas: true`, `chunkedLoading: true`). Filtering and free-text search run entirely in the browser against `data-*` attributes.',
+          fr: 'Une carte Leaflet avec des clusters rendus sur canvas (`preferCanvas: true`, `chunkedLoading: true`). Le filtrage et la recherche texte tournent entièrement dans le navigateur, sur des attributs `data-*`.',
         },
         why: {
-          en: 'All 2,250 retailers are injected into the page HTML once (two unpaginated `get_posts()` calls with `no_found_rows` and `update_post_term_cache => false` to lighten each), read into Leaflet markers on mount, then filtered in memory: adding/removing product or type filters just calls `addLayer`/`removeLayer` on the already-loaded markers — no round trip to the server on every filter change, at the cost of one heavier initial page load.',
-          fr: "Les 2 250 revendeurs sont injectés dans le HTML de la page une fois (deux appels `get_posts()` sans pagination avec `no_found_rows` et `update_post_term_cache => false` pour alléger chacun), lus en marqueurs Leaflet au montage, puis filtrés en mémoire : ajouter/retirer un filtre produit ou type appelle simplement `addLayer`/`removeLayer` sur les marqueurs déjà chargés — aucun aller-retour serveur à chaque changement de filtre, au prix d'un chargement initial de page plus lourd.",
+          en: "All 2,250 retailers go into the page HTML once, through two unpaginated `get_posts()` calls lightened with `no_found_rows` and `update_post_term_cache => false`. They become Leaflet markers on mount and get filtered in memory: toggling a product or type filter calls `addLayer`/`removeLayer` on markers that are already loaded. Filters never hit the server, and the cost is a heavier first page load.",
+          fr: "Les 2 250 revendeurs sont injectés une fois dans le HTML de la page, via deux appels `get_posts()` sans pagination, allégés avec `no_found_rows` et `update_post_term_cache => false`. Ils deviennent des marqueurs Leaflet au montage et sont filtrés en mémoire : activer ou retirer un filtre produit ou type appelle `addLayer`/`removeLayer` sur des marqueurs déjà chargés. Les filtres ne sollicitent jamais le serveur, en échange d'un premier chargement plus lourd.",
         },
       },
     ],
@@ -268,22 +268,22 @@ export const CASE_STUDIES: CaseStudy[] = [
     notDone: [
       {
         choice: {
-          en: "Reverted the supplier's automated API integration — roughly 1,500 lines removed thirteen days after shipping it.",
-          fr: "Abandon de l'intégration automatisée à l'API du fournisseur — environ 1 500 lignes supprimées treize jours après l'avoir livrée.",
+          en: "Reverted the automated integration with the supplier's API: about 1,500 lines removed thirteen days after shipping it.",
+          fr: "Retrait de l'intégration automatique avec l'API du fournisseur : environ 1 500 lignes supprimées treize jours après la mise en ligne.",
         },
         reason: {
-          en: 'The first version pulled retailer exports automatically from the Solvnet ERP API. It worked in principle, but the export was asynchronous and its response time undocumented: the retry delay before downloading a ready export was recalibrated four separate times in a single afternoon (12:02 → 16:32) chasing an `ErrorNoneFileForExecId` error, and a debug script was found testing the same call with SSL verification disabled — signs of a genuinely unstable integration, not a one-off bug. Reverting to manual CSV upload — while keeping the robust parsing/dedup/geocoding pipeline built for the automated version — swapped a fragile technical dependency on an undocumented third-party API for a simple human one: someone exports the file from the ERP and drops it in. That is the best decision in this project, and it is a reversal, not a success story.',
-          fr: "La première version récupérait automatiquement les exports revendeurs depuis l'API de l'ERP Solvnet. Ça fonctionnait en principe, mais l'export était asynchrone et son temps de réponse non documenté : le délai de nouvelle tentative avant de télécharger un export prêt a été recalibré quatre fois séparées en un seul après-midi (12h02 → 16h32) pour traquer une erreur `ErrorNoneFileForExecId`, et un script de debug a été trouvé testant le même appel avec la vérification SSL désactivée — signes d'une intégration réellement instable, pas d'un bug ponctuel. Revenir à un upload CSV manuel — en conservant le pipeline robuste de parsing/dédoublonnement/géocodage construit pour la version automatisée — a échangé une dépendance technique fragile à une API tierce non documentée contre une dépendance humaine simple : quelqu'un exporte le fichier depuis l'ERP et le dépose. C'est la meilleure décision de ce projet, et c'est un retour en arrière, pas une success story.",
+          en: "The first version pulled retailer exports straight from the Solvnet ERP API. It worked on paper, but the export was asynchronous and its response time wasn't documented. In a single afternoon (12:02 to 16:32) the retry delay before downloading a finished export was recalibrated four times while chasing an `ErrorNoneFileForExecId` error, and a debug script turned up testing the same call with SSL verification disabled. That's an unstable integration, not a one-off bug. Going back to manual CSV upload, while keeping the parsing, dedup and geocoding pipeline built for the automated version, replaced a fragile dependency on an undocumented third-party API with a simple human step: someone exports the file from the ERP and uploads it. I think it's the best decision in the project, and it was a rollback.",
+          fr: "La première version récupérait les exports revendeurs directement depuis l'API de l'ERP Solvnet. Sur le papier ça marchait, mais l'export était asynchrone et son temps de réponse n'était pas documenté. En un seul après-midi (de 12h02 à 16h32), le délai avant de télécharger un export prêt a été recalibré quatre fois pour traquer une erreur `ErrorNoneFileForExecId`, et un script de debug testait le même appel avec la vérification SSL désactivée. C'est une intégration instable, pas un bug ponctuel. Revenir à un upload CSV manuel, en gardant le pipeline de parsing, de dédoublonnement et de géocodage construit pour la version automatique, a remplacé une dépendance fragile à une API tierce non documentée par une étape humaine simple : quelqu'un exporte le fichier depuis l'ERP et le dépose. Je pense que c'est la meilleure décision du projet, et c'est un retour en arrière.",
         },
       },
       {
         choice: {
-          en: 'No automated tests on the parsing/dedup/geocoding pipeline, and no monitoring on the cron itself.',
-          fr: 'Aucun test automatisé sur le pipeline de parsing/dédoublonnement/géocodage, et aucune supervision sur le cron lui-même.',
+          en: 'No automated tests on the parsing, dedup and geocoding pipeline, and no monitoring on the cron itself.',
+          fr: 'Aucun test automatisé sur le pipeline de parsing, de dédoublonnement et de géocodage, et aucune supervision du cron.',
         },
         reason: {
-          en: 'This was agency work under a fixed budget, and the pipeline was validated by hand against the real CSVs before shipping — plus a diagnostic panel, visible only to administrators, listing every product with its resolved retailer count directly inside the map template. That is a reasonable trade-off for a one-off import script; it stops being reasonable the moment the supplier changes their export format and nothing catches it automatically, which has already happened once (a header-validation rewrite was needed mid-project when the source format changed).',
-          fr: "C'était un travail d'agence sous budget fixe, et le pipeline a été validé à la main contre les vrais CSV avant sa mise en production — plus un panneau de diagnostic, visible aux seuls administrateurs, listant chaque produit avec son nombre de revendeurs résolus directement dans le template de la carte. C'est un compromis raisonnable pour un script d'import ponctuel ; il cesse de l'être le jour où le fournisseur change son format d'export et que rien ne le détecte automatiquement — ce qui est déjà arrivé une fois (une réécriture de la validation d'en-tête a été nécessaire en cours de projet quand le format source a changé).",
+          en: "It was agency work on a fixed budget. I checked the pipeline by hand against the real CSVs before shipping, and added a diagnostic panel, visible only to admins, that lists every product with its resolved retailer count right in the map template. For a one-off import script that's a fair trade-off. It stops being fair once the supplier changes its export format and nothing catches it, which already happened once: the header validation had to be rewritten mid-project when the source format changed.",
+          fr: "C'était du travail d'agence à budget fixe. J'ai vérifié le pipeline à la main sur les vrais CSV avant la mise en production, et ajouté un panneau de diagnostic, visible des seuls administrateurs, qui liste chaque produit avec son nombre de revendeurs directement dans le template de la carte. Pour un script d'import ponctuel, c'est un compromis acceptable. Il ne l'est plus le jour où le fournisseur change son format d'export sans que rien ne le détecte, et c'est déjà arrivé une fois : il a fallu réécrire la validation des en-têtes en cours de projet quand le format source a changé.",
         },
       },
     ],
@@ -309,13 +309,13 @@ export const CASE_STUDIES: CaseStudy[] = [
       },
     ],
     wouldMeasureBody: {
-      en: "There is no dashboard on this pipeline today — its correctness was proven once, by hand, against the real data, not tracked over time. If I instrumented it, geocoding failure rate is the number I'd want first: the rule never overwrites an existing coordinate, which is safe, but it also means a retailer that failed to geocode once stays unlocated forever unless someone notices via the admin diagnostic panel.",
-      fr: "Il n'existe aujourd'hui aucun tableau de bord sur ce pipeline — sa justesse a été prouvée une fois, à la main, contre la donnée réelle, pas suivie dans le temps. Si je l'instrumentais, le taux d'échec de géocodage est le chiffre que je voudrais en premier : la règle qui n'écrase jamais une coordonnée existante est sûre, mais elle signifie aussi qu'un revendeur dont le géocodage a échoué une fois reste non localisé indéfiniment, sauf si quelqu'un s'en aperçoit via le panneau de diagnostic admin.",
+      en: "There's no dashboard on this pipeline. Its correctness was checked once, by hand, against the real data, and nobody tracks it over time. If I instrumented it, I'd start with the geocoding failure rate. Never overwriting an existing coordinate is safe, but it also means a retailer that failed to geocode once stays off the map for good, unless someone spots it in the admin diagnostic panel.",
+      fr: "Ce pipeline n'a pas de tableau de bord. Sa justesse a été vérifiée une fois, à la main, sur la vraie donnée, et personne ne la suit dans le temps. Si je l'instrumentais, je commencerais par le taux d'échec de géocodage. Ne jamais écraser une coordonnée existante est sûr, mais un revendeur dont le géocodage a échoué une fois reste hors de la carte pour de bon, sauf si quelqu'un le repère dans le panneau de diagnostic admin.",
     },
 
     wouldRedo: {
-      en: "I'd add tests on the deduplication and product-matching logic from the start instead of trusting a manual check against the source CSVs — a prefix-match resolver is exactly the kind of thing that looks correct until two products with a shared prefix (\"Slash Mangue\" vs. \"Slash Mangue Passion\") silently capture each other's rows. I'd also fix the AJAX endpoints that check a nonce without first verifying it was actually supplied (`isset()` missing before `wp_verify_nonce()`), rotate the Google Maps key that is currently hardcoded in the client-visible admin template, and put a monitor on the cron itself — the same discipline I later applied on FileDrop.",
-      fr: "J'ajouterais des tests sur la logique de dédoublonnement et de correspondance produit dès le départ, plutôt que de faire confiance à une vérification manuelle contre les CSV source — un résolveur par correspondance de préfixe est exactement le genre de logique qui a l'air correcte jusqu'à ce que deux produits partageant un préfixe (« Slash Mangue » vs « Slash Mangue Passion ») captent silencieusement les lignes l'un de l'autre. Je corrigerais aussi les points d'entrée AJAX qui vérifient un nonce sans d'abord s'assurer qu'il est bien fourni (`isset()` manquant avant `wp_verify_nonce()`), je changerais la clé Google Maps actuellement codée en dur dans le template d'administration visible côté client, et je mettrais une sonde sur le cron lui-même — la même discipline que j'ai appliquée plus tard sur FileDrop.",
+      en: "I'd write tests for the deduplication and product matching from the start instead of relying on a manual check against the source CSVs. A prefix-match resolver looks correct until two products with a shared prefix (\"Slash Mangue\" and \"Slash Mangue Passion\") silently grab each other's rows. I'd also fix the AJAX endpoints that check a nonce without first making sure one was sent (`isset()` missing before `wp_verify_nonce()`), rotate the Google Maps key that is hardcoded in an admin template visible to the client, and put a monitor on the cron, as I later did on FileDrop.",
+      fr: "J'écrirais des tests sur le dédoublonnement et la correspondance produit dès le départ, au lieu de me fier à une vérification manuelle sur les CSV source. Un résolveur par préfixe a l'air correct jusqu'au jour où deux produits qui partagent un préfixe (« Slash Mangue » et « Slash Mangue Passion ») se volent leurs lignes sans que personne ne le voie. Je corrigerais aussi les points d'entrée AJAX qui vérifient un nonce sans s'assurer qu'il a été envoyé (`isset()` manquant avant `wp_verify_nonce()`), je changerais la clé Google Maps codée en dur dans un template d'administration visible côté client, et je mettrais une sonde sur le cron, comme je l'ai fait plus tard sur FileDrop.",
     },
   },
   {
@@ -325,8 +325,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     year: '2025',
     client: { en: 'Personal project', fr: 'Projet personnel' },
     role: {
-      en: 'Maintainer — audit, security & ops',
-      fr: 'Mainteneur — audit, sécurité & exploitation',
+      en: 'Maintainer · audit, security & ops',
+      fr: 'Mainteneur · audit, sécurité & exploitation',
     },
     stack: ['Next.js 14', 'Firebase', 'Clerk', 'Vitest', 'GitHub Actions'],
     color: '#0061ff',
@@ -334,53 +334,53 @@ export const CASE_STUDIES: CaseStudy[] = [
     gallery: ['/photo/dropbox-2.png', '/photo/dropbox-3.png'],
     liveUrl: 'https://nguyen-minh-dropbox-clone.vercel.app/',
     metaDescription:
-      'Started from a tutorial. This case study is about what came after: a cross-user isolation bug I created myself, found and fixed with 7 tests proven by breaking them on purpose, plus production monitoring with a verified alert chain.',
+      'FileDrop started from a tutorial. This case study covers what came after: a cross-user isolation bug I had introduced myself, fixed with 7 tests I proved by breaking them on purpose, and production monitoring whose alerts I tested end to end.',
 
     problem: {
       en: [
-        // Honesty clause required by the brief — stated up front, not buried.
-        'FileDrop started as a tutorial project (Josh tried coding, late 2023) — a personal file storage app: drag-and-drop upload, list, rename, download, delete. This case study is not about that initial build. It is about auditing it in July–August 2026 the way I would inherit someone else\'s product at a new job: reconstruct the decisions baked into the code, judge which ones still hold, and fix what is actually broken.',
-        "The most serious thing that audit found was a security gap I had created myself in an earlier certification pass: Firebase security rules required `request.auth.uid`, but authentication ran through Clerk. Nothing bridged the two — every Firestore request arrived as anonymous. Neither `firebase.json` nor `.firebaserc` existed in the repo, so the rules were files sitting in the codebase, not a deployed protection. And my own certification writeup had stated, in writing, that access control (OWASP A01) was handled.",
+        // Honesty clause required by the brief: stated up front, not buried.
+        "FileDrop started as a tutorial project (Josh tried coding, late 2023): a personal file storage app with drag-and-drop upload, listing, rename, download and delete. This case study is about what I did in July and August 2026, when I audited it the way I'd take over someone else's product at a new job: work out the decisions baked into the code, decide which ones still hold, and fix what is actually broken.",
+        "The worst thing the audit found was a security hole I had created myself during an earlier certification pass. The Firebase security rules required `request.auth.uid`, but authentication went through Clerk and nothing connected the two, so every Firestore request arrived anonymous. The repo had no `firebase.json` and no `.firebaserc`, which meant the rules were files in the codebase that had never been deployed. And my own certification write-up stated, in writing, that access control (OWASP A01) was handled.",
       ],
       fr: [
-        "FileDrop a démarré comme un projet-tutoriel (Josh tried coding, fin 2023) — une application de stockage de fichiers personnelle : dépôt par glisser-déposer, liste, renommage, téléchargement, suppression. Cette étude de cas ne porte pas sur cette construction initiale. Elle porte sur son audit en juillet-août 2026, de la même façon que j'hériterais du produit de quelqu'un d'autre dans un nouveau poste : reconstituer les décisions ancrées dans le code, juger lesquelles tiennent encore, corriger ce qui est réellement cassé.",
-        "La chose la plus sérieuse que cet audit a trouvée est une faille de sécurité que j'avais moi-même créée lors d'une passe de certification antérieure : les règles de sécurité Firebase exigeaient `request.auth.uid`, mais l'authentification passait par Clerk. Rien ne reliait les deux — chaque requête Firestore arrivait anonyme. Ni `firebase.json` ni `.firebaserc` n'existaient dans le dépôt, donc les règles étaient des fichiers dans le code, pas une protection déployée. Et mon propre dossier de certification affirmait, par écrit, que le contrôle d'accès (OWASP A01) était traité.",
+        "FileDrop est parti d'un projet-tutoriel (Josh tried coding, fin 2023) : une application de stockage de fichiers perso, avec dépôt par glisser-déposer, liste, renommage, téléchargement et suppression. Cette étude de cas porte sur ce que j'ai fait en juillet et août 2026, quand je l'ai audité comme je reprendrais le produit de quelqu'un d'autre en arrivant dans une boîte : retrouver les décisions inscrites dans le code, voir lesquelles tiennent encore, et corriger ce qui est vraiment cassé.",
+        "Le plus grave, c'était une faille de sécurité que j'avais moi-même créée lors d'une passe de certification précédente. Les règles de sécurité Firebase exigeaient `request.auth.uid`, mais l'authentification passait par Clerk et rien ne reliait les deux : chaque requête Firestore arrivait anonyme. Le dépôt n'avait ni `firebase.json` ni `.firebaserc`, donc les règles étaient des fichiers dans le code, jamais déployés. Et mon propre dossier de certification affirmait par écrit que le contrôle d'accès (OWASP A01) était traité.",
       ],
     },
     forWho: {
-      en: 'Anyone reviewing whether I can find and close a real security gap in code I wrote myself under a false sense of confidence — not just ship a feature. Also a direct answer to a piece of feedback from a scale-up engineer who screens candidates: side projects matter less than proving you can read decisions you inherited, justify priorities, and stay pragmatic — which is exactly what auditing my own past work forced me to do.',
-      fr: "Quiconque évalue si je suis capable de trouver et de refermer une vraie faille de sécurité dans du code que j'ai moi-même écrit sous un faux sentiment de confiance — pas seulement livrer une fonctionnalité. C'est aussi une réponse directe à un retour d'un ingénieur de scale-up qui fait passer des entretiens : les side projects comptent moins que la capacité à lire des décisions héritées, justifier des priorités, et rester pragmatique — exactement ce qu'auditer mon propre travail passé m'a forcé à faire.",
+      en: "Anyone checking whether I can find and close a real security hole in code I wrote myself while believing it was fine. It's also my answer to feedback from a scale-up engineer who screens candidates: side projects matter less than showing you can read inherited decisions, justify priorities and stay pragmatic. Auditing my own old work made me do all three.",
+      fr: "Quiconque veut savoir si je sais trouver et refermer une vraie faille dans du code que j'ai écrit en le croyant correct. C'est aussi ma réponse au retour d'un ingénieur de scale-up qui fait passer des entretiens : les side projects comptent moins que la capacité à lire des décisions héritées, justifier des priorités et rester pragmatique. Auditer mon ancien travail m'a obligé à faire les trois.",
     },
 
     decisions: [
       {
         decision: {
-          en: "A server-side Clerk → Firebase token bridge (`POST /api/firebase-token`), not Clerk's official Firebase JWT template.",
-          fr: "Un pont de jeton Clerk → Firebase côté serveur (`POST /api/firebase-token`), pas le gabarit JWT Firebase officiel de Clerk.",
+          en: "A server-side Clerk → Firebase token bridge (`POST /api/firebase-token`) instead of Clerk's official Firebase JWT template.",
+          fr: "Un pont de jeton Clerk → Firebase côté serveur (`POST /api/firebase-token`) au lieu du gabarit JWT Firebase officiel de Clerk.",
         },
         why: {
-          en: "Clerk's built-in `integration_firebase` JWT template is deprecated and can no longer be activated on a new application — building on it would have shipped a dead end. Instead, a route reads the Clerk session server-side (`auth()`), and only then asks the Firebase Admin SDK to mint a custom token with that Clerk user ID as the Firebase `uid`. The client never sends an identifier, so it cannot request a token for someone else, and the existing `users/{userId}/files` paths stay valid — zero data migration.",
-          fr: "Le gabarit JWT intégré `integration_firebase` de Clerk est déprécié et ne peut plus être activé sur une nouvelle application — construire dessus aurait livré une impasse. À la place, une route lit la session Clerk côté serveur (`auth()`), et c'est seulement à ce moment qu'elle demande au SDK Firebase Admin de générer un jeton personnalisé avec cet identifiant Clerk comme `uid` Firebase. Le client n'envoie jamais d'identifiant, il ne peut donc pas réclamer un jeton pour quelqu'un d'autre, et les chemins existants `users/{userId}/files` restent valides — zéro migration de données.",
+          en: "Clerk's built-in `integration_firebase` JWT template is deprecated and can't be enabled on new applications anymore, so building on it would have been a dead end. A route reads the Clerk session on the server (`auth()`), and only then asks the Firebase Admin SDK to mint a custom token with that Clerk user ID as the Firebase `uid`. The client never sends an identifier, so it can't request a token for someone else, and the existing `users/{userId}/files` paths keep working with no data migration.",
+          fr: "Le gabarit JWT `integration_firebase` de Clerk est déprécié et ne peut plus être activé sur une nouvelle application : construire dessus menait à une impasse. Une route lit la session Clerk côté serveur (`auth()`), et c'est seulement après qu'elle demande au SDK Firebase Admin de générer un jeton personnalisé avec cet identifiant Clerk comme `uid` Firebase. Le client n'envoie jamais d'identifiant, il ne peut donc pas demander un jeton au nom de quelqu'un d'autre, et les chemins `users/{userId}/files` existants continuent de marcher sans migration de données.",
         },
       },
       {
         decision: {
-          en: '7 isolation tests against the Firestore emulator, validated by deliberately replacing the ownership rule with `allow read, write: if true` and watching 5 of 7 turn red.',
-          fr: "7 tests d'isolation contre l'émulateur Firestore, validés en remplaçant délibérément la règle de propriété par `allow read, write: if true` et en observant 5 des 7 virer au rouge.",
+          en: '7 isolation tests against the Firestore emulator. To check them, I replaced the ownership rule with `allow read, write: if true` and watched 5 of the 7 fail.',
+          fr: "7 tests d'isolation sur l'émulateur Firestore. Pour les vérifier, j'ai remplacé la règle de propriété par `allow read, write: if true` et regardé 5 des 7 passer au rouge.",
         },
         why: {
-          en: "A security test suite that has never seen its own tests fail is unproven — mine had been read, judged correct, and never once executed against a real check. The seven scenarios cover both directions (user A can read/write their own space; user A is refused on user B's files; an unauthenticated request is refused entirely). Deliberately reintroducing the bug and confirming the tests catch it — 5 failed, 2 passed, the two that still passed being unauthenticated-request checks unaffected by an ownership rule — is what makes the suite trustworthy rather than decorative.",
-          fr: "Une suite de tests de sécurité qui n'a jamais vu ses propres tests échouer n'est pas prouvée — la mienne avait été lue, jugée correcte, et jamais exécutée contre une vraie vérification. Les sept scénarios couvrent les deux directions (l'utilisateur A lit/écrit dans son propre espace ; l'utilisateur A est refusé sur les fichiers de B ; une requête non authentifiée est refusée entièrement). Réintroduire délibérément le bug et confirmer que les tests l'attrapent — 5 en échec, 2 qui passaient encore, ces deux étant des vérifications de requête non authentifiée non affectées par une règle de propriété — est ce qui rend la suite fiable plutôt que décorative.",
+          en: "You can't trust a security test you've never seen fail. Mine had been read, judged correct, and never run against a real check. The seven scenarios cover both directions: user A can read and write their own space, user A is refused on user B's files, and an unauthenticated request is refused outright. When I put the bug back on purpose, 5 tests failed and 2 passed. The two that passed check unauthenticated requests, which an ownership rule doesn't affect. That run is how I know the suite catches the bug it was written for.",
+          fr: "On ne peut pas se fier à un test de sécurité qu'on n'a jamais vu échouer. Les miens avaient été relus, jugés corrects, et jamais exécutés contre une vraie vérification. Les sept scénarios couvrent les deux sens : l'utilisateur A lit et écrit dans son propre espace, A est refusé sur les fichiers de B, et une requête non authentifiée est refusée d'office. Quand j'ai remis le bug exprès, 5 tests ont échoué et 2 sont passés. Ces deux-là vérifient les requêtes non authentifiées, qu'une règle de propriété ne touche pas. C'est ce passage qui me dit que la suite attrape bien le bug pour lequel elle a été écrite.",
         },
       },
       {
         decision: {
-          en: 'A `/api/health` probe checking three critical dependencies in parallel (config, Firebase identity signing, Storage bucket reachability), each capped at 5s, returning 200 or 503 — plus a scheduled active probe that calls it and fires an alert.',
-          fr: "Une sonde `/api/health` vérifiant trois dépendances critiques en parallèle (configuration, signature d'identité Firebase, accessibilité du bucket Storage), chacune plafonnée à 5 s, renvoyant 200 ou 503 — plus une sonde active planifiée qui l'appelle et déclenche une alerte.",
+          en: 'A `/api/health` endpoint that checks three critical dependencies in parallel (config, Firebase identity signing, Storage bucket reachability), each capped at 5s, and returns 200 or 503. A scheduled probe calls it and sends an alert.',
+          fr: "Un point d'entrée `/api/health` qui vérifie trois dépendances critiques en parallèle (configuration, signature d'identité Firebase, accès au bucket Storage), chacune plafonnée à 5 s, et renvoie 200 ou 503. Une sonde planifiée l'appelle et envoie une alerte.",
         },
         why: {
-          en: "The identity check does not just ping Firebase — it actually signs a token for a reserved test UID, because a network-reachable Firebase can still fail to authenticate if the service key is revoked; only the real operation catches that. A 401/403 from the Storage bucket is treated as healthy (the service answered, it just refused an anonymous request) while only a 404 or 5xx counts as a failure — conflating \"refused\" with \"broken\" would page someone on every normal day. The whole chain was verified end-to-end by actually pulling `FIREBASE_PRIVATE_KEY` from the environment and watching the probe go from 200 to 503 and the alert fire with the exact missing variable named.",
-          fr: "La vérification d'identité ne se contente pas de pinguer Firebase — elle signe réellement un jeton pour un UID de test réservé, car un Firebase joignable réseau peut quand même échouer à authentifier si la clé de service est révoquée ; seule l'opération réelle l'attrape. Un 401/403 du bucket Storage est traité comme sain (le service a répondu, il a juste refusé une requête anonyme) tandis que seul un 404 ou un 5xx compte comme une panne — confondre « refusé » et « cassé » déclencherait une alerte à chaque jour normal. Toute la chaîne a été vérifiée de bout en bout en retirant réellement `FIREBASE_PRIVATE_KEY` de l'environnement et en observant la sonde passer de 200 à 503, l'alerte se déclenchant en nommant précisément la variable manquante.",
+          en: "The identity check doesn't stop at pinging Firebase. It signs a real token for a reserved test UID, because Firebase can be reachable and still fail to authenticate if the service key has been revoked, and only the real operation shows that. A 401 or 403 from the Storage bucket counts as healthy (the service answered and refused an anonymous request); only a 404 or a 5xx counts as down. Treating \"refused\" as \"broken\" would page someone on every normal day. I tested the whole chain by removing `FIREBASE_PRIVATE_KEY` from the environment: the probe went from 200 to 503, and the alert fired with the missing variable named.",
+          fr: "La vérification d'identité ne se contente pas de pinguer Firebase. Elle signe un vrai jeton pour un UID de test réservé, parce que Firebase peut être joignable et pourtant échouer à authentifier si la clé de service a été révoquée, et seule l'opération réelle le montre. Un 401 ou un 403 du bucket Storage est considéré comme sain (le service a répondu, il a refusé une requête anonyme) ; seuls un 404 ou un 5xx comptent comme une panne. Confondre « refusé » et « cassé » déclencherait une alerte tous les jours. J'ai testé toute la chaîne en retirant `FIREBASE_PRIVATE_KEY` de l'environnement : la sonde est passée de 200 à 503, et l'alerte est partie en nommant la variable manquante.",
         },
       },
     ],
@@ -392,28 +392,28 @@ export const CASE_STUDIES: CaseStudy[] = [
           fr: "Aucune migration de données en même temps que la correction du pont d'authentification.",
         },
         reason: {
-          en: 'Migrating existing records while also changing the authorization model doubles the blast radius of a security fix. Bridging the identity systems at the token level fixed the isolation gap without needing to touch a single stored record.',
-          fr: "Migrer les enregistrements existants tout en changeant le modèle d'autorisation double le rayon d'impact d'un correctif de sécurité. Faire le pont entre les systèmes d'identité au niveau du jeton a corrigé la faille d'isolation sans avoir à toucher un seul enregistrement stocké.",
+          en: 'Migrating stored records while also changing the authorization model doubles what can go wrong during a security fix. Bridging the two identity systems at the token level closed the isolation hole without touching a single stored record.',
+          fr: "Migrer les enregistrements en même temps qu'on change le modèle d'autorisation double ce qui peut casser pendant un correctif de sécurité. Relier les deux systèmes d'identité au niveau du jeton a fermé la faille sans toucher un seul enregistrement.",
         },
       },
       {
         choice: {
-          en: 'Did not apply `npm audit fix --force` on a proposed downgrade of `firebase-admin` from v14 to v10 to silence a moderate `uuid` advisory.',
-          fr: "Ne pas appliquer `npm audit fix --force` sur une rétrogradation proposée de `firebase-admin` de la v14 vers la v10 pour faire taire un avis modéré sur `uuid`.",
+          en: "Didn't run `npm audit fix --force`, which proposed downgrading `firebase-admin` from v14 to v10 to silence a moderate `uuid` advisory.",
+          fr: "Pas de `npm audit fix --force`, qui proposait de rétrograder `firebase-admin` de la v14 à la v10 pour faire taire un avis modéré sur `uuid`.",
         },
         reason: {
-          en: 'The automated fix would have rolled back four major versions of the SDK that issues the identity tokens — the single most security-critical piece of the whole system — to resolve a minor transitive advisory. Applying it blindly would have traded a real regression for a cosmetic fix. The lesson kept from this: a proposed fix flagged `isSemVerMajor` must be read before it is applied, because the flag can hide a regression, not just a breaking change.',
-          fr: "Le correctif automatique aurait fait reculer de quatre versions majeures le SDK qui émet les jetons d'identité — la pièce la plus critique en sécurité de tout le système — pour résoudre un avis transitif mineur. L'appliquer aveuglément aurait échangé une vraie régression contre un correctif cosmétique. La leçon retenue : un correctif proposé signalé `isSemVerMajor` doit être lu avant d'être appliqué, car le drapeau peut cacher une régression, pas seulement un changement cassant.",
+          en: "The automatic fix would have rolled back four major versions of the SDK that issues the identity tokens, the most security-sensitive part of the system, to clear a minor transitive advisory. Applying it blindly would have bought a cosmetic fix with a real regression. What I took from it: read any proposed fix flagged `isSemVerMajor` before applying it, because the flag can hide a regression as well as a breaking change.",
+          fr: "Le correctif automatique aurait fait reculer de quatre versions majeures le SDK qui émet les jetons d'identité, la partie la plus sensible du système, pour régler un avis transitif mineur. L'appliquer sans regarder aurait payé un correctif cosmétique avec une vraie régression. Ce que j'en retiens : un correctif proposé marqué `isSemVerMajor` se lit avant de s'appliquer, parce que ce drapeau peut cacher une régression autant qu'un changement cassant.",
         },
       },
       {
         choice: {
-          en: 'Tested the upgrade path to Next.js 16 / React 19 in an isolated copy of the repo, confirmed it fixes 21 of 26 known vulnerabilities — and did not ship it.',
-          fr: "Testé le chemin de montée vers Next.js 16 / React 19 dans une copie isolée du dépôt, confirmé qu'il corrige 21 des 26 vulnérabilités connues — et ne pas l'avoir livré.",
+          en: "Tested the upgrade to Next.js 16 / React 19 in an isolated copy of the repo, confirmed it fixes 21 of 26 known vulnerabilities, and didn't ship it.",
+          fr: "Montée vers Next.js 16 / React 19 testée dans une copie isolée du dépôt : elle corrige 21 des 26 vulnérabilités connues, et je ne l'ai pas livrée.",
         },
         reason: {
-          en: "Typing, the full test suite and the production build all passed clean on the upgrade. What none of that covers is React 19's runtime behavior on the real user flows (drag-drop upload, modals) — and this project has no staging environment, so the only place to validate that would be production itself. The vulnerabilities left unpatched target request rewriting, middleware and Server Actions — features this project does not use — so the real exposure is far lower than the raw count suggests. The upgrade stays queued behind setting up a staging environment first, not silently dropped.",
-          fr: "Le typage, la suite de tests complète et le build de production sont tous passés proprement sur la montée de version. Ce qu'aucun de ces contrôles ne couvre, c'est le comportement de React 19 à l'exécution sur les vrais parcours utilisateur (dépôt glisser-déposer, modales) — et ce projet n'a pas d'environnement de préproduction, donc le seul endroit pour le valider serait la production elle-même. Les vulnérabilités laissées non corrigées visent la réécriture de requêtes, le middleware et les Server Actions — des fonctionnalités que ce projet n'utilise pas — donc l'exposition réelle est bien plus faible que le décompte brut ne le suggère. La montée de version reste en attente derrière la mise en place d'un environnement de préproduction d'abord, pas silencieusement abandonnée.",
+          en: "Type checking, the full test suite and the production build all passed on the upgrade. None of that covers how React 19 behaves at runtime on the real user flows (drag-and-drop upload, modals), and this project has no staging environment, so production would be the only place to find out. The vulnerabilities left open target request rewriting, middleware and Server Actions, which this project doesn't use, so the real exposure is much lower than the raw count suggests. The upgrade is waiting on a staging environment. I haven't dropped it.",
+          fr: "Le typage, toute la suite de tests et le build de production passent sur la montée de version. Rien de tout ça ne couvre le comportement de React 19 à l'exécution sur les vrais parcours (dépôt glisser-déposer, modales), et le projet n'a pas de préproduction : le seul endroit pour le vérifier serait la production. Les vulnérabilités restantes visent la réécriture de requêtes, le middleware et les Server Actions, que ce projet n'utilise pas, donc l'exposition réelle est bien plus faible que le décompte brut. La montée de version attend qu'une préproduction existe. Je ne l'ai pas abandonnée.",
         },
       },
     ],
@@ -439,13 +439,13 @@ export const CASE_STUDIES: CaseStudy[] = [
       },
     ],
     wouldMeasureBody: {
-      en: "This is a zero-user personal project, so the proof here is not usage data — it's deliberate verification: pulling the service key to confirm the alert chain actually fires, breaking the ownership rule on purpose to confirm 5 of 7 tests catch it. The product north star I did define — the number of users who come back on a later day to retrieve a file dropped in a previous session, over a trailing 7 days — has an instrumented event (`file_downloaded` with `sameSession` and `fileAgeHours` properties) and a pre-set kill threshold: fewer than 5 distinct users doing that over 30 days means the product solves no real problem. I have not looked at that number yet, because there is no real traffic to look at.",
-      fr: "C'est un projet personnel à zéro utilisateur, donc la preuve ici n'est pas de la donnée d'usage — c'est la vérification volontaire : retirer la clé de service pour confirmer que la chaîne d'alerte se déclenche réellement, casser la règle de propriété exprès pour confirmer que 5 des 7 tests l'attrapent. La north star produit que j'ai définie — le nombre d'utilisateurs qui reviennent un autre jour récupérer un fichier déposé lors d'une session précédente, sur 7 jours glissants — a un événement instrumenté (`file_downloaded` avec les propriétés `sameSession` et `fileAgeHours`) et un seuil d'arrêt fixé à l'avance : moins de 5 utilisateurs distincts faisant cela sur 30 jours signifie que le produit ne résout aucun problème réel. Je n'ai pas encore regardé ce chiffre, parce qu'il n'y a pas de vrai trafic à regarder.",
+      en: "This personal project has zero users, so the proof here isn't usage data. It's verification I did on purpose: pulling the service key to confirm the alert fires, and breaking the ownership rule to confirm 5 of 7 tests catch it. I did define a product north star: the number of users who come back on a later day to download a file they dropped in an earlier session, over a trailing 7 days. It has an instrumented event (`file_downloaded` with `sameSession` and `fileAgeHours` properties) and a kill threshold set in advance: fewer than 5 distinct users doing that over 30 days means the product solves no real problem. I haven't looked at that number yet, because there is no real traffic to look at.",
+      fr: "Ce projet perso n'a aucun utilisateur, donc la preuve ici n'est pas de la donnée d'usage. Ce sont des vérifications faites exprès : retirer la clé de service pour confirmer que l'alerte part, et casser la règle de propriété pour confirmer que 5 des 7 tests l'attrapent. J'ai quand même défini une north star produit : le nombre d'utilisateurs qui reviennent un autre jour télécharger un fichier déposé lors d'une session précédente, sur 7 jours glissants. Elle a un événement instrumenté (`file_downloaded` avec les propriétés `sameSession` et `fileAgeHours`) et un seuil d'arrêt fixé à l'avance : moins de 5 utilisateurs distincts sur 30 jours veut dire que le produit ne résout aucun vrai problème. Je n'ai pas encore regardé ce chiffre, faute de vrai trafic.",
     },
 
     wouldRedo: {
-      en: "If I started this project over, I'd pick a single identity system for both auth and data authorization from day one — Firebase Auth alone, or Clerk with a database that reads its session directly — instead of Clerk for auth and Firebase for authorization. The token bridge is a solid fix, but it exists only because two systems were bolted together after the fact. I'd also not have shipped \"share\" as a missing feature from day one: the audit of the tutorial's own decisions found no sharing at all, on a storage product whose homepage literally promised \"securely collaborate\" — sharing is the one growth channel a storage product has, and its absence was the single most consequential inherited decision I found.",
-      fr: "Si je recommençais ce projet depuis le départ, je choisirais un seul système d'identité pour l'authentification et l'autorisation des données dès le premier jour — Firebase Auth seul, ou Clerk avec une base qui lit directement sa session — plutôt que Clerk pour l'authentification et Firebase pour l'autorisation. Le pont de jeton est un correctif solide, mais il n'existe que parce que deux systèmes ont été assemblés après coup. Je n'aurais pas non plus laissé le « partage » comme fonctionnalité absente dès le départ : l'audit des décisions du tutoriel a trouvé une absence totale de partage, sur un produit de stockage dont la page d'accueil promettait littéralement « securely collaborate » — le partage est le seul canal de croissance qu'un produit de stockage possède, et son absence a été la décision héritée la plus lourde de conséquences que j'ai trouvée.",
+      en: "If I started over, I'd use one identity system for both authentication and data authorization from day one: Firebase Auth alone, or Clerk with a database that reads its session directly. The token bridge works, but it only exists because two systems were glued together after the fact. I also wouldn't have left sharing out. Auditing the tutorial's decisions, I found no sharing at all, on a storage product whose homepage literally promised \"securely collaborate\". Sharing is the one growth channel a storage product has, and leaving it out was the inherited decision with the biggest consequences.",
+      fr: "Si je recommençais, je prendrais un seul système d'identité pour l'authentification et l'autorisation des données dès le premier jour : Firebase Auth seul, ou Clerk avec une base qui lit directement sa session. Le pont de jeton fonctionne, mais il n'existe que parce que deux systèmes ont été collés ensemble après coup. Je n'aurais pas non plus laissé le partage de côté. En auditant les décisions du tutoriel, je n'ai trouvé aucun partage, sur un produit de stockage dont la page d'accueil promettait littéralement « securely collaborate ». Le partage est le seul canal de croissance d'un produit de stockage, et son absence était la décision héritée la plus lourde de conséquences.",
     },
   },
   {
@@ -454,8 +454,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     titleStroke: 'CASE STUDY',
     year: '2024',
     client: {
-      en: 'Agency client — Izhak Interact',
-      fr: 'Client agence — Izhak Interact',
+      en: 'Agency client · Izhak Interact',
+      fr: 'Client agence · Izhak Interact',
     },
     role: {
       en: 'Front-end & motion architecture',
@@ -467,62 +467,62 @@ export const CASE_STUDIES: CaseStudy[] = [
     gallery: ['/photo/wattwiller-2.png', '/photo/wattwiller-3.png'],
     liveUrl: 'https://www.wattwiller.com/',
     metaDescription:
-      'A non-intrusive animation layer built as custom web components — <c-title>, <c-media>, <c-desc> and more — used 90+ times across 32 templates, each tearing down its own GSAP/ScrollTrigger work on disconnect so SPA-like page transitions never leak.',
+      "An animation layer built as custom elements (<c-title>, <c-media>, <c-desc> and more), used 90+ times across 32 templates. Each one tears down its own GSAP and ScrollTrigger work on disconnect, so page transitions without reloads don't leak.",
 
     problem: {
       en: [
-        'A WordPress theme built from 32 different PHP templates needed consistent scroll and entrance animation across all of them, without every template author hand-wiring GSAP timelines and manually cleaning up listeners and ScrollTrigger instances on every page — and it needed to work inside SPA-like page transitions (Taxi.js swaps the `<body>` content instead of doing a hard reload), which raises the stakes on cleanup considerably.',
-        'The usual failure mode at this scale is not that the animations look wrong — it is that leftover listeners and ScrollTrigger instances from a page you already navigated away from keep running, pointing at DOM nodes that no longer exist. Without a lifecycle mechanism, every internal navigation would leak one more running animation loop, and the site would slow down the longer someone stayed on it.',
+        "A WordPress theme with 32 PHP templates needed the same scroll and entrance animations everywhere, without each template author wiring GSAP timelines by hand and cleaning up listeners and ScrollTrigger instances on every page. It also had to work with SPA-style page transitions: Taxi.js swaps the `<body>` content instead of reloading the page, which makes cleanup much more important.",
+        "At this scale, the usual failure is leftover listeners and ScrollTrigger instances from a page you already left, still running against DOM nodes that no longer exist. Without a lifecycle mechanism, each internal navigation would leak one more animation loop, and the site would get slower the longer someone stayed on it.",
       ],
       fr: [
-        "Un thème WordPress construit à partir de 32 gabarits PHP différents avait besoin d'une animation de scroll et d'entrée cohérente sur tous, sans que chaque auteur de gabarit câble des timelines GSAP à la main et nettoie manuellement écouteurs et instances ScrollTrigger sur chaque page — et ça devait fonctionner à l'intérieur de transitions de page façon SPA (Taxi.js échange le contenu du `<body>` plutôt qu'un rechargement complet), ce qui augmente considérablement l'enjeu du nettoyage.",
-        "Le mode d'échec habituel à cette échelle n'est pas que les animations sont incorrectes — c'est que des écouteurs et des instances ScrollTrigger oubliés d'une page déjà quittée continuent de tourner, pointant vers des nœuds DOM qui n'existent plus. Sans mécanisme de cycle de vie, chaque navigation interne ferait fuir une boucle d'animation de plus, et le site ralentirait à mesure que quelqu'un y restait.",
+        "Un thème WordPress de 32 gabarits PHP avait besoin des mêmes animations de scroll et d'entrée partout, sans que chaque auteur de gabarit câble des timelines GSAP à la main et nettoie les écouteurs et les instances ScrollTrigger sur chaque page. Il fallait aussi que ça marche avec des transitions de page façon SPA : Taxi.js remplace le contenu du `<body>` au lieu de recharger la page, ce qui rend le nettoyage bien plus important.",
+        "À cette échelle, le problème habituel, ce sont des écouteurs et des instances ScrollTrigger d'une page déjà quittée qui continuent de tourner sur des nœuds DOM disparus. Sans mécanisme de cycle de vie, chaque navigation interne laisserait fuir une boucle d'animation de plus, et le site ralentirait à mesure qu'on y reste.",
       ],
     },
     forWho: {
-      en: 'Other front-end contributors on the same codebase, who needed to drop animation into a new template without becoming an expert in the cleanup discipline every scroll-triggered animation requires.',
-      fr: "D'autres contributeurs front-end sur la même base de code, qui avaient besoin d'ajouter de l'animation dans un nouveau gabarit sans devenir expert de la discipline de nettoyage qu'exige chaque animation pilotée par le scroll.",
+      en: 'The other front-end developers on the codebase, who needed to add animation to a new template without learning the cleanup rules every scroll-triggered animation needs.',
+      fr: "Les autres développeurs front-end du projet, qui devaient pouvoir ajouter de l'animation à un nouveau gabarit sans apprendre les règles de nettoyage qu'exige chaque animation pilotée par le scroll.",
     },
 
     decisions: [
       {
         decision: {
-          en: 'Built the animation layer as native custom elements (`<c-title>`, `<c-paragraph>`, `<c-desc>`, `<c-content>`, `<c-media>`, `<c-translation>`, `<c-medias>`, `<c-faq>`, `<c-description>`, `<c-path>` — 10 files, via the `piecesjs` micro-library) rather than a shared JS utility function.',
-          fr: "Construction de la couche d'animation en éléments personnalisés natifs (`<c-title>`, `<c-paragraph>`, `<c-desc>`, `<c-content>`, `<c-media>`, `<c-translation>`, `<c-medias>`, `<c-faq>`, `<c-description>`, `<c-path>` — 10 fichiers, via la micro-bibliothèque `piecesjs`) plutôt qu'une fonction utilitaire JS partagée.",
+          en: 'The animation layer is a set of native custom elements (`<c-title>`, `<c-paragraph>`, `<c-desc>`, `<c-content>`, `<c-media>`, `<c-translation>`, `<c-medias>`, `<c-faq>`, `<c-description>`, `<c-path>`: 10 files, built on the `piecesjs` micro-library) instead of a shared JS utility function.',
+          fr: "La couche d'animation est un ensemble d'éléments personnalisés natifs (`<c-title>`, `<c-paragraph>`, `<c-desc>`, `<c-content>`, `<c-media>`, `<c-translation>`, `<c-medias>`, `<c-faq>`, `<c-description>`, `<c-path>` : 10 fichiers, sur la micro-bibliothèque `piecesjs`) plutôt qu'une fonction utilitaire JS partagée.",
         },
         why: {
-          en: 'A custom element has a defined lifecycle — `mount()`/`unmount()` mapping to the native `connectedCallback`/`disconnectedCallback` — that a plain utility function does not. Wrapping existing HTML in a tag (`<h2><c-title>…</c-title></h2>`) means the browser itself tells you exactly when to arm the animation and when to tear it down, so a template author enables animation by wrapping markup, not by importing and manually invoking anything.',
-          fr: "Un élément personnalisé a un cycle de vie défini — `mount()`/`unmount()` correspondant aux natifs `connectedCallback`/`disconnectedCallback` — qu'une simple fonction utilitaire n'a pas. Envelopper du HTML existant dans une balise (`<h2><c-title>…</c-title></h2>`) signifie que le navigateur lui-même indique exactement quand armer l'animation et quand la démonter, donc un auteur de gabarit active l'animation en enveloppant du markup, pas en important et invoquant manuellement quoi que ce soit.",
+          en: "A custom element has a lifecycle, `mount()`/`unmount()` mapped to the native `connectedCallback`/`disconnectedCallback`, and a utility function doesn't. Wrapping existing HTML in a tag (`<h2><c-title>…</c-title></h2>`) lets the browser say when to start the animation and when to tear it down. A template author turns animation on by wrapping markup, without importing or calling anything.",
+          fr: "Un élément personnalisé a un cycle de vie, `mount()`/`unmount()` branchés sur les natifs `connectedCallback`/`disconnectedCallback`, ce qu'une fonction utilitaire n'a pas. En enveloppant du HTML existant dans une balise (`<h2><c-title>…</c-title></h2>`), c'est le navigateur qui indique quand lancer l'animation et quand la démonter. Un auteur de gabarit active l'animation en enveloppant son markup, sans rien importer ni appeler.",
         },
       },
       {
         decision: {
-          en: 'Every element kills its own GSAP tweens and ScrollTrigger instances on `unmount()` — no exceptions — which is what makes Taxi.js page transitions without a full reload viable at all.',
-          fr: 'Chaque élément tue ses propres tweens GSAP et instances ScrollTrigger à `unmount()` — sans exception — ce qui rend viables les transitions de page Taxi.js sans rechargement complet.',
+          en: "Every element kills its own GSAP tweens and ScrollTrigger instances in `unmount()`, without exception. That's what makes Taxi.js transitions without a full reload workable.",
+          fr: 'Chaque élément tue ses propres tweens GSAP et instances ScrollTrigger dans `unmount()`, sans exception. C\'est ce qui rend possibles les transitions Taxi.js sans rechargement complet.',
         },
         why: {
-          en: 'Without this contract, navigating between templates without a hard reload would leak a running ScrollTrigger per page visited, each still pointing at a detached DOM node — a real memory and performance cost that would only surface after several navigations, hard to catch by testing one page at a time. Site.js destroys and recreates the shared `Partials` controller on every `NAVIGATE_END`, and each Web Component independently cleans up at its own disconnection — no coordination between them is needed.',
-          fr: "Sans ce contrat, naviguer entre gabarits sans rechargement dur ferait fuir un ScrollTrigger par page visitée, chacun pointant encore vers un nœud DOM détaché — un vrai coût mémoire et performance qui ne surgirait qu'après plusieurs navigations, difficile à attraper en testant une page à la fois. Site.js détruit et recrée le contrôleur `Partials` partagé à chaque `NAVIGATE_END`, et chaque composant web se nettoie indépendamment à sa propre déconnexion — aucune coordination entre eux n'est nécessaire.",
+          en: "Without that rule, moving between templates without a hard reload would leak one ScrollTrigger per page visited, each still pointing at a detached DOM node. The memory and performance cost only shows up after several navigations, so testing one page at a time wouldn't catch it. Site.js destroys and recreates the shared `Partials` controller on every `NAVIGATE_END`, and each web component cleans up on its own disconnection, so the two never need to coordinate.",
+          fr: "Sans cette règle, passer d'un gabarit à l'autre sans rechargement ferait fuir un ScrollTrigger par page visitée, chacun pointant encore vers un nœud DOM détaché. Le coût en mémoire et en performance n'apparaît qu'après plusieurs navigations, donc tester une page à la fois ne le verrait pas. Site.js détruit et recrée le contrôleur `Partials` partagé à chaque `NAVIGATE_END`, et chaque composant web se nettoie à sa propre déconnexion, sans coordination entre les deux.",
         },
       },
       {
         decision: {
-          en: 'A single centralized `requestAnimationFrame` loop (`Site.js`) drives both Lenis smooth-scroll and `ScrollTrigger.update()`, bridged through `ScrollTrigger.scrollerProxy` since Lenis replaces native scroll.',
-          fr: "Une seule boucle `requestAnimationFrame` centralisée (`Site.js`) pilote à la fois le scroll fluide Lenis et `ScrollTrigger.update()`, reliés via `ScrollTrigger.scrollerProxy` puisque Lenis remplace le scroll natif.",
+          en: 'One central `requestAnimationFrame` loop (`Site.js`) drives both Lenis smooth scrolling and `ScrollTrigger.update()`, connected through `ScrollTrigger.scrollerProxy` because Lenis replaces native scrolling.',
+          fr: "Une seule boucle `requestAnimationFrame` centrale (`Site.js`) pilote le scroll fluide de Lenis et `ScrollTrigger.update()`, reliés par `ScrollTrigger.scrollerProxy` puisque Lenis remplace le scroll natif.",
         },
         why: {
-          en: "ScrollTrigger expects `window.scrollY` to advance natively; Lenis instead tracks its own virtual scroll position, so `scrollerProxy` hands ScrollTrigger a function that returns Lenis's `store.smoothScroll.scroll` value in place of the native one. Rather than each of the 90+ component instances running its own RAF loop, one shared loop advances Lenis then tells ScrollTrigger to re-evaluate every active trigger — the cost scales with the number of animated sections on a page, but each frame does the minimum shared work once instead of duplicating it per component.",
-          fr: "ScrollTrigger s'attend à ce que `window.scrollY` avance nativement ; Lenis suit à la place sa propre position de scroll virtuelle, donc `scrollerProxy` donne à ScrollTrigger une fonction qui retourne la valeur `store.smoothScroll.scroll` de Lenis à la place de la native. Plutôt que chacune des 90+ instances de composant fasse tourner sa propre boucle RAF, une boucle partagée fait avancer Lenis puis demande à ScrollTrigger de réévaluer chaque trigger actif — le coût grandit avec le nombre de sections animées sur une page, mais chaque frame fait le travail partagé minimal une fois plutôt que de le dupliquer par composant.",
+          en: "ScrollTrigger expects `window.scrollY` to move natively, but Lenis keeps its own virtual scroll position. `scrollerProxy` gives ScrollTrigger a function that returns Lenis's `store.smoothScroll.scroll` value instead. The 90+ component instances don't each run their own RAF loop: one shared loop advances Lenis, then tells ScrollTrigger to re-evaluate every active trigger. Cost still grows with the number of animated sections on a page, but the shared work happens once per frame instead of once per component.",
+          fr: "ScrollTrigger s'attend à ce que `window.scrollY` avance nativement, alors que Lenis tient sa propre position de scroll virtuelle. `scrollerProxy` fournit à ScrollTrigger une fonction qui renvoie la valeur `store.smoothScroll.scroll` de Lenis à la place. Les 90+ instances de composants n'ont pas chacune leur boucle RAF : une boucle partagée fait avancer Lenis, puis demande à ScrollTrigger de réévaluer chaque trigger actif. Le coût augmente toujours avec le nombre de sections animées sur la page, mais le travail commun se fait une fois par frame au lieu d'une fois par composant.",
         },
       },
       {
         decision: {
-          en: 'Shipped as a small set of reusable components, adopted 90+ times across 32 templates — and reserved GSAP for cases where its sequencing engine earns its cost, using plain CSS transitions for binary hover/menu states instead.',
-          fr: "Livré comme un petit ensemble de composants réutilisables, adopté plus de 90 fois sur 32 gabarits — et GSAP réservé aux cas où son moteur de séquençage justifie son coût, avec de simples transitions CSS pour les états binaires de hover/menu.",
+          en: 'Shipped as a small set of reusable components, used 90+ times across 32 templates. GSAP is kept for cases that need its sequencing engine, and binary hover and menu states use plain CSS transitions.',
+          fr: "Livré comme un petit ensemble de composants réutilisables, utilisé plus de 90 fois dans 32 gabarits. GSAP est réservé aux cas qui ont besoin de son moteur de séquençage, et les états binaires de hover et de menu passent par de simples transitions CSS.",
         },
         why: {
-          en: 'The point of building this as a component library rather than a one-off effect was reuse at scale — a template author drops in the element and gets the teardown contract for free. But the header show/hide-on-scroll and the mobile menu use CSS `transition` on `transform` driven by JS class toggles, not GSAP: a two-state animation with no scroll-scrub or complex sequencing does not need a sequencing engine, and shared `cubic-bezier` custom properties keep the CSS transitions visually consistent with the GSAP-driven ones without duplicating any easing logic.',
-          fr: "L'intérêt de construire ceci comme une bibliothèque de composants plutôt qu'un effet ponctuel était la réutilisation à l'échelle — un auteur de gabarit place l'élément et obtient le contrat de démontage gratuitement. Mais le header qui s'affiche/se masque au scroll et le menu mobile utilisent une `transition` CSS sur `transform` pilotée par des bascules de classe JS, pas GSAP : une animation à deux états sans scrub de scroll ni séquençage complexe n'a pas besoin d'un moteur de séquençage, et des variables CSS `cubic-bezier` partagées gardent les transitions CSS visuellement cohérentes avec celles pilotées par GSAP sans dupliquer la logique d'easing.",
+          en: "I built it as a component library rather than a one-off effect so it could be reused everywhere: a template author drops in the element and gets the teardown for free. The header that hides and shows on scroll and the mobile menu use a CSS `transition` on `transform`, driven by JS class toggles. A two-state animation with no scroll scrubbing or complex sequencing doesn't need GSAP, and shared `cubic-bezier` custom properties keep those CSS transitions consistent with the GSAP ones without duplicating the easing.",
+          fr: "J'en ai fait une bibliothèque de composants plutôt qu'un effet ponctuel pour pouvoir la réutiliser partout : un auteur de gabarit pose l'élément et obtient le démontage sans rien faire. Le header qui se masque et réapparaît au scroll et le menu mobile utilisent en revanche une `transition` CSS sur `transform`, déclenchée par des bascules de classe en JS. Une animation à deux états, sans scrub ni séquençage complexe, n'a pas besoin de GSAP, et des variables CSS `cubic-bezier` partagées gardent ces transitions cohérentes avec celles de GSAP sans dupliquer l'easing.",
         },
       },
     ],
@@ -534,18 +534,18 @@ export const CASE_STUDIES: CaseStudy[] = [
           fr: "Aucun registre d'animation centralisé ni gestionnaire de timeline global.",
         },
         reason: {
-          en: 'A central manager would need every template to register and unregister correctly with it — reintroducing the exact coordination problem the per-element teardown contract was built to avoid. Keeping teardown local to each element means there is nothing shared to get out of sync.',
-          fr: "Un gestionnaire central aurait exigé que chaque gabarit s'y enregistre et s'en désinscrive correctement — réintroduisant exactement le problème de coordination que le contrat de démontage par élément visait à éviter. Garder le démontage local à chaque élément fait qu'il n'y a rien de partagé à désynchroniser.",
+          en: "A central manager would need every template to register and unregister with it correctly, which brings back the coordination problem the per-element teardown avoids. With teardown local to each element, there's nothing shared to fall out of sync.",
+          fr: "Un gestionnaire central exigerait que chaque gabarit s'y inscrive et s'en désinscrive correctement, ce qui ramène le problème de coordination que le démontage par élément évite. Avec un démontage local à chaque élément, rien de partagé ne peut se désynchroniser.",
         },
       },
       {
         choice: {
-          en: 'Did not apply `prefers-reduced-motion` consistently — the parallax components (`<c-media>`, `<c-translation>`) respect it, the text-reveal components (`<c-title>`, `<c-paragraph>`, `<c-content>`, `<c-desc>`) and the SVG path-draw (`<c-path>`) do not.',
-          fr: "Ne pas avoir appliqué `prefers-reduced-motion` de façon cohérente — les composants de parallaxe (`<c-media>`, `<c-translation>`) le respectent, les composants de révélation de texte (`<c-title>`, `<c-paragraph>`, `<c-content>`, `<c-desc>`) et le tracé SVG (`<c-path>`) ne le respectent pas.",
+          en: "Didn't apply `prefers-reduced-motion` consistently. The parallax components (`<c-media>`, `<c-translation>`) respect it; the text-reveal components (`<c-title>`, `<c-paragraph>`, `<c-content>`, `<c-desc>`) and the SVG path drawing (`<c-path>`) don't.",
+          fr: "`prefers-reduced-motion` n'est pas appliqué partout. Les composants de parallaxe (`<c-media>`, `<c-translation>`) le respectent ; les composants de révélation de texte (`<c-title>`, `<c-paragraph>`, `<c-content>`, `<c-desc>`) et le tracé SVG (`<c-path>`) non.",
         },
         reason: {
-          en: 'The parallax effects were treated as the most likely to cause vestibular discomfort, so they got the guard first under time pressure; the text-reveal components were judged lower-risk and left unguarded. That reasoning does not actually hold — a visitor with reduced-motion enabled still gets flying letter-by-letter text on every heading — and it is an inconsistency I would not defend, just one I can point at precisely.',
-          fr: "Les effets de parallaxe ont été traités comme les plus susceptibles de provoquer un inconfort vestibulaire, donc ils ont reçu la garde en premier sous la pression du temps ; les composants de révélation de texte ont été jugés moins risqués et laissés sans garde. Ce raisonnement ne tient pas vraiment — un visiteur ayant activé la réduction de mouvement voit quand même du texte qui vole lettre par lettre sur chaque titre — et c'est une incohérence que je ne défendrais pas, juste une que je peux pointer précisément.",
+          en: "Under time pressure, I guarded the parallax first because it seemed the most likely to cause vestibular discomfort, and left the text reveals alone as lower risk. That reasoning doesn't hold up: a visitor with reduced motion turned on still gets letters flying in one by one on every heading. I wouldn't defend it, but I know exactly where it is.",
+          fr: "Pressé par le temps, j'ai protégé la parallaxe en premier parce qu'elle me semblait la plus susceptible de provoquer un inconfort vestibulaire, et laissé les révélations de texte de côté, jugées moins risquées. Ce raisonnement ne tient pas : un visiteur qui a activé la réduction de mouvement voit quand même les lettres arriver une par une sur chaque titre. Je ne le défendrais pas, mais je sais exactement où c'est.",
         },
       },
     ],
@@ -571,13 +571,13 @@ export const CASE_STUDIES: CaseStudy[] = [
       },
     ],
     wouldMeasureBody: {
-      en: "The number I'd want to track in production is listener/ScrollTrigger instance count after navigating through several templates in a row without a reload — the direct test of whether the teardown contract actually holds at scale, not just in the templates it was first tested against. `page-transition.js` also has a documented, unused `destroy()` method — never called from anywhere in the codebase — which is the kind of code-smell a leak-count metric would immediately make relevant or irrelevant.",
-      fr: "Le chiffre que je voudrais suivre en production est le nombre d'instances de listener/ScrollTrigger après avoir navigué à travers plusieurs gabarits d'affilée sans rechargement — le test direct de si le contrat de démontage tient vraiment à l'échelle, pas seulement dans les gabarits sur lesquels il a d'abord été testé. `page-transition.js` a aussi une méthode `destroy()` documentée mais inutilisée — jamais appelée nulle part dans le code — le genre de signal qu'une métrique de fuites rendrait immédiatement pertinent ou non.",
+      en: "In production I'd track the number of listener and ScrollTrigger instances after navigating through several templates in a row without a reload. That directly tests whether the teardown rule holds across the whole site, beyond the templates it was first tested on. `page-transition.js` also has a documented `destroy()` method that nothing in the codebase ever calls, and a leak count would tell me right away whether that matters.",
+      fr: "En production, je suivrais le nombre d'instances d'écouteurs et de ScrollTrigger après avoir traversé plusieurs gabarits d'affilée sans rechargement. C'est le test direct de la règle de démontage sur tout le site, au-delà des gabarits sur lesquels elle a d'abord été testée. `page-transition.js` a aussi une méthode `destroy()` documentée que rien n'appelle dans le code, et un compteur de fuites dirait tout de suite si c'est un problème.",
     },
 
     wouldRedo: {
-      en: "I'd write an automated test that mounts and unmounts every template in a loop and asserts the ScrollTrigger/listener count returns to zero each time — today that contract is enforced by convention and code review, not by a test that would catch a regression automatically the next time someone adds a template. I'd also fix the header's scroll-direction listener, which reads native `window.scrollY` directly instead of the Lenis-driven `store.currentScroll` the rest of the codebase treats as the source of truth — it happens to work today because Lenis lets native scroll advance in parallel, but it is the one place that quietly ignores the project's own convention.",
-      fr: "J'écrirais un test automatisé qui monte et démonte chaque gabarit en boucle et vérifie que le nombre d'instances ScrollTrigger/listeners revient à zéro à chaque fois — aujourd'hui ce contrat est appliqué par convention et revue de code, pas par un test qui attraperait automatiquement une régression la prochaine fois que quelqu'un ajoute un gabarit. Je corrigerais aussi l'écouteur de direction de scroll du header, qui lit directement le `window.scrollY` natif plutôt que le `store.currentScroll` piloté par Lenis que le reste du code traite comme source de vérité — ça fonctionne aujourd'hui parce que Lenis laisse le scroll natif avancer en parallèle, mais c'est le seul endroit qui ignore discrètement la convention propre au projet.",
+      en: "I'd write an automated test that mounts and unmounts every template in a loop and checks that the ScrollTrigger and listener count goes back to zero each time. Right now the teardown rule is enforced by convention and code review, and nothing would catch a regression the next time someone adds a template. I'd also fix the header's scroll-direction listener. It reads native `window.scrollY` instead of the Lenis-driven `store.currentScroll` that the rest of the code treats as the source of truth. It works today because Lenis lets native scroll advance alongside it, but it's the one place that ignores the project's own convention.",
+      fr: "J'écrirais un test automatisé qui monte et démonte chaque gabarit en boucle et vérifie que le nombre d'instances ScrollTrigger et d'écouteurs revient à zéro à chaque fois. Aujourd'hui, la règle de démontage repose sur la convention et la revue de code, et rien n'attraperait une régression la prochaine fois que quelqu'un ajoute un gabarit. Je corrigerais aussi l'écouteur de direction de scroll du header, qui lit le `window.scrollY` natif au lieu du `store.currentScroll` piloté par Lenis, que le reste du code traite comme source de vérité. Ça marche aujourd'hui parce que Lenis laisse le scroll natif avancer en parallèle, mais c'est le seul endroit qui ignore la convention du projet.",
     },
   },
 ]

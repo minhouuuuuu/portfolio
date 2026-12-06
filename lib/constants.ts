@@ -1,6 +1,6 @@
 export const PERSONAL_INFO = {
   name: 'Nguyen Minh',
-  role: 'Creative Web Developer',
+  role: 'Product Engineer',
   company: 'IZHAK INTERACT AGENCY',
   location: 'Strasbourg, France',
   email: 'minhstrasbourg@gmail.com',
@@ -11,9 +11,7 @@ export const PERSONAL_INFO = {
   available: true,
 }
 
-export const BIO = `Based in Strasbourg, France. Creative Developer at IZHAK INTERACT AGENCY.
-I live at the intersection of code and creativity, building immersive digital experiences
-that push the boundaries of what's possible on the web.`
+export const BIO = `Based in Strasbourg, France. Developer at IZHAK INTERACT AGENCY.`
 
 // Per-project copy is localized. `description` carries both EN + FR;
 // the Projects component picks the active locale. `role` signals scope to
@@ -26,8 +24,8 @@ export const PROJECTS = [
     tags: ['Next.js', 'Lenis', 'Framer Motion', '3D'],
     role: { en: 'Personal · Lead front-end', fr: 'Personnel · Lead front-end' },
     description: {
-      en: 'Immersive site for a travel agency — cinematic scroll transitions and 3D animations that turn browsing into a journey.',
-      fr: 'Site immersif pour une agence de voyage — transitions de scroll cinématiques et animations 3D qui transforment la navigation en voyage.',
+      en: 'Site for a family trekking agency in Kyrgyzstan: 11 languages, prices in 11 currencies, and booking over WhatsApp so the family stops paying platform commissions.',
+      fr: 'Site pour une agence de trek familiale au Kirghizistan : 11 langues, prix en 11 devises, et réservation par WhatsApp pour que la famille arrête de payer des commissions aux plateformes.',
     },
     link: 'https://askar-site.vercel.app/',
     caseStudy: 'askar',
@@ -41,8 +39,8 @@ export const PROJECTS = [
     tags: ['Next.js', 'TypeScript', 'Firebase', 'Clerk', 'Zustand'],
     role: { en: 'Personal · Full-stack', fr: 'Personnel · Full-stack' },
     description: {
-      en: 'A Dropbox-style file storage app — authentication, uploads, and folder management rebuilt from the ground up.',
-      fr: 'Une application de stockage de fichiers façon Dropbox — authentification, uploads et gestion de dossiers reconstruits de zéro.',
+      en: 'Dropbox-style file storage app that started as a tutorial. I audited it later, fixed a cross-user access bug I had introduced myself, and added isolation tests and a health check that sends alerts.',
+      fr: 'Application de stockage de fichiers façon Dropbox, partie d’un tutoriel. Je l’ai auditée ensuite, j’ai corrigé une faille d’accès entre utilisateurs que j’avais moi-même introduite, puis ajouté des tests d’isolation et une sonde de santé qui envoie des alertes.',
     },
     link: 'https://nguyen-minh-dropbox-clone.vercel.app/',
     caseStudy: 'filedrop',
@@ -56,8 +54,8 @@ export const PROJECTS = [
     tags: ['Next.js', 'GSAP', 'Lenis'],
     role: { en: 'Personal · Creative R&D', fr: 'Personnel · R&D créative' },
     description: {
-      en: 'A personal art direction study — cinematic scroll choreography pushing typography and motion as the main subject.',
-      fr: 'Une étude de direction artistique personnelle — chorégraphie de scroll cinématique où typographie et motion deviennent le sujet.',
+      en: 'Personal art direction study where typography and scroll animation are the whole subject.',
+      fr: 'Étude de direction artistique perso, où la typographie et l’animation au scroll sont le sujet à part entière.',
     },
     link: 'https://nguyen-minh-fashion.vercel.app',
     color: '#ff6b35',
@@ -73,8 +71,8 @@ export const PROJECTS = [
       fr: 'Agence · Front-end & motion',
     },
     description: {
-      en: 'Production site for a historic French brewery. Custom GSAP animations carrying a 150-year heritage into a modern interface.',
-      fr: "Site en production pour une brasserie française historique. Animations GSAP sur-mesure portant 150 ans d'héritage dans une interface moderne.",
+      en: 'Site for an Alsatian brewery with 150 years of history. Besides the GSAP animations, I built the retailer map: 51,000 rows of ERP exports turned into 2,250 geolocated points of sale.',
+      fr: "Site d'une brasserie alsacienne vieille de 150 ans. En plus des animations GSAP, j'ai construit la carte des revendeurs : 51 000 lignes d'export ERP transformées en 2 250 points de vente géolocalisés.",
     },
     link: 'https://www.brasserielicorne.com/',
     caseStudy: 'brasserie-licorne',
@@ -91,8 +89,8 @@ export const PROJECTS = [
       fr: 'Agence · Front-end & architecture motion',
     },
     description: {
-      en: 'A non-intrusive animation layer built as custom web components — used 90+ times across 32 templates, each tearing down its own animations on disconnect.',
-      fr: "Une couche d'animation non intrusive en composants web personnalisés — utilisée 90+ fois dans 32 gabarits, chacun démontant ses propres animations à la déconnexion.",
+      en: 'Animation layer written as custom elements and used 90+ times across 32 templates. Each element cleans up its own GSAP and ScrollTrigger instances when it leaves the page.',
+      fr: "Couche d'animation écrite en éléments personnalisés, utilisée plus de 90 fois dans 32 gabarits. Chaque élément nettoie ses propres instances GSAP et ScrollTrigger quand il quitte la page.",
     },
     link: 'https://www.wattwiller.com/',
     caseStudy: 'wattwiller',
@@ -106,8 +104,8 @@ export const PROJECTS = [
     tags: ['PHP', 'Tailwind', 'GSAP', 'Agency'],
     role: { en: 'Agency · Front-end', fr: 'Agence · Front-end' },
     description: {
-      en: 'Production site for a catering company. Clean editorial layout with fluid scroll interactions, shipped for a real client.',
-      fr: 'Site en production pour une entreprise de restauration. Mise en page éditoriale épurée et interactions de scroll fluides, livré pour un vrai client.',
+      en: 'Website for a catering company, built at the agency. Editorial layout with GSAP scroll animations.',
+      fr: 'Site d’un traiteur, réalisé en agence. Mise en page éditoriale et animations au scroll avec GSAP.',
     },
     link: 'https://salpa-restauration.fr/',
     color: '#c8ff00',
@@ -120,8 +118,8 @@ export const PROJECTS = [
     tags: ['HTML', 'CSS', 'JavaScript'],
     role: { en: 'Personal · Front-end', fr: 'Personnel · Front-end' },
     description: {
-      en: 'A restaurant concept built from scratch in vanilla JS — proof that craft and polish do not require a framework.',
-      fr: 'Un concept de restaurant codé de zéro en JS vanilla — la preuve que le craft et la finition ne nécessitent pas de framework.',
+      en: 'Restaurant website concept in plain HTML, CSS and JavaScript, no framework.',
+      fr: 'Concept de site de restaurant en HTML, CSS et JavaScript, sans framework.',
     },
     link: 'https://nguyen-minh-restaurant.vercel.app/',
     color: '#ff3d71',
@@ -134,8 +132,8 @@ export const PROJECTS = [
     tags: ['Next.js', 'Supabase', 'Tailwind'],
     role: { en: 'Personal · Full-stack', fr: 'Personnel · Full-stack' },
     description: {
-      en: 'A full SaaS product with authentication and subscription management — front to back, end to end.',
-      fr: "Un produit SaaS complet avec authentification et gestion d'abonnements — du front au back, de bout en bout.",
+      en: 'SaaS app with authentication and subscription management. I wrote both the front end and the back end.',
+      fr: "Application SaaS avec authentification et gestion d'abonnements. J'ai écrit le front et le back.",
     },
     link: 'https://nguyen-minh-saas-project.vercel.app/',
     color: '#00d4ff',
@@ -148,8 +146,8 @@ export const PROJECTS = [
     tags: ['WIP', 'Lab'],
     role: { en: 'In the works', fr: 'En préparation' },
     description: {
-      en: 'More wild projects on the way — in the meantime, dive into the Lab.',
-      fr: "D'autres projets fous arrivent — en attendant, plonge dans le Lab.",
+      en: 'Something is in progress. Meanwhile, the Lab is further down the page.',
+      fr: 'Un projet est en cours. En attendant, le Lab est plus bas sur la page.',
     },
     link: null,
     comingSoon: true,

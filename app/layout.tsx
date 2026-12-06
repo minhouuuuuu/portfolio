@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
 
   description:
-    'Product Engineer / Fullstack Developer specializing in React, Next.js, and TypeScript. Shipping production systems — from client scoping to data pipelines to on-call monitoring.',
+    'Nguyen Minh, product engineer in Strasbourg. React, Next.js and TypeScript, from client scoping to data imports and production monitoring.',
 
   keywords: [
     'Product Engineer',
@@ -56,14 +56,14 @@ export const metadata: Metadata = {
     siteName: 'Nguyen Minh — Product Engineer',
     title: 'Nguyen Minh — Product Engineer',
     description:
-      'Product Engineer / Fullstack Developer. React · Next.js · TypeScript — production systems, not just prototypes.',
+      'Full-stack product engineer working in React, Next.js and TypeScript. Case studies on scoping, data pipelines and production monitoring.',
   },
 
   twitter: {
     card: 'summary_large_image',
     title: 'Nguyen Minh — Product Engineer',
     description:
-      'Product Engineer / Fullstack Developer. Production systems, not just prototypes.',
+      'Full-stack product engineer. Case studies that show the decisions behind each project.',
     creator: '@nguyen__minh',
   },
 
