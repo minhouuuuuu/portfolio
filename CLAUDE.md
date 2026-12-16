@@ -7,7 +7,7 @@ Refonte « RELIEF » sur la branche `redesign/relief`. Source complète : [docs/
 ## Process (brief §11, §14)
 
 - Une phase à la fois, plan mode avant chaque phase, arrêt à chaque 🛑 STOP. Pas de code de production avant la validation de la Phase 2.
-- Commits petits et conventionnels sur `redesign/relief`, sans ligne Co-Authored-By. Jamais de push sur `main` ni de déploiement prod sans OK (hook git-guardrails dans `.claude/settings.json`).
+- Commits petits et conventionnels sur `redesign/relief`, sans ligne Co-Authored-By. Claude pousse lui-même les branches de travail. Un push sur `main` déploie la prod sur Vercel, donc il attend un OK explicite. Le hook `.claude/hooks/block-dangerous-git.sh` bloque les push forcés, la suppression de branches distantes, `reset --hard`, `clean -f`, `branch -D` et `checkout .`/`restore .`. Il n'existe que sur `redesign/relief`.
 - Toute décision va dans `docs/redesign/DECISIONS.md` : alternatives, raison, impact perf mesuré avant/après.
 - Demander avant une dépendance de plus de 30 KB gzip, un service payant ou quoi que ce soit côté serveur (Neon, livre d'or).
 - Uniquement des faits du CV : aucun chiffre, client, témoignage ou prix inventé. Our Future : données de démo uniquement.
