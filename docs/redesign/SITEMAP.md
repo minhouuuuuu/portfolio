@@ -101,10 +101,10 @@ Les anciens liens `/#projects`, `/#about`, `/#lab` et `/#contact` continuent don
 | --- | --- | --- | --- | --- | --- | --- |
 | ART | `art` | 2024 | Personal | 1 | court | repo (constants) |
 | WATTWILLER | `wattwiller` | 2024 | Client | 2 | complet | case study existant |
-| ASKAR | `askar` | 2026 | Personal | 3 | complet | case study existant, CV |
+| ASKAR | `askar` | 2026 | Client | 3 | complet | case study existant, CV |
 | BRASSERIE LICORNE | `brasserie-licorne` | 2025 | Client | 4 | complet | case study existant, CV |
 | SALPA | `salpa` | 2025 | Client | 5 | court | repo (constants) |
-| OUR FUTURE | `our-future` | à confirmer | Personal + Engineering | 6 | complet | nouveau CV, médias de démo fournis par Minh |
+| OUR FUTURE | `our-future` | 2026 | Personal + Engineering | 6 | complet | nouveau CV, médias de démo fournis par Minh |
 | FILEDROP | `filedrop` | 2025 | Engineering | — | complet | case study existant, CV |
 | EPIC SAAS | — | 2023 | Engineering | — | ligne seule, lien vers le site | repo |
 | GRILLI | — | 2023 | Archive | — | ligne seule, lien vers le site | repo |
@@ -113,9 +113,9 @@ Les anciens liens `/#projects`, `/#about`, `/#lab` et `/#contact` continuent don
 
 Les filtres de l'Index sont All · Client · Personal · Engineering · Lab · Archive, chacun avec son compteur. Un projet peut appartenir à deux filtres. Le compteur de All compte chaque projet une seule fois.
 
-**À confirmer** :
-- ASKAR est un vrai site, en ligne, pour une agence familiale, mais le repo le classe « Personal ». Je garde ce classement sauf si tu préfères « Client ».
-- L'année d'Our Future n'apparaît dans aucune source.
+Confirmé le 17 décembre 2026 :
+- ASKAR est classé Client : c'est un site en ligne pour une agence familiale. Le libellé « Personal project » du case study actuel change avec la réécriture.
+- Our Future est un side-project commencé en octobre 2026. Il est classé Personal et Engineering.
 
 ## 5. Langues
 

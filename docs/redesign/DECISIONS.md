@@ -20,7 +20,7 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
 | [D-012](#d-012) | Le « Print run » se joue sur place | 1 | adoptée, à mesurer en Phase 2 |
 | [D-013](#d-013) | Hébergement, domaine et comptes inchangés | 1 | adoptée |
 | [D-014](#d-014) | Ce qu'on garde de l'ancien site | 1 | adoptée |
-| [D-015](#d-015) | Un correctif de contenu sur l'ancien site, pas de date fixe | 1 | adoptée, correctif prêt |
+| [D-015](#d-015) | Un correctif de contenu sur l'ancien site, pas de date fixe | 1 | adoptée, en ligne |
 | [D-016](#d-016) | Schéma d'URL : anglais à la racine, français sous `/fr` | 1 | adoptée, à vérifier en Phase 3 |
 | [D-017](#d-017) | Redirections permanentes en 308 | 1 | adoptée |
 | [D-018](#d-018) | Polices : Fraunces, Be Vietnam Pro, JetBrains Mono | 1 | proposée, choix final en Phase 2 |
@@ -91,6 +91,7 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
   - elle va dans le badge de disponibilité du Contact et dans le Colophon ;
   - le hero dit seulement « Creative Developer — Hanoi ».
 - Les PDF : tu remplaces toi-même les deux CV publics, EN et FR, par des versions à jour sans numéro de téléphone. Ils gardent leurs adresses actuelles (`/CV_NGUYEN_EN.pdf`, `/CV_NGUYEN.pdf`).
+- Mise à jour du 17 décembre 2026 : les deux PDF de décembre sont en ligne (« Based in Hanoi, available immediately »), mais ils contiennent encore le numéro de téléphone. Ça n'expose rien de plus qu'avant, puisque les anciens PDF l'affichaient déjà. Une version sans numéro reste à exporter.
 
 ## D-007
 
@@ -114,6 +115,11 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
   - (a) Projets d'agence : on ne montre que ce qui est public. Des captures et des enregistrements des sites en ligne, crédités « at Izhak Interact ». Pas de Figma ni de code interne, à part de courts extraits. Le case study de Licorne ne décrit plus les faiblesses du code d'un site client en ligne (une clé Google Maps en dur, une vérification de nonce incomplète). C'est fait dans le correctif D-015.
   - (b) ART et SALPA ont une page courte : médias, trois lignes et lien vers le site. Ils ne deviennent des case studies complets que si tu fournis la matière. Our Future devient un case study complet à partir des faits du nouveau CV, avec uniquement des données de démo dans les images, et c'est toi qui enregistres la vidéo de démo.
   - (c) Le Colophon utilise ton portrait si tu en fournis un, sinon le sceau NM.
+- Mise à jour du 17 décembre 2026 :
+  - ASKAR passe en Client dans l'Index ;
+  - Our Future est un side-project commencé en octobre 2026 ;
+  - le portrait n'existe pas encore : le Colophon est construit avec le sceau, et le portrait le remplacera quand il arrivera ;
+  - la vidéo de démo d'Our Future viendra plus tard : d'ici là, sa carte et son case study utilisent un poster de démo, sans aucune vraie donnée.
 
 ## D-009
 
@@ -197,7 +203,7 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
 - Décision : un correctif de contenu, sur la branche `fix/content-hanoi` partie de `main`, en deux commits :
   - les compteurs rendent leur vraie valeur dans le HTML ;
   - Hanoi, Izhak au passé, le titre « Creative Developer », les stats du CV, « 50,000+ », la carte Next Drop retirée, l'année du footer calculée au build, les faiblesses du code client retirées du case study Licorne, et `robots.txt` qui pointe vers l'apex.
-- Tu relis, puis tu pousses et déploies toi-même.
+- Mis en ligne le 17 décembre 2026 : à ta demande, j'ai fusionné la branche dans `main` et poussé moi-même, avec un troisième commit qui remplace les deux CV.
 - Calendrier : pas de date fixe. Le [PRD](PRD.md) classe chaque feature par priorité pour qu'on sache quoi couper.
 - Vérifié : build de prod OK ; le HTML servi ne contient plus « Product Engineer », « Currently at » ni « NEXT DROP » ; les stats valent 4, ~60 et 9 dès le SSR ; captures 1440 et 390 sans débordement, en EN et en FR.
 
