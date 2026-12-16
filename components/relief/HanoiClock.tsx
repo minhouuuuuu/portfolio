@@ -1,0 +1,33 @@
+'use client'
+
+import { useEffect, useState } from 'react'
+
+// The page is prerendered, so the server cannot know the time: it sends a
+// placeholder of the same width (tabular figures), filled in on mount.
+export function HanoiClock() {
+  const [time, setTime] = useState<string | null>(null)
+
+  useEffect(() => {
+    const format = new Intl.DateTimeFormat('en-GB', {
+      hour: '2-digit',
+      minute: '2-digit',
+      hourCycle: 'h23',
+      timeZone: 'Asia/Ho_Chi_Minh',
+    })
+    let timer: ReturnType<typeof setTimeout>
+    const tick = () => {
+      setTime(format.format(new Date()))
+      timer = setTimeout(tick, 60_000 - (Date.now() % 60_000) + 50)
+    }
+    tick()
+    return () => clearTimeout(timer)
+  }, [])
+
+  return (
+    <span className="mono">
+      <span className="sr-only">Time in Hanoi: </span>
+      <span aria-hidden="true">HAN </span>
+      <time>{time ?? '--:--'}</time> GMT+7
+    </span>
+  )
+}

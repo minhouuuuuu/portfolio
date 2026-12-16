@@ -1,0 +1,167 @@
+'use client'
+
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { spring as presets, stampDrop } from '@/lib/motion'
+import { Spring } from '@/lib/relief/spring'
+import type { Mount, ReliefHandle, Stage, VariantId } from '@/lib/relief/types'
+import { createPrintRun, PrintRunCounter } from './PrintRun'
+import { PrototypeOverlay, type OverlayOption } from './PrototypeOverlay'
+
+// The client island of the hero. The name is already on screen in ink (server
+// HTML, the LCP element); this loads the engine only after the page has
+// loaded and gone idle, or at the first interaction, whichever comes first.
+
+const loaders: Partial<Record<VariantId, () => Promise<{ mount: Mount }>>> = {
+  a: () => import('@/lib/relief/variants/a'),
+}
+
+const PRINTED_KEY = 'relief:printed'
+
+function dropStamp(hero: HTMLElement) {
+  const el = hero.querySelector<HTMLElement>('.stamp')
+  if (!el) return
+  const s = new Spring(presets.seal, 0)
+  s.setTarget(1)
+  let last = 0
+  let t = 0
+  const tick = (now: number) => {
+    const dt = last ? Math.min((now - last) / 1000, 1 / 20) : 1 / 60
+    last = now
+    t += dt
+    const moving = s.step(dt)
+    const p = s.value
+    const scale = stampDrop.fromScale + (1 - stampDrop.fromScale) * p
+    const rot = stampDrop.fromRotate + (stampDrop.toRotate - stampDrop.fromRotate) * p
+    el.style.opacity = String(Math.min(1, t / stampDrop.appear))
+    el.style.transform = `rotate(${rot}deg) scale(${scale})`
+    if (moving) requestAnimationFrame(tick)
+    else {
+      el.style.opacity = ''
+      hero.dataset.stamp = 'down'
+    }
+  }
+  requestAnimationFrame(tick)
+}
+
+export function HeroCanvas({ variant, options = [] }: { variant: VariantId; options?: OverlayOption[] }) {
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const counterRef = useRef<HTMLParagraphElement>(null)
+  const pressRef = useRef<HTMLButtonElement>(null)
+  const handleRef = useRef<ReliefHandle | null>(null)
+  const [hydrated, setHydrated] = useState(false)
+  const [tilt, setTilt] = useState<'hidden' | 'offer' | 'on'>('hidden')
+  const getHandle = useCallback(() => handleRef.current, [])
+
+  useEffect(() => setHydrated(true), [])
+
+  useEffect(() => {
+    if (!hydrated) return
+    const canvas = canvasRef.current!
+    const hero = canvas.closest<HTMLElement>('.hero')!
+    const name = hero.querySelector<HTMLElement>('.hero-name')!
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
+    const firstVisit = !sessionStorage.getItem(PRINTED_KEY)
+    if (!firstVisit) hero.dataset.stamp = 'down'
+
+    let disposed = false
+    let started = false
+    let idleId = 0
+
+    const start = async () => {
+      if (started || disposed) return
+      started = true
+      removeTriggers()
+      performance.mark('relief:start')
+      const press = firstVisit && !reducedMotion
+      const printRun = createPrintRun(counterRef.current!, press)
+      let frameDrawn: () => void = () => {}
+      const firstFrame = new Promise<void>((r) => (frameDrawn = r))
+      const onStage = (stage: Stage) => {
+        printRun.stage(stage)
+        if (stage === 'frame') {
+          // The canvas has drawn the inked name where the text is: swap.
+          hero.dataset.relief = 'ready'
+          performance.mark('relief:ready')
+          frameDrawn()
+        }
+      }
+      try {
+        const load = loaders[variant]
+        if (!load) throw new Error(`no prototype ${variant}`)
+        const { mount } = await load()
+        onStage('chunk')
+        const handle = await mount({ canvas, hero, name, pressButton: pressRef.current, reducedMotion, onStage })
+        if (disposed) return handle?.destroy()
+        if (!handle) {
+          hero.dataset.relief = 'off'
+          printRun.end()
+          return
+        }
+        handleRef.current = handle
+        // Measurement scripts drive the engine through this (?debug only).
+        if (new URLSearchParams(location.search).has('debug')) (window as unknown as { __relief: ReliefHandle }).__relief = handle
+        await firstFrame
+        await handle.play(press ? 'press' : 'fade')
+        printRun.end()
+        if (press) {
+          dropStamp(hero)
+          sessionStorage.setItem(PRINTED_KEY, '1')
+        } else {
+          hero.dataset.stamp = 'down'
+        }
+        if (matchMedia('(hover: none)').matches && 'DeviceOrientationEvent' in window && !reducedMotion) setTilt('offer')
+      } catch (err) {
+        // Any failure leaves the server-rendered ink name, which is complete.
+        console.error('[relief]', err)
+        hero.dataset.relief = 'off'
+        printRun.end()
+      }
+    }
+
+    const triggers = ['pointerdown', 'keydown', 'touchstart', 'wheel'] as const
+    const onIdle = () => {
+      idleId = typeof requestIdleCallback === 'function' ? requestIdleCallback(() => start(), { timeout: 1500 }) : window.setTimeout(start, 200)
+    }
+    function removeTriggers() {
+      for (const t of triggers) window.removeEventListener(t, start)
+      window.removeEventListener('load', onIdle)
+    }
+    for (const t of triggers) window.addEventListener(t, start, { once: true, passive: true })
+    if (document.readyState === 'complete') onIdle()
+    else window.addEventListener('load', onIdle, { once: true })
+
+    return () => {
+      disposed = true
+      removeTriggers()
+      if (typeof cancelIdleCallback === 'function') cancelIdleCallback(idleId)
+      clearTimeout(idleId)
+      handleRef.current?.destroy()
+      handleRef.current = null
+    }
+  }, [hydrated, variant])
+
+  return (
+    <>
+      <canvas ref={canvasRef} className="hero-canvas" aria-hidden="true" />
+      <PrintRunCounter elRef={counterRef} />
+      {hydrated ? (
+        <button ref={pressRef} type="button" className="hero-press ui">
+          Hold Space to press the plate
+        </button>
+      ) : null}
+      {tilt === 'offer' ? (
+        <button
+          type="button"
+          className="hero-light ui"
+          onClick={async () => {
+            const ok = await handleRef.current?.enableTilt()
+            setTilt(ok ? 'on' : 'hidden')
+          }}
+        >
+          Light with tilt
+        </button>
+      ) : null}
+      {hydrated ? <PrototypeOverlay variant={variant} getHandle={getHandle} options={options} /> : null}
+    </>
+  )
+}
