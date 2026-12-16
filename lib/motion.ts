@@ -1,0 +1,51 @@
+// Motion tokens of the RELIEF redesign (ART_DIRECTION §7). Components read
+// their easings, durations and springs from here, never from literals.
+
+/** Cubic-bezier control points. */
+export const ease = {
+  /** Reveals and UI: a long, soft settle. */
+  reveal: [0.16, 1, 0.3, 1],
+  /** Pages, menu, Backstage flip: symmetric, heavier. */
+  page: [0.76, 0, 0.24, 1],
+} as const
+
+export const easeCss = {
+  reveal: `cubic-bezier(${ease.reveal.join(', ')})`,
+  page: `cubic-bezier(${ease.page.join(', ')})`,
+} as const
+
+/** Seconds. */
+export const duration = {
+  micro: 0.13,
+  ui: 0.32,
+  reveal: 0.9,
+  page: 0.9,
+  press: 0.1,
+  stagger: 0.05,
+  /** How long the ink print left by a hold takes to fade. */
+  inkFade: 2.5,
+} as const
+
+export interface SpringPreset {
+  /** Damping ratio: 1 is critical (no overshoot), 0.8 bounces once. */
+  damping: number
+  /** Seconds for one undamped oscillation; smaller is stiffer. */
+  response: number
+}
+
+export const spring = {
+  default: { damping: 1, response: 0.35 },
+  move: { damping: 1, response: 0.4 },
+  /** The raking light: its inertia gives the lamp some weight. */
+  light: { damping: 1, response: 0.5 },
+  /** Paper coming back after a hold, plates re-registering. */
+  release: { damping: 0.8, response: 0.4 },
+  /** The seal falling on the print. */
+  seal: { damping: 0.8, response: 0.3 },
+} as const satisfies Record<string, SpringPreset>
+
+/** Rubber-band constant past the end of a drag. */
+export const rubberBand = 0.55
+
+/** Pressed controls scale to this over `duration.press`. */
+export const pressScale = 0.97
