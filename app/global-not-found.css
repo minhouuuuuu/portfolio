@@ -1,0 +1,12 @@
+/* Styles of the global 404 only. It must not import app/(legacy)/globals.css:
+   that file shares a CSS chunk with the legacy layout and its Monument
+   @font-face rules, and Next would then preload those fonts on every route,
+   since every page embeds the global 404 as its not-found boundary. */
+@import "tailwindcss";
+
+body {
+  margin: 0;
+  background: #0a0a0c;
+  font-family: 'PP Neue Machina', monospace;
+  overflow-x: hidden;
+}
