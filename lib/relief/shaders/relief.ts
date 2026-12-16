@@ -49,6 +49,9 @@ uniform vec3 uPaper;
 uniform vec3 uInkColor;
 `
 
+// A variant can extend the shading by defining, before RELIEF_GLSL:
+//   INK_HOOK    with  float inkHook(vec2 css, float inkCov)
+//   FINISH_HOOK with  vec3 finishHook(vec2 css, vec3 col, vec3 N, vec3 H)
 export const RELIEF_GLSL = /* glsl */ `
 vec2 fieldAt(vec2 css) {
   return texture(uField, css * uFieldScale / uFieldSize).rg / uFieldScale;
@@ -150,6 +153,9 @@ vec3 shadeRelief(vec2 css, out float inkCov) {
   }
   float density = 0.94 + (vnoise(css * 0.07) - 0.5) * 0.08 + (vnoise(css * 0.8) - 0.5) * 0.04;
   inkCov *= clamp(density * max(uInk, uInkPulse), 0.0, 1.0);
+#ifdef INK_HOOK
+  inkCov = inkHook(css, inkCov);
+#endif
 
   vec3 col = mix(paper, uInkColor, inkCov) * shade;
   // Shadows on paper are warm, never grey.
@@ -171,6 +177,9 @@ vec3 shadeRelief(vec2 css, out float inkCov) {
     vec3 pearl = mix(vec3(1.0, 0.95, 0.9), vec3(0.9, 0.96, 1.0), hash12(cell + 5.5));
     col += pearl * glint * m * 0.45 * uDiep * (1.0 - inkCov) * texFade;
   }
+#ifdef FINISH_HOOK
+  col = finishHook(css, col, N, H);
+#endif
   return col;
 }
 `

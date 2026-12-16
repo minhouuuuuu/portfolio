@@ -29,6 +29,10 @@ export class ReliefScene {
   rasterMs = 0
   sdfMs = 0
   sdfInWorker = false
+  /** The ink mask as drawn, for a variant that needs it on another API. */
+  inkCanvas: HTMLCanvasElement | null = null
+  /** Goes up by one each time a build lands. */
+  version = 0
   private building: Promise<void> | null = null
 
   constructor(private readonly ctx: GL) {}
@@ -65,6 +69,8 @@ export class ReliefScene {
       this.rasterMs = layers.rasterMs
       this.sdfMs = field.sdfMs
       this.sdfInWorker = field.inWorker
+      this.inkCanvas = layers.ink
+      this.version++
     }
     this.building = (this.building ?? Promise.resolve()).then(run, run)
     return this.building
