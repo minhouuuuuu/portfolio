@@ -64,3 +64,15 @@ export const stampDrop = {
 
 /** The Print run counter only shows if loading takes longer than this (s). */
 export const printRunDelay = 0.4
+
+/** Prototype C: type knocked loose by the pointer, then reset by hand. */
+export const typeset = {
+  /** Seconds for a disturbed cell to settle back into its sort. */
+  settle: 0.9,
+  /** Loose sorts change this many times a second. Each swap covers one cell
+   *  of a patch about 70 px wide, far under the WCAG 2.3.1 flash area. */
+  shuffleHz: 12,
+  /** Reach of the hand, in cells. */
+  radiusCells: 2.6,
+} as const
+

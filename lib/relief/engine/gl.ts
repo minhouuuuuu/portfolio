@@ -45,6 +45,8 @@ export interface Program {
   use(): void
   set(name: string, ...v: number[]): void
   setInt(name: string, v: number): void
+  /** A whole uniform array of floats (size 1) or vecN (size 2 to 4). */
+  setArray(name: string, size: 1 | 2 | 3 | 4, data: Float32Array): void
 }
 
 /**
@@ -99,6 +101,14 @@ export async function createProgram(ctx: GL, vs: string, fs: string): Promise<Pr
     setInt(name, value) {
       const l = loc(name)
       if (l) gl.uniform1i(l, value)
+    },
+    setArray(name, size, data) {
+      const l = loc(name)
+      if (!l) return
+      if (size === 1) gl.uniform1fv(l, data)
+      else if (size === 2) gl.uniform2fv(l, data)
+      else if (size === 3) gl.uniform3fv(l, data)
+      else gl.uniform4fv(l, data)
     },
   }
 }

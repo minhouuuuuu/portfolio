@@ -13,6 +13,7 @@ import { PrototypeOverlay, type OverlayOption } from './PrototypeOverlay'
 
 const loaders: Partial<Record<VariantId, () => Promise<{ mount: Mount }>>> = {
   a: () => import('@/lib/relief/variants/a'),
+  c: () => import('@/lib/relief/variants/c'),
 }
 
 const PRINTED_KEY = 'relief:printed'

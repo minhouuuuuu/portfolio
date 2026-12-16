@@ -66,6 +66,18 @@ float plateHeight(vec2 d) {
 
 float plateAt(vec2 css) { return plateHeight(fieldAt(css)); }
 
+// How much paper texture shows: none along the bottom edge of the hero, where
+// the canvas meets the plain page.
+float textureFade(vec2 css) { return smoothstep(0.0, 140.0, uCss.y - css.y); }
+
+// Flat paper: grain and the odd long fibre of dó paper, lighter than the sheet.
+vec3 paperAt(vec2 css, float texFade) {
+  float grain = (vnoise(css * 1.7) - 0.5) * 0.022 * texFade;
+  vec2 fp = mat2(0.866, -0.5, 0.5, 0.866) * css;
+  float fibre = smoothstep(0.9, 0.98, vnoise(fp * vec2(0.02, 1.1))) * 0.018 * texFade;
+  return uPaper * (1.0 + grain) + fibre;
+}
+
 // Short march toward the lamp: walls cast a shadow across the floor of the
 // impression, which is what makes raking light read as relief.
 float castShadow(vec2 css, float h0, vec3 L) {
@@ -83,9 +95,7 @@ float castShadow(vec2 css, float h0, vec3 L) {
 }
 
 vec3 shadeRelief(vec2 css, out float inkCov) {
-  // Fade the paper texture out near the bottom of the hero, where the canvas
-  // meets the plain page.
-  float texFade = smoothstep(0.0, 140.0, uCss.y - css.y);
+  float texFade = textureFade(css);
 
   vec2 d = fieldAt(css);
   float e = 1.0 / uFieldScale;
@@ -124,11 +134,7 @@ vec3 shadeRelief(vec2 css, out float inkCov) {
   shade *= 1.0 - 0.1 * clamp(-h / max(uDepthPx, 1e-3), 0.0, 1.0);
   shade = clamp(shade, 0.42, 1.32);
 
-  // Paper: grain and the odd long fibre of dó paper, lighter than the sheet.
-  float grain = (vnoise(css * 1.7) - 0.5) * 0.022 * texFade;
-  vec2 fp = mat2(0.866, -0.5, 0.5, 0.866) * css;
-  float fibre = smoothstep(0.9, 0.98, vnoise(fp * vec2(0.02, 1.1))) * 0.018 * texFade;
-  vec3 paper = uPaper * (1.0 + grain) + fibre;
+  vec3 paper = paperAt(css, texFade);
 
   // Ink, from the crisp mask: the edge wobbles by under a pixel, as if it
   // drank into the fibres; density is a little mottled. A fresh print from a
