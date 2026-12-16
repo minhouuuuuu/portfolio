@@ -38,6 +38,8 @@ export const spring = {
   move: { damping: 1, response: 0.4 },
   /** The raking light: its inertia gives the lamp some weight. */
   light: { damping: 1, response: 0.5 },
+  /** One slow pass of the lamp on touch screens, which have no hover. */
+  lightSweep: { damping: 1, response: 2.4 },
   /** Paper coming back after a hold, plates re-registering. */
   release: { damping: 0.8, response: 0.4 },
   /** The seal falling on the print. */
@@ -49,3 +51,16 @@ export const rubberBand = 0.55
 
 /** Pressed controls scale to this over `duration.press`. */
 export const pressScale = 0.97
+
+/** The seal falling onto the print at the end of the Print run. */
+export const stampDrop = {
+  /** It starts a little above the paper, so larger, and turned. */
+  fromScale: 1.35,
+  fromRotate: -7,
+  toRotate: -2,
+  /** Opacity reaches 1 in this many seconds: it lands, it doesn't fade. */
+  appear: 0.06,
+} as const
+
+/** The Print run counter only shows if loading takes longer than this (s). */
+export const printRunDelay = 0.4
