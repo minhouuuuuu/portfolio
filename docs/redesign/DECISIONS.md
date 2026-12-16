@@ -27,6 +27,9 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
 | [D-019](#d-019) | Ajustements des tokens couleur pour l'AA | 1 | adoptée |
 | [D-020](#d-020) | Les trois coutures de test | 1 | adoptée |
 | [D-021](#d-021) | Deux layouts racines le temps de la refonte | 2 | adoptée, provisoire |
+| [D-022](#d-022) | Champ de distance exact (EDT) dans un worker, pas de JFA | 2 | adoptée |
+| [D-023](#d-023) | Instances statiques de Fraunces et Newsreader | 2 | adoptée, remplace une partie de D-018 |
+| [D-024](#d-024) | Un masque d'encre net à côté du champ de distance | 2 | adoptée |
 
 ---
 
@@ -256,7 +259,7 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
 - Décision proposée : Fraunces pour le display, Be Vietnam Pro pour l'UI, JetBrains Mono pour le mono.
 - Raison : les empattements doux de Fraunces gardent du volume quand on les embosse, alors que les déliés fins d'une serif à fort contraste disparaissent dans le relief. Be Vietnam Pro a été dessinée pour le vietnamien.
 - Le choix final se fait en Phase 2, sur le shader de relief, avec Newsreader en comparaison.
-- Préchargement : dans `next/font`, l'option `subsets` décide des fichiers préchargés. Seule la display est préchargée, en `latin` et `vietnamese`, soit 2 fichiers pour un budget de 3. L'italique est déclaré à part avec `preload: false`.
+- Préchargement : dans `next/font`, l'option `subsets` décide des fichiers préchargés. Seule la display est préchargée, en `latin` et `vietnamese`, soit 2 fichiers pour un budget de 3. L'italique est déclaré à part avec `preload: false`. Remplacé par D-023 : un seul fichier statique préchargé.
 - Impact perf : poids des fichiers à mesurer en Phase 2. Les axes chargés sont limités au strict nécessaire.
 
 ## D-019
@@ -311,9 +314,52 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
   - un layout racine commun réduit au minimum, avec les providers de l'ancien site déplacés plus bas. Les variables de police et les classes posées sur `<body>` par l'ancien layout auraient changé de place, avec un risque de régression sur le site en ligne ;
   - désactiver les providers selon le chemin. Ça marche, mais c'est du bricolage, et le JS de l'ancien site resterait chargé ;
   - un projet séparé pour les prototypes. Il faudrait un second outil de build.
-- Décision : deux groupes de routes, chacun avec son layout racine. `app/(legacy)/` contient l'ancien site sans changer aucune URL, et `app/(relief)/` contient les prototypes. Une URL qui ne correspond à aucun des deux n'a plus de layout pour sa 404 : `experimental.globalNotFound` est activé, et `app/global-not-found.tsx` reprend la 404 piano avec le CSS, les polices et le curseur de l'ancien site.
+- Décision : deux groupes de routes, chacun avec son layout racine. `app/(legacy)/` contient l'ancien site sans changer aucune URL, et `app/(relief)/` contient les prototypes. Une URL qui ne correspond à aucun des deux n'a plus de layout pour sa 404 : `experimental.globalNotFound` est activé, et `app/global-not-found.tsx` reprend la 404 piano de l'ancien site avec sa propre feuille de style, sans police `next/font` et avec le curseur système.
+- Piège rencontré : Next embarque `global-not-found` dans chaque page comme limite de 404. Tout ce que ce fichier importe arrive donc sur toutes les routes. Une première version importait le `globals.css` de l'ancien site, qui partage un chunk CSS avec les polices Monument, et `/lab/hero-a` préchargeait un `.otf` Monument. D'où la feuille `app/global-not-found.css`, limitée à Tailwind et au fond de la 404.
+- L'image Open Graph passe dans `app/(legacy)/` : à la racine, elle s'appliquait aussi aux prototypes, avec une URL en `localhost`. Dans un groupe de routes, Next ajoute un suffixe à son URL (`/opengraph-image-1bp4ei`). Les balises de l'ancien site pointent dessus toutes seules, mais l'URL de l'image change au prochain déploiement de `main`, et les réseaux sociaux la rechargeront.
 - Raison : les prototypes sont mesurés sans rien de l'ancien site. Le site final aura de toute façon besoin de `global-not-found`, puisque son layout racine sera `app/[lang]/layout.tsx` (D-016). Le flag est marqué expérimental dans Next 16.2.2. Si une version le casse, la 404 des URL inconnues est la seule chose touchée.
-- Vérification : le build de prod donne les mêmes routes qu'avant. La home, `/projects/askar`, `/donut` et `/performancetest` servis en local ont le même statut, le même titre et le même rendu qu'en prod. La 404 rend le même écran, avec un titre plus juste (« Page introuvable »).
+- Vérification : le build de prod donne les mêmes routes qu'avant. La home, `/projects/askar`, `/donut` et `/performancetest` servis en local ont le même statut, le même titre et le même rendu qu'en prod. La 404 rend le même écran au pixel près, avec un titre plus juste (« Page introuvable ») et le curseur système à la place du curseur custom.
 - Impact perf : aucun sur l'ancien site, qui charge exactement les mêmes fichiers. Le passage d'un groupe à l'autre recharge la page entière, ce qui ne gêne pas tant que les prototypes restent sous `/lab/hero-*`.
 - Durée : jusqu'à la Phase 4, quand le nouveau site remplace `(legacy)`.
+
+## D-022
+
+**Champ de distance exact (EDT) dans un worker, pas de JFA.** Phase 2.
+
+- Contexte : le relief a besoin d'une distance au bord des lettres pour dessiner le biseau. Le brief propose le jump flooding (JFA) sur GPU ou un flou multi-passes.
+- Options :
+  - JFA : rapide sur GPU, mais il demande des render targets float, qui manquent ou se comportent mal sur une partie des GPU mobiles, et il donne une distance approchée ;
+  - flou multi-passes : simple, mais le profil dépend du rayon de flou, et les déliés fins disparaissent ;
+  - EDT exact (Felzenszwalb et Huttenlocher), en JavaScript, dans un Web Worker.
+- Décision : l'EDT, avec la gestion de la couverture partielle des pixels de bord (comme `tiny-sdf`). Le résultat part au GPU dans une texture RG16F : le nom dans un canal, les motifs dans l'autre. Sans worker, le calcul passe sur le thread principal.
+- Mesuré sur `/lab/hero-a` (build de prod, Chrome for Testing 159, Apple M5, 1440×900, palier mid, champ de 864×540, 3 runs) :
+  - rasterisation sur le thread principal : 8 à 12 ms ;
+  - EDT dans le worker : 28 à 34 ms ;
+  - relief prêt 142 à 188 ms après le début de la navigation, LCP (le texte) à 36-48 ms.
+- Raison : la distance est exacte, aucune extension WebGL n'est requise, et le thread principal ne porte que la rasterisation. À revoir si un Android milieu de gamme dépasse ~150 ms dans le worker.
+- Impact perf : aucun travail long sur le thread principal. Le code (moteur et worker) tient dans les 13 KB gzip du moteur.
+
+## D-023
+
+**Instances statiques de Fraunces et Newsreader.** Phase 2. Remplace la partie « Préchargement » de D-018.
+
+- Contexte : le relief dessine le nom dans un canvas 2D. Chrome y dessine les polices variables à leur instance par défaut, sans tenir compte de l'axe optique ni de la graisse demandée. Pour Fraunces, l'instance par défaut est opsz 9 et wght 900 : les lettres du relief sortaient bien plus grasses que le texte HTML.
+- Options :
+  - garder la police variable et dessiner le canvas avec une autre fonte : les deux rendus ne se superposent plus ;
+  - instancier la police : une seule graisse, un seul réglage optique, figés dans le fichier.
+- Décision : deux fichiers statiques générés avec fontTools (`varLib.instancer` puis `pyftsubset`), servis par `next/font/local` :
+  - Fraunces opsz 144, wght 500, SOFT 0, WONK 0 : 23,6 KB en woff2, préchargé ;
+  - Newsreader opsz 72, wght 500 : 37,8 KB, pas préchargé (comparaison seulement).
+  - Les commandes et la liste des caractères sont dans `app/(relief)/fonts/README.md`. Les licences OFL sont copiées à côté, sans nom de police réservé.
+- Avant, avec `next/font/google` : 2 fichiers préchargés (latin et vietnamien) pour 86,8 KB. Après : 1 fichier de 23,6 KB.
+- Vérifié : le masque d'encre du canvas et le texte HTML se superposent, à un demi-pixel CSS près sur les bords.
+- Ce qu'on perd : l'axe optique automatique et les autres graisses de Fraunces. Si la Phase 3 a besoin d'une autre graisse, on génère une seconde instance.
+
+## D-024
+
+**Un masque d'encre net à côté du champ de distance.** Phase 2.
+
+- Contexte : le champ de distance est calculé à 0,6 de la résolution sur le palier mid. L'encre tirée de ce champ arrondissait les déliés et les empattements, et la pulsation d'encre après un hold bavait.
+- Décision : la rasterisation dessine aussi un masque R8 à la résolution de rendu (blanc sur noir, glyphe par glyphe aux positions mesurées dans le DOM). Le masque sert à l'encre, le champ de distance sert au relief. Le mur du biseau est surtout à l'intérieur de la lettre (de −0,8 à +0,2 fois la largeur du biseau), pour ne pas épaissir le nom.
+- Impact perf : une texture R8 de la taille du canvas (2160×1350 sur le palier mid, environ 2,9 Mo de mémoire GPU), envoyée une fois par construction.
 
