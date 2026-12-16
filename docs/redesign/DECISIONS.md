@@ -1,0 +1,296 @@
+# Journal des décisions
+
+Ce journal garde chaque décision de la refonte RELIEF : son contexte, les options écartées, la raison du choix et son impact sur la performance. Les chiffres de référence viennent de [AUDIT.md](AUDIT.md), mesurés avec le protocole de son §6.1.
+
+Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée et on note « remplacée par D-0xx » dans l'ancienne.
+
+| ID | Décision | Phase | Statut |
+| --- | --- | --- | --- |
+| [D-001](#d-001) | Transitions de page : overlay + GSAP Flip | 0 | adoptée |
+| [D-002](#d-002) | Le texte du hero est visible dans le HTML SSR | 0 | adoptée |
+| [D-003](#d-003) | detect-gpu avec des benchmarks auto-hébergés | 0 | adoptée |
+| [D-004](#d-004) | Le nom s'écrit « Nguyễn Minh » | 1 | adoptée |
+| [D-005](#d-005) | Le site dit « Creative Developer », le CV reste « Full-Stack Engineer » | 1 | adoptée |
+| [D-006](#d-006) | Statut : « Previously at Izhak Interact · Available now » | 1 | adoptée |
+| [D-007](#d-007) | La source des faits et les trois stats | 1 | adoptée |
+| [D-008](#d-008) | Projets d'agence, matière des projets, portrait | 1 | adoptée |
+| [D-009](#d-009) | Périmètre v1 : son oui, vietnamien et livre d'or non | 1 | adoptée |
+| [D-010](#d-010) | La matière RELIEF est figée, la Phase 2 choisit la technique du hero | 1 | adoptée |
+| [D-011](#d-011) | Moteur de rendu : WebGL2 brut, three/webgpu seulement au clic | 1 | adoptée, à mesurer en Phase 2 |
+| [D-012](#d-012) | Le « Print run » se joue sur place | 1 | adoptée, à mesurer en Phase 2 |
+| [D-013](#d-013) | Hébergement, domaine et comptes inchangés | 1 | adoptée |
+| [D-014](#d-014) | Ce qu'on garde de l'ancien site | 1 | adoptée |
+| [D-015](#d-015) | Un correctif de contenu sur l'ancien site, pas de date fixe | 1 | adoptée, correctif prêt |
+| [D-016](#d-016) | Schéma d'URL : anglais à la racine, français sous `/fr` | 1 | adoptée, à vérifier en Phase 3 |
+| [D-017](#d-017) | Redirections permanentes en 308 | 1 | adoptée |
+| [D-018](#d-018) | Polices : Fraunces, Be Vietnam Pro, JetBrains Mono | 1 | proposée, choix final en Phase 2 |
+| [D-019](#d-019) | Ajustements des tokens couleur pour l'AA | 1 | adoptée |
+| [D-020](#d-020) | Les trois coutures de test | 1 | adoptée |
+
+---
+
+## D-001
+
+**Transitions de page : overlay + GSAP Flip.** Phase 0, 16 décembre 2026.
+
+- Contexte : le brief (§8) demande les View Transitions si la version installée de Next et de React les supporte de façon stable.
+- Constat : la doc de Next 16.2 marque `experimental.viewTransition` comme expérimental et déconseille son usage en production. React 19.2.4 stable n'exporte pas `<ViewTransition>`, et `react.production.js` n'en contient aucune occurrence.
+- Options :
+  - le flag expérimental de Next ;
+  - l'API du navigateur `document.startViewTransition` appelée à la main autour de `router.push`. Il faudrait la synchroniser avec le rendu asynchrone de l'App Router, sans aucun support officiel ;
+  - un overlay animé par GSAP Flip, le canvas persistant portant l'image d'un écran à l'autre.
+- Décision : overlay + GSAP Flip.
+- Raison : c'est la seule option stable aujourd'hui. Elle marche aussi dans les navigateurs sans View Transitions.
+- Impact perf : SplitText, Flip et CustomEase ajoutent 14,8 KB gzip à GSAP + ScrollTrigger (58,7 KB contre 43,9, AUDIT §3).
+- À revoir quand Next ou React changent de version majeure.
+
+## D-002
+
+**Le texte du hero est visible dans le HTML SSR.** Phase 0.
+
+- Contexte : le LCP mobile est de 5,9 s en local et 5,0 s en prod. L'élément LCP est du texte que le CSS cache (`#hero:not([data-hero-ready]) .hero-anim`) jusqu'à l'hydratation et la timeline GSAP. Sans JS, le hero est vide (AUDIT §6 et §7).
+- Décision : aucun texte n'est caché en CSS en attendant le JS. Les animations d'entrée partent de l'état visible. La règle est dans CLAUDE.md.
+- Impact perf : c'est le levier principal du LCP. Cible < 2,0 s, mesurée sur les prototypes de Phase 2.
+
+## D-003
+
+**detect-gpu avec des benchmarks auto-hébergés.** Phase 0.
+
+- Contexte : le Lab actuel télécharge les benchmarks de detect-gpu depuis unpkg. C'est une requête vers un tiers à chaque visite.
+- Décision : les benchmarks sont servis depuis le site, via l'option `benchmarksURL`.
+- Impact perf : une requête tierce en moins. La lib pèse 3,2 KB gzip, et ses benchmarks se chargent après le LCP.
+
+## D-004
+
+**Le nom s'écrit « Nguyễn Minh ».** Interview, Q1.
+
+- Contexte : le brief écrit « Nguyễn Minh », le site « Nguyen Minh » et les CV « MINH NGUYEN ».
+- Décision : « Nguyễn Minh », avec les diacritiques, partout où le nom s'affiche : hero, `<title>`, footer, image OG, JSON-LD. « Minh Nguyen » et « Nguyen Minh » restent en `alternateName` dans le JSON-LD, pour les recherches sans accents ou dans l'ordre occidental. L'URL et l'email ne changent pas.
+- Conséquence : toutes les polices doivent couvrir le vietnamien (D-018).
+
+## D-005
+
+**Le site dit « Creative Developer », le CV reste « Full-Stack Engineer ».** Interview, Q2 puis point A.
+
+- Contexte : la mission n° 2 du brief est le passage de « Product Engineer » à « Creative Developer ». Le CV à jour du 17 décembre 2026 dit « Full-Stack Engineer, TypeScript across the stack » et a retiré la plupart des preuves creative.
+- Options :
+  - (a) le site reste « Creative Developer », le CV reste un document de candidature full-stack ;
+  - (b) le site suit le CV ;
+  - (c) un titre hybride « Creative Developer & Engineer ».
+- Décision : (a). Ton CV est un document de candidature que tu adaptes au poste visé. Le titre du site, lui, ne change pas.
+- Raison : c'était ton titre chez Izhak (« Creative Front-End Developer »). La phrase « From the scroll animation to the cron job. » fait le lien avec le profil full-stack, et les Errata, le Backstage et le Colophon montrent l'ingénieur sans le mettre dans le titre.
+- Conséquence : le correctif D-015 affiche « Creative Developer » pendant que tu postules avec un CV full-stack. C'est voulu.
+
+## D-006
+
+**Statut : « Previously at Izhak Interact · Available now ».** Interview, Q3 et point C.
+
+- Contexte : l'alternance chez Izhak s'est terminée en septembre 2026 et le Mastère en octobre. Le nouveau CV dit « Based in Hanoi, available immediately ».
+- Décision :
+  - la formule sert pour du remote, en CDI comme en freelance ;
+  - elle va dans le badge de disponibilité du Contact et dans le Colophon ;
+  - le hero dit seulement « Creative Developer — Hanoi ».
+- Les PDF : tu remplaces toi-même les deux CV publics, EN et FR, par des versions à jour sans numéro de téléphone. Ils gardent leurs adresses actuelles (`/CV_NGUYEN_EN.pdf`, `/CV_NGUYEN.pdf`).
+
+## D-007
+
+**La source des faits et les trois stats.** Interview, Q4 puis point B.
+
+- Contexte : le site affichait « 20+ CLIENTS », « 3 COUNTRIES » et « 51 000 lignes d'ERP ». Les CV disent « ~60 projets clients » et « 50 000+ lignes ». Le nouveau CV ne mentionne plus certaines preuves creative, qui restent vraies.
+- Décision :
+  - la source des faits est l'ensemble de ce que tu as écrit toi-même : les deux anciens CV, le nouveau CV, le brief et les case studies du repo ;
+  - quand deux versions divergent, la plus récente gagne ;
+  - aucun chiffre n'est inventé, et chaque chiffre du site garde sa source dans le modèle de contenu.
+- Les stats : « 4 ans en production · ~60 projets clients · 9 sites menés de zéro à la prod ».
+- La carte des revendeurs : « 50 000+ lignes » partout, et « 3 countries » disparaît.
+- Note : le passage de 55,5 à 1,9 KB gzip du bundle bloquant concerne le starter partagé d'Izhak (CV), pas ce portfolio. Le site l'attribue à Izhak.
+
+## D-008
+
+**Projets d'agence, matière des projets, portrait.** Interview, Q5.
+
+- Contexte : Brasserie Licorne, Wattwiller et Salpa sont des clients d'Izhak. ART et ASKAR sont perso, et Our Future est une app privée.
+- Décisions :
+  - (a) Projets d'agence : on ne montre que ce qui est public. Des captures et des enregistrements des sites en ligne, crédités « at Izhak Interact ». Pas de Figma ni de code interne, à part de courts extraits. Le case study de Licorne ne décrit plus les faiblesses du code d'un site client en ligne (une clé Google Maps en dur, une vérification de nonce incomplète). C'est fait dans le correctif D-015.
+  - (b) ART et SALPA ont une page courte : médias, trois lignes et lien vers le site. Ils ne deviennent des case studies complets que si tu fournis la matière. Our Future devient un case study complet à partir des faits du nouveau CV, avec uniquement des données de démo dans les images, et c'est toi qui enregistres la vidéo de démo.
+  - (c) Le Colophon utilise ton portrait si tu en fournis un, sinon le sceau NM.
+
+## D-009
+
+**Périmètre v1 : son oui, vietnamien et livre d'or non.** Interview, Q6.
+
+- Le son : en dernière tranche de la Phase 4, coupé par défaut, 60 KB au maximum. On le coupe si le temps manque.
+- Le vietnamien : pas au lancement. Le routing par langue (D-016) et les polices (D-018) permettent de l'ajouter ensuite sous `/vi`.
+- Le livre d'or : coupé en v1. Une version partagée demande un serveur, un rate limit et la modération de dessins anonymes sur un site de recrutement. Une version locale n'aurait pas d'intérêt, puisque chaque visiteur n'y verrait que sa propre signature.
+- Impact perf : pas de backend, pas de requête réseau à l'exécution.
+
+## D-010
+
+**La matière RELIEF est figée, la Phase 2 choisit la technique du hero.** Interview, Q7.
+
+- Décision : le papier, l'encre, le sceau vermillon, le vocabulaire d'imprimerie, les tokens, la typo et le mouvement sont figés dans [ART_DIRECTION.md](ART_DIRECTION.md). La Phase 2 compare seulement trois techniques de hero : A (relief à lumière rasante), B (presse d'encre) et C (typeset ASCII).
+- Raison : les trois prototypes partagent cette matière. La figer maintenant permet de lancer le design system juste après la Phase 2.
+
+## D-011
+
+**Moteur de rendu : WebGL2 brut, three/webgpu seulement au clic.** Interview, Q8.
+
+- Contexte : le brief (§8) prévoit Three.js `WebGPURenderer` + TSL avec un fallback WebGL2. Le budget WebGL + shaders après le LCP est de 200 KB gzip (§9).
+- Mesures (AUDIT §3, esbuild, minifié + gzip) :
+
+  | Option | Poids gzip |
+  | --- | --- |
+  | `three/webgpu` + TSL, import minimal | 214,4 KB |
+  | three + R3F + drei (setup actuel) | 232,9 KB |
+  | three WebGL, import minimal | 123,4 KB |
+  | WebGL2 brut (estimation) | 10 à 20 KB |
+
+- Options : `three/webgpu` + TSL (hors budget à vide), three WebGL avec `ShaderMaterial`, ogl, WebGL2 brut.
+- Décision :
+  - le hero et le gestionnaire de vues sont écrits en WebGL2 brut ;
+  - du WebGPU brut seulement pour le calcul du prototype B, avec un fallback WebGL2 ;
+  - `three/webgpu` et TSL sont réservés aux expériences du Press Room, chargées au clic. Ça garde la preuve « Three.js / TSL / compute » du CV ;
+  - R3F et drei sont retirés.
+- Raison : le hero RELIEF est un rectangle plein écran avec un shader de heightmap. Il n'a besoin ni de graphe de scène ni de loaders.
+- Plan B : ogl, mesuré avant de trancher, si le WebGL2 brut coûte trop de temps de développement.
+- Impact perf : à mesurer en Phase 2, sur chaque prototype, avec l'overlay de poids.
+
+## D-012
+
+**Le « Print run » se joue sur place.** Interview, Q11, conflit AUDIT §10.2.
+
+- Contexte : un nouveau visiteur, et donc Lighthouse, arrive toujours avec un `sessionStorage` vide. Un preloader plein écran retarderait le texte du hero pour tout le monde et referait le problème mesuré en Phase 0.
+- Décision :
+  - Le nom est visible dès le HTML, à l'encre, sans relief. C'est l'élément LCP.
+  - Pendant le chargement, un compteur mono `000 → 100`, dans un coin du hero, suit le vrai chargement du relief : le module JS, la police et le champ de distance.
+  - À 100, le relief s'enfonce sur le nom déjà affiché (`uDepth` de 0 à 1). Le sceau NM tombe avec un spring (damping 0,8, response 0,3) et l'encre diffuse autour.
+  - Le compteur apparaît une fois par session, et pas du tout si le chargement dure moins de ~400 ms.
+  - La page reste utilisable pendant le chargement.
+  - En reduced-motion, un fondu. En low tier et sans JS, pas de compteur, et une image statique du relief.
+- Impact perf : le Print run ne touche pas au LCP par construction. À vérifier en Phase 2 avec Lighthouse mobile.
+
+## D-013
+
+**Hébergement, domaine et comptes inchangés.** Interview, Q9.
+
+- On garde Vercel et nguyen-minh.dev, et l'apex reste l'adresse canonique.
+- Aujourd'hui, `www` répond 200, ce qui crée du contenu dupliqué. Tu ajoutes la redirection 301 de `www` vers l'apex dans les réglages de domaine Vercel au moment de la mise en prod.
+- `robots.txt` pointe vers l'apex : c'est corrigé dans D-015.
+- Annnimate et Mobbin : pas de compte. Ce sont des références visuelles, on n'en importe ni code ni asset.
+
+## D-014
+
+**Ce qu'on garde de l'ancien site.** Interview, Q10.
+
+- On garde :
+  - « From the scroll animation to the cron job. », en ouverture du Manifesto ;
+  - les expériences du Lab, déplacées dans le Press Room, y compris le piano de la 404, le donut et les particules WebGPU ;
+  - le texte des 4 case studies, réécrit dans le nouveau gabarit ;
+  - l'ancienne DA, qui devient le mode Backstage.
+- Le reste part, comme prévu dans AUDIT §9 : le marquee, le glitch, le starfield, les wireframes R3F, le toggle clair/sombre et la carte Next Drop.
+
+## D-015
+
+**Un correctif de contenu sur l'ancien site, pas de date fixe.** Interview, Q12.
+
+- Contexte : la refonte va prendre plusieurs semaines. Pendant ce temps, le site en prod dit « Strasbourg », « Currently at Izhak », « Product Engineer » et « 0+ CLIENTS », alors que tu cherches du travail.
+- Décision : un correctif de contenu, sur la branche `fix/content-hanoi` partie de `main`, en deux commits :
+  - les compteurs rendent leur vraie valeur dans le HTML ;
+  - Hanoi, Izhak au passé, le titre « Creative Developer », les stats du CV, « 50,000+ », la carte Next Drop retirée, l'année du footer calculée au build, les faiblesses du code client retirées du case study Licorne, et `robots.txt` qui pointe vers l'apex.
+- Tu relis, puis tu pousses et déploies toi-même.
+- Calendrier : pas de date fixe. Le [PRD](PRD.md) classe chaque feature par priorité pour qu'on sache quoi couper.
+- Vérifié : build de prod OK ; le HTML servi ne contient plus « Product Engineer », « Currently at » ni « NEXT DROP » ; les stats valent 4, ~60 et 9 dès le SSR ; captures 1440 et 390 sans débordement, en EN et en FR.
+
+## D-016
+
+**Schéma d'URL : anglais à la racine, français sous `/fr`.** Phase 1, en écrivant [SITEMAP.md](SITEMAP.md).
+
+- Contexte : l'i18n actuelle est purement côté client, sans URL par langue ni hreflang (AUDIT §4).
+- Options :
+  - un proxy qui lit `Accept-Language` et redirige `/` vers `/en` ou `/fr`, comme le guide i18n de Next 16. La redirection coûte un aller-retour réseau avant le HTML, et le proxy s'exécute à chaque requête ;
+  - les deux langues préfixées (`/en`, `/fr`), avec le même problème de redirection sur `/` ;
+  - une langue stockée dans un cookie, invisible pour les moteurs de recherche.
+- Décision :
+  - les pages vivent sous un segment `[lang]`, générées en statique pour `en` et `fr` ;
+  - des rewrites `beforeFiles` de `next.config` servent l'anglais à la racine, sans préfixe ;
+  - `/en/*` redirige vers l'URL sans préfixe ;
+  - hreflang en, fr et x-default ;
+  - le sélecteur de langue est un vrai lien.
+- Raison : aucune redirection à l'entrée, et des pages qui restent statiques.
+- À vérifier en Phase 3 : la sortie de build doit montrer les pages comme statiques avec les rewrites.
+
+## D-017
+
+**Redirections permanentes en 308.** Phase 1.
+
+- Contexte : le brief demande des 301 pour les anciennes routes. Dans `next.config`, `permanent: true` émet un 308, qui garde la méthode HTTP. Google traite le 308 comme un 301.
+- Décision : les redirections de `next.config` en 308. Si un code 301 exact devient nécessaire, `vercel.json` sait le produire.
+- Impact perf : aucun, la redirection se fait au niveau du routage Vercel.
+
+## D-018
+
+**Polices : Fraunces, Be Vietnam Pro, JetBrains Mono.** Phase 1, proposée.
+
+- Contexte : toutes les polices doivent couvrir le vietnamien et avoir une licence vérifiée (brief §5.3).
+- Vérifié dans les données de `next/font` (`font-data.json`, Next 16.2.2) :
+
+  | Police | Sous-ensemble vietnamien | Licence | Retenue |
+  | --- | --- | --- | --- |
+  | Fraunces | oui (axes opsz, wght, SOFT, WONK) | OFL | display, recommandée |
+  | Newsreader | oui (axes opsz, wght) | OFL | display, en réserve |
+  | Playfair Display | oui | OFL | non, trop vue |
+  | Instrument Serif | **non** | OFL | exclue |
+  | PP Editorial New | à vérifier | payante | exclue |
+  | Be Vietnam Pro | oui (graisses statiques) | OFL | UI |
+  | Inter Tight | oui | OFL | non, Be Vietnam Pro suffit |
+  | Geist, Geist Mono | **non** | OFL | exclues |
+  | JetBrains Mono | oui | OFL | mono |
+
+- Décision proposée : Fraunces pour le display, Be Vietnam Pro pour l'UI, JetBrains Mono pour le mono.
+- Raison : les empattements doux de Fraunces gardent du volume quand on les embosse, alors que les déliés fins d'une serif à fort contraste disparaissent dans le relief. Be Vietnam Pro a été dessinée pour le vietnamien.
+- Le choix final se fait en Phase 2, sur le shader de relief, avec Newsreader en comparaison.
+- Préchargement : dans `next/font`, l'option `subsets` décide des fichiers préchargés. Seule la display est préchargée, en `latin` et `vietnamese`, soit 2 fichiers pour un budget de 3. L'italique est déclaré à part avec `preload: false`.
+- Impact perf : poids des fichiers à mesurer en Phase 2. Les axes chargés sont limités au strict nécessaire.
+
+## D-019
+
+**Ajustements des tokens couleur pour l'AA.** Phase 1.
+
+- Mesuré (WCAG 2.x, luminance relative) :
+
+  | Paire | Contraste |
+  | --- | --- |
+  | ink sur paper | 15,78 |
+  | ink-muted sur paper | 6,20 |
+  | seal sur paper | 4,51 |
+  | paper sur seal | 4,51 |
+  | paper-raised sur seal | 4,97 |
+  | rule (ink à 12 %) sur paper | 1,28 |
+  | ink à 50 % sur paper / paper-raised | 3,46 / 3,52 |
+  | accent Backstage sur fond Backstage | 17,24 |
+
+- Décisions :
+  - `::selection` met le texte en `--paper-raised` sur `--seal` (4,97), pas en `--paper` (4,51, trop juste) ;
+  - `--seal` ne sert jamais pour du texte courant. Il est réservé au sceau, à la sélection, aux marques de correction et aux textes de 24 px et plus ;
+  - `--rule` sert uniquement pour des filets décoratifs ;
+  - un nouveau token `--control-border: rgb(14 14 12 / .5)` borde les pills, les champs et les boutons secondaires (3,46:1, WCAG 1.4.11) ;
+  - `prefers-contrast: more` passe `--ink-muted` à `--ink`, et `--rule` et `--control-border` à `--ink`.
+
+## D-020
+
+**Les trois coutures de test.** Phase 1, validées avec ce plan.
+
+- Couture 1, la plus haute : le site construit en mode prod, piloté par Playwright.
+  - Captures 1440 et 390 en mode normal, Backstage et reduced-motion.
+  - axe sur chaque route.
+  - Parcours clavier : skip link, piège à focus du menu, `Esc`, hold à la barre d'espace.
+  - Un passage sans JS.
+  - Assertions sur le HTML SSR : h1, stats, hreflang, JSON-LD.
+- Couture 2 : Vitest sur les modules purs.
+  - la distance orthodromique ;
+  - le passage du palier GPU aux réglages de rendu ;
+  - la parité des clés EN/FR ;
+  - la table des redirections ;
+  - les tokens de mouvement.
+- Couture 3 : Lighthouse CI avec assertions de budget, dans GitHub Actions. En local, le protocole A/B de AUDIT §6.1.
+- Pas de tests unitaires sur les composants React ni sur l'intérieur des shaders.
