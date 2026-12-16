@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# redesign: project skills are restored from skills-lock.json (`npx skills install`)
+/.claude/skills/
+
+# redesign baseline tooling
+/docs/redesign/baseline/scripts/node_modules/
+/docs/redesign/baseline/scripts/out/
+/docs/redesign/baseline/scripts/package-lock.json
