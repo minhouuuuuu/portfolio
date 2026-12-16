@@ -11,8 +11,9 @@ import { PrototypeOverlay, type OverlayOption } from './PrototypeOverlay'
 // HTML, the LCP element); this loads the engine only after the page has
 // loaded and gone idle, or at the first interaction, whichever comes first.
 
-const loaders: Partial<Record<VariantId, () => Promise<{ mount: Mount }>>> = {
+const loaders: Record<VariantId, () => Promise<{ mount: Mount }>> = {
   a: () => import('@/lib/relief/variants/a'),
+  b: () => import('@/lib/relief/variants/b'),
   c: () => import('@/lib/relief/variants/c'),
 }
 
@@ -87,9 +88,7 @@ export function HeroCanvas({ variant, options = [] }: { variant: VariantId; opti
         }
       }
       try {
-        const load = loaders[variant]
-        if (!load) throw new Error(`no prototype ${variant}`)
-        const { mount } = await load()
+        const { mount } = await loaders[variant]()
         onStage('chunk')
         const handle = await mount({ canvas, hero, name, pressButton: pressRef.current, reducedMotion, onStage })
         if (disposed) return handle?.destroy()
