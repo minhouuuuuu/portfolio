@@ -10,6 +10,10 @@ const nextConfig: NextConfig = {
 
   experimental: {
     optimizePackageImports: ["gsap", "framer-motion", "three"],
+    // Two root layouts, app/(legacy) and app/(relief), leave unmatched URLs
+    // without a layout; app/global-not-found.tsx renders them instead. The
+    // final site needs it too, since its root layout will be app/[lang].
+    globalNotFound: true,
   },
 
   images: {

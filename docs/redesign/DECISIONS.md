@@ -26,6 +26,7 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
 | [D-018](#d-018) | Polices : Fraunces, Be Vietnam Pro, JetBrains Mono | 1 | proposée, choix final en Phase 2 |
 | [D-019](#d-019) | Ajustements des tokens couleur pour l'AA | 1 | adoptée |
 | [D-020](#d-020) | Les trois coutures de test | 1 | adoptée |
+| [D-021](#d-021) | Deux layouts racines le temps de la refonte | 2 | adoptée, provisoire |
 
 ---
 
@@ -300,3 +301,19 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
   - les tokens de mouvement.
 - Couture 3 : Lighthouse CI avec assertions de budget, dans GitHub Actions. En local, le protocole A/B de AUDIT §6.1.
 - Pas de tests unitaires sur les composants React ni sur l'intérieur des shaders.
+
+## D-021
+
+**Deux layouts racines le temps de la refonte.** Phase 2, 17 décembre 2026.
+
+- Contexte : le layout racine de l'ancien site impose à toutes les routes le preloader, le curseur custom (avec `cursor: none`), Lenis, le bruit animé et le préchargement des polices Monument. Des prototypes rendus dessous auraient hérité de ce poids, et leurs mesures auraient été fausses.
+- Options :
+  - un layout racine commun réduit au minimum, avec les providers de l'ancien site déplacés plus bas. Les variables de police et les classes posées sur `<body>` par l'ancien layout auraient changé de place, avec un risque de régression sur le site en ligne ;
+  - désactiver les providers selon le chemin. Ça marche, mais c'est du bricolage, et le JS de l'ancien site resterait chargé ;
+  - un projet séparé pour les prototypes. Il faudrait un second outil de build.
+- Décision : deux groupes de routes, chacun avec son layout racine. `app/(legacy)/` contient l'ancien site sans changer aucune URL, et `app/(relief)/` contient les prototypes. Une URL qui ne correspond à aucun des deux n'a plus de layout pour sa 404 : `experimental.globalNotFound` est activé, et `app/global-not-found.tsx` reprend la 404 piano avec le CSS, les polices et le curseur de l'ancien site.
+- Raison : les prototypes sont mesurés sans rien de l'ancien site. Le site final aura de toute façon besoin de `global-not-found`, puisque son layout racine sera `app/[lang]/layout.tsx` (D-016). Le flag est marqué expérimental dans Next 16.2.2. Si une version le casse, la 404 des URL inconnues est la seule chose touchée.
+- Vérification : le build de prod donne les mêmes routes qu'avant. La home, `/projects/askar`, `/donut` et `/performancetest` servis en local ont le même statut, le même titre et le même rendu qu'en prod. La 404 rend le même écran, avec un titre plus juste (« Page introuvable »).
+- Impact perf : aucun sur l'ancien site, qui charge exactement les mêmes fichiers. Le passage d'un groupe à l'autre recharge la page entière, ce qui ne gêne pas tant que les prototypes restent sous `/lab/hero-*`.
+- Durée : jusqu'à la Phase 4, quand le nouveau site remplace `(legacy)`.
+

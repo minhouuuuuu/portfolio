@@ -9,9 +9,9 @@ import localFont from 'next/font/local'
 
 export const monument = localFont({
   src: [
-    { path: '../public/fonts/PPMonumentExtended-Light.otf', weight: '300', style: 'normal' },
-    { path: '../public/fonts/PPMonumentExtended-Regular.otf', weight: '400', style: 'normal' },
-    { path: '../public/fonts/PPMonumentExtended-Black.otf', weight: '900', style: 'normal' },
+    { path: '../../public/fonts/PPMonumentExtended-Light.otf', weight: '300', style: 'normal' },
+    { path: '../../public/fonts/PPMonumentExtended-Regular.otf', weight: '400', style: 'normal' },
+    { path: '../../public/fonts/PPMonumentExtended-Black.otf', weight: '900', style: 'normal' },
   ],
   variable: '--font-monument',
   display: 'swap',
@@ -21,9 +21,9 @@ export const monument = localFont({
 
 export const neueMachina = localFont({
   src: [
-    { path: '../public/fonts/PPNeueMachina-InktrapLight.otf', weight: '300', style: 'normal' },
-    { path: '../public/fonts/PPNeueMachina-InktrapRegular.otf', weight: '400', style: 'normal' },
-    { path: '../public/fonts/PPNeueMachina-InktrapUltrabold.otf', weight: '800', style: 'normal' },
+    { path: '../../public/fonts/PPNeueMachina-InktrapLight.otf', weight: '300', style: 'normal' },
+    { path: '../../public/fonts/PPNeueMachina-InktrapRegular.otf', weight: '400', style: 'normal' },
+    { path: '../../public/fonts/PPNeueMachina-InktrapUltrabold.otf', weight: '800', style: 'normal' },
   ],
   variable: '--font-neue',
   display: 'swap',
