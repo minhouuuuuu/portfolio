@@ -47,3 +47,9 @@ next-env.d.ts
 /docs/redesign/baseline/scripts/node_modules/
 /docs/redesign/baseline/scripts/out/
 /docs/redesign/baseline/scripts/package-lock.json
+
+# detect-gpu benchmark tables, copied from node_modules on install
+/public/gpu-benchmarks/
+
+# Phase 2 prototype videos (too heavy for git)
+/docs/redesign/prototypes/videos/

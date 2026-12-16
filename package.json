@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "generate:map": "node scripts/generate-dotted-map.mjs",
-    "test": "vitest run"
+    "test": "vitest run",
+    "postinstall": "node scripts/copy-gpu-benchmarks.mjs"
   },
   "optionalDependencies": {
     "@tailwindcss/oxide-darwin-arm64": "^4.2.2",
