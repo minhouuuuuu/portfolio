@@ -53,6 +53,12 @@ export function PrototypeOverlay({
   const [choice, setChoice] = useState<Record<string, string>>(() => Object.fromEntries(options.map((o) => [o.key, o.initial])))
   const [continuous, setContinuous] = useState(false)
 
+  // Phones have no O key, and the panel would cover the hero: start closed
+  // there, behind the toggle that also shows the frame rate.
+  useEffect(() => {
+    if (matchMedia('(max-width: 640px)').matches) setOpen(false)
+  }, [])
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key.toLowerCase() !== 'o' || e.metaKey || e.ctrlKey || e.altKey) return
@@ -101,77 +107,82 @@ export function PrototypeOverlay({
   }
 
   return (
-    <aside className="overlay mono" hidden={!open} aria-label="Prototype measurements">
-      <div className="row">
-        {(['a', 'b', 'c'] as const).map((v) => (
-          <a key={v} href={`/lab/hero-${v}`} aria-current={v === variant ? 'page' : undefined}>
-            {v.toUpperCase()}
-          </a>
+    <>
+      <button type="button" className="overlay-toggle mono" aria-expanded={open} aria-controls="proto-overlay" onClick={() => setOpen((v) => !v)}>
+        {open ? 'hide stats' : `stats${stats?.running ? ` · ${stats.fps.toFixed(0)} fps` : ''}`}
+      </button>
+      <aside id="proto-overlay" className="overlay mono" hidden={!open} aria-label="Prototype measurements">
+        <div className="row">
+          {(['a', 'b', 'c'] as const).map((v) => (
+            <a key={v} href={`/lab/hero-${v}`} aria-current={v === variant ? 'page' : undefined}>
+              {v.toUpperCase()}
+            </a>
+          ))}
+          <span style={{ marginLeft: 'auto', alignSelf: 'center' }}>O toggles</span>
+        </div>
+        <dl>
+          <dt>fps</dt>
+          <dd>{stats ? (stats.running ? `${stats.fps.toFixed(0)} avg · ${stats.fpsMin.toFixed(0)} min` : 'idle') : '–'}</dd>
+          <dt>cpu/frame</dt>
+          <dd>{stats ? `${stats.frameMs.toFixed(2)} ms` : '–'}</dd>
+          <dt>draws</dt>
+          <dd>{stats?.drawCalls ?? '–'}</dd>
+          <dt>api</dt>
+          <dd>{stats?.api ?? 'none'}</dd>
+          <dt>gpu</dt>
+          <dd>{stats ? (stats.gpu ?? stats.renderer).slice(0, 40) : '–'}</dd>
+          <dt>tier</dt>
+          <dd>{stats ? `${stats.tier} (${stats.tierSource})` : 'low or pending'}</dd>
+          <dt>dpr</dt>
+          <dd>{stats ? `${stats.dpr} · ${stats.canvas.join('×')}` : '–'}</dd>
+          <dt>field</dt>
+          <dd>{stats ? `${stats.field.join('×')} · ${stats.rasterMs.toFixed(0)}+${stats.sdfMs.toFixed(0)} ms${stats.sdfInWorker ? ' (worker)' : ''}` : '–'}</dd>
+          <dt>LCP</dt>
+          <dd>{lcp}</dd>
+          <dt>relief ready</dt>
+          <dd>{readyMs ? `${Math.round(readyMs)} ms` : '–'}</dd>
+          <dt>engine JS</dt>
+          <dd>{weights ? kb(weights.engine) : '–'}</dd>
+          <dt>page JS</dt>
+          <dd>{weights ? kb(weights.page) : '–'}</dd>
+          <dt>gpu table</dt>
+          <dd>{weights ? kb(weights.gpuTable) : '–'}</dd>
+          {stats?.extra
+            ? Object.entries(stats.extra).map(([k, v]) => (
+                <div key={k} style={{ display: 'contents' }}>
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))
+            : null}
+        </dl>
+        {options.map((o) => (
+          <div key={o.key} className="row" role="group" aria-label={o.label}>
+            {o.values.map((v) => (
+              <button key={v.value} type="button" aria-pressed={choice[o.key] === v.value} onClick={() => pick(o.key, v.value)}>
+                {v.label}
+              </button>
+            ))}
+          </div>
         ))}
-        <span style={{ marginLeft: 'auto', alignSelf: 'center' }}>O hides</span>
-      </div>
-      <dl>
-        <dt>fps</dt>
-        <dd>{stats ? (stats.running ? `${stats.fps.toFixed(0)} avg · ${stats.fpsMin.toFixed(0)} min` : 'idle') : '–'}</dd>
-        <dt>cpu/frame</dt>
-        <dd>{stats ? `${stats.frameMs.toFixed(2)} ms` : '–'}</dd>
-        <dt>draws</dt>
-        <dd>{stats?.drawCalls ?? '–'}</dd>
-        <dt>api</dt>
-        <dd>{stats?.api ?? 'none'}</dd>
-        <dt>gpu</dt>
-        <dd>{stats ? (stats.gpu ?? stats.renderer).slice(0, 40) : '–'}</dd>
-        <dt>tier</dt>
-        <dd>{stats ? `${stats.tier} (${stats.tierSource})` : 'low or pending'}</dd>
-        <dt>dpr</dt>
-        <dd>{stats ? `${stats.dpr} · ${stats.canvas.join('×')}` : '–'}</dd>
-        <dt>field</dt>
-        <dd>{stats ? `${stats.field.join('×')} · ${stats.rasterMs.toFixed(0)}+${stats.sdfMs.toFixed(0)} ms${stats.sdfInWorker ? ' (worker)' : ''}` : '–'}</dd>
-        <dt>LCP</dt>
-        <dd>{lcp}</dd>
-        <dt>relief ready</dt>
-        <dd>{readyMs ? `${Math.round(readyMs)} ms` : '–'}</dd>
-        <dt>engine JS</dt>
-        <dd>{weights ? kb(weights.engine) : '–'}</dd>
-        <dt>page JS</dt>
-        <dd>{weights ? kb(weights.page) : '–'}</dd>
-        <dt>gpu table</dt>
-        <dd>{weights ? kb(weights.gpuTable) : '–'}</dd>
-        {stats?.extra
-          ? Object.entries(stats.extra).map(([k, v]) => (
-              <div key={k} style={{ display: 'contents' }}>
-                <dt>{k}</dt>
-                <dd>{v}</dd>
-              </div>
-            ))
-          : null}
-      </dl>
-      {options.map((o) => (
-        <div key={o.key} className="row" role="group" aria-label={o.label}>
-          {o.values.map((v) => (
-            <button key={v.value} type="button" aria-pressed={choice[o.key] === v.value} onClick={() => pick(o.key, v.value)}>
-              {v.label}
-            </button>
+        <div className="row">
+          <button
+            type="button"
+            aria-pressed={continuous}
+            onClick={() => {
+              setContinuous(!continuous)
+              getHandle()?.setContinuous(!continuous)
+            }}
+          >
+            continuous
+          </button>
+          {(['low', 'mid', 'high'] as const).map((t) => (
+            <a key={t} href={tierHref(t)}>
+              {t}
+            </a>
           ))}
         </div>
-      ))}
-      <div className="row">
-        <button
-          type="button"
-          aria-pressed={continuous}
-          onClick={() => {
-            setContinuous(!continuous)
-            getHandle()?.setContinuous(!continuous)
-          }}
-        >
-          continuous
-        </button>
-        {(['low', 'mid', 'high'] as const).map((t) => (
-          <a key={t} href={tierHref(t)}>
-            {t}
-          </a>
-        ))}
-      </div>
-    </aside>
+      </aside>
+    </>
   )
 }
