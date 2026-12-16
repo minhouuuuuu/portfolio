@@ -1,0 +1,12 @@
+{
+  "name": "redesign-baseline-tools",
+  "private": true,
+  "type": "module",
+  "description": "Measurement scripts for the RELIEF redesign baseline. Install here with `npm i`, then see docs/redesign/AUDIT.md §6.",
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "lighthouse": "13.8.0",
+    "playwright-core": "1.66.0",
+    "web-vitals": "6.2.3"
+  }
+}

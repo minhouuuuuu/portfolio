@@ -1,0 +1,968 @@
+[
+  {
+    "route": "/",
+    "status": 200,
+    "htmlScripts": 12,
+    "htmlScriptKB": 239.9,
+    "loadScripts": 18,
+    "loadKB": 514.3,
+    "afterScrollScripts": 23,
+    "afterScrollKB": 547.7,
+    "chunks": [
+      {
+        "file": "0t-_q-8gnbwsw.js",
+        "kb": 9.2,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "07uz2g0_38qia.js",
+        "kb": 9,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "01xlw8hd842-c.js",
+        "kb": 1.4,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "turbopack-0gpbca4c85_i~.js",
+        "kb": 4.1,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "0k2u9bvi7f3_i.js",
+        "kb": 9.1,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "0oraxpv0_oa42.js",
+        "kb": 4.8,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "0dsr-5i0z5w8k.js",
+        "kb": 8.8,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "0d3shmwh5_nmn.js",
+        "kb": 12.6,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "0e-wrhqh4h3r5.js",
+        "kb": 37.5,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "051qjaptv7dft.js",
+        "kb": 42.5,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "0m16jri-qt9a_.js",
+        "kb": 31.5,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "0r7m44~cm1a3r.js",
+        "kb": 69.4,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "0pw75oha5fxyp.js",
+        "kb": 17,
+        "phase": "load",
+        "inHtml": false
+      },
+      {
+        "file": "133rfjybsf9q..js",
+        "kb": 26.6,
+        "phase": "load",
+        "inHtml": false
+      },
+      {
+        "file": "script.js",
+        "kb": 0,
+        "phase": "load",
+        "inHtml": false
+      },
+      {
+        "file": "0l-s4p2v37tdp.js",
+        "kb": 50.4,
+        "phase": "load",
+        "inHtml": false
+      },
+      {
+        "file": "1682jjewotl8y.js",
+        "kb": 83.4,
+        "phase": "load",
+        "inHtml": false
+      },
+      {
+        "file": "04.8wcmbi0sj7.js",
+        "kb": 97.1,
+        "phase": "load",
+        "inHtml": false
+      },
+      {
+        "file": "15635fren2y2x.js",
+        "kb": 14.8,
+        "phase": "load",
+        "inHtml": false
+      },
+      {
+        "file": "002cftg_b9ny1.js",
+        "kb": 7.7,
+        "phase": "load",
+        "inHtml": false
+      },
+      {
+        "file": "0l4wp0oxqs__5.js",
+        "kb": 6.4,
+        "phase": "load",
+        "inHtml": false
+      },
+      {
+        "file": "0o1zl7_btg.m7.js",
+        "kb": 3.2,
+        "phase": "load",
+        "inHtml": false
+      },
+      {
+        "file": "0_n5dv~k7tu1w.js",
+        "kb": 1.4,
+        "phase": "load",
+        "inHtml": false
+      }
+    ]
+  },
+  {
+    "route": "/projects/askar",
+    "status": 200,
+    "htmlScripts": 11,
+    "htmlScriptKB": 214.4,
+    "loadScripts": 16,
+    "loadKB": 298.3,
+    "afterScrollScripts": 16,
+    "afterScrollKB": 298.3,
+    "chunks": [
+      {
+        "file": "0t-_q-8gnbwsw.js",
+        "kb": 9.2,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "07uz2g0_38qia.js",
+        "kb": 9,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "turbopack-0gpbca4c85_i~.js",
+        "kb": 4.1,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "01xlw8hd842-c.js",
+        "kb": 1.4,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "0k2u9bvi7f3_i.js",
+        "kb": 9.1,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "0e-wrhqh4h3r5.js",
+        "kb": 37.5,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "0oraxpv0_oa42.js",
+        "kb": 4.8,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "0d3shmwh5_nmn.js",
+        "kb": 12.6,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "051qjaptv7dft.js",
+        "kb": 42.5,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "15635fren2y2x.js",
+        "kb": 14.8,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "0r7m44~cm1a3r.js",
+        "kb": 69.4,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "0pw75oha5fxyp.js",
+        "kb": 17,
+        "phase": "load",
+        "inHtml": false
+      },
+      {
+        "file": "133rfjybsf9q..js",
+        "kb": 26.6,
+        "phase": "load",
+        "inHtml": false
+      },
+      {
+        "file": "script.js",
+        "kb": 0,
+        "phase": "load",
+        "inHtml": false
+      },
+      {
+        "file": "0dsr-5i0z5w8k.js",
+        "kb": 8.8,
+        "phase": "load",
+        "inHtml": false
+      },
+      {
+        "file": "0m16jri-qt9a_.js",
+        "kb": 31.5,
+        "phase": "load",
+        "inHtml": false
+      }
+    ]
+  },
+  {
+    "route": "/projects/wattwiller",
+    "status": 200,
+    "htmlScripts": 11,
+    "htmlScriptKB": 214.4,
+    "loadScripts": 16,
+    "loadKB": 298.3,
+    "afterScrollScripts": 16,
+    "afterScrollKB": 298.3,
+    "chunks": [
+      {
+        "file": "0t-_q-8gnbwsw.js",
+        "kb": 9.2,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "07uz2g0_38qia.js",
+        "kb": 9,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "turbopack-0gpbca4c85_i~.js",
+        "kb": 4.1,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "01xlw8hd842-c.js",
+        "kb": 1.4,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "0k2u9bvi7f3_i.js",
+        "kb": 9.1,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "0d3shmwh5_nmn.js",
+        "kb": 12.6,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "0oraxpv0_oa42.js",
+        "kb": 4.8,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "0e-wrhqh4h3r5.js",
+        "kb": 37.5,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "15635fren2y2x.js",
+        "kb": 14.8,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "051qjaptv7dft.js",
+        "kb": 42.5,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "0r7m44~cm1a3r.js",
+        "kb": 69.4,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "0pw75oha5fxyp.js",
+        "kb": 17,
+        "phase": "load",
+        "inHtml": false
+      },
+      {
+        "file": "133rfjybsf9q..js",
+        "kb": 26.6,
+        "phase": "load",
+        "inHtml": false
+      },
+      {
+        "file": "script.js",
+        "kb": 0,
+        "phase": "load",
+        "inHtml": false
+      },
+      {
+        "file": "0dsr-5i0z5w8k.js",
+        "kb": 8.8,
+        "phase": "load",
+        "inHtml": false
+      },
+      {
+        "file": "0m16jri-qt9a_.js",
+        "kb": 31.5,
+        "phase": "load",
+        "inHtml": false
+      }
+    ]
+  },
+  {
+    "route": "/projects/brasserie-licorne",
+    "status": 200,
+    "htmlScripts": 11,
+    "htmlScriptKB": 214.4,
+    "loadScripts": 16,
+    "loadKB": 298.3,
+    "afterScrollScripts": 16,
+    "afterScrollKB": 298.3,
+    "chunks": [
+      {
+        "file": "0t-_q-8gnbwsw.js",
+        "kb": 9.2,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "0k2u9bvi7f3_i.js",
+        "kb": 9.1,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "01xlw8hd842-c.js",
+        "kb": 1.4,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "07uz2g0_38qia.js",
+        "kb": 9,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "turbopack-0gpbca4c85_i~.js",
+        "kb": 4.1,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "0d3shmwh5_nmn.js",
+        "kb": 12.6,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "0oraxpv0_oa42.js",
+        "kb": 4.8,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "15635fren2y2x.js",
+        "kb": 14.8,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "0e-wrhqh4h3r5.js",
+        "kb": 37.5,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "051qjaptv7dft.js",
+        "kb": 42.5,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "0r7m44~cm1a3r.js",
+        "kb": 69.4,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "0pw75oha5fxyp.js",
+        "kb": 17,
+        "phase": "load",
+        "inHtml": false
+      },
+      {
+        "file": "133rfjybsf9q..js",
+        "kb": 26.6,
+        "phase": "load",
+        "inHtml": false
+      },
+      {
+        "file": "script.js",
+        "kb": 0,
+        "phase": "load",
+        "inHtml": false
+      },
+      {
+        "file": "0dsr-5i0z5w8k.js",
+        "kb": 8.8,
+        "phase": "load",
+        "inHtml": false
+      },
+      {
+        "file": "0m16jri-qt9a_.js",
+        "kb": 31.5,
+        "phase": "load",
+        "inHtml": false
+      }
+    ]
+  },
+  {
+    "route": "/projects/filedrop",
+    "status": 200,
+    "htmlScripts": 11,
+    "htmlScriptKB": 214.4,
+    "loadScripts": 16,
+    "loadKB": 298.3,
+    "afterScrollScripts": 16,
+    "afterScrollKB": 298.3,
+    "chunks": [
+      {
+        "file": "0t-_q-8gnbwsw.js",
+        "kb": 9.2,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "07uz2g0_38qia.js",
+        "kb": 9,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "turbopack-0gpbca4c85_i~.js",
+        "kb": 4.1,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "01xlw8hd842-c.js",
+        "kb": 1.4,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "0k2u9bvi7f3_i.js",
+        "kb": 9.1,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "0d3shmwh5_nmn.js",
+        "kb": 12.6,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "0oraxpv0_oa42.js",
+        "kb": 4.8,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "0e-wrhqh4h3r5.js",
+        "kb": 37.5,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "15635fren2y2x.js",
+        "kb": 14.8,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "051qjaptv7dft.js",
+        "kb": 42.5,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "0r7m44~cm1a3r.js",
+        "kb": 69.4,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "0pw75oha5fxyp.js",
+        "kb": 17,
+        "phase": "load",
+        "inHtml": false
+      },
+      {
+        "file": "133rfjybsf9q..js",
+        "kb": 26.6,
+        "phase": "load",
+        "inHtml": false
+      },
+      {
+        "file": "script.js",
+        "kb": 0,
+        "phase": "load",
+        "inHtml": false
+      },
+      {
+        "file": "0dsr-5i0z5w8k.js",
+        "kb": 8.8,
+        "phase": "load",
+        "inHtml": false
+      },
+      {
+        "file": "0m16jri-qt9a_.js",
+        "kb": 31.5,
+        "phase": "load",
+        "inHtml": false
+      }
+    ]
+  },
+  {
+    "route": "/donut",
+    "status": 200,
+    "htmlScripts": 11,
+    "htmlScriptKB": 206,
+    "loadScripts": 21,
+    "loadKB": 570.4,
+    "afterScrollScripts": 21,
+    "afterScrollKB": 570.4,
+    "chunks": [
+      {
+        "file": "0t-_q-8gnbwsw.js",
+        "kb": 9.2,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "07uz2g0_38qia.js",
+        "kb": 9,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "turbopack-0gpbca4c85_i~.js",
+        "kb": 4.1,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "01xlw8hd842-c.js",
+        "kb": 1.4,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "0k2u9bvi7f3_i.js",
+        "kb": 9.1,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "0oraxpv0_oa42.js",
+        "kb": 4.8,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "0d3shmwh5_nmn.js",
+        "kb": 12.6,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "0e-wrhqh4h3r5.js",
+        "kb": 37.5,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "0l4wp0oxqs__5.js",
+        "kb": 6.4,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "051qjaptv7dft.js",
+        "kb": 42.5,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "0r7m44~cm1a3r.js",
+        "kb": 69.4,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "0bij~j957d8cz.js",
+        "kb": 4.9,
+        "phase": "load",
+        "inHtml": false
+      },
+      {
+        "file": "0pw75oha5fxyp.js",
+        "kb": 17,
+        "phase": "load",
+        "inHtml": false
+      },
+      {
+        "file": "133rfjybsf9q..js",
+        "kb": 26.6,
+        "phase": "load",
+        "inHtml": false
+      },
+      {
+        "file": "script.js",
+        "kb": 0,
+        "phase": "load",
+        "inHtml": false
+      },
+      {
+        "file": "04.8wcmbi0sj7.js",
+        "kb": 97.1,
+        "phase": "load",
+        "inHtml": false
+      },
+      {
+        "file": "0dsr-5i0z5w8k.js",
+        "kb": 8.8,
+        "phase": "load",
+        "inHtml": false
+      },
+      {
+        "file": "0o6k_x3fd2xfo.js",
+        "kb": 166.3,
+        "phase": "load",
+        "inHtml": false
+      },
+      {
+        "file": "0m16jri-qt9a_.js",
+        "kb": 31.5,
+        "phase": "load",
+        "inHtml": false
+      },
+      {
+        "file": "01sm52k1zj4qo.js",
+        "kb": 4.3,
+        "phase": "load",
+        "inHtml": false
+      },
+      {
+        "file": "045j0663tnts4.js",
+        "kb": 8,
+        "phase": "load",
+        "inHtml": false
+      }
+    ]
+  },
+  {
+    "route": "/performancetest",
+    "status": 200,
+    "htmlScripts": 11,
+    "htmlScriptKB": 207.3,
+    "loadScripts": 22,
+    "loadKB": 573.5,
+    "afterScrollScripts": 22,
+    "afterScrollKB": 573.5,
+    "chunks": [
+      {
+        "file": "0t-_q-8gnbwsw.js",
+        "kb": 9.2,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "07uz2g0_38qia.js",
+        "kb": 9,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "turbopack-0gpbca4c85_i~.js",
+        "kb": 4.1,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "01xlw8hd842-c.js",
+        "kb": 1.4,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "0k2u9bvi7f3_i.js",
+        "kb": 9.1,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "0d3shmwh5_nmn.js",
+        "kb": 12.6,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "0e-wrhqh4h3r5.js",
+        "kb": 37.5,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "0oraxpv0_oa42.js",
+        "kb": 4.8,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "051qjaptv7dft.js",
+        "kb": 42.5,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "002cftg_b9ny1.js",
+        "kb": 7.7,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "0r7m44~cm1a3r.js",
+        "kb": 69.4,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "0bij~j957d8cz.js",
+        "kb": 4.9,
+        "phase": "load",
+        "inHtml": false
+      },
+      {
+        "file": "0pw75oha5fxyp.js",
+        "kb": 17,
+        "phase": "load",
+        "inHtml": false
+      },
+      {
+        "file": "133rfjybsf9q..js",
+        "kb": 26.6,
+        "phase": "load",
+        "inHtml": false
+      },
+      {
+        "file": "script.js",
+        "kb": 0,
+        "phase": "load",
+        "inHtml": false
+      },
+      {
+        "file": "04.8wcmbi0sj7.js",
+        "kb": 97.1,
+        "phase": "load",
+        "inHtml": false
+      },
+      {
+        "file": "0dsr-5i0z5w8k.js",
+        "kb": 8.8,
+        "phase": "load",
+        "inHtml": false
+      },
+      {
+        "file": "0o6k_x3fd2xfo.js",
+        "kb": 166.3,
+        "phase": "load",
+        "inHtml": false
+      },
+      {
+        "file": "0m16jri-qt9a_.js",
+        "kb": 31.5,
+        "phase": "load",
+        "inHtml": false
+      },
+      {
+        "file": "01sm52k1zj4qo.js",
+        "kb": 4.3,
+        "phase": "load",
+        "inHtml": false
+      },
+      {
+        "file": "045j0663tnts4.js",
+        "kb": 8,
+        "phase": "load",
+        "inHtml": false
+      },
+      {
+        "file": "03lv3o6t000_j.js",
+        "kb": 1.8,
+        "phase": "load",
+        "inHtml": false
+      }
+    ]
+  },
+  {
+    "route": "/this-page-does-not-exist",
+    "status": 404,
+    "htmlScripts": 10,
+    "htmlScriptKB": 199.6,
+    "loadScripts": 15,
+    "loadKB": 423.6,
+    "afterScrollScripts": 15,
+    "afterScrollKB": 423.6,
+    "chunks": [
+      {
+        "file": "0t-_q-8gnbwsw.js",
+        "kb": 9.2,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "turbopack-0gpbca4c85_i~.js",
+        "kb": 4.1,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "07uz2g0_38qia.js",
+        "kb": 9,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "0k2u9bvi7f3_i.js",
+        "kb": 9.1,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "01xlw8hd842-c.js",
+        "kb": 1.4,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "0oraxpv0_oa42.js",
+        "kb": 4.8,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "0d3shmwh5_nmn.js",
+        "kb": 12.6,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "0e-wrhqh4h3r5.js",
+        "kb": 37.5,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "051qjaptv7dft.js",
+        "kb": 42.5,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "0r7m44~cm1a3r.js",
+        "kb": 69.4,
+        "phase": "load",
+        "inHtml": true
+      },
+      {
+        "file": "0pw75oha5fxyp.js",
+        "kb": 17,
+        "phase": "load",
+        "inHtml": false
+      },
+      {
+        "file": "133rfjybsf9q..js",
+        "kb": 26.6,
+        "phase": "load",
+        "inHtml": false
+      },
+      {
+        "file": "script.js",
+        "kb": 0,
+        "phase": "load",
+        "inHtml": false
+      },
+      {
+        "file": "1682jjewotl8y.js",
+        "kb": 83.4,
+        "phase": "load",
+        "inHtml": false
+      },
+      {
+        "file": "04.8wcmbi0sj7.js",
+        "kb": 97.1,
+        "phase": "load",
+        "inHtml": false
+      }
+    ]
+  }
+]

@@ -1,0 +1,234 @@
+{
+  "mobile": [
+    {
+      "run": 1,
+      "inp": {
+        "value": 104,
+        "target": "button.duration-300.h-full.px-2.5.relative.transition-colors.z-10",
+        "type": "pointer",
+        "inputDelay": 46.900000005960464,
+        "processing": 40.69999998807907,
+        "presentation": 16.400000005960464
+      },
+      "worstEvents": [
+        {
+          "name": "click",
+          "dur": 104,
+          "target": "fr"
+        },
+        {
+          "name": "pointerdown",
+          "dur": 96,
+          "target": "path"
+        },
+        {
+          "name": "pointerup",
+          "dur": 96,
+          "target": "path"
+        },
+        {
+          "name": "click",
+          "dur": 96,
+          "target": "path"
+        },
+        {
+          "name": "pointerdown",
+          "dur": 88,
+          "target": "path"
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "inp": {
+        "value": 88,
+        "target": "span.h-4.relative.w-4>svg.absolute.duration-300.inset-0.transition-all>path",
+        "type": "pointer",
+        "inputDelay": 31.900000005960464,
+        "processing": 4.200000017881393,
+        "presentation": 51.89999997615814
+      },
+      "worstEvents": [
+        {
+          "name": "pointerdown",
+          "dur": 88,
+          "target": "path"
+        },
+        {
+          "name": "pointerup",
+          "dur": 88,
+          "target": "path"
+        },
+        {
+          "name": "click",
+          "dur": 88,
+          "target": "path"
+        },
+        {
+          "name": "click",
+          "dur": 88,
+          "target": "path"
+        },
+        {
+          "name": "click",
+          "dur": 72,
+          "target": "en"
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "inp": {
+        "value": 96,
+        "target": "span.h-4.relative.w-4>svg.absolute.duration-300.inset-0.transition-all>path",
+        "type": "pointer",
+        "inputDelay": 32.79999998211861,
+        "processing": 4.4000000059604645,
+        "presentation": 58.80000001192093
+      },
+      "worstEvents": [
+        {
+          "name": "pointerdown",
+          "dur": 96,
+          "target": "path"
+        },
+        {
+          "name": "pointerup",
+          "dur": 96,
+          "target": "path"
+        },
+        {
+          "name": "click",
+          "dur": 96,
+          "target": "path"
+        },
+        {
+          "name": "pointerup",
+          "dur": 88,
+          "target": "path"
+        },
+        {
+          "name": "click",
+          "dur": 88,
+          "target": "path"
+        }
+      ]
+    }
+  ],
+  "desktop": [
+    {
+      "run": 1,
+      "inp": {
+        "value": 64,
+        "target": "button.duration-300.h-full.px-2.5.relative.transition-colors.z-10",
+        "type": "pointer",
+        "inputDelay": 3.5999999940395355,
+        "processing": 38.69999998807907,
+        "presentation": 21.700000017881393
+      },
+      "worstEvents": [
+        {
+          "name": "pointerdown",
+          "dur": 64,
+          "target": "fr"
+        },
+        {
+          "name": "pointerup",
+          "dur": 64,
+          "target": "fr"
+        },
+        {
+          "name": "click",
+          "dur": 64,
+          "target": "fr"
+        },
+        {
+          "name": "pointerdown",
+          "dur": 48,
+          "target": "en"
+        },
+        {
+          "name": "pointerup",
+          "dur": 48,
+          "target": "en"
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "inp": {
+        "value": 48,
+        "target": "button.duration-300.h-full.px-2.5.relative.transition-colors.z-10",
+        "type": "pointer",
+        "inputDelay": 0.19999998807907104,
+        "processing": 33,
+        "presentation": 14.800000011920929
+      },
+      "worstEvents": [
+        {
+          "name": "pointerdown",
+          "dur": 48,
+          "target": "fr"
+        },
+        {
+          "name": "pointerup",
+          "dur": 48,
+          "target": "fr"
+        },
+        {
+          "name": "click",
+          "dur": 48,
+          "target": "fr"
+        },
+        {
+          "name": "pointerdown",
+          "dur": 48,
+          "target": "path"
+        },
+        {
+          "name": "pointerup",
+          "dur": 48,
+          "target": "path"
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "inp": {
+        "value": 48,
+        "target": "button.duration-300.h-full.px-2.5.relative.transition-colors.z-10",
+        "type": "pointer",
+        "inputDelay": 0.30000001192092896,
+        "processing": 18.69999998807907,
+        "presentation": 29
+      },
+      "worstEvents": [
+        {
+          "name": "pointerdown",
+          "dur": 48,
+          "target": "fr"
+        },
+        {
+          "name": "pointerup",
+          "dur": 48,
+          "target": "fr"
+        },
+        {
+          "name": "click",
+          "dur": 48,
+          "target": "fr"
+        },
+        {
+          "name": "pointerdown",
+          "dur": 32,
+          "target": "en"
+        },
+        {
+          "name": "pointerup",
+          "dur": 32,
+          "target": "en"
+        }
+      ]
+    }
+  ]
+}

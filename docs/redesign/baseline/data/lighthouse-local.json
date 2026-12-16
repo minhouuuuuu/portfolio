@@ -1,0 +1,1391 @@
+{
+  "donut|desktop": {
+    "runs": 3,
+    "perf": {
+      "min": 100,
+      "med": 100,
+      "max": 100
+    },
+    "a11y": {
+      "min": 100,
+      "med": 100,
+      "max": 100
+    },
+    "bp": {
+      "min": 96,
+      "med": 96,
+      "max": 96
+    },
+    "seo": {
+      "min": 100,
+      "med": 100,
+      "max": 100
+    },
+    "FCP": {
+      "min": 203,
+      "med": 203,
+      "max": 203
+    },
+    "LCP": {
+      "min": 203,
+      "med": 203,
+      "max": 203
+    },
+    "TBT": {
+      "min": 31,
+      "med": 31,
+      "max": 32
+    },
+    "CLS": {
+      "min": 0,
+      "med": 0,
+      "max": 0
+    },
+    "SI": {
+      "min": 582,
+      "med": 589,
+      "max": 610
+    },
+    "lcpElement": null,
+    "lcpPhases": [
+      "timeToFirstByte: 3ms",
+      "elementRenderDelay: 50ms"
+    ],
+    "totalKB": 750,
+    "jsFiles": 21,
+    "jsKB": 578.3,
+    "fontKB": 154.6,
+    "fonts": [
+      "PPMonumentExtended_Black-s.p.0~fkvjeln9uqp.otf 32.6KB",
+      "PPMonumentExtended_Light-s.p.0rz4agg4nnawl.otf 30.8KB",
+      "PPMonumentExtended_Regular-s.p.0o-fnehth-uvk.otf 30.9KB",
+      "PPNeueMachina_InktrapRegular-s.0-r9q49v4eq6k.otf 60.2KB"
+    ],
+    "imgKB": 0,
+    "thirdParty": [
+      ""
+    ],
+    "mainThread": [
+      "Script Evaluation: 315ms",
+      "Other: 52ms",
+      "Script Parsing & Compilation: 22ms",
+      "Style & Layout: 14ms",
+      "Garbage Collection: 7ms",
+      "Rendering: 5ms",
+      "Parse HTML & CSS: 1ms"
+    ],
+    "bootup": [
+      "/_next/static/chunks/0o6k_x3fd2xfo.js: total 260 / script 247 / parse 6ms"
+    ],
+    "longTasks": [
+      "/_next/static/chunks/051qjaptv7dft.js start 1093 dur 89ms"
+    ],
+    "unusedJsKB": 255,
+    "failingA11y": [],
+    "failingBP": [
+      "errors-in-console: Browser errors were logged to the console",
+      "valid-source-maps: Missing source maps for large first-party JavaScript"
+    ],
+    "failingSEO": [],
+    "perfOpportunities": [
+      "legacy-javascript-insight (Est savings of 14 KiB)",
+      "network-dependency-tree-insight",
+      "render-blocking-insight",
+      "unused-javascript (Est savings of 255 KiB)",
+      "bf-cache (1 failure reason)"
+    ]
+  },
+  "donut|mobile": {
+    "runs": 3,
+    "perf": {
+      "min": 82,
+      "med": 83,
+      "max": 94
+    },
+    "a11y": {
+      "min": 100,
+      "med": 100,
+      "max": 100
+    },
+    "bp": {
+      "min": 96,
+      "med": 96,
+      "max": 96
+    },
+    "seo": {
+      "min": 100,
+      "med": 100,
+      "max": 100
+    },
+    "FCP": {
+      "min": 753,
+      "med": 754,
+      "max": 755
+    },
+    "LCP": {
+      "min": 753,
+      "med": 754,
+      "max": 755
+    },
+    "TBT": {
+      "min": 269,
+      "med": 670,
+      "max": 680
+    },
+    "CLS": {
+      "min": 0.001,
+      "med": 0.001,
+      "max": 0.001
+    },
+    "SI": {
+      "min": 2264,
+      "med": 2779,
+      "max": 3225
+    },
+    "lcpElement": null,
+    "lcpPhases": [
+      "timeToFirstByte: 3ms",
+      "elementRenderDelay: 47ms"
+    ],
+    "totalKB": 750,
+    "jsFiles": 21,
+    "jsKB": 578.3,
+    "fontKB": 154.6,
+    "fonts": [
+      "PPMonumentExtended_Black-s.p.0~fkvjeln9uqp.otf 32.6KB",
+      "PPMonumentExtended_Light-s.p.0rz4agg4nnawl.otf 30.8KB",
+      "PPMonumentExtended_Regular-s.p.0o-fnehth-uvk.otf 30.9KB",
+      "PPNeueMachina_InktrapRegular-s.0-r9q49v4eq6k.otf 60.2KB"
+    ],
+    "imgKB": 0,
+    "thirdParty": [
+      ""
+    ],
+    "mainThread": [
+      "Script Evaluation: 1254ms",
+      "Other: 220ms",
+      "Script Parsing & Compilation: 85ms",
+      "Style & Layout: 67ms",
+      "Garbage Collection: 31ms",
+      "Rendering: 24ms",
+      "Parse HTML & CSS: 3ms"
+    ],
+    "bootup": [
+      "/_next/static/chunks/0o6k_x3fd2xfo.js: total 1058 / script 1010 / parse 23ms",
+      "/_next/static/chunks/133rfjybsf9q..js: total 190 / script 68 / parse 3ms",
+      "/_next/static/chunks/0r7m44~cm1a3r.js: total 136 / script 107 / parse 9ms",
+      "Unattributable: total 125 / script 25 / parse 0ms",
+      "/donut: total 87 / script 10 / parse 3ms"
+    ],
+    "longTasks": [
+      "/_next/static/chunks/133rfjybsf9q..js start 5887 dur 361ms",
+      "/_next/static/chunks/0o6k_x3fd2xfo.js start 5783 dur 104ms",
+      "/_next/static/chunks/0r7m44~cm1a3r.js start 3606 dur 57ms"
+    ],
+    "unusedJsKB": 267,
+    "failingA11y": [],
+    "failingBP": [
+      "errors-in-console: Browser errors were logged to the console",
+      "valid-source-maps: Missing source maps for large first-party JavaScript"
+    ],
+    "failingSEO": [],
+    "perfOpportunities": [
+      "legacy-javascript-insight (Est savings of 14 KiB)",
+      "network-dependency-tree-insight",
+      "render-blocking-insight (Est savings of 150 ms)",
+      "interactive (6.2 s)",
+      "max-potential-fid (360 ms)",
+      "unused-javascript (Est savings of 267 KiB)",
+      "bf-cache (1 failure reason)"
+    ]
+  },
+  "home|desktop": {
+    "runs": 5,
+    "perf": {
+      "min": 98,
+      "med": 98,
+      "max": 98
+    },
+    "a11y": {
+      "min": 100,
+      "med": 100,
+      "max": 100
+    },
+    "bp": {
+      "min": 96,
+      "med": 96,
+      "max": 96
+    },
+    "seo": {
+      "min": 100,
+      "med": 100,
+      "max": 100
+    },
+    "FCP": {
+      "min": 244,
+      "med": 244,
+      "max": 246
+    },
+    "LCP": {
+      "min": 1138,
+      "med": 1141,
+      "max": 1146
+    },
+    "TBT": {
+      "min": 0,
+      "med": 0,
+      "max": 0
+    },
+    "CLS": {
+      "min": 0,
+      "med": 0,
+      "max": 0
+    },
+    "SI": {
+      "min": 478,
+      "med": 507,
+      "max": 518
+    },
+    "lcpElement": null,
+    "lcpPhases": [
+      "timeToFirstByte: 4ms",
+      "elementRenderDelay: 344ms"
+    ],
+    "totalKB": 826,
+    "jsFiles": 18,
+    "jsKB": 521.1,
+    "fontKB": 154.6,
+    "fonts": [
+      "PPMonumentExtended_Black-s.p.0~fkvjeln9uqp.otf 32.6KB",
+      "PPMonumentExtended_Light-s.p.0rz4agg4nnawl.otf 30.8KB",
+      "PPMonumentExtended_Regular-s.p.0o-fnehth-uvk.otf 30.9KB",
+      "PPNeueMachina_InktrapRegular-s.0-r9q49v4eq6k.otf 60.2KB"
+    ],
+    "imgKB": 120.9,
+    "thirdParty": [
+      ""
+    ],
+    "mainThread": [
+      "Script Evaluation: 162ms",
+      "Style & Layout: 142ms",
+      "Other: 108ms",
+      "Script Parsing & Compilation: 19ms",
+      "Rendering: 17ms",
+      "Garbage Collection: 3ms",
+      "Parse HTML & CSS: 2ms"
+    ],
+    "bootup": [
+      "/: total 122 / script 3 / parse 1ms",
+      "/_next/static/chunks/133rfjybsf9q..js: total 115 / script 29 / parse 1ms",
+      "/_next/static/chunks/0r7m44~cm1a3r.js: total 73 / script 61 / parse 2ms"
+    ],
+    "longTasks": [],
+    "unusedJsKB": 164,
+    "failingA11y": [],
+    "failingBP": [
+      "errors-in-console: Browser errors were logged to the console"
+    ],
+    "failingSEO": [],
+    "perfOpportunities": [
+      "legacy-javascript-insight (Est savings of 14 KiB)",
+      "network-dependency-tree-insight",
+      "render-blocking-insight",
+      "unused-javascript (Est savings of 164 KiB)",
+      "bf-cache (1 failure reason)"
+    ]
+  },
+  "home|mobile": {
+    "runs": 5,
+    "perf": {
+      "min": 78,
+      "med": 78,
+      "max": 78
+    },
+    "a11y": {
+      "min": 100,
+      "med": 100,
+      "max": 100
+    },
+    "bp": {
+      "min": 96,
+      "med": 96,
+      "max": 96
+    },
+    "seo": {
+      "min": 100,
+      "med": 100,
+      "max": 100
+    },
+    "FCP": {
+      "min": 903,
+      "med": 904,
+      "max": 906
+    },
+    "LCP": {
+      "min": 5891,
+      "med": 5896,
+      "max": 5964
+    },
+    "TBT": {
+      "min": 32,
+      "med": 39,
+      "max": 49
+    },
+    "CLS": {
+      "min": 0,
+      "med": 0,
+      "max": 0
+    },
+    "SI": {
+      "min": 2396,
+      "med": 2672,
+      "max": 2686
+    },
+    "lcpElement": null,
+    "lcpPhases": [
+      "timeToFirstByte: 4ms",
+      "elementRenderDelay: 326ms"
+    ],
+    "totalKB": 847,
+    "jsFiles": 18,
+    "jsKB": 521.1,
+    "fontKB": 154.6,
+    "fonts": [
+      "PPMonumentExtended_Black-s.p.0~fkvjeln9uqp.otf 32.6KB",
+      "PPMonumentExtended_Light-s.p.0rz4agg4nnawl.otf 30.8KB",
+      "PPMonumentExtended_Regular-s.p.0o-fnehth-uvk.otf 30.9KB",
+      "PPNeueMachina_InktrapRegular-s.0-r9q49v4eq6k.otf 60.2KB"
+    ],
+    "imgKB": 141.9,
+    "thirdParty": [
+      ""
+    ],
+    "mainThread": [
+      "Script Evaluation: 579ms",
+      "Other: 433ms",
+      "Style & Layout: 327ms",
+      "Script Parsing & Compilation: 77ms",
+      "Rendering: 67ms",
+      "Garbage Collection: 12ms",
+      "Parse HTML & CSS: 7ms"
+    ],
+    "bootup": [
+      "/_next/static/chunks/133rfjybsf9q..js: total 481 / script 109 / parse 3ms",
+      "/_next/static/chunks/0r7m44~cm1a3r.js: total 285 / script 242 / parse 9ms",
+      "/: total 254 / script 9 / parse 3ms",
+      "/_next/static/chunks/0l-s4p2v37tdp.js: total 143 / script 136 / parse 6ms",
+      "Unattributable: total 143 / script 0 / parse 0ms"
+    ],
+    "longTasks": [
+      "/_next/static/chunks/133rfjybsf9q..js start 5130 dur 69ms",
+      "/_next/static/chunks/0r7m44~cm1a3r.js start 6015 dur 67ms",
+      "/_next/static/chunks/04.8wcmbi0sj7.js start 6165 dur 66ms",
+      "/_next/static/chunks/0r7m44~cm1a3r.js start 3907 dur 60ms"
+    ],
+    "unusedJsKB": 165,
+    "failingA11y": [],
+    "failingBP": [
+      "errors-in-console: Browser errors were logged to the console"
+    ],
+    "failingSEO": [],
+    "perfOpportunities": [
+      "legacy-javascript-insight (Est savings of 14 KiB)",
+      "network-dependency-tree-insight",
+      "render-blocking-insight (Est savings of 150 ms)",
+      "interactive (5.9 s)",
+      "unused-javascript (Est savings of 165 KiB)",
+      "bf-cache (1 failure reason)"
+    ]
+  },
+  "performancetest|desktop": {
+    "runs": 3,
+    "perf": {
+      "min": 100,
+      "med": 100,
+      "max": 100
+    },
+    "a11y": {
+      "min": 100,
+      "med": 100,
+      "max": 100
+    },
+    "bp": {
+      "min": 96,
+      "med": 96,
+      "max": 96
+    },
+    "seo": {
+      "min": 100,
+      "med": 100,
+      "max": 100
+    },
+    "FCP": {
+      "min": 203,
+      "med": 203,
+      "max": 204
+    },
+    "LCP": {
+      "min": 203,
+      "med": 203,
+      "max": 204
+    },
+    "TBT": {
+      "min": 0,
+      "med": 0,
+      "max": 0
+    },
+    "CLS": {
+      "min": 0,
+      "med": 0,
+      "max": 0
+    },
+    "SI": {
+      "min": 586,
+      "med": 593,
+      "max": 598
+    },
+    "lcpElement": null,
+    "lcpPhases": [
+      "timeToFirstByte: 3ms",
+      "elementRenderDelay: 53ms"
+    ],
+    "totalKB": 816,
+    "jsFiles": 22,
+    "jsKB": 581.8,
+    "fontKB": 216.5,
+    "fonts": [
+      "PPMonumentExtended_Black-s.p.0~fkvjeln9uqp.otf 32.6KB",
+      "PPMonumentExtended_Light-s.p.0rz4agg4nnawl.otf 30.8KB",
+      "PPMonumentExtended_Regular-s.p.0o-fnehth-uvk.otf 30.9KB",
+      "PPNeueMachina_InktrapRegular-s.0-r9q49v4eq6k.otf 60.2KB",
+      "PPNeueMachina_InktrapUltrabold-s.0v8cako21mw8k.otf 61.9KB"
+    ],
+    "imgKB": 0,
+    "thirdParty": [
+      ""
+    ],
+    "mainThread": [
+      "Script Evaluation: 265ms",
+      "Other: 79ms",
+      "Style & Layout: 24ms",
+      "Script Parsing & Compilation: 21ms",
+      "Rendering: 11ms",
+      "Garbage Collection: 4ms",
+      "Parse HTML & CSS: 1ms"
+    ],
+    "bootup": [
+      "/_next/static/chunks/0o6k_x3fd2xfo.js: total 149 / script 142 / parse 6ms",
+      "Unattributable: total 106 / script 57 / parse 0ms"
+    ],
+    "longTasks": [
+      "Unattributable start 166 dur 57ms"
+    ],
+    "unusedJsKB": 254,
+    "failingA11y": [],
+    "failingBP": [
+      "errors-in-console: Browser errors were logged to the console",
+      "valid-source-maps: Missing source maps for large first-party JavaScript"
+    ],
+    "failingSEO": [],
+    "perfOpportunities": [
+      "legacy-javascript-insight (Est savings of 14 KiB)",
+      "network-dependency-tree-insight",
+      "render-blocking-insight",
+      "unused-javascript (Est savings of 254 KiB)",
+      "bf-cache (1 failure reason)"
+    ]
+  },
+  "performancetest|mobile": {
+    "runs": 3,
+    "perf": {
+      "min": 82,
+      "med": 98,
+      "max": 99
+    },
+    "a11y": {
+      "min": 100,
+      "med": 100,
+      "max": 100
+    },
+    "bp": {
+      "min": 96,
+      "med": 96,
+      "max": 96
+    },
+    "seo": {
+      "min": 100,
+      "med": 100,
+      "max": 100
+    },
+    "FCP": {
+      "min": 753,
+      "med": 753,
+      "max": 754
+    },
+    "LCP": {
+      "min": 753,
+      "med": 753,
+      "max": 754
+    },
+    "TBT": {
+      "min": 67,
+      "med": 130,
+      "max": 648
+    },
+    "CLS": {
+      "min": 0,
+      "med": 0.002,
+      "max": 0.002
+    },
+    "SI": {
+      "min": 2709,
+      "med": 2767,
+      "max": 3875
+    },
+    "lcpElement": null,
+    "lcpPhases": [
+      "timeToFirstByte: 3ms",
+      "elementRenderDelay: 49ms"
+    ],
+    "totalKB": 816,
+    "jsFiles": 22,
+    "jsKB": 581.8,
+    "fontKB": 216.5,
+    "fonts": [
+      "PPMonumentExtended_Black-s.p.0~fkvjeln9uqp.otf 32.6KB",
+      "PPMonumentExtended_Light-s.p.0rz4agg4nnawl.otf 30.8KB",
+      "PPMonumentExtended_Regular-s.p.0o-fnehth-uvk.otf 30.9KB",
+      "PPNeueMachina_InktrapRegular-s.0-r9q49v4eq6k.otf 60.2KB",
+      "PPNeueMachina_InktrapUltrabold-s.0v8cako21mw8k.otf 61.9KB"
+    ],
+    "imgKB": 0,
+    "thirdParty": [
+      ""
+    ],
+    "mainThread": [
+      "Script Evaluation: 1064ms",
+      "Other: 289ms",
+      "Style & Layout: 96ms",
+      "Script Parsing & Compilation: 85ms",
+      "Rendering: 41ms",
+      "Garbage Collection: 19ms",
+      "Parse HTML & CSS: 3ms"
+    ],
+    "bootup": [
+      "/_next/static/chunks/0o6k_x3fd2xfo.js: total 626 / script 600 / parse 23ms",
+      "Unattributable: total 399 / script 228 / parse 0ms",
+      "/_next/static/chunks/133rfjybsf9q..js: total 196 / script 67 / parse 3ms",
+      "/_next/static/chunks/0r7m44~cm1a3r.js: total 158 / script 123 / parse 9ms",
+      "/performancetest: total 130 / script 10 / parse 3ms"
+    ],
+    "longTasks": [
+      "Unattributable start 603 dur 230ms",
+      "/_next/static/chunks/0o6k_x3fd2xfo.js start 6232 dur 103ms",
+      "/_next/static/chunks/133rfjybsf9q..js start 6335 dur 60ms",
+      "/_next/static/chunks/0r7m44~cm1a3r.js start 4057 dur 56ms"
+    ],
+    "unusedJsKB": 266,
+    "failingA11y": [],
+    "failingBP": [
+      "errors-in-console: Browser errors were logged to the console",
+      "valid-source-maps: Missing source maps for large first-party JavaScript"
+    ],
+    "failingSEO": [],
+    "perfOpportunities": [
+      "legacy-javascript-insight (Est savings of 14 KiB)",
+      "network-dependency-tree-insight",
+      "render-blocking-insight (Est savings of 150 ms)",
+      "interactive (6.3 s)",
+      "max-potential-fid (230 ms)",
+      "unused-javascript (Est savings of 266 KiB)",
+      "bf-cache (1 failure reason)"
+    ]
+  },
+  "projects_askar|desktop": {
+    "runs": 3,
+    "perf": {
+      "min": 100,
+      "med": 100,
+      "max": 100
+    },
+    "a11y": {
+      "min": 100,
+      "med": 100,
+      "max": 100
+    },
+    "bp": {
+      "min": 96,
+      "med": 96,
+      "max": 96
+    },
+    "seo": {
+      "min": 100,
+      "med": 100,
+      "max": 100
+    },
+    "FCP": {
+      "min": 244,
+      "med": 244,
+      "max": 245
+    },
+    "LCP": {
+      "min": 245,
+      "med": 364,
+      "max": 364
+    },
+    "TBT": {
+      "min": 0,
+      "med": 0,
+      "max": 0
+    },
+    "CLS": {
+      "min": 0,
+      "med": 0,
+      "max": 0
+    },
+    "SI": {
+      "min": 614,
+      "med": 642,
+      "max": 722
+    },
+    "lcpElement": null,
+    "lcpPhases": [
+      "timeToFirstByte: 4ms",
+      "resourceLoadDelay: 11ms",
+      "resourceLoadDuration: 4ms",
+      "elementRenderDelay: 41ms"
+    ],
+    "totalKB": 514,
+    "jsFiles": 16,
+    "jsKB": 304.3,
+    "fontKB": 154.6,
+    "fonts": [
+      "PPMonumentExtended_Black-s.p.0~fkvjeln9uqp.otf 32.6KB",
+      "PPMonumentExtended_Light-s.p.0rz4agg4nnawl.otf 30.8KB",
+      "PPMonumentExtended_Regular-s.p.0o-fnehth-uvk.otf 30.9KB",
+      "PPNeueMachina_InktrapRegular-s.0-r9q49v4eq6k.otf 60.2KB"
+    ],
+    "imgKB": 23.7,
+    "thirdParty": [
+      ""
+    ],
+    "mainThread": [
+      "Script Evaluation: 96ms",
+      "Other: 65ms",
+      "Style & Layout: 44ms",
+      "Rendering: 18ms",
+      "Script Parsing & Compilation: 12ms",
+      "Garbage Collection: 2ms",
+      "Parse HTML & CSS: 1ms"
+    ],
+    "bootup": [
+      "/_next/static/chunks/15635fren2y2x.js: total 68 / script 27 / parse 0ms",
+      "/projects/askar: total 53 / script 3 / parse 1ms"
+    ],
+    "longTasks": [],
+    "unusedJsKB": 82,
+    "failingA11y": [],
+    "failingBP": [
+      "errors-in-console: Browser errors were logged to the console"
+    ],
+    "failingSEO": [],
+    "perfOpportunities": [
+      "lcp-discovery-insight",
+      "legacy-javascript-insight (Est savings of 14 KiB)",
+      "network-dependency-tree-insight",
+      "render-blocking-insight",
+      "unused-javascript (Est savings of 82 KiB)",
+      "bf-cache (1 failure reason)"
+    ]
+  },
+  "projects_askar|mobile": {
+    "runs": 3,
+    "perf": {
+      "min": 85,
+      "med": 100,
+      "max": 100
+    },
+    "a11y": {
+      "min": 100,
+      "med": 100,
+      "max": 100
+    },
+    "bp": {
+      "min": 96,
+      "med": 96,
+      "max": 96
+    },
+    "seo": {
+      "min": 100,
+      "med": 100,
+      "max": 100
+    },
+    "FCP": {
+      "min": 904,
+      "med": 904,
+      "max": 905
+    },
+    "LCP": {
+      "min": 1279,
+      "med": 1279,
+      "max": 4308
+    },
+    "TBT": {
+      "min": 0,
+      "med": 2,
+      "max": 4
+    },
+    "CLS": {
+      "min": 0,
+      "med": 0,
+      "max": 0
+    },
+    "SI": {
+      "min": 2410,
+      "med": 2412,
+      "max": 2532
+    },
+    "lcpElement": null,
+    "lcpPhases": [
+      "timeToFirstByte: 3ms",
+      "resourceLoadDelay: 4ms",
+      "resourceLoadDuration: 6ms",
+      "elementRenderDelay: 26ms"
+    ],
+    "totalKB": 504,
+    "jsFiles": 16,
+    "jsKB": 304.3,
+    "fontKB": 154.6,
+    "fonts": [
+      "PPMonumentExtended_Black-s.p.0~fkvjeln9uqp.otf 32.6KB",
+      "PPMonumentExtended_Light-s.p.0rz4agg4nnawl.otf 30.8KB",
+      "PPMonumentExtended_Regular-s.p.0o-fnehth-uvk.otf 30.9KB",
+      "PPNeueMachina_InktrapRegular-s.0-r9q49v4eq6k.otf 60.2KB"
+    ],
+    "imgKB": 13.4,
+    "thirdParty": [
+      ""
+    ],
+    "mainThread": [
+      "Script Evaluation: 375ms",
+      "Other: 216ms",
+      "Style & Layout: 154ms",
+      "Rendering: 52ms",
+      "Script Parsing & Compilation: 47ms",
+      "Garbage Collection: 10ms",
+      "Parse HTML & CSS: 4ms"
+    ],
+    "bootup": [
+      "/_next/static/chunks/15635fren2y2x.js: total 254 / script 119 / parse 2ms",
+      "/projects/askar: total 177 / script 12 / parse 5ms",
+      "/_next/static/chunks/0r7m44~cm1a3r.js: total 151 / script 126 / parse 9ms",
+      "/_next/static/chunks/133rfjybsf9q..js: total 119 / script 95 / parse 3ms",
+      "Unattributable: total 96 / script 1 / parse 0ms"
+    ],
+    "longTasks": [
+      "/_next/static/chunks/0r7m44~cm1a3r.js start 3758 dur 58ms"
+    ],
+    "unusedJsKB": 89,
+    "failingA11y": [],
+    "failingBP": [
+      "errors-in-console: Browser errors were logged to the console"
+    ],
+    "failingSEO": [],
+    "perfOpportunities": [
+      "lcp-discovery-insight",
+      "legacy-javascript-insight (Est savings of 14 KiB)",
+      "network-dependency-tree-insight",
+      "render-blocking-insight (Est savings of 150 ms)",
+      "unused-javascript (Est savings of 89 KiB)",
+      "bf-cache (1 failure reason)"
+    ]
+  },
+  "projects_brasserie-licorne|desktop": {
+    "runs": 3,
+    "perf": {
+      "min": 100,
+      "med": 100,
+      "max": 100
+    },
+    "a11y": {
+      "min": 98,
+      "med": 98,
+      "max": 100
+    },
+    "bp": {
+      "min": 96,
+      "med": 96,
+      "max": 96
+    },
+    "seo": {
+      "min": 100,
+      "med": 100,
+      "max": 100
+    },
+    "FCP": {
+      "min": 244,
+      "med": 244,
+      "max": 244
+    },
+    "LCP": {
+      "min": 244,
+      "med": 464,
+      "max": 464
+    },
+    "TBT": {
+      "min": 0,
+      "med": 0,
+      "max": 0
+    },
+    "CLS": {
+      "min": 0,
+      "med": 0,
+      "max": 0
+    },
+    "SI": {
+      "min": 645,
+      "med": 661,
+      "max": 661
+    },
+    "lcpElement": null,
+    "lcpPhases": [
+      "timeToFirstByte: 3ms",
+      "resourceLoadDelay: 3ms",
+      "resourceLoadDuration: 6ms",
+      "elementRenderDelay: 25ms"
+    ],
+    "totalKB": 580,
+    "jsFiles": 16,
+    "jsKB": 304.3,
+    "fontKB": 154.6,
+    "fonts": [
+      "PPMonumentExtended_Black-s.p.0~fkvjeln9uqp.otf 32.6KB",
+      "PPMonumentExtended_Light-s.p.0rz4agg4nnawl.otf 30.8KB",
+      "PPMonumentExtended_Regular-s.p.0o-fnehth-uvk.otf 30.9KB",
+      "PPNeueMachina_InktrapRegular-s.0-r9q49v4eq6k.otf 60.2KB"
+    ],
+    "imgKB": 89,
+    "thirdParty": [
+      ""
+    ],
+    "mainThread": [
+      "Script Evaluation: 91ms",
+      "Other: 45ms",
+      "Style & Layout: 45ms",
+      "Rendering: 12ms",
+      "Script Parsing & Compilation: 12ms",
+      "Garbage Collection: 2ms",
+      "Parse HTML & CSS: 1ms"
+    ],
+    "bootup": [],
+    "longTasks": [],
+    "unusedJsKB": 82,
+    "failingA11y": [],
+    "failingBP": [
+      "errors-in-console: Browser errors were logged to the console"
+    ],
+    "failingSEO": [],
+    "perfOpportunities": [
+      "lcp-discovery-insight",
+      "legacy-javascript-insight (Est savings of 14 KiB)",
+      "network-dependency-tree-insight",
+      "render-blocking-insight",
+      "unused-javascript (Est savings of 82 KiB)",
+      "bf-cache (1 failure reason)"
+    ]
+  },
+  "projects_brasserie-licorne|mobile": {
+    "runs": 3,
+    "perf": {
+      "min": 83,
+      "med": 99,
+      "max": 99
+    },
+    "a11y": {
+      "min": 100,
+      "med": 100,
+      "max": 100
+    },
+    "bp": {
+      "min": 96,
+      "med": 96,
+      "max": 96
+    },
+    "seo": {
+      "min": 100,
+      "med": 100,
+      "max": 100
+    },
+    "FCP": {
+      "min": 903,
+      "med": 903,
+      "max": 903
+    },
+    "LCP": {
+      "min": 1578,
+      "med": 1578,
+      "max": 4610
+    },
+    "TBT": {
+      "min": 3,
+      "med": 4,
+      "max": 7
+    },
+    "CLS": {
+      "min": 0,
+      "med": 0,
+      "max": 0
+    },
+    "SI": {
+      "min": 2557,
+      "med": 2608,
+      "max": 2804
+    },
+    "lcpElement": null,
+    "lcpPhases": [
+      "timeToFirstByte: 4ms",
+      "resourceLoadDelay: 15ms",
+      "resourceLoadDuration: 4ms",
+      "elementRenderDelay: 33ms"
+    ],
+    "totalKB": 518,
+    "jsFiles": 16,
+    "jsKB": 304.3,
+    "fontKB": 154.6,
+    "fonts": [
+      "PPMonumentExtended_Black-s.p.0~fkvjeln9uqp.otf 32.6KB",
+      "PPMonumentExtended_Light-s.p.0rz4agg4nnawl.otf 30.8KB",
+      "PPMonumentExtended_Regular-s.p.0o-fnehth-uvk.otf 30.9KB",
+      "PPNeueMachina_InktrapRegular-s.0-r9q49v4eq6k.otf 60.2KB"
+    ],
+    "imgKB": 26.8,
+    "thirdParty": [
+      ""
+    ],
+    "mainThread": [
+      "Script Evaluation: 378ms",
+      "Other: 253ms",
+      "Style & Layout: 152ms",
+      "Rendering: 59ms",
+      "Script Parsing & Compilation: 48ms",
+      "Garbage Collection: 11ms",
+      "Parse HTML & CSS: 5ms"
+    ],
+    "bootup": [
+      "/_next/static/chunks/15635fren2y2x.js: total 260 / script 117 / parse 2ms",
+      "/projects/brasserie-licorne: total 182 / script 17 / parse 6ms",
+      "/_next/static/chunks/0r7m44~cm1a3r.js: total 151 / script 126 / parse 9ms",
+      "Unattributable: total 131 / script 1 / parse 0ms",
+      "/_next/static/chunks/133rfjybsf9q..js: total 125 / script 94 / parse 3ms"
+    ],
+    "longTasks": [
+      "/_next/static/chunks/0r7m44~cm1a3r.js start 4055 dur 59ms"
+    ],
+    "unusedJsKB": 89,
+    "failingA11y": [],
+    "failingBP": [
+      "errors-in-console: Browser errors were logged to the console"
+    ],
+    "failingSEO": [],
+    "perfOpportunities": [
+      "lcp-discovery-insight",
+      "legacy-javascript-insight (Est savings of 14 KiB)",
+      "network-dependency-tree-insight",
+      "render-blocking-insight (Est savings of 150 ms)",
+      "unused-javascript (Est savings of 89 KiB)",
+      "bf-cache (1 failure reason)"
+    ]
+  },
+  "projects_filedrop|desktop": {
+    "runs": 3,
+    "perf": {
+      "min": 100,
+      "med": 100,
+      "max": 100
+    },
+    "a11y": {
+      "min": 100,
+      "med": 100,
+      "max": 100
+    },
+    "bp": {
+      "min": 96,
+      "med": 96,
+      "max": 96
+    },
+    "seo": {
+      "min": 100,
+      "med": 100,
+      "max": 100
+    },
+    "FCP": {
+      "min": 244,
+      "med": 244,
+      "max": 244
+    },
+    "LCP": {
+      "min": 244,
+      "med": 404,
+      "max": 404
+    },
+    "TBT": {
+      "min": 0,
+      "med": 0,
+      "max": 0
+    },
+    "CLS": {
+      "min": 0,
+      "med": 0,
+      "max": 0
+    },
+    "SI": {
+      "min": 636,
+      "med": 667,
+      "max": 680
+    },
+    "lcpElement": null,
+    "lcpPhases": [
+      "timeToFirstByte: 3ms",
+      "resourceLoadDelay: 3ms",
+      "resourceLoadDuration: 5ms",
+      "elementRenderDelay: 24ms"
+    ],
+    "totalKB": 532,
+    "jsFiles": 16,
+    "jsKB": 304.3,
+    "fontKB": 154.6,
+    "fonts": [
+      "PPMonumentExtended_Black-s.p.0~fkvjeln9uqp.otf 32.6KB",
+      "PPMonumentExtended_Light-s.p.0rz4agg4nnawl.otf 30.8KB",
+      "PPMonumentExtended_Regular-s.p.0o-fnehth-uvk.otf 30.9KB",
+      "PPNeueMachina_InktrapRegular-s.0-r9q49v4eq6k.otf 60.2KB"
+    ],
+    "imgKB": 41.6,
+    "thirdParty": [
+      ""
+    ],
+    "mainThread": [
+      "Script Evaluation: 93ms",
+      "Other: 47ms",
+      "Style & Layout: 43ms",
+      "Rendering: 12ms",
+      "Script Parsing & Compilation: 12ms",
+      "Garbage Collection: 3ms",
+      "Parse HTML & CSS: 1ms"
+    ],
+    "bootup": [],
+    "longTasks": [],
+    "unusedJsKB": 82,
+    "failingA11y": [],
+    "failingBP": [
+      "errors-in-console: Browser errors were logged to the console"
+    ],
+    "failingSEO": [],
+    "perfOpportunities": [
+      "lcp-discovery-insight",
+      "legacy-javascript-insight (Est savings of 14 KiB)",
+      "network-dependency-tree-insight",
+      "render-blocking-insight",
+      "unused-javascript (Est savings of 82 KiB)",
+      "bf-cache (1 failure reason)"
+    ]
+  },
+  "projects_filedrop|mobile": {
+    "runs": 3,
+    "perf": {
+      "min": 84,
+      "med": 100,
+      "max": 100
+    },
+    "a11y": {
+      "min": 100,
+      "med": 100,
+      "max": 100
+    },
+    "bp": {
+      "min": 96,
+      "med": 96,
+      "max": 96
+    },
+    "seo": {
+      "min": 100,
+      "med": 100,
+      "max": 100
+    },
+    "FCP": {
+      "min": 903,
+      "med": 903,
+      "max": 904
+    },
+    "LCP": {
+      "min": 1428,
+      "med": 1428,
+      "max": 4459
+    },
+    "TBT": {
+      "min": 4,
+      "med": 4,
+      "max": 8
+    },
+    "CLS": {
+      "min": 0,
+      "med": 0,
+      "max": 0
+    },
+    "SI": {
+      "min": 2612,
+      "med": 2615,
+      "max": 2642
+    },
+    "lcpElement": null,
+    "lcpPhases": [
+      "timeToFirstByte: 4ms",
+      "resourceLoadDelay: 16ms",
+      "resourceLoadDuration: 4ms",
+      "elementRenderDelay: 25ms"
+    ],
+    "totalKB": 511,
+    "jsFiles": 16,
+    "jsKB": 304.3,
+    "fontKB": 154.6,
+    "fonts": [
+      "PPMonumentExtended_Black-s.p.0~fkvjeln9uqp.otf 32.6KB",
+      "PPMonumentExtended_Light-s.p.0rz4agg4nnawl.otf 30.8KB",
+      "PPMonumentExtended_Regular-s.p.0o-fnehth-uvk.otf 30.9KB",
+      "PPNeueMachina_InktrapRegular-s.0-r9q49v4eq6k.otf 60.2KB"
+    ],
+    "imgKB": 20.6,
+    "thirdParty": [
+      ""
+    ],
+    "mainThread": [
+      "Script Evaluation: 379ms",
+      "Other: 279ms",
+      "Style & Layout: 164ms",
+      "Rendering: 65ms",
+      "Script Parsing & Compilation: 47ms",
+      "Garbage Collection: 7ms",
+      "Parse HTML & CSS: 4ms"
+    ],
+    "bootup": [
+      "/_next/static/chunks/15635fren2y2x.js: total 281 / script 118 / parse 2ms",
+      "/projects/filedrop: total 193 / script 13 / parse 5ms",
+      "/_next/static/chunks/0r7m44~cm1a3r.js: total 148 / script 122 / parse 9ms",
+      "Unattributable: total 134 / script 1 / parse 0ms",
+      "/_next/static/chunks/133rfjybsf9q..js: total 132 / script 103 / parse 3ms"
+    ],
+    "longTasks": [
+      "/_next/static/chunks/0r7m44~cm1a3r.js start 3904 dur 57ms"
+    ],
+    "unusedJsKB": 89,
+    "failingA11y": [],
+    "failingBP": [
+      "errors-in-console: Browser errors were logged to the console"
+    ],
+    "failingSEO": [],
+    "perfOpportunities": [
+      "lcp-discovery-insight",
+      "legacy-javascript-insight (Est savings of 14 KiB)",
+      "network-dependency-tree-insight",
+      "render-blocking-insight (Est savings of 150 ms)",
+      "unused-javascript (Est savings of 89 KiB)",
+      "bf-cache (1 failure reason)"
+    ]
+  },
+  "projects_wattwiller|desktop": {
+    "runs": 3,
+    "perf": {
+      "min": 100,
+      "med": 100,
+      "max": 100
+    },
+    "a11y": {
+      "min": 98,
+      "med": 100,
+      "max": 100
+    },
+    "bp": {
+      "min": 96,
+      "med": 96,
+      "max": 96
+    },
+    "seo": {
+      "min": 100,
+      "med": 100,
+      "max": 100
+    },
+    "FCP": {
+      "min": 243,
+      "med": 244,
+      "max": 244
+    },
+    "LCP": {
+      "min": 244,
+      "med": 583,
+      "max": 584
+    },
+    "TBT": {
+      "min": 0,
+      "med": 0,
+      "max": 0
+    },
+    "CLS": {
+      "min": 0,
+      "med": 0,
+      "max": 0
+    },
+    "SI": {
+      "min": 612,
+      "med": 641,
+      "max": 648
+    },
+    "lcpElement": null,
+    "lcpPhases": [
+      "timeToFirstByte: 3ms",
+      "resourceLoadDelay: 3ms",
+      "resourceLoadDuration: 5ms",
+      "elementRenderDelay: 30ms"
+    ],
+    "totalKB": 584,
+    "jsFiles": 16,
+    "jsKB": 304.3,
+    "fontKB": 154.6,
+    "fonts": [
+      "PPMonumentExtended_Black-s.p.0~fkvjeln9uqp.otf 32.6KB",
+      "PPMonumentExtended_Light-s.p.0rz4agg4nnawl.otf 30.8KB",
+      "PPMonumentExtended_Regular-s.p.0o-fnehth-uvk.otf 30.9KB",
+      "PPNeueMachina_InktrapRegular-s.0-r9q49v4eq6k.otf 60.2KB"
+    ],
+    "imgKB": 93.7,
+    "thirdParty": [
+      ""
+    ],
+    "mainThread": [
+      "Script Evaluation: 80ms",
+      "Other: 46ms",
+      "Style & Layout: 34ms",
+      "Rendering: 13ms",
+      "Script Parsing & Compilation: 12ms",
+      "Garbage Collection: 2ms",
+      "Parse HTML & CSS: 1ms"
+    ],
+    "bootup": [],
+    "longTasks": [],
+    "unusedJsKB": 82,
+    "failingA11y": [],
+    "failingBP": [
+      "errors-in-console: Browser errors were logged to the console"
+    ],
+    "failingSEO": [],
+    "perfOpportunities": [
+      "lcp-discovery-insight",
+      "legacy-javascript-insight (Est savings of 14 KiB)",
+      "network-dependency-tree-insight",
+      "render-blocking-insight",
+      "unused-javascript (Est savings of 82 KiB)",
+      "bf-cache (1 failure reason)"
+    ]
+  },
+  "projects_wattwiller|mobile": {
+    "runs": 3,
+    "perf": {
+      "min": 83,
+      "med": 99,
+      "max": 99
+    },
+    "a11y": {
+      "min": 98,
+      "med": 100,
+      "max": 100
+    },
+    "bp": {
+      "min": 96,
+      "med": 96,
+      "max": 96
+    },
+    "seo": {
+      "min": 100,
+      "med": 100,
+      "max": 100
+    },
+    "FCP": {
+      "min": 903,
+      "med": 904,
+      "max": 904
+    },
+    "LCP": {
+      "min": 1953,
+      "med": 1954,
+      "max": 4613
+    },
+    "TBT": {
+      "min": 3,
+      "med": 4,
+      "max": 7
+    },
+    "CLS": {
+      "min": 0,
+      "med": 0,
+      "max": 0
+    },
+    "SI": {
+      "min": 2538,
+      "med": 2567,
+      "max": 2583
+    },
+    "lcpElement": null,
+    "lcpPhases": [
+      "timeToFirstByte: 3ms",
+      "resourceLoadDelay: 7ms",
+      "resourceLoadDuration: 5ms",
+      "elementRenderDelay: 45ms"
+    ],
+    "totalKB": 535,
+    "jsFiles": 16,
+    "jsKB": 304.3,
+    "fontKB": 154.6,
+    "fonts": [
+      "PPMonumentExtended_Black-s.p.0~fkvjeln9uqp.otf 32.6KB",
+      "PPMonumentExtended_Light-s.p.0rz4agg4nnawl.otf 30.8KB",
+      "PPMonumentExtended_Regular-s.p.0o-fnehth-uvk.otf 30.9KB",
+      "PPNeueMachina_InktrapRegular-s.0-r9q49v4eq6k.otf 60.2KB"
+    ],
+    "imgKB": 44.5,
+    "thirdParty": [
+      ""
+    ],
+    "mainThread": [
+      "Script Evaluation: 400ms",
+      "Other: 240ms",
+      "Style & Layout: 160ms",
+      "Rendering: 56ms",
+      "Script Parsing & Compilation: 47ms",
+      "Garbage Collection: 6ms",
+      "Parse HTML & CSS: 4ms"
+    ],
+    "bootup": [
+      "/_next/static/chunks/15635fren2y2x.js: total 272 / script 127 / parse 2ms",
+      "/projects/wattwiller: total 194 / script 17 / parse 5ms",
+      "/_next/static/chunks/0r7m44~cm1a3r.js: total 151 / script 127 / parse 9ms",
+      "/_next/static/chunks/133rfjybsf9q..js: total 131 / script 106 / parse 3ms",
+      "Unattributable: total 105 / script 1 / parse 0ms"
+    ],
+    "longTasks": [
+      "/_next/static/chunks/0r7m44~cm1a3r.js start 4059 dur 56ms"
+    ],
+    "unusedJsKB": 89,
+    "failingA11y": [],
+    "failingBP": [
+      "errors-in-console: Browser errors were logged to the console"
+    ],
+    "failingSEO": [],
+    "perfOpportunities": [
+      "lcp-discovery-insight",
+      "legacy-javascript-insight (Est savings of 14 KiB)",
+      "network-dependency-tree-insight",
+      "render-blocking-insight (Est savings of 150 ms)",
+      "unused-javascript (Est savings of 89 KiB)",
+      "bf-cache (1 failure reason)"
+    ]
+  }
+}

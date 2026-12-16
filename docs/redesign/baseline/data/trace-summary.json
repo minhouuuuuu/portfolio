@@ -1,0 +1,479 @@
+{
+  "thread": "94782:6491739",
+  "marks": {
+    "DCL": 0.7,
+    "load": 1431.6,
+    "FCP": 1571.7,
+    "LCP_lastCandidate": 6942.9
+  },
+  "mainThreadTotalMs": 3473.1,
+  "byGroupMs": {
+    "Other": 1649.9,
+    "Script evaluation": 1563.9,
+    "Paint & composite": 109.4,
+    "Garbage collection": 58.4,
+    "Style": 49,
+    "Layout": 31.8,
+    "HTML parse": 6,
+    "Script parse & compile": 4.7
+  },
+  "byScriptUrlMs": [
+    [
+      "/_next/static/chunks/0r7m44~cm1a3r.js",
+      1000.4
+    ],
+    [
+      "/_next/static/chunks/0l-s4p2v37tdp.js",
+      133.2
+    ],
+    [
+      "/_next/static/chunks/133rfjybsf9q..js",
+      109.7
+    ],
+    [
+      "/_next/static/chunks/051qjaptv7dft.js",
+      61.4
+    ],
+    [
+      "/_next/static/chunks/04.8wcmbi0sj7.js",
+      50.7
+    ],
+    [
+      "/_next/static/chunks/0pw75oha5fxyp.js",
+      36.1
+    ],
+    [
+      "/_next/static/chunks/turbopack-0gpbca4c85_i~.js",
+      3.3
+    ],
+    [
+      "/",
+      3.1
+    ],
+    [
+      "/_next/static/chunks/0k2u9bvi7f3_i.js",
+      1.9
+    ],
+    [
+      "/_next/static/chunks/0m16jri-qt9a_.js",
+      1.6
+    ]
+  ],
+  "topEventNamesSelfMs": [
+    [
+      "FunctionCall",
+      985.2
+    ],
+    [
+      "PaintArtifactCompositor::Update",
+      367.4
+    ],
+    [
+      "Document::recalcStyle",
+      337.3
+    ],
+    [
+      "v8.callFunction",
+      222.2
+    ],
+    [
+      "PageAnimator::serviceScriptedAnimations",
+      204
+    ],
+    [
+      "RunMicrotasks",
+      183.6
+    ],
+    [
+      "RunTask",
+      154.6
+    ],
+    [
+      "LocalFrameView::performLayout",
+      129.1
+    ],
+    [
+      "Paint",
+      67.3
+    ],
+    [
+      "MessagePort::Accept",
+      58.3
+    ],
+    [
+      "Blink.PrePaint.UpdateTime",
+      58.3
+    ],
+    [
+      "UpdateLayoutTree",
+      49
+    ],
+    [
+      "InlineNode::ShapeTextIncludingFirstLine",
+      45.9
+    ],
+    [
+      "Document::updateStyle",
+      42.8
+    ],
+    [
+      "LayerTreeHost::DoUpdateLayers",
+      42.5
+    ]
+  ],
+  "longTasks": 5,
+  "blockingTimeAfterFcpMs": 156,
+  "top10LongTasks": [
+    {
+      "startMs": 5664.5,
+      "durMs": 146.4,
+      "groups": [
+        [
+          "Other",
+          73.8
+        ],
+        [
+          "Script evaluation",
+          54
+        ],
+        [
+          "Style",
+          13.1
+        ],
+        [
+          "Layout",
+          5.4
+        ]
+      ],
+      "urls": [
+        [
+          "/_next/static/chunks/133rfjybsf9q..js",
+          54
+        ],
+        [
+          "/_next/static/chunks/0r7m44~cm1a3r.js",
+          0
+        ]
+      ],
+      "names": [
+        [
+          "RunMicrotasks",
+          53.9
+        ],
+        [
+          "Document::recalcStyle",
+          25.9
+        ],
+        [
+          "LocalFrameView::performLayout",
+          25.8
+        ],
+        [
+          "UpdateLayoutTree",
+          13.1
+        ],
+        [
+          "InlineNode::ShapeTextIncludingFirstLine",
+          8.9
+        ]
+      ],
+      "counts": {
+        "EvaluateScript": 1,
+        "UpdateLayoutTree": 151,
+        "Document::UpdateStyleAndLayout": 1029,
+        "Blink.ForcedStyleAndLayout.UpdateTime": 668,
+        "LocalFrameView::UpdateStyleAndLayout": 312,
+        "Document::rebuildLayoutTree": 23,
+        "Blink.Layout.UpdateTime": 51,
+        "Layout": 51,
+        "LocalFrameView::performLayout": 51,
+        "LocalFrameView::performPostLayoutTasks": 51,
+        "FunctionCall": 1
+      },
+      "fns": [
+        [
+          "fz@0r7m44~cm1a3r.js:1",
+          0
+        ]
+      ]
+    },
+    {
+      "startMs": 5810.9,
+      "durMs": 81,
+      "groups": [
+        [
+          "Other",
+          60.4
+        ],
+        [
+          "Script evaluation",
+          13
+        ],
+        [
+          "Layout",
+          3.2
+        ],
+        [
+          "Style",
+          2.6
+        ]
+      ],
+      "urls": [
+        [
+          "/_next/static/chunks/0pw75oha5fxyp.js",
+          10.8
+        ],
+        [
+          "/_next/static/chunks/133rfjybsf9q..js",
+          1.9
+        ],
+        [
+          "/_next/static/chunks/0k2u9bvi7f3_i.js",
+          0.3
+        ]
+      ],
+      "names": [
+        [
+          "LocalFrameView::performLayout",
+          25.7
+        ],
+        [
+          "Document::recalcStyle",
+          19.3
+        ],
+        [
+          "FunctionCall",
+          12.9
+        ],
+        [
+          "InlineNode::ShapeTextIncludingFirstLine",
+          5.1
+        ],
+        [
+          "Document::rebuildLayoutTree",
+          3.5
+        ]
+      ],
+      "counts": {
+        "FunctionCall": 4,
+        "UpdateLayoutTree": 68,
+        "Document::UpdateStyleAndLayout": 431,
+        "Blink.ForcedStyleAndLayout.UpdateTime": 270,
+        "LocalFrameView::UpdateStyleAndLayout": 137,
+        "Blink.Layout.UpdateTime": 45,
+        "Layout": 45,
+        "LocalFrameView::performLayout": 45,
+        "LocalFrameView::performPostLayoutTasks": 45,
+        "Document::rebuildLayoutTree": 21,
+        "LocalFrameView::RunStyleAndLayoutLifecyclePhases": 2
+      },
+      "fns": [
+        [
+          "t@133rfjybsf9q..js:1",
+          2.8
+        ],
+        [
+          "e@0pw75oha5fxyp.js:1",
+          0
+        ]
+      ]
+    },
+    {
+      "startMs": 6938.7,
+      "durMs": 77.5,
+      "groups": [
+        [
+          "Other",
+          63.6
+        ],
+        [
+          "Script evaluation",
+          11.1
+        ],
+        [
+          "Layout",
+          1.4
+        ],
+        [
+          "Style",
+          1.4
+        ]
+      ],
+      "urls": [
+        [
+          "/_next/static/chunks/0pw75oha5fxyp.js",
+          11
+        ],
+        [
+          "/_next/static/chunks/0r7m44~cm1a3r.js",
+          0
+        ],
+        [
+          "/_next/static/chunks/0e-wrhqh4h3r5.js",
+          0
+        ]
+      ],
+      "names": [
+        [
+          "LocalFrameView::performLayout",
+          26.4
+        ],
+        [
+          "Document::recalcStyle",
+          17.9
+        ],
+        [
+          "FunctionCall",
+          11
+        ],
+        [
+          "InlineNode::ShapeTextIncludingFirstLine",
+          8.2
+        ],
+        [
+          "Document::rebuildLayoutTree",
+          6.7
+        ]
+      ],
+      "counts": {
+        "FunctionCall": 3,
+        "Document::UpdateStyleAndLayout": 446,
+        "Blink.ForcedStyleAndLayout.UpdateTime": 287,
+        "LocalFrameView::UpdateStyleAndLayout": 151,
+        "UpdateLayoutTree": 73,
+        "Document::rebuildLayoutTree": 22,
+        "Blink.Layout.UpdateTime": 44,
+        "Layout": 44,
+        "LocalFrameView::performLayout": 44,
+        "LocalFrameView::performPostLayoutTasks": 33
+      },
+      "fns": [
+        [
+          "tB@0pw75oha5fxyp.js:1",
+          74.9
+        ],
+        [
+          "e@0r7m44~cm1a3r.js:1",
+          0
+        ]
+      ]
+    },
+    {
+      "startMs": 1500.7,
+      "durMs": 60.1,
+      "groups": [
+        [
+          "Other",
+          56.6
+        ],
+        [
+          "Paint & composite",
+          3
+        ],
+        [
+          "Script evaluation",
+          0.4
+        ],
+        [
+          "Layout",
+          0.1
+        ]
+      ],
+      "urls": [],
+      "names": [
+        [
+          "LocalFrameView::performLayout",
+          27.9
+        ],
+        [
+          "InlineNode::ShapeTextIncludingFirstLine",
+          20.5
+        ],
+        [
+          "Paint",
+          2.9
+        ],
+        [
+          "Blink.CompositingInputs.UpdateTime",
+          2.7
+        ],
+        [
+          "PaintArtifactCompositor::Update",
+          1.7
+        ]
+      ],
+      "counts": {
+        "LocalFrameView::RunStyleAndLayoutLifecyclePhases": 2,
+        "LocalFrameView::UpdateStyleAndLayout": 3,
+        "Blink.Layout.UpdateTime": 2,
+        "Layout": 3,
+        "LocalFrameView::performLayout": 3,
+        "LocalFrameView::performPostLayoutTasks": 2,
+        "LayoutView::commitPendingSelection": 1,
+        "Document::UpdateStyleAndLayout": 1,
+        "Blink.ForcedStyleAndLayout.UpdateTime": 1
+      },
+      "fns": []
+    },
+    {
+      "startMs": 6877.3,
+      "durMs": 51.1,
+      "groups": [
+        [
+          "Script evaluation",
+          50.8
+        ],
+        [
+          "Other",
+          0.3
+        ],
+        [
+          "Script parse & compile",
+          0
+        ]
+      ],
+      "urls": [
+        [
+          "/_next/static/chunks/04.8wcmbi0sj7.js",
+          50.7
+        ],
+        [
+          "/_next/static/chunks/0r7m44~cm1a3r.js",
+          0
+        ]
+      ],
+      "names": [
+        [
+          "RunMicrotasks",
+          50.5
+        ],
+        [
+          "V8.HandleInterrupts",
+          0.2
+        ],
+        [
+          "EvaluateScript",
+          0.2
+        ],
+        [
+          "v8.compile",
+          0
+        ],
+        [
+          "v8.run",
+          0
+        ]
+      ],
+      "counts": {
+        "EvaluateScript": 1,
+        "FunctionCall": 2
+      },
+      "fns": [
+        [
+          "fz@0r7m44~cm1a3r.js:1",
+          0
+        ]
+      ]
+    }
+  ]
+}
