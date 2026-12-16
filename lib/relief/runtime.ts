@@ -2,10 +2,11 @@ import { spring as presets } from '@/lib/motion'
 import { decideTier } from './engine/boot'
 import { createGL, loseContext, type GL } from './engine/gl'
 import { createLoop } from './engine/loop'
+import { prewarmField, releaseField } from './heightmap/field'
 import { createInteraction, type InteractionState } from './interaction'
 import { cssColor, ReliefScene } from './scene'
 import { Spring } from './spring'
-import { renderDpr, settingsForTier, type Tier } from './tier'
+import { parseTierParam, renderDpr, settingsForTier, type Tier } from './tier'
 import type { EngineStats, MountOptions, ReliefHandle } from './types'
 
 export interface FrameInput {
@@ -48,10 +49,14 @@ export interface Renderer {
 export async function mountRelief(o: MountOptions, makeRenderer: (ctx: GL, scene: ReliefScene, tier: Tier) => Promise<Renderer>): Promise<ReliefHandle | null> {
   const ctx = createGL(o.canvas)
   if (!ctx) return null
+  // Save-Data and a forced low tier never need the worker: don't fetch it.
+  const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
+  if (!saveData && parseTierParam(location.search) !== 'low') prewarmField()
   const decision = await decideTier(ctx.gl)
   o.onStage('tier')
   const settings = settingsForTier(decision.tier)
   if (!settings.webgl) {
+    releaseField()
     loseContext(ctx)
     return null
   }

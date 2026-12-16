@@ -30,6 +30,8 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
 | [D-022](#d-022) | Champ de distance exact (EDT) dans un worker, pas de JFA | 2 | adoptée |
 | [D-023](#d-023) | Instances statiques de Fraunces et Newsreader | 2 | adoptée, remplace une partie de D-018 |
 | [D-024](#d-024) | Un masque d'encre net à côté du champ de distance | 2 | adoptée |
+| [D-025](#d-025) | Prototype B : calcul WebGPU, rendu WebGL2, passage par un canvas hors DOM | 2 | prototype |
+| [D-026](#d-026) | Sur écran tactile, un passage de lumière au lieu d'une orbite | 2 | adoptée |
 
 ---
 
@@ -336,6 +338,8 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
   - rasterisation sur le thread principal : 8 à 12 ms ;
   - EDT dans le worker : 28 à 34 ms ;
   - relief prêt 142 à 188 ms après le début de la navigation, LCP (le texte) à 36-48 ms.
+- Mesuré en trace sur `/lab/hero-a` avec le profil mobile d'AUDIT §6.1 (390×844, 4G lente, CPU ×4) : l'EDT prend 13 ms dans le worker, mais le worker lui-même mettait 1,16 s à démarrer, parce qu'il charge ses chunks Turbopack l'un après l'autre (562 ms d'aller-retour chacun). Créé au premier calcul, après la rasterisation, il retardait le relief d'autant.
+- Correctif : le worker démarre en même temps que la détection du GPU (`prewarmField`), sauf avec Save-Data ou `?tier=low`, et il est arrêté si le palier est bas. Relief prêt à 6,25 s → 5,07-5,11 s après la navigation (3 traces). Le LCP ne bouge pas (1,38 s, le texte).
 - Raison : la distance est exacte, aucune extension WebGL n'est requise, et le thread principal ne porte que la rasterisation. À revoir si un Android milieu de gamme dépasse ~150 ms dans le worker.
 - Impact perf : aucun travail long sur le thread principal. Le code (moteur et worker) tient dans les 13 KB gzip du moteur.
 
@@ -362,4 +366,30 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
 - Contexte : le champ de distance est calculé à 0,6 de la résolution sur le palier mid. L'encre tirée de ce champ arrondissait les déliés et les empattements, et la pulsation d'encre après un hold bavait.
 - Décision : la rasterisation dessine aussi un masque R8 à la résolution de rendu (blanc sur noir, glyphe par glyphe aux positions mesurées dans le DOM). Le masque sert à l'encre, le champ de distance sert au relief. Le mur du biseau est surtout à l'intérieur de la lettre (de −0,8 à +0,2 fois la largeur du biseau), pour ne pas épaissir le nom.
 - Impact perf : une texture R8 de la taille du canvas (2160×1350 sur le palier mid, environ 2,9 Mo de mémoire GPU), envoyée une fois par construction.
+
+## D-025
+
+**Prototype B : calcul WebGPU, rendu WebGL2, passage par un canvas hors DOM.** Phase 2, prototype.
+
+- Contexte : le plan prévoyait la diffusion de l'encre en WebGPU (WGSL) avec un repli WebGL2. Le rendu du hero reste en WebGL2 brut (D-011), et un contexte WebGPU ne partage aucune texture avec un contexte WebGL.
+- Options :
+  - tout rendre en WebGPU quand il existe, donc porter le shader de relief en WGSL et dupliquer le runtime : deux moteurs à maintenir ;
+  - relire l'état de la simulation en JavaScript (`mapAsync`) puis l'envoyer à WebGL : une copie par image à travers le thread principal ;
+  - dessiner l'état dans un petit canvas WebGPU hors du DOM (8 bits, à la taille de la grille) et laisser WebGL l'importer avec `texImage2D` : le navigateur fait la copie côté GPU.
+- Décision pour le prototype : la troisième option. La même physique tourne en WGSL (compute) et en GLSL (ping-pong RGBA16F). `?sim=webgl2` force le repli. Sans WebGPU ni `EXT_color_buffer_float`, B se rend comme A, sans diffusion.
+- Vérifié : les deux chemins donnent la même image, diffusion coupée comme active (captures comparées à l'œil sur Chrome 159, Apple M5).
+- Impact perf : voir PROTOTYPES.md. Le chunk WebGPU n'est chargé que si `navigator.gpu` existe.
+- Si B est retenu : la physique est simple et la grille petite (476×297 au palier mid en 1440×900), donc le repli WebGL2 seul suffirait sans doute. On garderait WebGPU seulement si un appareil réel montre un gain.
+
+## D-026
+
+**Sur écran tactile, un passage de lumière au lieu d'une orbite.** Phase 2.
+
+- Contexte : sans survol, la lampe ne peut pas suivre le pointeur. Le plan proposait le gyroscope sur bouton explicite, sinon une orbite lente.
+- Options :
+  - une orbite continue : la boucle de rendu ne s'arrête jamais, donc le GPU travaille tant que la page est ouverte, ce qui chauffe le téléphone et vide la batterie, pour un mouvement sans cause physique ;
+  - un seul passage lent de la lampe après l'impression (spring `lightSweep`, 2,4 s), puis la lampe se fige ;
+  - rien.
+- Décision : un passage, puis le bouton « Light with tilt » qui demande le gyroscope (permission iOS comprise). En reduced-motion, ni passage ni bouton.
+- Raison : le rendu à la demande reste à l'arrêt au repos, le passage montre une fois que la lumière est vivante, et le gyroscope n'est jamais demandé sans geste de l'utilisateur.
 

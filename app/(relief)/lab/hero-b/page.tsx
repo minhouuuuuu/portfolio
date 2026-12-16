@@ -32,13 +32,16 @@ export default function HeroB() {
       <ProtoNotes title="B. Ink press">
         <p>
           When the plate goes in, its ink and water soak into the paper. The ink creeps a few pixels along the
-          fibres, collects at the edge of each stroke and dries a shade lighter. After about three seconds the paper
-          is dry and nothing moves.
+          fibres and collects at the edge of each stroke. After about two seconds the paper is dry and nothing moves.
         </p>
         <p>
-          Click the paper to drop water on it. Where the water is deep enough it lifts the dried ink and pushes it out
-          to the edge of the drop. Hold to press, as in A. The overlay says whether the ink runs on WebGPU or WebGL2;
-          add <code>?sim=webgl2</code> to the address to compare. <kbd>O</kbd> shows or hides the measurements.
+          Click or tap the paper to drop water on it. Where the water is deep enough it lifts the dried ink and pushes
+          it out to the rim of the drop, like a watercolour backrun. The drop has no keyboard equivalent yet; holding{' '}
+          <kbd>Space</kbd> on the hidden button presses, as in A.
+        </p>
+        <p>
+          The stats say whether the ink runs on WebGPU or WebGL2. Add <code>?sim=webgl2</code> to the address to
+          force the second. <kbd>O</kbd> or the stats button at the top shows the measurements.
         </p>
       </ProtoNotes>
     </HeroShell>

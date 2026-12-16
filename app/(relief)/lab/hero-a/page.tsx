@@ -45,8 +45,9 @@ export default function HeroA() {
           further in. When you let go, the paper springs back and leaves a fresh print that fades.
         </p>
         <p>
-          With a keyboard, Tab to the hidden “Hold Space” button and hold <kbd>Space</kbd>. <kbd>O</kbd> shows or
-          hides the measurements.
+          On a phone the lamp sweeps across once after the print, and &quot;Light with tilt&quot; lets the angle of
+          the phone move it. With a keyboard, Tab to the hidden &quot;Hold Space&quot; button and hold{' '}
+          <kbd>Space</kbd>. <kbd>O</kbd> or the stats button at the top shows the measurements.
         </p>
       </ProtoNotes>
     </HeroShell>

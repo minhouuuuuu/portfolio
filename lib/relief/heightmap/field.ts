@@ -26,6 +26,21 @@ function getWorker(): Worker | null {
   return worker
 }
 
+/**
+ * Starts the worker now, so its scripts load while the engine detects the
+ * GPU and rasterises. Created on first use instead, it cost about 1.2 s on
+ * slow 4G: the worker fetches its chunks one after the other (D-022).
+ */
+export function prewarmField() {
+  getWorker()
+}
+
+/** Ends the worker, when the tier turns out to need no relief. */
+export function releaseField() {
+  worker?.terminate()
+  worker = undefined
+}
+
 async function computeInWorker(w: Worker, layers: ReliefLayers): Promise<{ fields: Float32Array[]; ms: number }> {
   const id = ++nextId
   // Copies, so the caller keeps its coverage arrays.

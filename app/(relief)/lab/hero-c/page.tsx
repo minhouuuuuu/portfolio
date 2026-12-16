@@ -42,11 +42,12 @@ export default function HeroC() {
         <p>
           The same relief and the same lamp as A, set in type. Each cell takes the letter whose ink matches the tone
           underneath: a lone tone mark where the paper barely dips, a plain vowel in the shallow shadows, a vowel with
-          two diacritics where it is darkest. Lit walls are set in white.
+          two diacritics where it is darkest. Lit walls are set in white. A faint print of the name stays under the
+          type so it can still be read; the stats panel turns it off.
         </p>
         <p>
           Move the pointer across the sheet and the letters under it come loose, then drop back into place. Hold to
-          press, as in A. <kbd>O</kbd> shows or hides the measurements.
+          press, as in A. <kbd>O</kbd> or the stats button at the top shows the measurements.
         </p>
       </ProtoNotes>
     </HeroShell>
