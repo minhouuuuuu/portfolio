@@ -205,7 +205,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     gallery: ['/photo/licorne-2.png', '/photo/licorne-3.png'],
     liveUrl: 'https://www.brasserielicorne.com/',
     metaDescription:
-      'Turning 51,000+ denormalized CSV rows into 2,250 linked, geolocated retailer records for an industrial brewery, in cron batches capped at 40 seconds, after reverting a fragile ERP integration.',
+      'Turning 50,000+ denormalized CSV rows into 2,250 linked, geolocated retailer records for an industrial brewery, in cron batches capped at 40 seconds, after reverting a fragile ERP integration.',
 
     problem: {
       en: [
@@ -314,8 +314,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     },
 
     wouldRedo: {
-      en: "I'd write tests for the deduplication and product matching from the start instead of relying on a manual check against the source CSVs. A prefix-match resolver looks correct until two products with a shared prefix (\"Slash Mangue\" and \"Slash Mangue Passion\") silently grab each other's rows. I'd also fix the AJAX endpoints that check a nonce without first making sure one was sent (`isset()` missing before `wp_verify_nonce()`), rotate the Google Maps key that is hardcoded in an admin template visible to the client, and put a monitor on the cron, as I later did on FileDrop.",
-      fr: "J'écrirais des tests sur le dédoublonnement et la correspondance produit dès le départ, au lieu de me fier à une vérification manuelle sur les CSV source. Un résolveur par préfixe a l'air correct jusqu'au jour où deux produits qui partagent un préfixe (« Slash Mangue » et « Slash Mangue Passion ») se volent leurs lignes sans que personne ne le voie. Je corrigerais aussi les points d'entrée AJAX qui vérifient un nonce sans s'assurer qu'il a été envoyé (`isset()` manquant avant `wp_verify_nonce()`), je changerais la clé Google Maps codée en dur dans un template d'administration visible côté client, et je mettrais une sonde sur le cron, comme je l'ai fait plus tard sur FileDrop.",
+      en: "I'd write tests for the deduplication and product matching from the start instead of relying on a manual check against the source CSVs. A prefix-match resolver looks correct until two products with a shared prefix (\"Slash Mangue\" and \"Slash Mangue Passion\") silently grab each other's rows. I'd also put a monitor on the cron, as I later did on FileDrop.",
+      fr: "J'écrirais des tests sur le dédoublonnement et la correspondance produit dès le départ, au lieu de me fier à une vérification manuelle sur les CSV source. Un résolveur par préfixe a l'air correct jusqu'au jour où deux produits qui partagent un préfixe (« Slash Mangue » et « Slash Mangue Passion ») se volent leurs lignes sans que personne ne le voie. Je mettrais aussi une sonde sur le cron, comme je l'ai fait plus tard sur FileDrop.",
     },
   },
   {

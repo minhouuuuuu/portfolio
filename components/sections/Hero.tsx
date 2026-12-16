@@ -338,7 +338,7 @@ export function Hero() {
           </MagneticButton>
         </div>
 
-        {/* Trust strip — real clients & current agency */}
+        {/* Trust strip — real clients & previous agency */}
         <div
           ref={trustRef}
           className="hero-anim mt-14 flex flex-col items-center gap-3"
@@ -347,7 +347,7 @@ export function Hero() {
             className="font-mono text-[10px] tracking-[0.3em] uppercase"
             style={{ color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}
           >
-            {t.hero.currentlyAt}{' '}
+            {t.hero.previouslyAt}{' '}
             <a
               href="https://izhak.fr"
               target="_blank"

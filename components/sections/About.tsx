@@ -14,7 +14,7 @@ export function About() {
   const statLabels = [
     t.about.stats.yrsExp,
     t.about.stats.projects,
-    t.about.stats.countries,
+    t.about.stats.sites,
   ];
 
   useEffect(() => {
@@ -130,6 +130,7 @@ export function About() {
                 >
                   <CountUp
                     target={stat.value}
+                    prefix={stat.prefix}
                     suffix={stat.suffix}
                     duration={2}
                   />

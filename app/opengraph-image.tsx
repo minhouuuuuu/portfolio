@@ -40,7 +40,7 @@ export default async function Image() {
             maxWidth: 980,
           }}
         >
-          Product Engineer
+          Creative Developer
         </div>
         <div
           style={{

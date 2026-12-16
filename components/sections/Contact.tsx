@@ -195,7 +195,7 @@ export function Contact() {
           className="font-mono text-xs tracking-[0.2em] uppercase pb-4"
           style={{ color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}
         >
-          {t.contact.footer}
+          © {new Date().getFullYear()} {t.contact.footer}
         </p>
       </div>
     </section>
