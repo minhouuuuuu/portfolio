@@ -17,15 +17,16 @@ export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
 
   title: {
-    default: 'Nguyen Minh — Product Engineer',
-    template: '%s | Nguyen Minh',
+    default: 'Nguyễn Minh — Creative Developer in Hanoi',
+    template: '%s | Nguyễn Minh',
   },
 
   description:
-    'Nguyen Minh, product engineer in Strasbourg. React, Next.js and TypeScript, from client scoping to data imports and production monitoring.',
+    'Nguyễn Minh, creative developer based in Hanoi. Motion and WebGL in React and Next.js, and the unglamorous side too: data imports, tests and production monitoring.',
 
   keywords: [
-    'Product Engineer',
+    'Creative Developer',
+    'Creative Front-End Developer',
     'Fullstack Developer',
     'Frontend Developer',
     'Web Developer',
@@ -36,14 +37,16 @@ export const metadata: Metadata = {
     'Three.js',
     'GSAP',
     'WebGL',
-    'Strasbourg',
-    'France',
+    'Hanoi',
+    'Vietnam',
+    'Nguyễn Minh',
     'Nguyen Minh',
+    'Minh Nguyen',
   ],
 
-  authors: [{ name: 'Nguyen Minh', url: BASE_URL }],
-  creator: 'Nguyen Minh',
-  publisher: 'Nguyen Minh',
+  authors: [{ name: 'Nguyễn Minh', url: BASE_URL }],
+  creator: 'Nguyễn Minh',
+  publisher: 'Nguyễn Minh',
 
   alternates: {
     canonical: BASE_URL,
@@ -53,17 +56,17 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     url: BASE_URL,
-    siteName: 'Nguyen Minh — Product Engineer',
-    title: 'Nguyen Minh — Product Engineer',
+    siteName: 'Nguyễn Minh — Creative Developer in Hanoi',
+    title: 'Nguyễn Minh — Creative Developer in Hanoi',
     description:
-      'Full-stack product engineer working in React, Next.js and TypeScript. Case studies on scoping, data pipelines and production monitoring.',
+      'Creative developer in Hanoi. Case studies that show the decisions behind each project.',
   },
 
   twitter: {
     card: 'summary_large_image',
-    title: 'Nguyen Minh — Product Engineer',
+    title: 'Nguyễn Minh — Creative Developer in Hanoi',
     description:
-      'Full-stack product engineer. Case studies that show the decisions behind each project.',
+      'Creative developer in Hanoi. Case studies that show the decisions behind each project.',
     creator: '@nguyen__minh',
   },
 

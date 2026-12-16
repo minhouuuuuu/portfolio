@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: '*',
       allow: '/',
     },
-    sitemap: 'https://www.nguyen-minh.dev/sitemap.xml',
+    sitemap: 'https://nguyen-minh.dev/sitemap.xml',
   }
 }

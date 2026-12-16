@@ -28,7 +28,7 @@ export interface Dictionary {
     subtitle2: string
     viewProjects: string
     downloadCv: string
-    currentlyAt: string
+    previouslyAt: string
     trustedBy: string
     scroll: string
   }
@@ -38,7 +38,7 @@ export interface Dictionary {
     body1Pre: string
     body1Post: string
     body2: string
-    stats: { yrsExp: string; projects: string; countries: string }
+    stats: { yrsExp: string; projects: string; sites: string }
   }
   services: {
     label: string
@@ -102,14 +102,14 @@ const en: Dictionary = {
     hireMe: 'HIRE ME',
   },
   hero: {
-    label: 'Product Engineer',
-    available: 'Open to work',
+    label: 'Creative Developer',
+    available: 'Available now',
     availableShort: 'Available',
     subtitle1: 'I build websites and web apps,',
     subtitle2: 'from scoping to production.',
     viewProjects: 'VIEW PROJECTS ↗',
     downloadCv: 'DOWNLOAD CV',
-    currentlyAt: 'Currently at',
+    previouslyAt: 'Previously at',
     trustedBy: 'Worked with',
     scroll: 'SCROLL',
   },
@@ -117,11 +117,11 @@ const en: Dictionary = {
     label: 'ABOUT ME',
     headline: 'From the scroll animation to the cron job.',
     body1Pre:
-      'I live in Strasbourg, France, and work as a developer at ',
-    body1Post: '.',
+      "I'm based in Hanoi, Vietnam. Until September 2026 I was a creative front-end developer at ",
+    body1Post: ' in Strasbourg.',
     body2:
-      "Most of my work is client sites built at the agency, like a brewery's retailer map fed by 51,000 rows of ERP exports. On my own projects I also do the scoping, and I write down what I decided not to build.",
-    stats: { yrsExp: 'YRS EXP', projects: 'CLIENTS', countries: 'COUNTRIES' },
+      "Most of my work there was client sites, like a brewery's retailer map fed by 50,000+ rows of ERP exports. On my own projects I also do the scoping, and I write down what I decided not to build.",
+    stats: { yrsExp: 'YEARS IN PRODUCTION', projects: 'CLIENT PROJECTS', sites: 'SITES BUILT FROM SCRATCH' },
   },
   services: {
     label: 'WHAT I DO',
@@ -186,9 +186,9 @@ const en: Dictionary = {
     label: 'GET IN TOUCH',
     line1: 'WORK',
     line2: 'TOGETHER',
-    footer: '© 2026 Nguyen Minh · Strasbourg',
+    footer: 'Nguyen Minh · Hanoi',
     mapLabel: 'WHERE I AM',
-    basedIn: 'Strasbourg, France · moving to Hanoi, Vietnam',
+    basedIn: 'Hanoi, Vietnam',
     openTo: 'Open to remote work worldwide',
   },
 }
@@ -202,14 +202,14 @@ const fr: Dictionary = {
     hireMe: 'ME RECRUTER',
   },
   hero: {
-    label: 'Product Engineer',
-    available: 'Disponible',
+    label: 'Creative Developer',
+    available: 'Disponible maintenant',
     availableShort: 'Dispo',
     subtitle1: 'Je développe des sites et des applis web,',
     subtitle2: 'du cadrage à la mise en production.',
     viewProjects: 'VOIR LES PROJETS ↗',
     downloadCv: 'TÉLÉCHARGER LE CV',
-    currentlyAt: 'Actuellement chez',
+    previouslyAt: 'Auparavant chez',
     trustedBy: 'J’ai travaillé avec',
     scroll: 'DÉFILER',
   },
@@ -217,11 +217,11 @@ const fr: Dictionary = {
     label: 'À PROPOS',
     headline: 'De l’animation de scroll à la tâche cron.',
     body1Pre:
-      'J’habite à Strasbourg et je suis développeur chez ',
-    body1Post: '.',
+      'J’habite à Hanoï. Jusqu’en septembre 2026, j’étais développeur front-end créatif chez ',
+    body1Post: ', à Strasbourg.',
     body2:
-      'Je travaille surtout sur des sites clients en agence, comme la carte des revendeurs d’une brasserie alimentée par 51 000 lignes d’export ERP. Sur mes projets perso, je fais aussi le cadrage, et je note ce que j’ai décidé de ne pas construire.',
-    stats: { yrsExp: 'ANS D’EXP', projects: 'CLIENTS', countries: 'PAYS' },
+      'Là-bas, j’ai surtout fait des sites clients, comme la carte des revendeurs d’une brasserie alimentée par plus de 50 000 lignes d’export ERP. Sur mes projets perso, je fais aussi le cadrage, et je note ce que j’ai décidé de ne pas construire.',
+    stats: { yrsExp: 'ANS EN PRODUCTION', projects: 'PROJETS CLIENTS', sites: 'SITES MENÉS DE A À Z' },
   },
   services: {
     label: 'CE QUE JE FAIS',
@@ -286,9 +286,9 @@ const fr: Dictionary = {
     label: 'ME CONTACTER',
     line1: 'PARLONS',
     line2: 'PROJET',
-    footer: '© 2026 Nguyen Minh · Strasbourg',
+    footer: 'Nguyen Minh · Hanoï',
     mapLabel: 'OÙ JE SUIS',
-    basedIn: 'Strasbourg, France · bientôt à Hanoï, Vietnam',
+    basedIn: 'Hanoï, Vietnam',
     openTo: 'Ouvert au télétravail dans le monde entier',
   },
 }

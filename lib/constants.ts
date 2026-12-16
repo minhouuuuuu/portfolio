@@ -1,8 +1,8 @@
 export const PERSONAL_INFO = {
   name: 'Nguyen Minh',
-  role: 'Product Engineer',
+  role: 'Creative Developer',
   company: 'IZHAK INTERACT AGENCY',
-  location: 'Strasbourg, France',
+  location: 'Hanoi, Vietnam',
   email: 'minhstrasbourg@gmail.com',
   github: 'https://github.com/minhouuuuuu',
   linkedin: 'https://www.linkedin.com/in/nguyen-minh-dev',
@@ -71,8 +71,8 @@ export const PROJECTS = [
       fr: 'Agence · Front-end & motion',
     },
     description: {
-      en: 'Site for an Alsatian brewery with 150 years of history. Besides the GSAP animations, I built the retailer map: 51,000 rows of ERP exports turned into 2,250 geolocated points of sale.',
-      fr: "Site d'une brasserie alsacienne vieille de 150 ans. En plus des animations GSAP, j'ai construit la carte des revendeurs : 51 000 lignes d'export ERP transformées en 2 250 points de vente géolocalisés.",
+      en: 'Site for an Alsatian brewery with 150 years of history. Besides the GSAP animations, I built the retailer map: 50,000+ rows of ERP exports turned into 2,250 geolocated points of sale.',
+      fr: "Site d'une brasserie alsacienne vieille de 150 ans. En plus des animations GSAP, j'ai construit la carte des revendeurs : plus de 50 000 lignes d'export ERP transformées en 2 250 points de vente géolocalisés.",
     },
     link: 'https://www.brasserielicorne.com/',
     caseStudy: 'brasserie-licorne',
@@ -139,21 +139,6 @@ export const PROJECTS = [
     color: '#00d4ff',
     image: '/photo/epic-saas.png',
   },
-  {
-    id: 8,
-    title: 'NEXT DROP',
-    year: 'SOON',
-    tags: ['WIP', 'Lab'],
-    role: { en: 'In the works', fr: 'En préparation' },
-    description: {
-      en: 'Something is in progress. Meanwhile, the Lab is further down the page.',
-      fr: 'Un projet est en cours. En attendant, le Lab est plus bas sur la page.',
-    },
-    link: null,
-    comingSoon: true,
-    color: '#e879f9',
-    image: '/photo/upcoming.png',
-  },
 ]
 
 export const SKILLS = {
@@ -197,9 +182,9 @@ export const TECH_STACK = [
 ]
 
 export const STATS = [
-  { value: 4, suffix: '+', label: 'YRS EXP' },
-  { value: 20, suffix: '+', label: 'PROJECTS' },
-  { value: 3, suffix: '', label: 'COUNTRIES' },
+  { value: 4, prefix: '', suffix: '', label: 'YEARS IN PRODUCTION' },
+  { value: 60, prefix: '~', suffix: '', label: 'CLIENT PROJECTS' },
+  { value: 9, prefix: '', suffix: '', label: 'SITES BUILT FROM SCRATCH' },
 ]
 
 export const NAV_LINKS = [
