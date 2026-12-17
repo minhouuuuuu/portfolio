@@ -16,7 +16,7 @@ export function Seal({ title }: { title?: string }) {
   return (
     <svg viewBox="0 0 100 100" role={title ? 'img' : undefined} aria-hidden={title ? undefined : true}>
       {title ? <title>{title}</title> : null}
-      <path d={`${OUTLINE} ${N} ${M}`} fill="var(--seal)" fillRule="evenodd" />
+      <path d={`${OUTLINE} ${N} ${M}`} fill="var(--color-seal)" fillRule="evenodd" />
     </svg>
   )
 }

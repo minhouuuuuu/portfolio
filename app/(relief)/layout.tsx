@@ -2,8 +2,10 @@ import type { Metadata, Viewport } from 'next'
 import type { CSSProperties } from 'react'
 import { Be_Vietnam_Pro, JetBrains_Mono } from 'next/font/google'
 import localFont from 'next/font/local'
-import { duration, easeCss } from '@/lib/motion'
-import './relief.css'
+import { cssMotionVars } from '@/lib/motion'
+import { color } from '@/lib/design/tokens'
+import './tokens.css'
+import './hero.css'
 
 // Root layout of the RELIEF redesign (D-021). Only the display face is
 // preloaded: one file, budget 3 (D-018). It is a static instance of Fraunces
@@ -35,14 +37,14 @@ const newsreader = localFont({
 const beVietnam = Be_Vietnam_Pro({
   subsets: ['latin', 'vietnamese'],
   weight: ['400', '500'],
-  variable: '--font-ui',
+  variable: '--font-bevietnam',
   display: 'swap',
   preload: false,
 })
 
 const jetbrains = JetBrains_Mono({
   subsets: ['latin', 'vietnamese'],
-  variable: '--font-mono',
+  variable: '--font-jetbrains',
   display: 'swap',
   preload: false,
 })
@@ -54,17 +56,11 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#eae8e3',
+  themeColor: color.paper,
 }
 
 // Motion tokens exposed to CSS, so stylesheets never hold their own values.
-const motionVars = {
-  '--ease-reveal': easeCss.reveal,
-  '--ease-page': easeCss.page,
-  '--dur-micro': `${duration.micro}s`,
-  '--dur-ui': `${duration.ui}s`,
-  '--dur-reveal': `${duration.reveal}s`,
-} as CSSProperties
+const motionVars = cssMotionVars() as CSSProperties
 
 export default function ReliefLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

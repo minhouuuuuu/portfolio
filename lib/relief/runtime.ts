@@ -64,8 +64,8 @@ export async function mountRelief(o: MountOptions, makeRenderer: (ctx: GL, scene
   const scene = new ReliefScene(ctx)
   const [renderer] = await Promise.all([makeRenderer(ctx, scene, decision.tier), scene.build(o.hero, o.name, settings.heightmapScale, renderDpr(devicePixelRatio, decision.tier), o.onStage)])
 
-  const paper = cssColor(document.documentElement, '--paper')
-  const ink3 = cssColor(document.documentElement, '--ink')
+  const paper = cssColor(document.documentElement, '--color-paper')
+  const ink3 = cssColor(document.documentElement, '--color-ink')
   const depth = new Spring(presets.move, 0)
   const ink = new Spring(presets.default, 1)
   let finish: 'letterpress' | 'blind' = 'letterpress'

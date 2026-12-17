@@ -125,7 +125,7 @@ interface Atlas {
 }
 
 function monoFamily() {
-  return getComputedStyle(document.documentElement).getPropertyValue('--font-mono').trim() || 'monospace'
+  return getComputedStyle(document.documentElement).getPropertyValue('--font-jetbrains').trim() || 'monospace'
 }
 
 /** Rasterises the sorts at the device size of a cell, measures their ink
