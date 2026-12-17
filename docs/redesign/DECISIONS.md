@@ -230,6 +230,16 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
   - le sélecteur de langue est un vrai lien.
 - Raison : aucune redirection à l'entrée, et des pages qui restent statiques.
 - À vérifier en Phase 3 : la sortie de build doit montrer les pages comme statiques avec les rewrites.
+- Vérifié en Phase 3, par un spike jetable (Next 16.2.2, Turbopack, build de prod, Chrome 159), rien de commité :
+  - `app/[lang]` avec `generateStaticParams` et `dynamicParams = false`, plus `work` et `work/[slug]` : le build les montre en SSG (●), par exemple `/en/work/askar` et `/fr/work/askar` ;
+  - servies par `next start`, `/`, `/work`, `/work/askar`, `/fr`, `/fr/work` et `/fr/work/wattwiller` répondent 200 avec `x-nextjs-cache: HIT`, `x-nextjs-prerender: 1` et `s-maxage=31536000`, avec le bon `<html lang>` ;
+  - `/en` et `/en/work/askar` répondent 308 vers `/` et `/work/askar` ; une URL inconnue répond 404 ;
+  - navigation client de `/` à `/work`, puis vers `/fr/work`, `/fr`, `/fr/work/askar`, retour arrière, puis vers `/` et `/work/askar` : aucun rechargement de document, `<html lang>` suit, la barre d'adresse garde l'URL sans préfixe, aucune réponse 4xx.
+- Piège trouvé : les rewrites `beforeFiles` passent avant les fichiers de `public/`. Sans exclusion, `/photo/askar.png` serait réécrit en `/en/photo/askar.png` et renverrait 404. La règle retenue :
+  - `{ source: '/', destination: '/en' }` ;
+  - `{ source: '/:path((?!fr(?:/|$)|en(?:/|$)|_next/)(?!.*\\.[a-zA-Z0-9]+$).+)', destination: '/en/:path' }`, qui laisse passer `_next`, les URL déjà préfixées et tout chemin qui finit par une extension (images, CV). Un slug de page ne peut donc pas finir par une extension, par exemple `.js` ;
+  - avec cette règle, `/file.txt` et `/photo/grain.png` répondent 200.
+- Reste à vérifier sur la preview Vercel en Phase 4 : que le CDN sert ces pages en statique de la même façon.
 
 ## D-017
 
@@ -449,3 +459,50 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
   - avec A : Fraunces dans le HTML serveur, un seul fichier préchargé, relief prêt, aucune erreur ;
   - avec C activé le temps du test : Newsreader dans le HTML serveur et préchargé, deux passes de rendu, 48 caractères, option d'impression pâle présente, aucune erreur.
 - Impact perf : celui de A dans PROTOTYPES.md (moteur 13,6 KB). Si C est activé, son moteur fait 16,1 KB, il charge 22 KB de JetBrains Mono pour l'atlas, et la police préchargée passe de 23,6 à 37,8 KB.
+
+## D-030
+
+**Les tokens dans Tailwind 4, limités au groupe `(relief)`.** Phase 3.
+
+- Contexte : le brief impose Tailwind 4, déjà installé pour l'ancien site et la 404. En Phase 2, `relief.css` portait les tokens en CSS brut.
+- Options :
+  - garder du CSS brut avec des variables. Rien à apprendre, mais chaque composant réécrit ses propres règles ;
+  - une feuille Tailwind globale qui scanne tout le projet. Les classes de l'ancien site partiraient avec chaque page de la refonte ;
+  - une feuille Tailwind propre au layout `(relief)`, qui ne scanne que les fichiers de la refonte.
+- Décision : la troisième option, `app/(relief)/tokens.css`.
+  - `@import 'tailwindcss' source(none)`, puis `@source` sur `components/primitives`, `components/relief` et `app/(relief)`.
+  - Le bloc `@theme` vide la palette par défaut (`--color-*: initial`), ainsi que les tailles de texte, les rayons et les ombres. Seules les valeurs de la charte restent utilisables.
+  - Le mouvement n'est pas recopié. `cssMotionVars()` de `lib/motion.ts` pose les variables sur `<html>`, et `@theme inline` les expose (`ease-reveal`, `duration-(--motion-ui)`).
+  - `lib/design/tokens.ts` garde les couleurs et l'échelle typo pour le styleguide et les tests. `tokens.test.ts` casse si les deux fichiers divergent, et `contrast.test.ts` casse si une paire sort de l'AA, Backstage compris.
+  - Backstage remplace les variables sous `[data-theme='backstage']`. Avec `prefers-contrast: more`, `ink-muted`, `rule` et `control-border` passent à `ink`, et le grain disparaît.
+  - Les primitives prennent leurs transitions dans trois utilitaires (`press`, `ink-line`, `serif`), sans JavaScript.
+- Impact perf (build de prod, gzip -9) :
+  - CSS des pages `(relief)` : 2,9 KB avant, 4,6 KB avec les tokens, 7,3 KB avec les primitives et le styleguide (30,5 KB brut). Le budget de la phase était de 10 KB ;
+  - le détail de `tokens.css` compilé : 2,5 KB pour les tokens et la base, 1,7 KB pour les primitives, 0,9 KB pour les classes propres au styleguide. Elles partiront avec la page ;
+  - JS de `/lab/hero` : 147,5 KB référencés par le HTML, comme avant ; 161,2 KB au chargement contre 161,1 ;
+  - non-régression : captures de `/lab/hero*` en 1440 et 390, tier normal et low, avant et après la migration. 0,025 % de pixels différents au plus, pour un bruit mesuré à 0,022 % (les chiffres fps de l'overlay).
+
+## D-031
+
+**Motion seulement pour les gestes, et la correspondance des springs.** Phase 3.
+
+- Contexte : ART_DIRECTION §7 demandait de vérifier en Phase 3 comment nos presets (damping, response) se traduisent dans l'API de Motion.
+- Vérifié dans les sources de framer-motion 12.38 installé (`motion-dom/dist/es/animation/generators/spring.mjs`) : avec `visualDuration` et `bounce`, Motion calcule `stiffness = (2π / (visualDuration × 1,2))²` et `damping = 2 × (1 − bounce) × √stiffness`, pour une masse de 1. Donc `response = visualDuration × 1,2` et `damping ratio = 1 − bounce`.
+- Décision :
+  - `toMotion(preset)` passe `stiffness` et `damping` directement, sans passer par `bounce`. Par exemple `default` donne 322,3 et 35,9, `release` 246,7 et 25,1, `seal` 438,6 et 33,5 ;
+  - un test Vitest intègre l'équation de Motion et retrouve `lib/relief/spring.ts` à deux décimales près ;
+  - les primitives n'utilisent pas Motion : press, trait d'encre et ombre passent par des transitions CSS sur les tokens. Motion reste pour les composants à geste de la Phase 4 (feuille du menu, label du curseur, drag).
+- Impact perf : aucun JS ajouté par les primitives aux pages qui ne s'en servent pas. `/styleguide` charge 153,9 KB, dont un chunk de 10,9 KB qui lui est propre : ses trois îlots (thème, spring, pills), l'îlot vidéo de MediaPlane et le code client de `next/image`. La page est temporaire.
+
+## D-032
+
+**Le grain du papier : une tuile PNG de 3,3 KB.** Phase 3.
+
+- Contexte : le shader du hero dessine un grain de ±1,1 %. Le reste de la page, en DOM, a besoin du même papier.
+- Options :
+  - un filtre SVG `feTurbulence` : rien à télécharger, mais il est recalculé au rendu et coûte cher au scroll sur certains navigateurs ;
+  - une image AVIF ou WebP : pas plus légère qu'une palette 4 bits à cette taille ;
+  - une tuile PNG à palette, générée par script.
+- Décision : `scripts/make-paper-grain.mjs` (Node et zlib, sans dépendance) génère `public/textures/paper-grain.png`, déterministe. 96 × 96 px, palette 4 bits, 7 niveaux d'alpha, ±1,1 % comme le shader, 3 297 octets. Elle est posée sur `body` via `--paper-grain`. Elle ne bouge jamais, et elle disparaît en Backstage et en contraste renforcé.
+- Impact perf : une requête de 3,3 KB, mise en cache. Lighthouse sur `/styleguide`, qui l'affiche partout : Perf 100, A11y 100, BP 100 en mobile et desktop, LCP 908 ms en mobile, CLS 0.
+- Raccord avec le shader, vérifié en 1440 et 390 avec le contraste poussé à ×12 : le ton moyen est le même, mais le canvas fait disparaître sa texture sur ses derniers pixels avant que le grain CSS commence. On voit une bande lisse d'environ 40 px entre les deux. Au contraste réel, l'écart est de ±1,1 %. À corriger dans la tranche hero de la Phase 4 : rendre le bas du canvas transparent pour laisser passer le grain de la page, ou faire dessiner la même tuile au shader.
