@@ -17,7 +17,7 @@ Les colonnes :
 | Phase 3 (`/lab/hero`) | 147,5 KB | 161,2 KB | — | — | — | — |
 | S0 Fondations | 149,9 KB | 212,1 KB | 100 / 100 / 100 / 100 | 753 ms | 2 ms | 100 partout, LCP ≈ 760 ms, TBT ≈ 41 ms |
 | S1 Chrome | 155,3 KB | 218,3 KB | 100 / 100 / 100 / 100 | 753 ms | 3 ms | 100 partout en médiane, LCP ≈ 760 ms, TBT 67 ms (`/`) et 40 ms (`/fr`) |
-| S2 Hero | 155,3 KB | 220,0 KB | 100 / 100 / 100 / 100 | 752 ms | 2 ms | voir la PR |
+| S2 Hero | 155,3 KB | 220,0 KB | 100 / 100 / 100 / 100 | 752 ms | 2 ms | 100 sur les 6 runs, LCP ≈ 760 ms, TBT 46 ms (`/`) et 43 ms (`/fr`) |
 
 Ce qui change :
 
