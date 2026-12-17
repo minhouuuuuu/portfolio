@@ -3,6 +3,8 @@
 // Glyph positions come from the DOM itself, one Range per character, so the
 // relief lands exactly on the server-rendered text it replaces.
 
+import { loadPrimaryFace } from './font'
+
 export interface Box {
   x: number
   y: number
@@ -43,8 +45,7 @@ export async function rasterizeHero(hero: HTMLElement, name: HTMLElement, scale:
   const cs = getComputedStyle(name)
   const font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`
   const text = name.textContent ?? ''
-  await document.fonts.load(font, text)
-  await document.fonts.ready
+  await loadPrimaryFace(cs.fontStyle, cs.fontWeight, cs.fontSize, cs.fontFamily, text)
 
   const t0 = performance.now()
   const heroRect = hero.getBoundingClientRect()
