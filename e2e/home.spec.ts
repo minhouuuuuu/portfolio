@@ -1,0 +1,74 @@
+import AxeBuilder from '@axe-core/playwright'
+import { expect, test } from '@playwright/test'
+
+// The home as visitors and crawlers get it: server HTML, metadata,
+// accessibility, and the page with JavaScript off.
+
+const homes = [
+  { path: '/', lang: 'en', role: 'Creative Developer · Hanoi' },
+  { path: '/fr', lang: 'fr', role: 'Creative Developer · Hanoï' },
+] as const
+
+for (const { path, lang, role } of homes) {
+  test.describe(`home ${lang}`, () => {
+    test('the server HTML holds the name, the role and the metadata', async ({ request }) => {
+      const html = await (await request.get(path)).text()
+      expect(html).toMatch(/<h1[^>]*>.*Nguyễn.*Minh.*<\/h1>/s)
+      expect(html).toContain(role)
+      expect(html).toContain('<link rel="canonical" href="https://nguyen-minh.dev' + (lang === 'fr' ? '/fr' : '') + '"')
+      for (const [hreflang, href] of [
+        ['en', 'https://nguyen-minh.dev'],
+        ['fr', 'https://nguyen-minh.dev/fr'],
+        ['x-default', 'https://nguyen-minh.dev'],
+      ])
+        expect(html).toContain(`<link rel="alternate" hrefLang="${hreflang}" href="${href}"`)
+      expect(html).not.toMatch(/name="robots" content="[^"]*noindex/)
+      expect(html).toMatch(/<meta name="description" content="[^"]+"/)
+    })
+
+    test('has no axe violations', async ({ page }) => {
+      await page.goto(path)
+      const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze()
+      expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' ')}`)).toEqual([])
+    })
+  })
+}
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false })
+
+  test('the name and the role are visible', async ({ page }) => {
+    await page.goto('/')
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Nguyễn\s+Minh/)
+    await expect(page.getByText('Creative Developer · Hanoi')).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Nguyễn Minh, home' })).toHaveAttribute('href', '/')
+  })
+})
+
+test.describe('smooth scroll', () => {
+  test('starts after load, at the first interaction at the latest', async ({ page }) => {
+    await page.goto('/')
+    await page.mouse.wheel(0, 200)
+    await expect(page.locator('html')).toHaveClass(/\blenis\b/)
+  })
+
+  test.describe('under reduced motion', () => {
+    test.use({ reducedMotion: 'reduce' })
+
+    test('stays native', async ({ page }) => {
+      await page.goto('/')
+      await page.mouse.wheel(0, 200)
+      await page.waitForLoadState('load')
+      await page.waitForTimeout(500)
+      await expect(page.locator('html')).not.toHaveClass(/\blenis\b/)
+    })
+  })
+})
+
+test('the tools are not indexed', async ({ request }) => {
+  for (const path of ['/styleguide', '/lab/hero-b']) {
+    const html = await (await request.get(path)).text()
+    expect(html, path).toMatch(/<meta name="robots" content="noindex, nofollow"/)
+  }
+})

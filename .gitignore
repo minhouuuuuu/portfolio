@@ -53,3 +53,8 @@ next-env.d.ts
 
 # Phase 2 prototype videos (too heavy for git)
 /docs/redesign/prototypes/videos/
+
+# e2e and Lighthouse CI output
+/test-results/
+/playwright-report/
+/.lighthouseci/
