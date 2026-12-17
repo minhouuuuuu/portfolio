@@ -12,6 +12,8 @@ export type LinkProps = Omit<ComponentPropsWithoutRef<'a'>, 'href' | 'className'
   href: string
   variant?: LinkVariant
   className?: string
+  /** What screen readers hear after a link to another site, in the page's language. */
+  externalHint?: string
   children: ReactNode
 }
 
@@ -21,7 +23,7 @@ const variants: Record<LinkVariant, string> = {
   ui: 'ui ink-line [--ink-rest:transparent]',
 }
 
-export function Link({ href, variant = 'inline', className, children, ...rest }: LinkProps) {
+export function Link({ href, variant = 'inline', className, externalHint = '(another site)', children, ...rest }: LinkProps) {
   const external = /^https?:\/\//.test(href)
   const internal = !external && !rest.download && !/\.[a-z0-9]+$/i.test(href) && !href.startsWith('mailto:')
   const classes = cx(variants[variant], className)
@@ -39,7 +41,7 @@ export function Link({ href, variant = 'inline', className, children, ...rest }:
       {external ? (
         <>
           <span aria-hidden="true"> ↗</span>
-          <span className="sr-only"> (another site)</span>
+          <span className="sr-only"> {externalHint}</span>
         </>
       ) : null}
     </a>

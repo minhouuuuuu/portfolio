@@ -11,9 +11,31 @@ export const en = {
     ogLocale: 'en_US',
   },
   chrome: {
+    skip: 'Skip to content',
     home: 'Nguyễn Minh, home',
     menu: 'Menu',
+    close: 'Close',
+    navLabel: 'Main',
     seeAllWork: 'See all work',
+    clock: 'Time in Hanoi:',
+    /** The link to the same page in the other language. */
+    otherLanguage: { short: 'FR', name: 'Français' },
+    externalHint: '(another site)',
+  },
+  nav: {
+    work: 'Work',
+    lab: 'Lab',
+    about: 'About',
+    contact: 'Contact',
+  },
+  contact: {
+    email: 'Email',
+    cv: 'CV',
+    pdf: '(PDF)',
+    elsewhere: 'Elsewhere',
+  },
+  cursor: {
+    hold: 'Hold',
   },
   hero: {
     role: 'Creative Developer · Hanoi',

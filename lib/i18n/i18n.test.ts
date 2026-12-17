@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { alternates, getDictionary, hasLocale, localePath, locales } from '.'
+import { alternates, getDictionary, hasLocale, localePath, locales, stripLocale } from '.'
 
 // The shape of a dictionary: every key path, with the type of its leaf.
 function shape(value: unknown, prefix = ''): string[] {
@@ -48,5 +48,21 @@ describe('paths', () => {
       canonical: '/fr/work',
       languages: { en: '/work', fr: '/fr/work', 'x-default': '/work' },
     })
+  })
+})
+
+describe('stripLocale', () => {
+  it('gives the path without its language', () => {
+    expect(stripLocale('/')).toBe('/')
+    expect(stripLocale('/work/askar')).toBe('/work/askar')
+    expect(stripLocale('/fr')).toBe('/')
+    expect(stripLocale('/fr/')).toBe('/')
+    expect(stripLocale('/fr/work/askar')).toBe('/work/askar')
+    expect(stripLocale('/french')).toBe('/french')
+  })
+
+  it('round-trips with localePath', () => {
+    for (const path of ['/', '/work', '/work/askar'])
+      for (const lang of locales) expect(stripLocale(localePath(lang, path))).toBe(path)
   })
 })

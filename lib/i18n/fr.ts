@@ -12,9 +12,30 @@ export const fr: Dictionary = {
     ogLocale: 'fr_FR',
   },
   chrome: {
+    skip: 'Aller au contenu',
     home: 'Nguyễn Minh, accueil',
     menu: 'Menu',
+    close: 'Fermer',
+    navLabel: 'Principale',
     seeAllWork: 'Voir tous les projets',
+    clock: 'Heure à Hanoï :',
+    otherLanguage: { short: 'EN', name: 'English' },
+    externalHint: '(autre site)',
+  },
+  nav: {
+    work: 'Projets',
+    lab: 'Lab',
+    about: 'À propos',
+    contact: 'Contact',
+  },
+  contact: {
+    email: 'E-mail',
+    cv: 'CV',
+    pdf: '(PDF)',
+    elsewhere: 'Ailleurs',
+  },
+  cursor: {
+    hold: 'Maintenir',
   },
   hero: {
     role: 'Creative Developer · Hanoï',
