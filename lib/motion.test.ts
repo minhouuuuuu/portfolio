@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { Spring } from './relief/spring'
-import { cssMotionVars, duration, ease, easeCss, spring, toMotion } from './motion'
+import { cssMotionVars, duration, ease, easeCss, pressScale, spring, toMotion } from './motion'
 
 // The motion tokens must stay inside the ranges of ART_DIRECTION §7.
 describe('motion tokens', () => {
@@ -74,5 +74,6 @@ describe('cssMotionVars', () => {
     expect(vars['--motion-ease-reveal']).toBe(easeCss.reveal)
     expect(vars['--motion-ease-page']).toBe(easeCss.page)
     for (const [name, seconds] of Object.entries(duration)) expect(vars[`--motion-${name}`], name).toBe(`${seconds}s`)
+    expect(vars['--motion-press-scale']).toBe(String(pressScale))
   })
 })

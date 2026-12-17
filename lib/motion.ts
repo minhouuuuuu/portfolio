@@ -69,6 +69,7 @@ export function cssMotionVars(): Record<string, string> {
     '--motion-ease-page': easeCss.page,
   }
   for (const [name, seconds] of Object.entries(duration)) vars[`--motion-${name}`] = `${seconds}s`
+  vars['--motion-press-scale'] = String(pressScale)
   return vars
 }
 

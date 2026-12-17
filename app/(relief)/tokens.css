@@ -170,6 +170,64 @@
   text-transform: uppercase;
 }
 
+/* Headings and manifesto lines in the display serif, never under 20 px. */
+@utility serif {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+}
+
+/* Feedback on press: the control gives a little under the finger
+   (ART_DIRECTION §7). Colours change over the micro duration. */
+@utility press {
+  transition:
+    transform var(--motion-press) ease-out,
+    background-color var(--motion-micro) ease-out,
+    border-color var(--motion-micro) ease-out,
+    color var(--motion-micro) ease-out,
+    box-shadow var(--motion-ui) var(--motion-ease-reveal);
+
+  &:active:not(:disabled, [aria-disabled='true']) {
+    transform: scale(var(--motion-press-scale));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &:active:not(:disabled, [aria-disabled='true']) {
+      transform: none;
+    }
+  }
+}
+
+/* The ink line under a link: drawn from the left on hover, and it leaves the
+   way it came. A faint rule stays underneath at the same height, so a link
+   in running text is never told apart by colour alone (WCAG 1.4.1). UI
+   links, which read as links from their place, set --ink-rest: transparent. */
+@utility ink-line {
+  background-image: linear-gradient(currentColor, currentColor),
+    linear-gradient(var(--ink-rest, var(--color-control-border)), var(--ink-rest, var(--color-control-border)));
+  background-position: 0 100%, 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px, 100% 1px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  text-decoration: none;
+  transition: background-size var(--motion-ui) var(--motion-ease-reveal);
+
+  &:hover {
+    background-size: 100% 1px, 100% 1px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+
+  /* Forced colours drop background images: fall back to a real underline. */
+  @media (forced-colors: active) {
+    text-decoration: underline;
+  }
+}
+
 /* Numbers that change sit in the mono with fixed-width figures. */
 @utility mono {
   font-family: var(--font-mono);
