@@ -55,5 +55,7 @@ jobs:
             playwright-report/
             test-results/
             .lighthouseci/
+          # .lighthouseci is a dot folder, which upload-artifact skips otherwise.
+          include-hidden-files: true
           if-no-files-found: ignore
           retention-days: 14
