@@ -2,6 +2,8 @@
 
 17 décembre 2026, branche `redesign/relief`. Les trois prototypes sont sur `/lab/hero-a`, `/lab/hero-b` et `/lab/hero-c`. Sauf mention contraire, les mesures suivent le protocole d'AUDIT §6.1 : build de prod servi par `next start`, Chrome for Testing 159, Apple M5.
 
+> **Choix du 17 décembre (D-029)** : le hero est A (letterpress, Fraunces, điệp actif). C, avec Newsreader, reste dans le code, désactivé, activable en une ligne dans `lib/relief/hero.ts`. B n'est pas retenu pour le hero. `/lab/hero` montre le hero choisi.
+
 ## En bref
 
 1. **Les trois prototypes tiennent les budgets mesurables en local.**

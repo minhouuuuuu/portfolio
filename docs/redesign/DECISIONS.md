@@ -399,7 +399,7 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
 
 ## D-027
 
-**Police display : Fraunces, instance optique 144.** Phase 2, proposée, à valider au STOP. Complète D-018 et D-023.
+**Police display : Fraunces, instance optique 144.** Phase 2, validée le 17 décembre pour le hero A (D-029). Complète D-018 et D-023.
 
 - Contexte : D-018 laissait le choix entre Fraunces et Newsreader jusqu'au test sur le relief.
 - Mesuré sur le prototype A (captures dans `prototypes/font-*.jpg` et `prototypes/caps-*.jpg`) :
@@ -418,7 +418,7 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
 
 ## D-028
 
-**Finition letterpress par défaut, le blind seulement comme moment.** Phase 2, proposée, à valider au STOP. Conflit entre la direction artistique et l'a11y, signalé comme le demande le brief.
+**Finition letterpress par défaut, le blind seulement comme moment.** Phase 2, validée le 17 décembre : letterpress dans le hero (D-029), le blind ne reste que dans l'overlay du Lab. Conflit entre la direction artistique et l'a11y, signalé comme le demande le brief.
 
 - Contexte : ART_DIRECTION propose deux finitions pour le relief. Le blind est l'embossage sans encre, comme chez IG ; le letterpress garde l'encre au fond du creux. Une fois le relief prêt, le texte HTML devient transparent, donc ce qu'on voit du nom est le canvas.
 - Mesuré sur A en 1440, en comparant la face des lettres au papier :
@@ -430,3 +430,22 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
   - le blind seulement pendant l'appui, ou jamais ;
   - letterpress forcé sous `prefers-contrast: more`.
 - Impact perf : aucun, c'est un uniforme du shader.
+
+## D-029
+
+**Hero : prototype A, avec C prêt mais désactivé.** Phase 2, choix du 17 décembre au STOP.
+
+- Contexte : trois prototypes mesurés dans PROTOTYPES.md. Ma recommandation était A avec l'encre de B pendant le Print run.
+- Choix :
+  - A : lumière rasante, letterpress, Fraunces, điệp actif ;
+  - C, le nom composé en caractères, avec Newsreader et l'impression pâle dessous. Il reste dans le code, désactivé, et on l'active quand on veut ;
+  - B n'est pas retenu pour le hero. Il reste sur `/lab/hero-b`.
+- Mise en œuvre : `lib/relief/hero.ts` tient les deux réglages, tous deux vérifiés par TypeScript.
+  - Une seule ligne choisit le hero ; celle de C est en commentaire juste en dessous.
+  - Pour passer à C, il faut aussi inverser le `preload` de Fraunces et de Newsreader dans `app/(relief)/layout.tsx`, parce que `next/font` n'accepte que des valeurs littérales. Le texte du LCP est alors en Newsreader, qui doit être le fichier préchargé.
+  - La police est posée sur la section du hero dès le HTML serveur. Le nom ne change donc jamais de police après le chargement, et le relief reprend celle du texte.
+  - `/lab/hero` affiche le hero tel que le fichier le règle.
+- Vérifié (build de prod, Chrome 159) :
+  - avec A : Fraunces dans le HTML serveur, un seul fichier préchargé, relief prêt, aucune erreur ;
+  - avec C activé le temps du test : Newsreader dans le HTML serveur et préchargé, deux passes de rendu, 48 caractères, option d'impression pâle présente, aucune erreur.
+- Impact perf : celui de A dans PROTOTYPES.md (moteur 13,6 KB). Si C est activé, son moteur fait 16,1 KB, il charge 22 KB de JetBrains Mono pour l'atlas, et la police préchargée passe de 23,6 à 37,8 KB.
