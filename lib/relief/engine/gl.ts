@@ -9,15 +9,19 @@ export interface GL {
   /** An empty vertex array of our own: the fullscreen triangle needs no
    *  attributes, and detect-gpu leaves one enabled on the default array. */
   vao: WebGLVertexArrayObject
+  /** Where the view being drawn lands in the shared canvas (lib/stage), in
+   *  device px from the bottom left, and its opacity. Set by the stage. */
+  present: { x: number; y: number; alpha: number }
 }
 
+/** The context of the shared canvas: transparent where no view draws. */
 export function createGL(canvas: HTMLCanvasElement | OffscreenCanvas): GL | null {
   const gl = canvas.getContext('webgl2', {
-    alpha: false,
+    alpha: true,
     antialias: false,
     depth: false,
     stencil: false,
-    premultipliedAlpha: false,
+    premultipliedAlpha: true,
     preserveDrawingBuffer: false,
     powerPreference: 'default',
     failIfMajorPerformanceCaveat: true,
@@ -28,7 +32,7 @@ export function createGL(canvas: HTMLCanvasElement | OffscreenCanvas): GL | null
   const renderer = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER))
   const floatTargets = !!gl.getExtension('EXT_color_buffer_float')
   gl.getExtension('OES_texture_float_linear')
-  return { gl, drawCalls: 0, renderer, floatTargets, vao: gl.createVertexArray()! }
+  return { gl, drawCalls: 0, renderer, floatTargets, vao: gl.createVertexArray()!, present: { x: 0, y: 0, alpha: 1 } }
 }
 
 /** The vertex stage every pass shares: one triangle covering the viewport. */
@@ -154,13 +158,25 @@ export function deleteTarget(ctx: GL, t: Target) {
   ctx.gl.deleteTexture(t.tex)
 }
 
-/** Draws the fullscreen triangle into `target`, or the canvas when null. */
+/**
+ * Draws the fullscreen triangle into `target`, or, when null, into the view's
+ * place in the shared canvas. A view that fades in is blended over the
+ * cleared canvas, which leaves its colours premultiplied by its opacity.
+ */
 export function drawFullscreen(ctx: GL, target: Target | null, width: number, height: number) {
   const { gl } = ctx
   gl.bindVertexArray(ctx.vao)
   gl.bindFramebuffer(gl.FRAMEBUFFER, target ? target.fbo : null)
-  gl.viewport(0, 0, width, height)
+  const fading = !target && ctx.present.alpha < 1
+  if (fading) {
+    gl.enable(gl.BLEND)
+    gl.blendColor(0, 0, 0, ctx.present.alpha)
+    gl.blendFunc(gl.CONSTANT_ALPHA, gl.ONE_MINUS_CONSTANT_ALPHA)
+  }
+  if (target) gl.viewport(0, 0, width, height)
+  else gl.viewport(ctx.present.x, ctx.present.y, width, height)
   gl.drawArrays(gl.TRIANGLES, 0, 3)
+  if (fading) gl.disable(gl.BLEND)
   ctx.drawCalls++
 }
 

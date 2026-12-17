@@ -7,8 +7,9 @@ import type { OverlayOption } from './PrototypeOverlay'
 import { Seal } from './Seal'
 
 // The hero as the server renders it: the name in ink is the LCP element and
-// reads the same with or without JS (D-002). The canvas island draws over it
-// once loaded and makes the text transparent; the text stays in the DOM.
+// reads the same with or without JS (D-002). Once loaded, the relief is drawn
+// on the site's one canvas, under the hero (lib/stage), and the text turns
+// transparent; it stays in the DOM. Without the relief, CSS presses it in.
 // The display face is set here, in the server HTML, so the LCP text never
 // swaps faces; the relief rasterises whatever face the name is set in.
 

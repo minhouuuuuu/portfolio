@@ -136,6 +136,9 @@
   }
 
   body {
+    /* The containing block of the stage, the layer of the shared canvas
+       (lib/stage), which takes the size of the page. */
+    position: relative;
     background: var(--color-paper) var(--paper-grain);
     color: var(--color-ink);
     font-family: var(--font-sans);

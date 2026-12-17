@@ -1,13 +1,11 @@
 import { spring as presets } from '@/lib/motion'
-import { decideBeforeContext, decideTier, markTooSlow } from './engine/boot'
-import { createGL, loseContext, type GL } from './engine/gl'
-import { createLoop } from './engine/loop'
-import { probeRenderer } from './engine/probe'
+import { loadStage, type StageFrame } from '@/lib/stage/stage'
+import type { GL } from './engine/gl'
 import { prewarmField, releaseField } from './heightmap/field'
 import { createInteraction, type InteractionState } from './interaction'
 import { cssColor, ReliefScene } from './scene'
 import { Spring } from './spring'
-import { renderDpr, settingsForTier, type Tier } from './tier'
+import { parseTierParam, renderDpr, settingsForTier, type Tier } from './tier'
 import type { EngineStats, MountOptions, ReliefHandle } from './types'
 
 export interface FrameInput {
@@ -22,9 +20,17 @@ export interface FrameInput {
   cssW: number
   cssH: number
   dpr: number
-  /** Drawing buffer size in device px. */
+  /** The view in the shared canvas, device px from its bottom left; for a
+   *  shader that reads gl_FragCoord. */
+  x: number
+  y: number
+  /** The view's size in device px. */
   width: number
   height: number
+  /** The view's top left in document CSS px, for the page's paper grain. */
+  docX: number
+  docY: number
+  grain: { tex: WebGLTexture; size: number } | null
   paper: number[]
   ink3: number[]
   /** Seconds since mount, for the few things that change over time. */
@@ -44,124 +50,106 @@ export interface Renderer {
 }
 
 /**
- * Mounts a WebGL2 relief prototype. Returns null when the tier says no
- * WebGL: the server-rendered name stays as it is.
+ * Mounts a relief prototype as a view of the stage (lib/stage), bound to the
+ * hero. Returns null when the tier says no WebGL: the server-rendered name
+ * stays as it is.
  */
 export async function mountRelief(o: MountOptions, makeRenderer: (ctx: GL, scene: ReliefScene, tier: Tier) => Promise<Renderer>): Promise<ReliefHandle | null> {
-  // Everything that rules WebGL out is checked before the page makes a
-  // context: on a CPU renderer, making it blocks the main thread for a second.
-  const early = await decideBeforeContext(probeRenderer)
-  if (early && !settingsForTier(early.tier).webgl) {
-    o.onStage('tier')
-    return null
-  }
-  const ctx = createGL(o.canvas)
-  if (!ctx) return null
-  // Loads the distance-field worker while detect-gpu looks the GPU up.
-  prewarmField()
-  const decision = early ?? (await decideTier(ctx.gl, ctx.renderer))
+  // The distance-field worker loads while the stage decides the tier. Not
+  // when the answer is known already.
+  const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
+  if (!saveData && parseTierParam(location.search) !== 'low') prewarmField()
+  const stage = await loadStage()
   o.onStage('tier')
-  const settings = settingsForTier(decision.tier)
-  if (!settings.webgl) {
+  if (!stage) {
     releaseField()
-    loseContext(ctx)
     return null
   }
+  const { ctx, decision } = stage
+  const settings = settingsForTier(decision.tier)
+  const buildDpr = () => renderDpr(devicePixelRatio, decision.tier)
 
   const scene = new ReliefScene(ctx)
-  const [renderer] = await Promise.all([makeRenderer(ctx, scene, decision.tier), scene.build(o.hero, o.name, settings.heightmapScale, renderDpr(devicePixelRatio, decision.tier), o.onStage)])
+  const [renderer] = await Promise.all([makeRenderer(ctx, scene, decision.tier), scene.build(o.hero, o.name, settings.heightmapScale, buildDpr(), o.onStage)])
 
   const paper = cssColor(document.documentElement, '--color-paper')
   const ink3 = cssColor(document.documentElement, '--color-ink')
   const depth = new Spring(presets.move, 0)
   const ink = new Spring(presets.default, 1)
+  // The view fades in over the ink name: invisible in press mode, where the
+  // first frame is that same name; a crossfade otherwise.
+  const appear = new Spring(presets.default, 0)
   let finish: 'letterpress' | 'blind' = 'letterpress'
   let diep = 1
-  let dpr = renderDpr(devicePixelRatio, decision.tier)
-  let cssW = o.canvas.clientWidth
-  let cssH = o.canvas.clientHeight
   let lastDrawCalls = 0
-  let guardNote = ''
+  let lastFrame: StageFrame | null = null
   const t0 = performance.now()
   let firstFrame = true
   let landed: (() => void) | null = null
   let settlePlay: (() => void) | null = null
+  let removed = false
 
   const interaction = createInteraction({
     hero: o.hero,
     pressButton: o.pressButton,
     reducedMotion: o.reducedMotion,
     nameCenter: () => scene.nameCenter,
-    request: () => loop.request(),
+    request: () => stage.request(),
   })
 
-  const input = (dt: number): FrameInput => ({
+  const input = (f: StageFrame): FrameInput => ({
     scene,
     state: interaction.state(),
     depth: depth.value,
     ink: ink.value,
     diep,
-    cssW,
-    cssH,
-    dpr,
-    width: o.canvas.width,
-    height: o.canvas.height,
+    cssW: f.cssW,
+    cssH: f.cssH,
+    dpr: f.dpr,
+    x: f.x,
+    y: f.y,
+    width: f.width,
+    height: f.height,
+    docX: f.docX,
+    docY: f.docY,
+    grain: f.grain,
     paper,
     ink3,
     time: (performance.now() - t0) / 1000,
-    dt,
+    dt: f.dt,
   })
 
-  const resizeBuffer = () => {
-    const w = Math.max(1, Math.round(cssW * dpr))
-    const h = Math.max(1, Math.round(cssH * dpr))
-    if (o.canvas.width !== w || o.canvas.height !== h) {
-      o.canvas.width = w
-      o.canvas.height = h
-      renderer.resize?.(w, h, input(0))
-    }
-  }
-
-  // Runtime guard: if sustained motion runs well under 60 fps, render fewer
-  // pixels. The tier picks the start, this corrects it on the real device.
-  let guardFrames = 0
-  const guard = () => {
-    if (++guardFrames < 90) return
-    guardFrames = 0
-    const s = loop.stats()
-    if (s.fps > 0 && s.fps < 45 && dpr > 1) {
-      const from = dpr
-      dpr = Math.max(1, dpr - 0.25)
-      guardNote = `${s.fps.toFixed(0)} fps: dpr ${from} → ${dpr}`
-      resizeBuffer()
-    }
-  }
-
   let rebuildTimer = 0
-  const loop = createLoop({
-    observe: o.hero,
-    canvas: o.canvas,
-    onResize(w, h) {
-      const changed = Math.abs(w - cssW) > 1 || Math.abs(h - cssH) > 1
-      cssW = w
-      cssH = h
-      resizeBuffer()
+  const remove = stage.add({
+    el: o.hero,
+    resize(f) {
+      const before = lastFrame
+      lastFrame = f
+      renderer.resize?.(f.width, f.height, input(f))
+      // A new CSS size means new line breaks: rasterise the name again.
+      const changed = before && (Math.abs(f.cssW - before.cssW) > 1 || Math.abs(f.cssH - before.cssH) > 1)
       if (changed && !firstFrame) {
         clearTimeout(rebuildTimer)
-        rebuildTimer = window.setTimeout(() => scene.build(o.hero, o.name, settings.heightmapScale, dpr).then(() => loop.request()), 150)
+        rebuildTimer = window.setTimeout(() => scene.build(o.hero, o.name, settings.heightmapScale, buildDpr()).then(() => stage.request()), 150)
       }
     },
-    frame(dt) {
+    alpha: () => appear.value,
+    draw(f) {
+      lastFrame = f
+      const dt = f.dt
       let moving = interaction.step(dt)
       moving = depth.step(dt) || moving
       moving = ink.step(dt) || moving
-      const f = input(dt)
-      moving = (renderer.step?.(dt, f) ?? false) || moving
+      moving = appear.step(dt) || moving
+      const fi = input(f)
+      moving = (renderer.step?.(dt, fi) ?? false) || moving
       ctx.drawCalls = 0
-      renderer.draw(f)
+      renderer.draw(fi)
       lastDrawCalls = ctx.drawCalls
       if (firstFrame) {
         firstFrame = false
+        appear.setTarget(1)
+        moving = true
         o.onStage('frame')
       }
       if (landed && depth.value > 0.98) {
@@ -169,31 +157,24 @@ export async function mountRelief(o: MountOptions, makeRenderer: (ctx: GL, scene
         landed = null
         settlePlay = null
       }
-      if (moving) guard()
       return moving
     },
-    // A forced tier is a test: let it run, however slowly.
-    onSlow:
-      decision.source === 'override'
-        ? undefined
-        : () => {
-            markTooSlow()
-            o.onSlow?.()
-          },
+    lost() {
+      removed = true
+      o.onSlow?.()
+    },
   })
-  resizeBuffer()
-  loop.request()
 
-  return {
+  const handle: ReliefHandle = {
     play(mode) {
       if (mode === 'fade' || o.reducedMotion) {
         depth.snap(1)
         ink.snap(finish === 'letterpress' ? 1 : 0)
-        loop.request()
+        stage.request()
         return Promise.resolve()
       }
       depth.setTarget(1)
-      loop.request()
+      stage.request()
       return new Promise<void>((resolve) => {
         settlePlay = resolve
         landed = () => {
@@ -217,23 +198,23 @@ export async function mountRelief(o: MountOptions, makeRenderer: (ctx: GL, scene
       } else {
         renderer.set?.(key, value)
       }
-      loop.request()
+      stage.request()
     },
     async refresh() {
-      await scene.build(o.hero, o.name, settings.heightmapScale, dpr)
-      loop.request()
+      await scene.build(o.hero, o.name, settings.heightmapScale, buildDpr())
+      stage.request()
     },
-    setContinuous: (on) => loop.setContinuous(on),
+    setContinuous: (on) => stage.setContinuous(on),
     stats(): EngineStats {
-      const s = loop.stats()
+      const s = stage.stats()
       return {
         api: 'webgl2',
         renderer: ctx.renderer,
         tier: decision.tier,
         tierSource: decision.source,
         gpu: decision.gpu?.gpu ?? null,
-        dpr,
-        canvas: [o.canvas.width, o.canvas.height],
+        dpr: s.dpr,
+        canvas: s.canvas,
         field: scene.fieldSize,
         fps: s.fps,
         fpsMin: s.fpsMin,
@@ -243,7 +224,13 @@ export async function mountRelief(o: MountOptions, makeRenderer: (ctx: GL, scene
         rasterMs: scene.rasterMs,
         sdfMs: scene.sdfMs,
         sdfInWorker: scene.sdfInWorker,
-        extra: { ...(renderer.extra?.() ?? {}), ...(guardNote ? { guard: guardNote } : {}), diep: diep ? 'on' : 'off' },
+        extra: {
+          ...(renderer.extra?.() ?? {}),
+          ...(s.guard ? { guard: s.guard } : {}),
+          view: lastFrame ? `${lastFrame.width}×${lastFrame.height} at ${lastFrame.x},${lastFrame.y}` : '–',
+          'canvas top': `${s.top} px`,
+          diep: diep ? 'on' : 'off',
+        },
       }
     },
     enableTilt: () => interaction.enableTilt(),
@@ -253,11 +240,15 @@ export async function mountRelief(o: MountOptions, makeRenderer: (ctx: GL, scene
       settlePlay = null
       landed = null
       clearTimeout(rebuildTimer)
-      loop.destroy()
+      remove()
       interaction.destroy()
-      renderer.dispose()
-      scene.dispose()
-      loseContext(ctx)
+      if (!removed) {
+        renderer.dispose()
+        scene.dispose()
+      }
+      removed = true
     },
   }
+  stage.request()
+  return handle
 }
