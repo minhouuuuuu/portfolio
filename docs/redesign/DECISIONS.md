@@ -512,3 +512,35 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
 - Décision : `scripts/make-paper-grain.mjs` (Node et zlib, sans dépendance) génère `public/textures/paper-grain.png`, déterministe. 96 × 96 px, palette 4 bits, 7 niveaux d'alpha, ±1,1 % comme le shader, 3 297 octets. Elle est posée sur `body` via `--paper-grain`. Elle ne bouge jamais, et elle disparaît en Backstage et en contraste renforcé.
 - Impact perf : une requête de 3,3 KB, mise en cache. Lighthouse sur `/styleguide`, qui l'affiche partout : Perf 100, A11y 100, BP 100 en mobile et desktop, LCP 908 ms en mobile, CLS 0.
 - Raccord avec le shader, vérifié en 1440 et 390 avec le contraste poussé à ×12 : le ton moyen est le même, mais le canvas fait disparaître sa texture sur ses derniers pixels avant que le grain CSS commence. On voit une bande lisse d'environ 40 px entre les deux. Au contraste réel, l'écart est de ±1,1 %. À corriger dans la tranche hero de la Phase 4 : rendre le bas du canvas transparent pour laisser passer le grain de la page, ou faire dessiner la même tuile au shader.
+
+## D-033
+
+**Pas de Motion dans le site : notre `Spring` pour les gestes.** Phase 4, tranche S1. Révise D-031.
+
+- Contexte : D-031 réservait Motion aux composants à geste de la Phase 4 : la feuille du menu, le label du curseur, le drag.
+- Mesuré (rolldown, minifié, gzip -9, framer-motion 12.38) :
+  - `animate` de `framer-motion/dom`, un spring en JS sur un élément : 23,9 KB ;
+  - la variante « mini » (`framer-motion/dom/mini`), qui passe par WAAPI : 3,6 KB. En revanche, quand la cible change à chaque `pointermove`, elle relance une animation au lieu de garder la vélocité ;
+  - `lib/relief/spring.ts` avec les presets de `lib/motion.ts` : 0,77 KB. Il garde la vélocité quand la cible change, et le hero l'utilise déjà.
+- Décision :
+  - le curseur et tout geste futur (drag, release) utilisent `Spring` ;
+  - le menu n'a besoin d'aucun spring : un `<dialog>` natif, animé en CSS (`@starting-style`, `transition-behavior: allow-discrete`) avec l'easing `page` et la durée `sheet` (0,6 s) ;
+  - Motion n'entre que si un geste le justifie, mesure à l'appui. `toMotion()` et son test restent pour ce cas.
+- Impact perf de la tranche S1 (build de prod, Chrome for Testing 159) :
+  - JS de la home référencé par le HTML : 149,9 → 155,3 KB (menu, lien de langue, curseur) ;
+  - Lighthouse mobile : 100 / 100 / 100 / 100, LCP 753 ms comme en S0, TBT 3 ms.
+- Piège trouvé : `chrome.css`, importé par le layout `(site)`, devenait une deuxième feuille de style bloquante. Le LCP mobile simulé passait de 753 à 902 ms, de façon reproductible. Importé depuis le layout racine, il rejoint le même fichier que les tokens et le LCP revient à 753 ms. Règle pour les tranches suivantes : les styles d'une section importés par une page restent séparés, ceux du chrome et de la home vont dans la feuille racine.
+
+## D-034
+
+**Le curseur d'encre, et quand il s'efface.** Phase 4, tranche S1.
+
+- Contexte : le brief veut un point d'encre de 8 px qui se déforme en label (« View », « Drag », « Hold »), désactivé sur touch et jamais à la place du focus (§6, §14). Masquer le curseur système peut gêner : un curseur agrandi dans les réglages du système ne se voit plus.
+- Décision :
+  - le point n'existe qu'avec `(hover: hover) and (pointer: fine)`, après l'hydratation ;
+  - il ne s'affiche pas sous `prefers-reduced-motion`, `forced-colors` ni `prefers-contrast: more`, où le curseur système reste ;
+  - le curseur système n'est masqué (`cursor: none`) que tant qu'une souris bouge. Un `pointermove` venu d'un doigt ou d'un stylet le rend, ce qui couvre les écrans hybrides ;
+  - les champs gardent leur curseur texte, et le menu ouvert rend le curseur système, puisque la couche du dessus (top layer) passe au-dessus du point ;
+  - position sur le spring `move`, ouverture du label sur `default`, rAF seulement pendant le mouvement ;
+  - le label vient de `data-cursor` : le hero dit « Hold » (« Maintenir ») une fois le relief prêt.
+- Impact perf : 0,77 KB pour `Spring`, déjà présent dans le chunk du hero. Aucun rAF au repos.
