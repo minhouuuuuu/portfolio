@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { projects } from '@/content/projects'
-import { buildRobots, buildSitemap, DISALLOWED, sitePages } from './seo'
+import { buildRobots, buildSitemap, DISALLOWED, isPublished, sitePages } from './seo'
 
 describe('sitemap', () => {
   const entries = buildSitemap()
@@ -51,5 +51,14 @@ describe('robots', () => {
     const robots = buildRobots()
     expect(robots.rules).toEqual({ userAgent: '*', allow: '/', disallow: ['/styleguide', '/lab/hero'] })
     expect(robots.sitemap).toBe('https://nguyen-minh.dev/sitemap.xml')
+  })
+})
+
+describe('isPublished', () => {
+  it('knows which pages exist, anchors aside', () => {
+    expect(isPublished('/')).toBe(true)
+    expect(isPublished('/#about')).toBe(true)
+    expect(isPublished('/projects/askar')).toBe(true)
+    expect(isPublished('/styleguide')).toBe(false)
   })
 })

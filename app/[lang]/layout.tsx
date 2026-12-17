@@ -10,6 +10,7 @@ import { color } from '@/lib/design/tokens'
 import { getDictionary, hasLocale, locales, SITE_URL } from '@/lib/i18n'
 import './tokens.css'
 import './hero.css'
+import './chrome.css'
 
 // Root layout of the RELIEF site (D-021), one per language (D-016): every page
 // lives under [lang], built statically for each language in lib/i18n, and
@@ -98,7 +99,14 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
       lang={lang}
       className={`${fraunces.variable} ${newsreader.variable} ${beVietnam.variable} ${jetbrains.variable}`}
       style={motionVars}
+      // The script below adds a class before hydration.
+      suppressHydrationWarning
     >
+      <head>
+        {/* Marks the page as scripted before the first paint, so the CSS can
+            offer the no-JS fallbacks (the visible nav instead of the menu). */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body>
         <ScrollProvider>{children}</ScrollProvider>
         {/* Its script is served by Vercel only: elsewhere it would 404 and log

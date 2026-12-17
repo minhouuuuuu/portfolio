@@ -1,0 +1,275 @@
+/* RELIEF: the fixed chrome of the site pages, the menu sheet, the skip link
+   and the ink cursor. Values come from tokens.css and lib/motion.ts. */
+
+/* ─── Skip link ─────────────────────────────────────────── */
+
+.skip-link {
+  position: fixed;
+  top: var(--chrome-y);
+  left: 50%;
+  z-index: var(--z-menu);
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--color-ink);
+  color: var(--color-paper-raised);
+  text-decoration: none;
+  translate: -50% calc(-100% - var(--chrome-y) - 8px);
+  transition: translate var(--motion-ui) var(--motion-ease-reveal);
+}
+
+.skip-link:focus {
+  translate: -50% 0;
+}
+
+#main:focus {
+  outline: none;
+}
+
+/* ─── Corners ───────────────────────────────────────────── */
+
+.chrome-tl,
+.chrome-tr,
+.chrome-nav,
+.chrome-bl,
+.chrome-br {
+  position: fixed;
+  z-index: var(--z-chrome);
+}
+
+.chrome-tl {
+  top: var(--chrome-y);
+  left: var(--spacing-margin);
+  display: block;
+  width: 32px;
+  height: 32px;
+}
+
+/* Text controls are at least 24 px tall (WCAG 2.5.8). */
+.chrome-tr,
+.menu-close {
+  top: calc(var(--chrome-y) + 2px);
+  right: var(--spacing-margin);
+  min-height: 24px;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: var(--color-ink);
+}
+
+.chrome-nav {
+  top: calc(var(--chrome-y) + 2px);
+  right: var(--spacing-margin);
+  display: none;
+}
+
+.chrome-nav ul {
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 24 px tall targets; the ink line stays under the text, not the padding. */
+.chrome-nav a,
+.chrome-bl,
+.chrome-br a {
+  display: inline-block;
+  padding-block: 6px;
+  background-origin: content-box;
+}
+
+/* Without JavaScript: the nav in place of the menu button. */
+html:not(.js) .menu-toggle {
+  display: none;
+}
+
+html:not(.js) .chrome-nav {
+  display: block;
+}
+
+.chrome-bl {
+  bottom: calc(var(--chrome-y) - 6px);
+  left: var(--spacing-margin);
+}
+
+.chrome-br {
+  bottom: calc(var(--chrome-y) - 6px);
+  right: var(--spacing-margin);
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  color: var(--color-ink-muted);
+}
+
+.lang-switch {
+  min-width: 24px;
+  color: var(--color-ink);
+  text-align: center;
+}
+
+/* ─── Menu sheet ────────────────────────────────────────── */
+
+/* A sheet of paper laid over the page from the top edge, where its button
+   is. The light comes from the upper left, so its shadow falls below it
+   (ART_DIRECTION §4). It leaves the way it came. */
+.menu-sheet {
+  position: fixed;
+  inset: 0 0 auto;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  max-height: 100dvh;
+  margin: 0;
+  /* The grid inside (grid-page) brings the side margins. */
+  padding: calc(var(--chrome-y) + 72px) 0 56px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  background: var(--color-paper-raised) var(--paper-grain);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-sheet);
+  translate: 0 0;
+  transition:
+    translate var(--motion-sheet) var(--motion-ease-page),
+    display var(--motion-sheet) allow-discrete,
+    overlay var(--motion-sheet) allow-discrete;
+}
+
+/* Off the top, shadow included. */
+.menu-sheet:not([open]) {
+  translate: 0 calc(-100% - 96px);
+}
+
+@starting-style {
+  .menu-sheet[open] {
+    translate: 0 calc(-100% - 96px);
+  }
+}
+
+.menu-sheet::backdrop {
+  background: transparent;
+  transition:
+    background-color var(--motion-sheet) var(--motion-ease-page),
+    display var(--motion-sheet) allow-discrete,
+    overlay var(--motion-sheet) allow-discrete;
+}
+
+.menu-sheet[open]::backdrop {
+  background: var(--color-rule);
+}
+
+@starting-style {
+  .menu-sheet[open]::backdrop {
+    background: transparent;
+  }
+}
+
+.menu-close {
+  position: absolute;
+}
+
+.menu-sheet ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu-sheet h2 {
+  margin: 0;
+}
+
+/* The page behind holds still (Lenis is stopped through lib/scroll-lock). */
+html:has(.menu-sheet[open]) {
+  overflow: hidden;
+}
+
+@media (prefers-contrast: more) {
+  .menu-sheet {
+    border-bottom: 1px solid var(--color-ink);
+    box-shadow: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .menu-sheet {
+    border-bottom: 1px solid CanvasText;
+  }
+}
+
+/* ─── Ink cursor (D-034) ────────────────────────────────── */
+
+.ink-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-overlay);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--color-ink);
+  color: var(--color-paper-raised);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--motion-micro) ease-out;
+}
+
+.ink-cursor span {
+  display: inline-block;
+  opacity: 0;
+}
+
+.ink-cursor[data-visible='true'] {
+  opacity: 1;
+}
+
+html.ink-cursor-on,
+html.ink-cursor-on * {
+  cursor: none;
+}
+
+/* Fields keep their text cursor. */
+html.ink-cursor-on :is(input, textarea, select, [contenteditable='true']) {
+  cursor: auto;
+}
+
+/* The menu sits in the top layer, above the dot: give the pointer back. */
+html.ink-cursor-on:has(.menu-sheet[open]),
+html.ink-cursor-on:has(.menu-sheet[open]) * {
+  cursor: auto;
+}
+
+html:has(.menu-sheet[open]) .ink-cursor {
+  opacity: 0;
+}
+
+/* ─── Reduced motion: fades only ────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .skip-link {
+    transition: none;
+  }
+
+  .menu-sheet {
+    translate: none;
+    opacity: 1;
+    transition:
+      opacity var(--motion-fadeReduced) linear,
+      display var(--motion-fadeReduced) allow-discrete,
+      overlay var(--motion-fadeReduced) allow-discrete;
+  }
+
+  .menu-sheet:not([open]) {
+    translate: none;
+    opacity: 0;
+  }
+
+  @starting-style {
+    .menu-sheet[open] {
+      translate: none;
+      opacity: 0;
+    }
+  }
+}

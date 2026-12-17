@@ -20,6 +20,8 @@ export const duration = {
   ui: 0.32,
   reveal: 0.9,
   page: 0.9,
+  /** The menu sheet: a page-sized surface, quicker than a page change. */
+  sheet: 0.6,
   press: 0.1,
   stagger: 0.05,
   /** How long the ink print left by a hold takes to fade. */
@@ -81,6 +83,17 @@ export function cssMotionVars(): Record<string, string> {
 export const scroll = {
   lerp: 0.1,
   wheelMultiplier: 1,
+} as const
+
+/**
+ * The ink cursor (D-034): a dot that trails the pointer on the `move` spring
+ * and opens into a label over elements that carry `data-cursor`.
+ */
+export const inkCursor = {
+  /** Diameter of the dot, CSS px. */
+  size: 8,
+  /** Height of the label pill it opens into, CSS px. */
+  labelHeight: 28,
 } as const
 
 /** Rubber-band constant past the end of a drag. */

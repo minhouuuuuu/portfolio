@@ -55,7 +55,8 @@ export function HeroCanvas({
   settings?: Record<string, string>
   /** Shows the prototype panel (lab pages only). */
   options?: OverlayOption[]
-  labels: { hold: string; tilt: string }
+  /** `cursor` is the ink cursor's label over the hero once it can be pressed. */
+  labels: { hold: string; tilt: string; cursor: string }
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const counterRef = useRef<HTMLParagraphElement>(null)
@@ -98,22 +99,35 @@ export function HeroCanvas({
           frameDrawn()
         }
       }
+      // The relief is off (low tier, failure, or too slow to animate): the
+      // server-rendered ink name stays, and the seal is simply there.
+      const stepAside = () => {
+        hero.dataset.relief = 'off'
+        hero.dataset.stamp = 'down'
+        delete hero.dataset.cursor
+        printRun.end()
+      }
+      let tooSlow = false
+      const onSlow = () => {
+        tooSlow = true
+        handleRef.current?.destroy()
+        handleRef.current = null
+        stepAside()
+      }
       try {
         const { mount } = await loaders[variant]()
         onStage('chunk')
-        const handle = await mount({ canvas, hero, name, pressButton: pressRef.current, reducedMotion, onStage })
-        if (disposed) return handle?.destroy()
-        if (!handle) {
-          hero.dataset.relief = 'off'
-          printRun.end()
-          return
-        }
+        const handle = await mount({ canvas, hero, name, pressButton: pressRef.current, reducedMotion, onStage, onSlow })
+        if (disposed || tooSlow) return handle?.destroy()
+        if (!handle) return stepAside()
         handleRef.current = handle
+        hero.dataset.cursor = labels.cursor
         for (const [key, value] of Object.entries(settings ?? {})) handle.set(key, value)
         // Measurement scripts drive the engine through this (?debug only).
         if (new URLSearchParams(location.search).has('debug')) (window as unknown as { __relief: ReliefHandle }).__relief = handle
         await firstFrame
         await handle.play(press ? 'press' : 'fade')
+        if (disposed || tooSlow) return
         printRun.end()
         if (press) {
           dropStamp(hero)
@@ -125,8 +139,7 @@ export function HeroCanvas({
       } catch (err) {
         // Any failure leaves the server-rendered ink name, which is complete.
         console.error('[relief]', err)
-        hero.dataset.relief = 'off'
-        printRun.end()
+        stepAside()
       }
     }
 
@@ -149,8 +162,9 @@ export function HeroCanvas({
       clearTimeout(idleId)
       handleRef.current?.destroy()
       handleRef.current = null
+      delete hero.dataset.cursor
     }
-  }, [hydrated, variant, settings])
+  }, [hydrated, variant, settings, labels.cursor])
 
   return (
     <>

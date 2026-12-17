@@ -2,7 +2,7 @@ import type { Lang } from './config'
 import { en, type Dictionary } from './en'
 import { fr } from './fr'
 
-export { alternates, defaultLocale, hasLocale, localePath, locales, SITE_URL, type Lang } from './config'
+export { alternates, defaultLocale, hasLocale, localePath, locales, SITE_URL, stripLocale, type Lang } from './config'
 export type { Dictionary } from './en'
 
 // Server-side dictionaries. Both are small and static, so they are imported

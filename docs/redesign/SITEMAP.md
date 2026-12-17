@@ -122,7 +122,7 @@ Confirmé le 17 décembre 2026 :
 - **L'anglais à la racine, sans préfixe** (`/`, `/work/askar`), le **français sous `/fr`** (`/fr`, `/fr/work/askar`).
 - **Le mécanisme.**
   - Les pages vivent sous un segment `[lang]`, générées en statique pour `en` et `fr`.
-  - Des rewrites `beforeFiles` de `next.config` servent `/…` depuis `/en/…`.
+  - Des rewrites `afterFiles` de `next.config` servent `/…` depuis `/en/…` (D-016).
   - `/en/…` redirige de façon permanente vers l'URL sans préfixe, pour qu'une page n'existe qu'à une seule adresse.
   - Aucun proxy, aucune lecture d'`Accept-Language`, aucune redirection sur `/` (D-016).
 - **Le sélecteur EN/FR** est un vrai lien vers la même page dans l'autre langue, avec `hreflang` et `lang` sur le lien. Il garde l'ancre en cours quand il y en a une.

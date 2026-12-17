@@ -30,6 +30,16 @@ export function sitePages(): SitePage[] {
   ]
 }
 
+/**
+ * Whether a page of the site exists yet (path without language, an anchor
+ * allowed). Links to pages that later slices build skip Next's prefetch, so
+ * the browser never fetches a 404 in the meantime.
+ */
+export function isPublished(path: string): boolean {
+  const bare = path.split('#')[0] || '/'
+  return sitePages().some((p) => p.path === bare)
+}
+
 /** Tools that are never indexed and leave before the launch (SITEMAP §2). */
 export const DISALLOWED = ['/styleguide', '/lab/hero']
 

@@ -32,6 +32,15 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
 | [D-024](#d-024) | Un masque d'encre net à côté du champ de distance | 2 | adoptée |
 | [D-025](#d-025) | Prototype B : calcul WebGPU, rendu WebGL2, passage par un canvas hors DOM | 2 | prototype |
 | [D-026](#d-026) | Sur écran tactile, un passage de lumière au lieu d'une orbite | 2 | adoptée |
+| [D-027](#d-027) | Police display : Fraunces, instance optique 144 | 2 | adoptée |
+| [D-028](#d-028) | Finition letterpress par défaut, le blind seulement comme moment | 2 | adoptée |
+| [D-029](#d-029) | Hero : prototype A, avec C prêt mais désactivé | 2 | adoptée |
+| [D-030](#d-030) | Les tokens dans Tailwind 4 | 3 | adoptée |
+| [D-031](#d-031) | Motion seulement pour les gestes, et la correspondance des springs | 3 | révisée par D-033 |
+| [D-032](#d-032) | Le grain du papier : une tuile PNG de 3,3 KB | 3 | adoptée |
+| [D-033](#d-033) | Pas de Motion dans le site : notre `Spring` pour les gestes | 4 | adoptée |
+| [D-034](#d-034) | Le curseur d'encre, et quand il s'efface | 4 | adoptée |
+| [D-035](#d-035) | Pas de WebGL sur un rendu logiciel, et un filet pour les appareils lents | 4 | adoptée |
 
 ---
 
@@ -65,6 +74,7 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
 - Contexte : le Lab actuel télécharge les benchmarks de detect-gpu depuis unpkg. C'est une requête vers un tiers à chaque visite.
 - Décision : les benchmarks sont servis depuis le site, via l'option `benchmarksURL`.
 - Impact perf : une requête tierce en moins. La lib pèse 3,2 KB gzip, et ses benchmarks se chargent après le LCP.
+- Complétée par D-035 : detect-gpu ne reconnaît pas tous les rendus logiciels.
 
 ## D-004
 
@@ -512,3 +522,63 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
 - Décision : `scripts/make-paper-grain.mjs` (Node et zlib, sans dépendance) génère `public/textures/paper-grain.png`, déterministe. 96 × 96 px, palette 4 bits, 7 niveaux d'alpha, ±1,1 % comme le shader, 3 297 octets. Elle est posée sur `body` via `--paper-grain`. Elle ne bouge jamais, et elle disparaît en Backstage et en contraste renforcé.
 - Impact perf : une requête de 3,3 KB, mise en cache. Lighthouse sur `/styleguide`, qui l'affiche partout : Perf 100, A11y 100, BP 100 en mobile et desktop, LCP 908 ms en mobile, CLS 0.
 - Raccord avec le shader, vérifié en 1440 et 390 avec le contraste poussé à ×12 : le ton moyen est le même, mais le canvas fait disparaître sa texture sur ses derniers pixels avant que le grain CSS commence. On voit une bande lisse d'environ 40 px entre les deux. Au contraste réel, l'écart est de ±1,1 %. À corriger dans la tranche hero de la Phase 4 : rendre le bas du canvas transparent pour laisser passer le grain de la page, ou faire dessiner la même tuile au shader.
+
+## D-033
+
+**Pas de Motion dans le site : notre `Spring` pour les gestes.** Phase 4, tranche S1. Révise D-031.
+
+- Contexte : D-031 réservait Motion aux composants à geste de la Phase 4 : la feuille du menu, le label du curseur, le drag.
+- Mesuré (rolldown, minifié, gzip -9, framer-motion 12.38) :
+  - `animate` de `framer-motion/dom`, un spring en JS sur un élément : 23,9 KB ;
+  - la variante « mini » (`framer-motion/dom/mini`), qui passe par WAAPI : 3,6 KB. En revanche, quand la cible change à chaque `pointermove`, elle relance une animation au lieu de garder la vélocité ;
+  - `lib/relief/spring.ts` avec les presets de `lib/motion.ts` : 0,77 KB. Il garde la vélocité quand la cible change, et le hero l'utilise déjà.
+- Décision :
+  - le curseur et tout geste futur (drag, release) utilisent `Spring` ;
+  - le menu n'a besoin d'aucun spring : un `<dialog>` natif, animé en CSS (`@starting-style`, `transition-behavior: allow-discrete`) avec l'easing `page` et la durée `sheet` (0,6 s) ;
+  - Motion n'entre que si un geste le justifie, mesure à l'appui. `toMotion()` et son test restent pour ce cas.
+- Impact perf de la tranche S1 (build de prod, Chrome for Testing 159) :
+  - JS de la home référencé par le HTML : 149,9 → 155,3 KB (menu, lien de langue, curseur) ;
+  - Lighthouse mobile : 100 / 100 / 100 / 100, LCP 753 ms comme en S0, TBT 3 ms.
+- Piège trouvé : `chrome.css`, importé par le layout `(site)`, devenait une deuxième feuille de style bloquante. Le LCP mobile simulé passait de 753 à 902 ms, de façon reproductible. Importé depuis le layout racine, il rejoint le même fichier que les tokens et le LCP revient à 753 ms. Règle pour les tranches suivantes : les styles d'une section importés par une page restent séparés, ceux du chrome et de la home vont dans la feuille racine.
+
+## D-034
+
+**Le curseur d'encre, et quand il s'efface.** Phase 4, tranche S1.
+
+- Contexte : le brief veut un point d'encre de 8 px qui se déforme en label (« View », « Drag », « Hold »), désactivé sur touch et jamais à la place du focus (§6, §14). Masquer le curseur système peut gêner : un curseur agrandi dans les réglages du système ne se voit plus.
+- Décision :
+  - le point n'existe qu'avec `(hover: hover) and (pointer: fine)`, après l'hydratation ;
+  - il ne s'affiche pas sous `prefers-reduced-motion`, `forced-colors` ni `prefers-contrast: more`, où le curseur système reste ;
+  - le curseur système n'est masqué (`cursor: none`) que tant qu'une souris bouge. Un `pointermove` venu d'un doigt ou d'un stylet le rend, ce qui couvre les écrans hybrides ;
+  - les champs gardent leur curseur texte, et le menu ouvert rend le curseur système, puisque la couche du dessus (top layer) passe au-dessus du point ;
+  - position sur le spring `move`, ouverture du label sur `default`, rAF seulement pendant le mouvement ;
+  - le label vient de `data-cursor` : le hero dit « Hold » (« Maintenir ») une fois le relief prêt.
+- Impact perf : 0,77 KB pour `Spring`, déjà présent dans le chunk du hero. Aucun rAF au repos.
+
+## D-035
+
+**Pas de WebGL sur un rendu logiciel, et un filet pour les appareils lents.** Phase 4, tranche S1. Complète D-003.
+
+- Contexte : la première CI de S1 a mesuré un TBT de 62 s, pour un score Perf de 64 à 67.
+  - Le runner Linux n'a pas de GPU : Chrome y dessine avec SwiftShader, sur le CPU.
+  - detect-gpu ne bloque que la chaîne « google swiftshader ». ANGLE sous Linux l'écrit autrement, detect-gpu répondait `FALLBACK`, et notre `resolveTier` donnait le palier mid.
+  - Le relief tournait donc à une image par seconde. Sur mobile, le passage de lumière gardait la boucle en vie pendant une minute.
+  - En S0, une erreur de police arrêtait le relief avant WebGL et cachait le problème.
+  - Les visiteurs dont le GPU est sur liste noire, ou qui ont coupé l'accélération matérielle, sont dans le même cas.
+- Options :
+  - compter sur detect-gpu, qui ne reconnaît pas les chaînes actuelles ;
+  - `failIfMajorPerformanceCaveat`, déjà demandé, mais Chrome rend quand même un contexte SwiftShader ;
+  - reconnaître nous-mêmes les rendus logiciels, avant que la page crée son contexte.
+- Décision :
+  - `isSoftwareRenderer` (`lib/relief/tier.ts`) reconnaît SwiftShader, llvmpipe, softpipe, lavapipe, le Basic Render Driver de Windows et le rendu logiciel d'Apple. Ces machines ont le palier low : le nom reste en encre dans le DOM, et le sceau s'affiche sans animation.
+  - La chaîne du renderer est lue dans un worker, sur un `OffscreenCanvas` de 1 × 1 (`lib/relief/engine/probe.ts`). Sur SwiftShader, créer le premier contexte bloque le thread principal 940 ms, contre 3 ms sur Metal. Dans un worker, la page ne le sent pas.
+  - Le worker démarre depuis un Blob, sans requête : un worker du bundle charge ses chunks l'un après l'autre (D-022).
+  - Si le worker ne répond pas (pas de WebGL2 dans `OffscreenCanvas`, Safari 16), on reprend l'ancien chemin, et la chaîne du contexte de la page est vérifiée à son tour. S'il ne répond pas en 4 s, le palier est low.
+  - Le dernier filet couvre les appareils que le palier juge mal. Après trois images de suite à plus de 250 ms d'intervalle, le relief rend la main au texte, sans erreur dans la console. La session s'en souvient (`sessionStorage`) : la page suivante ne réessaie pas. Un palier forcé dans l'URL (`?tier=`) coupe ce filet, pour les mesures.
+- Vérifié en local :
+  - Chrome forcé sur SwiftShader : relief `off` tout de suite, aucune tâche longue, aucune erreur ;
+  - un GPU réel déguisé en GPU inconnu, avec 300 ms par draw call : le filet se déclenche après cinq images et la page revient au texte.
+- Impact perf (build de prod, Chrome for Testing 159, Lighthouse mobile) :
+  - avec SwiftShader et la vérification dans le thread principal : TBT 1 300 ms, Perf 75. Avec le worker : TBT 8 à 18 ms, Perf 100 ;
+  - avec Metal, rien ne bouge : LCP 753 ms, TBT 1 à 5 ms. La sonde prend 7 à 17 ms avant le démarrage du relief ;
+  - JS : rien de plus dans le HTML (155,3 KB), 0,6 KB de plus après le chargement, dans le chunk du relief.

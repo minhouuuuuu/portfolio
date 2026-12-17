@@ -34,9 +34,22 @@ export interface GpuInfo {
   type: 'SSR' | 'WEBGL_UNSUPPORTED' | 'BLOCKLISTED' | 'FALLBACK' | 'BENCHMARK'
 }
 
-export function resolveTier(input: { override: Tier | null; saveData: boolean; gpu: GpuInfo | null }): Tier {
+// Renderers that draw on the CPU: Chrome's SwiftShader (GPU blocklisted or
+// acceleration off), Mesa's llvmpipe, softpipe and lavapipe (Linux without a
+// GPU driver), Windows' Basic Render Driver, Apple's software renderer.
+// detect-gpu only blocklists "google swiftshader", and the ANGLE string on
+// Linux spells it differently, so it came back FALLBACK and got the middle
+// tier: one frame per second, a minute of blocked main thread in CI.
+const SOFTWARE_RENDERER = /swiftshader|llvmpipe|softpipe|lavapipe|basic render driver|software (renderer|rasterizer)/i
+
+export function isSoftwareRenderer(renderer: string | null | undefined): boolean {
+  return !!renderer && SOFTWARE_RENDERER.test(renderer)
+}
+
+export function resolveTier(input: { override: Tier | null; saveData: boolean; gpu: GpuInfo | null; renderer?: string | null }): Tier {
   if (input.override) return input.override
   if (input.saveData) return 'low'
+  if (isSoftwareRenderer(input.renderer)) return 'low'
   const { gpu } = input
   // Detection failed (benchmarks unreachable, for instance): a WebGL2
   // context exists, so assume an average machine rather than none.
@@ -48,6 +61,22 @@ export function resolveTier(input: { override: Tier | null; saveData: boolean; g
   if (gpu.tier >= 3) return 'high'
   if (gpu.tier === 2) return 'mid'
   return 'low'
+}
+
+// The last safety net, for a device the tier got wrong: this many frames in a
+// row, each this far apart, and the relief gives the hero back to the DOM
+// text. Four frames per second is no animation, and on a CPU renderer each of
+// those frames also blocks the main thread.
+export const SLOW_FRAME_MS = 250
+export const SLOW_FRAMES = 3
+
+/** Feed it the gap before each chained frame; true once it is time to give up. */
+export function createSlowGuard(): (intervalMs: number) => boolean {
+  let streak = 0
+  return (intervalMs) => {
+    streak = intervalMs > SLOW_FRAME_MS ? streak + 1 : 0
+    return streak >= SLOW_FRAMES
+  }
 }
 
 export function renderDpr(deviceDpr: number, tier: Tier): number {

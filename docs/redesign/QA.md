@@ -1,0 +1,31 @@
+# QA
+
+Mesures et vérifications de la refonte. Le protocole est celui d'[AUDIT.md](AUDIT.md) : build de prod servi par `next start`, Chrome for Testing 159, mobile simulé par Lighthouse. Les budgets sont ceux de BRIEF §9.
+
+## Phase 4 : la home, tranche par tranche
+
+Les colonnes :
+
+- **JS HTML** : JS référencé par le HTML de la home, gzip. Le budget est la baseline, 240 KB.
+- **JS chargé** : JS chargé au `load`, plus ce qui arrive juste après (Lenis, GSAP, moteur du relief).
+- **Lighthouse mobile** : les quatre catégories, Perf / A11y / BP / SEO.
+- **LCP, TBT** : médiane de 3 runs en local.
+- **CI** : Lighthouse CI dans GitHub Actions, Linux, 3 runs par URL.
+
+| Tranche | JS HTML | JS chargé | Lighthouse mobile | LCP | TBT | CI |
+| --- | --- | --- | --- | --- | --- | --- |
+| Phase 3 (`/lab/hero`) | 147,5 KB | 161,2 KB | — | — | — | — |
+| S0 Fondations | 149,9 KB | 212,1 KB | 100 / 100 / 100 / 100 | 753 ms | 2 ms | 100 partout, LCP ≈ 760 ms, TBT ≈ 41 ms |
+| S1 Chrome | 155,3 KB | 218,3 KB | 100 / 100 / 100 / 100 | 753 ms | 3 ms | 100 partout en médiane, LCP ≈ 760 ms, TBT 67 ms (`/`) et 40 ms (`/fr`) |
+
+Ce qui change :
+
+- **S0** : Lenis, GSAP et ScrollTrigger (≈ 50 KB) chargés après le `load`.
+- **S1** : le menu, le lien de langue et le curseur. `chrome.css` a d'abord coûté 150 ms de LCP en devenant une feuille de style à part (D-033). La première CI a trouvé un TBT de 62 s : le relief tournait sur le rendu logiciel du runner. Les rendus logiciels n'ont plus de WebGL (D-035). Dans la CI, la plus longue tâche restante est l'évaluation de react-dom (≈ 120 ms au ralenti ×4). Un run de `/` est monté à 270 ms de TBT à cause de tâches du navigateur avant le `load`, absentes des autres runs.
+
+## Vérifications par tranche
+
+| Tranche | Unit | e2e | axe | Captures 1440 / 390 | Reduced motion | Sans JS |
+| --- | --- | --- | --- | --- | --- | --- |
+| S0 | 86 | 23 | 0 violation (`/`, `/fr`) | EN, FR | Lenis absent | h1 et rôle visibles |
+| S1 | 96 | 39 | 0 violation (`/`, `/fr`, menu ouvert) | EN, FR, menu ouvert, milieu d'animation | menu en fondu, pas de curseur | nav en liens visibles |

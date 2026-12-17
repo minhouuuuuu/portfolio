@@ -33,3 +33,14 @@ export function alternates(lang: Lang, path: string) {
   languages['x-default'] = localePath(defaultLocale, path)
   return { canonical: localePath(lang, path), languages }
 }
+
+/**
+ * The page's path without its language, from a browser pathname: '/fr/work'
+ * and '/work' both give '/work'. The bare URL is English (lib/routing.ts).
+ */
+export function stripLocale(pathname: string): string {
+  const [, first, ...rest] = pathname.split('/')
+  if (!hasLocale(first ?? '')) return pathname || '/'
+  const path = '/' + rest.join('/')
+  return path === '/' ? '/' : path.replace(/\/$/, '')
+}

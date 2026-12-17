@@ -9,6 +9,7 @@
 @import 'tailwindcss' source(none);
 @source '../../components/primitives';
 @source '../../components/relief';
+@source '../../components/site';
 @source '.';
 
 @theme {

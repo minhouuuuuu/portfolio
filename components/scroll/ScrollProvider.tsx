@@ -2,6 +2,7 @@
 
 import { useEffect, type ReactNode } from 'react'
 import { scroll } from '@/lib/motion'
+import { isScrollLocked, onScrollLock } from '@/lib/scroll-lock'
 
 // Smooth scroll for the whole site. Nothing here runs before the page has
 // loaded: Lenis and GSAP are fetched once the browser is idle after `load`, or
@@ -37,7 +38,13 @@ async function startSmoothScroll(): Promise<Teardown> {
   gsap.ticker.lagSmoothing(0)
   ScrollTrigger.refresh()
 
+  // An open overlay (the menu) holds the page still behind it.
+  const setLocked = (locked: boolean) => (locked ? lenis.stop() : lenis.start())
+  if (isScrollLocked()) lenis.stop()
+  const offLock = onScrollLock(setLocked)
+
   return () => {
+    offLock()
     gsap.ticker.remove(raf)
     lenis.destroy()
   }
