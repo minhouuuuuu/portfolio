@@ -55,7 +55,8 @@ export function HeroCanvas({
   settings?: Record<string, string>
   /** Shows the prototype panel (lab pages only). */
   options?: OverlayOption[]
-  labels: { hold: string; tilt: string }
+  /** `cursor` is the ink cursor's label over the hero once it can be pressed. */
+  labels: { hold: string; tilt: string; cursor: string }
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const counterRef = useRef<HTMLParagraphElement>(null)
@@ -109,6 +110,7 @@ export function HeroCanvas({
           return
         }
         handleRef.current = handle
+        hero.dataset.cursor = labels.cursor
         for (const [key, value] of Object.entries(settings ?? {})) handle.set(key, value)
         // Measurement scripts drive the engine through this (?debug only).
         if (new URLSearchParams(location.search).has('debug')) (window as unknown as { __relief: ReliefHandle }).__relief = handle
@@ -149,8 +151,9 @@ export function HeroCanvas({
       clearTimeout(idleId)
       handleRef.current?.destroy()
       handleRef.current = null
+      delete hero.dataset.cursor
     }
-  }, [hydrated, variant, settings])
+  }, [hydrated, variant, settings, labels.cursor])
 
   return (
     <>

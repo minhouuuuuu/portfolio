@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 
 // The page is prerendered, so the server cannot know the time: it sends a
 // placeholder of the same width (tabular figures), filled in on mount.
-export function HanoiClock() {
+export function HanoiClock({ label }: { label: string }) {
   const [time, setTime] = useState<string | null>(null)
 
   useEffect(() => {
@@ -25,7 +25,7 @@ export function HanoiClock() {
 
   return (
     <span className="mono">
-      <span className="sr-only">Time in Hanoi: </span>
+      <span className="sr-only">{label} </span>
       <span aria-hidden="true">HAN </span>
       <time>{time ?? '--:--'}</time> GMT+7
     </span>

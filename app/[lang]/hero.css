@@ -1,55 +1,6 @@
-/* RELIEF: the hero, its corner chrome, and the tools of the Lab pages
-   (prototype notes and overlay). Values come from tokens.css. */
-
-/* ─── Corner chrome ─────────────────────────────────────── */
-
-.chrome > * {
-  position: fixed;
-  z-index: var(--z-chrome);
-}
-
-.chrome-tl {
-  top: var(--chrome-y);
-  left: var(--spacing-margin);
-  display: block;
-  width: 32px;
-  height: 32px;
-}
-
-.chrome-tr {
-  top: calc(var(--chrome-y) + 8px);
-  right: var(--spacing-margin);
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--color-ink);
-  cursor: pointer;
-}
-
-.chrome-bl {
-  bottom: var(--chrome-y);
-  left: var(--spacing-margin);
-  text-decoration: none;
-}
-
-.chrome-bl:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.chrome-br {
-  bottom: var(--chrome-y);
-  right: var(--spacing-margin);
-  display: flex;
-  gap: 12px;
-  color: var(--color-ink-muted);
-}
-
-@media (max-width: 640px) {
-  .chrome-bl {
-    display: none;
-  }
-}
+/* RELIEF: the hero, and the tools of the Lab pages (prototype notes and
+   overlay). The corner chrome is in chrome.css. Values come from
+   tokens.css. */
 
 /* ─── Hero ──────────────────────────────────────────────── */
 
