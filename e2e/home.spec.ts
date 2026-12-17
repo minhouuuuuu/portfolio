@@ -13,7 +13,7 @@ for (const { path, lang, role } of homes) {
   test.describe(`home ${lang}`, () => {
     test('the server HTML holds the name, the role and the metadata', async ({ request }) => {
       const html = await (await request.get(path)).text()
-      expect(html).toMatch(/<h1[^>]*>.*Nguyễn.*Minh.*<\/h1>/s)
+      expect(html).toMatch(/<h1[^>]*>[\s\S]*Nguyễn[\s\S]*Minh[\s\S]*<\/h1>/)
       expect(html).toContain(role)
       expect(html).toContain('<link rel="canonical" href="https://nguyen-minh.dev' + (lang === 'fr' ? '/fr' : '') + '"')
       for (const [hreflang, href] of [
