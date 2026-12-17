@@ -1,5 +1,5 @@
 import type { NextConfig } from "next";
-import path from "node:path";
+import { redirects, rewrites } from "./lib/routing";
 
 const nextConfig: NextConfig = {
   // Pin the workspace root to this project so Next stops inferring the parent
@@ -10,10 +10,18 @@ const nextConfig: NextConfig = {
 
   experimental: {
     optimizePackageImports: ["gsap", "framer-motion", "three"],
-    // Two root layouts, app/(legacy) and app/(relief), leave unmatched URLs
-    // without a layout; app/global-not-found.tsx renders them instead. The
-    // final site needs it too, since its root layout will be app/[lang].
+    // The root layout is app/[lang] (plus app/(legacy) until slice S6a), so a
+    // URL that matches no route has no layout to borrow:
+    // app/global-not-found.tsx renders it instead.
     globalNotFound: true,
+  },
+
+  // English at the bare URL, French under /fr (lib/routing.ts, D-016).
+  async redirects() {
+    return redirects;
+  },
+  async rewrites() {
+    return { beforeFiles: [], afterFiles: rewrites, fallback: [] };
   },
 
   images: {

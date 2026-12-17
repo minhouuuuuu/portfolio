@@ -48,11 +48,14 @@ function dropStamp(hero: HTMLElement) {
 export function HeroCanvas({
   variant,
   settings,
-  options = [],
+  options,
+  labels,
 }: {
   variant: VariantId
   settings?: Record<string, string>
+  /** Shows the prototype panel (lab pages only). */
   options?: OverlayOption[]
+  labels: { hold: string; tilt: string }
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const counterRef = useRef<HTMLParagraphElement>(null)
@@ -155,7 +158,7 @@ export function HeroCanvas({
       <PrintRunCounter elRef={counterRef} />
       {hydrated ? (
         <button ref={pressRef} type="button" className="hero-press ui">
-          Hold Space to press the plate
+          {labels.hold}
         </button>
       ) : null}
       {tilt === 'offer' ? (
@@ -167,10 +170,10 @@ export function HeroCanvas({
             setTilt(ok ? 'on' : 'hidden')
           }}
         >
-          Light with tilt
+          {labels.tilt}
         </button>
       ) : null}
-      {hydrated ? <PrototypeOverlay getHandle={getHandle} options={options} /> : null}
+      {hydrated && options ? <PrototypeOverlay getHandle={getHandle} options={options} /> : null}
     </>
   )
 }

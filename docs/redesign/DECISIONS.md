@@ -239,7 +239,13 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
   - `{ source: '/', destination: '/en' }` ;
   - `{ source: '/:path((?!fr(?:/|$)|en(?:/|$)|_next/)(?!.*\\.[a-zA-Z0-9]+$).+)', destination: '/en/:path' }`, qui laisse passer `_next`, les URL déjà préfixées et tout chemin qui finit par une extension (images, CV). Un slug de page ne peut donc pas finir par une extension, par exemple `.js` ;
   - avec cette règle, `/file.txt` et `/photo/grain.png` répondent 200.
-- Reste à vérifier sur la preview Vercel en Phase 4 : que le CDN sert ces pages en statique de la même façon.
+- Révisé en Phase 4 (tranche S0) : les rewrites passent en `afterFiles`, testés dans le même spike puis dans le site.
+  - Pourquoi : `afterFiles` s'applique après les fichiers de `public/` et les routes statiques, mais avant les routes dynamiques. Les images, les CV, `/sitemap.xml`, `/robots.txt` et les pages legacy statiques (`/donut`, `/performancetest`) sont servis tels quels, sans liste d'extensions à maintenir. `/work` atteint quand même `[lang]` sous la forme `/en/work`, et non `[lang] = "work"`.
+  - Ce qu'il faut encore exclure : les routes legacy **dynamiques**. Tant que `app/(legacy)/projects/[slug]` existe (jusqu'à S4), `/projects/askar` serait sinon réécrit en `/en/projects/askar`, une 404.
+  - La règle, dans `lib/routing.ts`, utilisée par `next.config.ts` et testée par Vitest : `{ source: '/', destination: '/en' }` et `{ source: '/:path((?!(?:en|fr|projects)(?:/|$)).+)', destination: '/en/:path' }`. Le pattern n'exclut que des segments entiers : `/french` ou `/projectsx` restent réécrits.
+  - Vérifié en build de prod : `/`, `/fr`, `/styleguide`, `/CV_NGUYEN_EN.pdf`, `/projects/askar`, `/donut` et `/performancetest` répondent 200 ; `/en` et `/en/styleguide` répondent 308 ; `/nope`, `/fr/nope` et `/fr/styleguide` répondent 404 (e2e `routing.spec.ts`).
+  - Les pages outils (`/styleguide`, `/lab/hero-*`) n'existent qu'en anglais : sous `/fr`, elles renvoient 404.
+- Reste à vérifier sur la preview Vercel : que le CDN sert ces pages en statique de la même façon.
 
 ## D-017
 

@@ -73,6 +73,16 @@ export function cssMotionVars(): Record<string, string> {
   return vars
 }
 
+/**
+ * Smooth scroll (Lenis, D-002). The wheel moves a target and the page follows
+ * it with inertia: each frame covers `lerp` of the distance left, at 60 fps.
+ * Keyboard and touch scrolling stay native.
+ */
+export const scroll = {
+  lerp: 0.1,
+  wheelMultiplier: 1,
+} as const
+
 /** Rubber-band constant past the end of a drag. */
 export const rubberBand = 0.55
 

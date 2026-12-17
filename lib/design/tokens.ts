@@ -1,6 +1,6 @@
 // Design tokens of the RELIEF redesign (ART_DIRECTION §3, §5, §6), for the
 // code that needs the values themselves: the styleguide and the contrast
-// tests. Tailwind reads the same values from app/(relief)/tokens.css, and
+// tests. Tailwind reads the same values from app/[lang]/tokens.css, and
 // tokens.test.ts keeps the two equal. Motion tokens live in lib/motion.ts.
 
 export const color = {

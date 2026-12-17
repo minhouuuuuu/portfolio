@@ -1,0 +1,78 @@
+import { describe, expect, it } from 'vitest'
+import { locales } from '@/lib/i18n/config'
+import { formatFigure, pages, projects, proofs, type Figure } from './projects'
+import { stats } from './site'
+
+const allFigures: Figure[] = [...stats, ...projects.flatMap((p) => p.figures)]
+
+describe('projects', () => {
+  it('have unique, URL-safe slugs', () => {
+    const slugs = projects.map((p) => p.slug)
+    expect(new Set(slugs).size).toBe(slugs.length)
+    for (const slug of slugs) expect(slug).toMatch(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
+  })
+
+  it('put the six Proofs in the brief’s order', () => {
+    expect(proofs.map((p) => p.slug)).toEqual(['art', 'wattwiller', 'askar', 'brasserie-licorne', 'salpa', 'our-future'])
+    expect(proofs.map((p) => p.proof)).toEqual([1, 2, 3, 4, 5, 6])
+  })
+
+  it('follow the sitemap’s templates and filters', () => {
+    const table = Object.fromEntries(projects.map((p) => [p.slug, `${p.template} ${p.types.join('+')}`]))
+    expect(table).toEqual({
+      art: 'short personal',
+      wattwiller: 'full client',
+      askar: 'full client',
+      'brasserie-licorne': 'full client',
+      salpa: 'short client',
+      'our-future': 'full personal+engineering',
+      filedrop: 'full engineering',
+      'epic-saas': 'row engineering',
+      grilli: 'row archive',
+    })
+    expect(pages.every((p) => p.template !== 'row')).toBe(true)
+  })
+
+  it('link every public project to its live site', () => {
+    for (const p of projects) {
+      if (p.slug === 'our-future') expect(p.url, 'private app').toBeNull()
+      else expect(p.url, p.slug).toMatch(/^https:\/\//)
+    }
+  })
+
+  it('have text in every language, and alt text on every image', () => {
+    for (const p of projects) {
+      for (const lang of locales) {
+        expect(p.role[lang], p.slug).not.toBe('')
+        expect(p.summary[lang], p.slug).not.toBe('')
+        for (const m of p.media) expect(m.alt[lang], m.src).not.toBe('')
+      }
+    }
+  })
+
+  it('date their content', () => {
+    for (const p of projects) expect(Number.isNaN(Date.parse(p.updated)), p.slug).toBe(false)
+  })
+})
+
+describe('figures', () => {
+  it('each carry a source', () => {
+    for (const f of allFigures) {
+      expect(['cv-2026-12', 'case-study', 'decision']).toContain(f.source.doc)
+      expect(f.source.at.trim()).not.toBe('')
+    }
+  })
+
+  it('are formatted for each language', () => {
+    const rows = projects.find((p) => p.slug === 'brasserie-licorne')!.figures[0]
+    expect(formatFigure(rows, 'en')).toBe('50,000+')
+    expect(formatFigure(rows, 'fr')).toBe('50 000+')
+    const share = projects.find((p) => p.slug === 'askar')!.figures[0]
+    expect(formatFigure(share, 'en')).toBe('40–60%')
+    expect(formatFigure(share, 'fr')).toBe('40–60 %')
+  })
+
+  it('keep the three stats of D-007', () => {
+    expect(stats.map((s) => formatFigure(s, 'en'))).toEqual(['4', '~60', '9'])
+  })
+})
