@@ -378,7 +378,11 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
   - dessiner l'état dans un petit canvas WebGPU hors du DOM (8 bits, à la taille de la grille) et laisser WebGL l'importer avec `texImage2D` : le navigateur fait la copie côté GPU.
 - Décision pour le prototype : la troisième option. La même physique tourne en WGSL (compute) et en GLSL (ping-pong RGBA16F). `?sim=webgl2` force le repli. Sans WebGPU ni `EXT_color_buffer_float`, B se rend comme A, sans diffusion.
 - Vérifié : les deux chemins donnent la même image, diffusion coupée comme active (captures comparées à l'œil sur Chrome 159, Apple M5).
-- Impact perf : voir PROTOTYPES.md. Le chunk WebGPU n'est chargé que si `navigator.gpu` existe.
+- Impact perf, mesuré (Chrome 159, Apple M5, 60 Hz) :
+  - 60 fps sur les deux chemins, en 1440×900 comme en 390×844, CPU ×1 et ×4 ;
+  - simulation : 0,03 à 0,07 ms de CPU par image en WebGPU, 0,04 ms en WebGL2, pendant les deux secondes où le papier est humide ;
+  - poids : le moteur de B pèse 18,9 KB gzip, contre 13,6 KB pour A. Le chunk de calcul WebGPU (1,6 KB) n'est chargé que si `navigator.gpu` existe ;
+  - pas encore mesuré sur un Android milieu de gamme. Le détail est dans PROTOTYPES.md.
 - Si B est retenu : la physique est simple et la grille petite (476×297 au palier mid en 1440×900), donc le repli WebGL2 seul suffirait sans doute. On garderait WebGPU seulement si un appareil réel montre un gain.
 
 ## D-026
@@ -393,3 +397,36 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
 - Décision : un passage, puis le bouton « Light with tilt » qui demande le gyroscope (permission iOS comprise). En reduced-motion, ni passage ni bouton.
 - Raison : le rendu à la demande reste à l'arrêt au repos, le passage montre une fois que la lumière est vivante, et le gyroscope n'est jamais demandé sans geste de l'utilisateur.
 
+## D-027
+
+**Police display : Fraunces, instance optique 144.** Phase 2, proposée, à valider au STOP. Complète D-018 et D-023.
+
+- Contexte : D-018 laissait le choix entre Fraunces et Newsreader jusqu'au test sur le relief.
+- Mesuré sur le prototype A (captures dans `prototypes/font-*.jpg` et `prototypes/caps-*.jpg`) :
+
+  | | Fraunces (opsz 144, 500) | Newsreader (opsz 72, 500) |
+  | --- | --- | --- |
+  | Fichier woff2 | 23,6 KB, préchargé | 37,8 KB |
+  | « Nguyễn » en 1440 / 390 | 585 px / 207 px | 691 px / 244 px |
+  | Capitales sur plusieurs lignes à 0,9 | les accents frôlent la ligne du dessus | ils la chevauchent |
+
+- Décision proposée : Fraunces.
+- Raison : le fichier préchargé est plus léger, et les accents passent à l'interligne du hero.
+- Limite : à l'optique 144, les déliés sont fins et leur relief reste plat sur téléphone. L'argument de D-018 sur le volume des empattements vaut surtout pour les optiques basses. Une instance à l'optique 72 est à tester en Phase 3 si ça gêne.
+- Conséquence : l'interligne de 0,9 reste réservé au nom, dont le seul accent empilé est sur la première ligne. Les autres titres vietnamiens en capitales auront besoin de plus d'interligne, à régler en Phase 3 avec le même test.
+- Impact perf : aucun par rapport à D-023, c'est déjà le fichier préchargé.
+
+## D-028
+
+**Finition letterpress par défaut, le blind seulement comme moment.** Phase 2, proposée, à valider au STOP. Conflit entre la direction artistique et l'a11y, signalé comme le demande le brief.
+
+- Contexte : ART_DIRECTION propose deux finitions pour le relief. Le blind est l'embossage sans encre, comme chez IG ; le letterpress garde l'encre au fond du creux. Une fois le relief prêt, le texte HTML devient transparent, donc ce qu'on voit du nom est le canvas.
+- Mesuré sur A en 1440, en comparant la face des lettres au papier :
+  - en blind : 1,27:1 avec la lampe au repos, 2,46:1 au mieux avec la lampe basse. Seuls les flancs à l'ombre atteignent 4,6 à 5,2:1 ;
+  - en letterpress : la face reste en encre, soit environ 15,6:1 avec les tokens.
+- Le nom est du grand texte, dont le seuil est 3:1. Le blind ne l'atteint pas sur la face des lettres.
+- Décision proposée :
+  - letterpress par défaut ;
+  - le blind seulement pendant l'appui, ou jamais ;
+  - letterpress forcé sous `prefers-contrast: more`.
+- Impact perf : aucun, c'est un uniforme du shader.
