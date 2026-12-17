@@ -21,9 +21,10 @@ test.describe('the menu', () => {
     await page.keyboard.press('Enter')
     const dialog = page.getByRole('dialog', { name: 'Menu' })
     await expect(dialog).toBeVisible()
-    // Twice round the sheet, both ways.
+    // Once round the sheet and over the edge, both ways.
+    const stops = await dialog.locator('a[href], button:not(:disabled)').count()
     for (const key of ['Tab', 'Shift+Tab']) {
-      for (let i = 0; i < 24; i++) {
+      for (let i = 0; i <= stops; i++) {
         await page.keyboard.press(key)
         expect(await page.evaluate(() => !!document.activeElement?.closest('dialog')), `${key} ${i}`).toBe(true)
       }
