@@ -6,10 +6,13 @@ import type { Figure } from './projects'
 
 export const person = {
   name: 'Nguyễn Minh',
+  /** The site's title; the CV keeps "Full-Stack Engineer" (D-005). */
+  jobTitle: 'Creative Developer',
   /** For searches without diacritics or in Western order (D-004). */
   alternateNames: ['Nguyen Minh', 'Minh Nguyen'],
   email: 'minhstrasbourg@gmail.com',
   city: { en: 'Hanoi', fr: 'Hanoï' },
+  country: 'VN',
   timeZone: 'Asia/Ho_Chi_Minh',
   links: {
     github: 'https://github.com/minhouuuuuu',

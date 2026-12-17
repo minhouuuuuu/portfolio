@@ -9,6 +9,8 @@ export const en = {
       'Nguyễn Minh, creative developer based in Hanoi. Motion and WebGL in React and Next.js, and the unglamorous side too: data imports, tests and production monitoring.',
     ogDescription: 'Creative developer in Hanoi. Case studies that show the decisions behind each project.',
     ogLocale: 'en_US',
+    /** What the home's card shows, for those who can't see it. */
+    ogImageAlt: 'The name Nguyễn Minh pressed into paper, with a red NM seal, and the words Creative Developer · Hanoi.',
   },
   chrome: {
     skip: 'Skip to content',

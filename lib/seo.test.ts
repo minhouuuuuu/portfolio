@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { projects } from '@/content/projects'
-import { buildRobots, buildSitemap, DISALLOWED, isPublished, sitePages } from './seo'
+import { person } from '@/content/site'
+import { buildRobots, buildSitemap, DISALLOWED, homeImage, isPublished, personJsonLd, sitePages, socialMeta } from './seo'
 
 describe('sitemap', () => {
   const entries = buildSitemap()
@@ -60,5 +61,36 @@ describe('isPublished', () => {
     expect(isPublished('/#about')).toBe(true)
     expect(isPublished('/projects/askar')).toBe(true)
     expect(isPublished('/styleguide')).toBe(false)
+  })
+})
+
+describe('socialMeta', () => {
+  const base = { title: 'T', description: 'D', locale: 'fr_FR' }
+
+  it('is whole without an image, as the layout sets it', () => {
+    expect(socialMeta({ lang: 'fr', ...base })).toEqual({
+      openGraph: { type: 'website', locale: 'fr_FR', siteName: 'Nguyễn Minh', title: 'T', description: 'D' },
+      twitter: { card: 'summary_large_image', title: 'T', description: 'D' },
+    })
+  })
+
+  it('gives a page its canonical URL and puts the same image on both cards', () => {
+    const image = homeImage('fr', 'alt')
+    const { openGraph, twitter } = socialMeta({ lang: 'fr', ...base, path: '/', image })
+    expect(openGraph).toMatchObject({ url: '/fr', images: [image] })
+    expect(twitter).toMatchObject({ images: [image] })
+    expect(image).toEqual({ url: '/og/home-fr.jpg', width: 1200, height: 630, alt: 'alt' })
+  })
+})
+
+describe('personJsonLd', () => {
+  it('names the person with and without diacritics, in each language', () => {
+    const en = personJsonLd('en')
+    expect(en).toMatchObject({ '@type': 'Person', name: 'Nguyễn Minh', alternateName: ['Nguyen Minh', 'Minh Nguyen'], jobTitle: 'Creative Developer', url: 'https://nguyen-minh.dev' })
+    expect(personJsonLd('fr')).toMatchObject({ url: 'https://nguyen-minh.dev/fr', address: { addressLocality: 'Hanoï', addressCountry: 'VN' } })
+  })
+
+  it('links the profiles the site links, and nothing else', () => {
+    expect(personJsonLd('en').sameAs).toEqual(Object.values(person.links))
   })
 })
