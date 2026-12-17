@@ -1,12 +1,13 @@
 import { spring as presets } from '@/lib/motion'
-import { decideTier } from './engine/boot'
+import { decideBeforeContext, decideTier, markTooSlow } from './engine/boot'
 import { createGL, loseContext, type GL } from './engine/gl'
 import { createLoop } from './engine/loop'
+import { probeRenderer } from './engine/probe'
 import { prewarmField, releaseField } from './heightmap/field'
 import { createInteraction, type InteractionState } from './interaction'
 import { cssColor, ReliefScene } from './scene'
 import { Spring } from './spring'
-import { parseTierParam, renderDpr, settingsForTier, type Tier } from './tier'
+import { renderDpr, settingsForTier, type Tier } from './tier'
 import type { EngineStats, MountOptions, ReliefHandle } from './types'
 
 export interface FrameInput {
@@ -47,12 +48,18 @@ export interface Renderer {
  * WebGL: the server-rendered name stays as it is.
  */
 export async function mountRelief(o: MountOptions, makeRenderer: (ctx: GL, scene: ReliefScene, tier: Tier) => Promise<Renderer>): Promise<ReliefHandle | null> {
+  // Everything that rules WebGL out is checked before the page makes a
+  // context: on a CPU renderer, making it blocks the main thread for a second.
+  const early = await decideBeforeContext(probeRenderer)
+  if (early && !settingsForTier(early.tier).webgl) {
+    o.onStage('tier')
+    return null
+  }
   const ctx = createGL(o.canvas)
   if (!ctx) return null
-  // Save-Data and a forced low tier never need the worker: don't fetch it.
-  const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
-  if (!saveData && parseTierParam(location.search) !== 'low') prewarmField()
-  const decision = await decideTier(ctx.gl)
+  // Loads the distance-field worker while detect-gpu looks the GPU up.
+  prewarmField()
+  const decision = early ?? (await decideTier(ctx.gl, ctx.renderer))
   o.onStage('tier')
   const settings = settingsForTier(decision.tier)
   if (!settings.webgl) {
@@ -78,6 +85,7 @@ export async function mountRelief(o: MountOptions, makeRenderer: (ctx: GL, scene
   const t0 = performance.now()
   let firstFrame = true
   let landed: (() => void) | null = null
+  let settlePlay: (() => void) | null = null
 
   const interaction = createInteraction({
     hero: o.hero,
@@ -159,10 +167,19 @@ export async function mountRelief(o: MountOptions, makeRenderer: (ctx: GL, scene
       if (landed && depth.value > 0.98) {
         landed()
         landed = null
+        settlePlay = null
       }
       if (moving) guard()
       return moving
     },
+    // A forced tier is a test: let it run, however slowly.
+    onSlow:
+      decision.source === 'override'
+        ? undefined
+        : () => {
+            markTooSlow()
+            o.onSlow?.()
+          },
   })
   resizeBuffer()
   loop.request()
@@ -178,6 +195,7 @@ export async function mountRelief(o: MountOptions, makeRenderer: (ctx: GL, scene
       depth.setTarget(1)
       loop.request()
       return new Promise<void>((resolve) => {
+        settlePlay = resolve
         landed = () => {
           // Blind finish: the ink lifts once the paper holds the shape.
           if (finish === 'blind') ink.setTarget(0)
@@ -230,6 +248,10 @@ export async function mountRelief(o: MountOptions, makeRenderer: (ctx: GL, scene
     },
     enableTilt: () => interaction.enableTilt(),
     destroy() {
+      // A press cut short still settles, so its caller can move on.
+      settlePlay?.()
+      settlePlay = null
+      landed = null
       clearTimeout(rebuildTimer)
       loop.destroy()
       interaction.destroy()

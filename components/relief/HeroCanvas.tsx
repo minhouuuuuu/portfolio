@@ -99,16 +99,27 @@ export function HeroCanvas({
           frameDrawn()
         }
       }
+      // The relief is off (low tier, failure, or too slow to animate): the
+      // server-rendered ink name stays, and the seal is simply there.
+      const stepAside = () => {
+        hero.dataset.relief = 'off'
+        hero.dataset.stamp = 'down'
+        delete hero.dataset.cursor
+        printRun.end()
+      }
+      let tooSlow = false
+      const onSlow = () => {
+        tooSlow = true
+        handleRef.current?.destroy()
+        handleRef.current = null
+        stepAside()
+      }
       try {
         const { mount } = await loaders[variant]()
         onStage('chunk')
-        const handle = await mount({ canvas, hero, name, pressButton: pressRef.current, reducedMotion, onStage })
-        if (disposed) return handle?.destroy()
-        if (!handle) {
-          hero.dataset.relief = 'off'
-          printRun.end()
-          return
-        }
+        const handle = await mount({ canvas, hero, name, pressButton: pressRef.current, reducedMotion, onStage, onSlow })
+        if (disposed || tooSlow) return handle?.destroy()
+        if (!handle) return stepAside()
         handleRef.current = handle
         hero.dataset.cursor = labels.cursor
         for (const [key, value] of Object.entries(settings ?? {})) handle.set(key, value)
@@ -116,6 +127,7 @@ export function HeroCanvas({
         if (new URLSearchParams(location.search).has('debug')) (window as unknown as { __relief: ReliefHandle }).__relief = handle
         await firstFrame
         await handle.play(press ? 'press' : 'fade')
+        if (disposed || tooSlow) return
         printRun.end()
         if (press) {
           dropStamp(hero)
@@ -127,8 +139,7 @@ export function HeroCanvas({
       } catch (err) {
         // Any failure leaves the server-rendered ink name, which is complete.
         console.error('[relief]', err)
-        hero.dataset.relief = 'off'
-        printRun.end()
+        stepAside()
       }
     }
 

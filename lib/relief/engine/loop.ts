@@ -1,3 +1,5 @@
+import { createSlowGuard } from '../tier'
+
 // Render on demand: a frame is drawn only when something asks for one, and
 // the loop goes quiet as soon as every spring has settled. It also stops when
 // the hero leaves the viewport or the tab is hidden (the pause contract of the
@@ -30,6 +32,8 @@ export function createLoop(opts: {
   /** Draws a frame; returns true while something is still moving. */
   frame: (dt: number, now: number) => boolean
   onResize: (cssWidth: number, cssHeight: number) => void
+  /** Called once when the slow guard trips (see tier.ts); the loop stops. */
+  onSlow?: () => void
 }): Loop {
   let raf = 0
   let last = 0
@@ -38,6 +42,9 @@ export function createLoop(opts: {
   let onScreen = true
   let visible = document.visibilityState === 'visible'
   let frames = 0
+  const tooSlow = createSlowGuard()
+  let slow = false
+  let gaveUp = false
 
   // Frame intervals and CPU times of the last second, for the overlay.
   const samples: { t: number; interval: number; cpu: number }[] = []
@@ -51,9 +58,18 @@ export function createLoop(opts: {
     const moving = opts.frame(dt, now)
     const cpu = performance.now() - t0
     frames++
-    if (chained) samples.push({ t: now, interval: now - last, cpu })
+    if (chained) {
+      samples.push({ t: now, interval: now - last, cpu })
+      slow = tooSlow(now - last)
+    }
     while (samples.length && now - samples[0].t > 1000) samples.shift()
     last = now
+    if (opts.onSlow && slow) {
+      gaveUp = true
+      chained = false
+      opts.onSlow()
+      return
+    }
     if ((moving || continuous) && active()) {
       chained = true
       raf = requestAnimationFrame(tick)
@@ -63,7 +79,7 @@ export function createLoop(opts: {
   }
 
   const request = () => {
-    if (raf || !active()) return
+    if (raf || gaveUp || !active()) return
     last = 0
     chained = false
     raf = requestAnimationFrame(tick)

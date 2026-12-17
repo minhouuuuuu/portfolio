@@ -13,6 +13,8 @@ export interface MountOptions {
   pressButton: HTMLButtonElement | null
   reducedMotion: boolean
   onStage: (stage: Stage) => void
+  /** The device draws too slowly: the caller should destroy the relief. */
+  onSlow?: () => void
 }
 
 export interface EngineStats {
