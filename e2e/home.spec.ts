@@ -34,6 +34,16 @@ for (const { path, lang, role } of homes) {
   })
 }
 
+test('the relief starts, or steps aside, without logging errors', async ({ page }) => {
+  const errors: string[] = []
+  page.on('console', (m) => m.type() === 'error' && errors.push(m.text()))
+  page.on('pageerror', (e) => errors.push(e.message))
+  await page.goto('/')
+  // 'ready' once the canvas has drawn the name, 'off' where WebGL2 is missing.
+  await expect(page.locator('.hero')).toHaveAttribute('data-relief', /^(ready|off)$/, { timeout: 15_000 })
+  expect(errors).toEqual([])
+})
+
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false })
 
