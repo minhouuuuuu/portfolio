@@ -24,6 +24,8 @@ export const duration = {
   stagger: 0.05,
   /** How long the ink print left by a hold takes to fade. */
   inkFade: 2.5,
+  /** Every reveal becomes a fade this long under reduced motion. */
+  fadeReduced: 0.2,
 } as const
 
 export interface SpringPreset {
@@ -45,6 +47,30 @@ export const spring = {
   /** The seal falling on the print. */
   seal: { damping: 0.8, response: 0.3 },
 } as const satisfies Record<string, SpringPreset>
+
+/**
+ * A preset as a Motion transition (framer-motion 12.38). Motion would take
+ * `visualDuration` and `bounce` too: its source sets the period to
+ * visualDuration × 1.2 and the damping ratio to 1 − bounce, the same model as
+ * ours. Passing stiffness and damping directly keeps the values exact.
+ */
+export function toMotion(preset: SpringPreset) {
+  const stiffness = ((2 * Math.PI) / preset.response) ** 2
+  return { type: 'spring' as const, stiffness, damping: 2 * preset.damping * Math.sqrt(stiffness), mass: 1 }
+}
+
+/**
+ * The easings and durations as CSS custom properties. The root layout puts
+ * them on <html>; tokens.css exposes them to Tailwind, hero.css reads them.
+ */
+export function cssMotionVars(): Record<string, string> {
+  const vars: Record<string, string> = {
+    '--motion-ease-reveal': easeCss.reveal,
+    '--motion-ease-page': easeCss.page,
+  }
+  for (const [name, seconds] of Object.entries(duration)) vars[`--motion-${name}`] = `${seconds}s`
+  return vars
+}
 
 /** Rubber-band constant past the end of a drag. */
 export const rubberBand = 0.55
