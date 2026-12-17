@@ -23,7 +23,7 @@ export const HERO_SETUPS = {
 } as const satisfies Record<string, HeroSetup>
 
 export const hero: HeroSetup = HERO_SETUPS.raking
-// To set the name in type, use this line instead, and in app/(relief)/layout.tsx
+// To set the name in type, use this line instead, and in app/[lang]/layout.tsx
 // preload Newsreader instead of Fraunces (next/font only takes literal options):
 // export const hero: HeroSetup = HERO_SETUPS.typeset
 

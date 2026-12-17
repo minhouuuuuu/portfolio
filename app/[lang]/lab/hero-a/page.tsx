@@ -1,12 +1,15 @@
 import type { Metadata } from 'next'
 import { HeroShell } from '@/components/relief/HeroShell'
 import { ProtoNotes } from '@/components/relief/ProtoNotes'
+import { englishOnly, toolRobots } from '@/lib/i18n/tools'
 
-export const metadata: Metadata = { title: 'Hero A, raking light' }
+export const metadata: Metadata = { title: 'Hero A, raking light', robots: toolRobots }
 
-export default function HeroA() {
+export default async function HeroA({ params }: PageProps<'/[lang]/lab/hero-a'>) {
+  await englishOnly(params)
   return (
     <HeroShell
+      lang="en"
       variant="a"
       options={[
         {

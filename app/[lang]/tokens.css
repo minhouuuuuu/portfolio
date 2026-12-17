@@ -142,6 +142,25 @@
     line-height: var(--text-body--line-height);
   }
 
+  /* Lenis (components/scroll/ScrollProvider.tsx): the page keeps its native
+     scrollbar; these are the rules of lenis.css that apply here. */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
   ::selection {
     background: var(--color-seal);
     color: var(--color-paper-raised);

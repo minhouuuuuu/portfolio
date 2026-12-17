@@ -2,9 +2,9 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { backstage, color, type } from './tokens'
 
-// Tailwind reads the tokens from app/(relief)/tokens.css, the styleguide and
+// Tailwind reads the tokens from app/[lang]/tokens.css, the styleguide and
 // the contrast tests from tokens.ts. These checks keep the two the same.
-const css = readFileSync(new URL('../../app/(relief)/tokens.css', import.meta.url), 'utf8')
+const css = readFileSync(new URL('../../app/[lang]/tokens.css', import.meta.url), 'utf8')
 
 /** The body of the first rule whose selector contains `selector`. */
 function block(selector: string): string {

@@ -16,12 +16,13 @@ import { Spring } from '@/lib/relief/spring'
 import { PillDemo } from './PillDemo'
 import { SpringReplay } from './SpringReplay'
 import { ThemeToggle } from './ThemeToggle'
+import { englishOnly, toolRobots } from '@/lib/i18n/tools'
 
 // The design system of the redesign on one page (SITEMAP: temporary, not
 // indexed). Every value shown is read from lib/design/tokens.ts,
 // lib/motion.ts or the Tailwind theme, so the page cannot drift from the code.
 
-export const metadata: Metadata = { title: 'Styleguide' }
+export const metadata: Metadata = { title: 'Styleguide', robots: toolRobots }
 
 const names = Object.keys(color) as ColorName[]
 
@@ -132,7 +133,8 @@ const tokenSets = [
   { label: 'Springs', count: Object.keys(spring).length },
 ]
 
-export default function StyleguidePage() {
+export default async function StyleguidePage({ params }: PageProps<'/[lang]/styleguide'>) {
+  await englishOnly(params)
   return (
     <main className="mx-auto grid max-w-[96rem] gap-section px-margin py-16">
       <header className="grid gap-6">

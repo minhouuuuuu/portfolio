@@ -3,10 +3,11 @@ import { HeroShell } from '@/components/relief/HeroShell'
 import { ProtoNotes } from '@/components/relief/ProtoNotes'
 import type { OverlayOption } from '@/components/relief/PrototypeOverlay'
 import { engineSettings, hero } from '@/lib/relief/hero'
+import { englishOnly, toolRobots } from '@/lib/i18n/tools'
 
 // The hero the site will use, as lib/relief/hero.ts sets it (D-029).
 
-export const metadata: Metadata = { title: 'Hero' }
+export const metadata: Metadata = { title: 'Hero', robots: toolRobots }
 
 const settings = engineSettings(hero)
 
@@ -53,9 +54,10 @@ const options: OverlayOption[] = [
   },
 ]
 
-export default function Hero() {
+export default async function Hero({ params }: PageProps<'/[lang]/lab/hero'>) {
+  await englishOnly(params)
   return (
-    <HeroShell variant={hero.variant} display={hero.display} settings={settings} options={options}>
+    <HeroShell lang="en" variant={hero.variant} display={hero.display} settings={settings} options={options}>
       <ProtoNotes title="The hero">
         <p>
           This is the hero chosen at the end of Phase 2, set in <code>lib/relief/hero.ts</code>. Prototype {hero.variant.toUpperCase()}{' '}
