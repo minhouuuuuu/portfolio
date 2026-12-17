@@ -16,10 +16,12 @@ const fraunces = localFont({
   style: 'normal',
   variable: '--font-fraunces',
   display: 'swap',
+  preload: true,
   adjustFontFallback: 'Times New Roman',
 })
 
-// Reserve display face, compared with Fraunces on the relief (Phase 2).
+// The typeset hero's face (lib/relief/hero.ts). If that setup becomes the
+// hero, swap the two `preload` values: the LCP text is in this face then.
 const newsreader = localFont({
   src: './fonts/newsreader-relief.woff2',
   weight: '500',

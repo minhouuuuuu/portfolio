@@ -1,7 +1,8 @@
 'use client'
 
+import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
-import type { EngineStats, ReliefHandle, VariantId } from '@/lib/relief/types'
+import type { EngineStats, ReliefHandle } from '@/lib/relief/types'
 
 // Measuring overlay of the Phase 2 prototypes. `O` shows and hides it.
 
@@ -37,11 +38,9 @@ function readWeights(): Weights {
 const kb = (b: number) => `${(b / 1024).toFixed(1)} KB`
 
 export function PrototypeOverlay({
-  variant,
   getHandle,
   options,
 }: {
-  variant: VariantId
   getHandle: () => ReliefHandle | null
   options: OverlayOption[]
 }) {
@@ -52,6 +51,7 @@ export function PrototypeOverlay({
   const [readyMs, setReadyMs] = useState<number | null>(null)
   const [choice, setChoice] = useState<Record<string, string>>(() => Object.fromEntries(options.map((o) => [o.key, o.initial])))
   const [continuous, setContinuous] = useState(false)
+  const pathname = usePathname()
 
   // Phones have no O key, and the panel would cover the hero: start closed
   // there, behind the toggle that also shows the frame rate.
@@ -90,8 +90,11 @@ export function PrototypeOverlay({
   const pick = (key: string, value: string) => {
     setChoice((c) => ({ ...c, [key]: value }))
     if (key === 'font') {
-      if (value === 'fraunces') delete document.documentElement.dataset.display
-      else document.documentElement.dataset.display = value
+      const hero = document.querySelector<HTMLElement>('.hero')
+      if (hero) {
+        if (value === 'fraunces') delete hero.dataset.display
+        else hero.dataset.display = value
+      }
       // Wait for the face to be used, then rasterise the name again.
       requestAnimationFrame(() => getHandle()?.refresh())
     } else {
@@ -114,7 +117,7 @@ export function PrototypeOverlay({
       <aside id="proto-overlay" className="overlay mono" hidden={!open} aria-label="Prototype measurements">
         <div className="row">
           {(['a', 'b', 'c'] as const).map((v) => (
-            <a key={v} href={`/lab/hero-${v}`} aria-current={v === variant ? 'page' : undefined}>
+            <a key={v} href={`/lab/hero-${v}`} aria-current={pathname === `/lab/hero-${v}` ? 'page' : undefined}>
               {v.toUpperCase()}
             </a>
           ))}

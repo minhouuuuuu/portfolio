@@ -45,7 +45,15 @@ function dropStamp(hero: HTMLElement) {
   requestAnimationFrame(tick)
 }
 
-export function HeroCanvas({ variant, options = [] }: { variant: VariantId; options?: OverlayOption[] }) {
+export function HeroCanvas({
+  variant,
+  settings,
+  options = [],
+}: {
+  variant: VariantId
+  settings?: Record<string, string>
+  options?: OverlayOption[]
+}) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const counterRef = useRef<HTMLParagraphElement>(null)
   const pressRef = useRef<HTMLButtonElement>(null)
@@ -98,6 +106,7 @@ export function HeroCanvas({ variant, options = [] }: { variant: VariantId; opti
           return
         }
         handleRef.current = handle
+        for (const [key, value] of Object.entries(settings ?? {})) handle.set(key, value)
         // Measurement scripts drive the engine through this (?debug only).
         if (new URLSearchParams(location.search).has('debug')) (window as unknown as { __relief: ReliefHandle }).__relief = handle
         await firstFrame
@@ -138,7 +147,7 @@ export function HeroCanvas({ variant, options = [] }: { variant: VariantId; opti
       handleRef.current?.destroy()
       handleRef.current = null
     }
-  }, [hydrated, variant])
+  }, [hydrated, variant, settings])
 
   return (
     <>
@@ -161,7 +170,7 @@ export function HeroCanvas({ variant, options = [] }: { variant: VariantId; opti
           Light with tilt
         </button>
       ) : null}
-      {hydrated ? <PrototypeOverlay variant={variant} getHandle={getHandle} options={options} /> : null}
+      {hydrated ? <PrototypeOverlay getHandle={getHandle} options={options} /> : null}
     </>
   )
 }

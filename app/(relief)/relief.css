@@ -23,7 +23,8 @@
   text-size-adjust: 100%;
 }
 
-html[data-display='newsreader'] {
+/* Set on the hero by the server (lib/relief/hero.ts) or by the overlay. */
+[data-display='newsreader'] {
   --font-display: var(--font-newsreader), Georgia, serif;
 }
 
