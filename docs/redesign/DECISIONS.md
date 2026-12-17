@@ -17,7 +17,7 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
 | [D-009](#d-009) | Périmètre v1 : son oui, vietnamien et livre d'or non | 1 | adoptée |
 | [D-010](#d-010) | La matière RELIEF est figée, la Phase 2 choisit la technique du hero | 1 | adoptée |
 | [D-011](#d-011) | Moteur de rendu : WebGL2 brut, three/webgpu seulement au clic | 1 | adoptée, à mesurer en Phase 2 |
-| [D-012](#d-012) | Le « Print run » se joue sur place | 1 | adoptée, à mesurer en Phase 2 |
+| [D-012](#d-012) | Le « Print run » se joue sur place | 1 | adoptée, l'image du palier low révisée par D-037 |
 | [D-013](#d-013) | Hébergement, domaine et comptes inchangés | 1 | adoptée |
 | [D-014](#d-014) | Ce qu'on garde de l'ancien site | 1 | adoptée |
 | [D-015](#d-015) | Un correctif de contenu sur l'ancien site, pas de date fixe | 1 | adoptée, en ligne |
@@ -41,6 +41,8 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
 | [D-033](#d-033) | Pas de Motion dans le site : notre `Spring` pour les gestes | 4 | adoptée |
 | [D-034](#d-034) | Le curseur d'encre, et quand il s'efface | 4 | adoptée |
 | [D-035](#d-035) | Pas de WebGL sur un rendu logiciel, et un filet pour les appareils lents | 4 | adoptée |
+| [D-036](#d-036) | Un seul canvas, ancré dans le document | 4 | adoptée |
+| [D-037](#d-037) | Sans WebGL, le nom est imprimé en CSS, pas par une image | 4 | adoptée, révise D-012 |
 
 ---
 
@@ -188,7 +190,7 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
   - À 100, le relief s'enfonce sur le nom déjà affiché (`uDepth` de 0 à 1). Le sceau NM tombe avec un spring (damping 0,8, response 0,3) et l'encre diffuse autour.
   - Le compteur apparaît une fois par session, et pas du tout si le chargement dure moins de ~400 ms.
   - La page reste utilisable pendant le chargement.
-  - En reduced-motion, un fondu. En low tier et sans JS, pas de compteur, et une image statique du relief.
+  - En reduced-motion, un fondu. En low tier et sans JS, pas de compteur, et une image statique du relief. Révisé par D-037 : le nom est imprimé en CSS.
 - Impact perf : le Print run ne touche pas au LCP par construction. À vérifier en Phase 2 avec Lighthouse mobile.
 
 ## D-013
@@ -582,3 +584,43 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
   - avec SwiftShader et la vérification dans le thread principal : TBT 1 300 ms, Perf 75. Avec le worker : TBT 8 à 18 ms, Perf 100 ;
   - avec Metal, rien ne bouge : LCP 753 ms, TBT 1 à 5 ms. La sonde prend 7 à 17 ms avant le démarrage du relief ;
   - JS : rien de plus dans le HTML (155,3 KB), 0,6 KB de plus après le chargement, dans le chunk du relief.
+
+## D-036
+
+**Un seul canvas, ancré dans le document.** Phase 4, tranche S2. Précise le §8 du brief.
+
+- Contexte : le brief veut un seul canvas persistant, des vues liées au DOM, une lecture de rect par frame et un rendu à la demande. Le plan de la Phase 4 le disait « fixe ».
+  - Un canvas `position: fixed` doit être redessiné à chaque frame de scroll.
+  - Quand le scroll est natif (tactile, reduced-motion), le compositeur déplace le texte avant que le thread principal ait redessiné. Le relief traîne alors d'une frame derrière le sceau et le rôle, qui sont dans le DOM.
+- Options :
+  - un canvas fixe, redessiné à chaque scroll : en retard d'une frame sur mobile et en reduced-motion, et un rendu par frame de scroll ;
+  - Lenis `syncTouch`, pour que tout le scroll passe par JS : c'est du scroll-jacking sur mobile, interdit par le brief ;
+  - un canvas ancré dans le document, plus haut que l'écran d'un quart de viewport au-dessus et au-dessous. Il défile avec la page et ne bouge que près de ses bords.
+- Décision : le canvas ancré (`lib/stage/`).
+  - `body` est le bloc conteneur d'une couche `.stage` de la taille de la page, en `overflow: clip`, sous tout le reste (`--z-canvas`). Le canvas y fait 150 lvh, jamais plus que la page, et se place par `translate3d`.
+  - Sa position vient d'un calcul pur et testé (`anchor.ts`) : il bouge quand la moitié d'une marge est consommée, et il est redessiné dans la même frame.
+  - Chaque vue est liée à un élément du DOM : un `getBoundingClientRect` par frame et par vue, un `IntersectionObserver` pour l'allumer, un `ResizeObserver` pour la redessiner. La page et 100lvh sont observés pour la taille du canvas.
+  - Le scroll seul ne dessine rien. Une frame part quand une vue la demande, tant qu'une vue bouge, ou quand le canvas doit bouger. Rien ne tourne quand l'onglet est caché.
+  - Le canvas est créé une fois, hors de l'arbre React. Il survit au changement de langue, ce que l'e2e vérifie.
+  - Le contexte est transparent. Chaque vue dessine dans son rectangle (le viewport GL), et son fondu d'entrée passe par un blend à alpha constant. Les variantes changent à peine : `drawFullscreen` vise le rectangle de la vue, et C décale `gl_FragCoord`.
+  - Le raccord de D-032 est réglé : le shader lit la tuile de grain de la page à la même position du document (`uDoc`), composée comme CSS la compose. Le grain traverse le bord du hero sans bande. Seule la dent du papier, visible en lumière rasante, s'efface sur les 140 derniers px ; au contraste réel, l'écart reste sous un niveau de gris.
+  - Sous `forced-colors`, pas de WebGL : la palette du système remplace la nôtre, et le nom reste lisible dans ses couleurs.
+  - Les filets de D-035 (rendu logiciel, DPR, images trop lentes) passent au stage.
+- Impact (build de prod, Chrome for Testing 159) :
+  - JS : 155,3 KB référencés par le HTML, inchangé ; 220,0 KB après le chargement (+1,7 KB). Le moteur (stage, runtime, variante A, shaders) pèse 13 KB gzip. Avec detect-gpu (3,2 KB) et sa table (8,4 KB), environ 25 KB pour un budget de 200 KB ;
+  - Lighthouse mobile : 100 dans les quatre catégories, LCP 752 ms sur le `<h1>`, TBT 1 à 3 ms. Avec SwiftShader : 100, TBT 15 à 35 ms ;
+  - fps, sur Mac M (Metal), en rendu continu non plafonné : 445 fps en 1440 à DPR 2 en high (2,2 ms de CPU par frame), environ 700 en mid. Un Android milieu de gamme reste à mesurer en Phase 6 ;
+  - rendu identique aux captures d'avant la migration : écart moyen de 1,4 niveau sur 255 (le grain vient maintenant de la tuile), et 0,002 à 0,008 % des pixels à plus de 8 niveaux (l'horloge) ;
+  - mémoire : le canvas fait au plus 1,5 fois l'écran. En 1440 × 900 à DPR 2 en high, 2880 × 2700 sur une page longue, environ 31 MB. La home d'aujourd'hui, d'un seul écran, reste à 2880 × 1800.
+
+## D-037
+
+**Sans WebGL, le nom est imprimé en CSS, pas par une image.** Phase 4, tranche S2. Révise D-012.
+
+- Contexte : D-012 et le plan prévoyaient une image statique du relief pour le palier low et sans JS.
+- Ce qui coince avec une image :
+  - plus grande que le texte, elle devient l'élément LCP dès qu'elle arrive, et une image de fond compte aussi. C'est ce que D-002 évite ;
+  - elle doit tomber pile sur le texte à toutes les largeurs. Le nom suit `clamp(3.5rem, 11vw, 13rem)`, et le rendu de la police varie d'un système à l'autre : un pixel de décalage dédouble les lettres ;
+  - il faudrait la retirer en contraste renforcé et en couleurs forcées.
+- Décision : deux `text-shadow` en `em`. Un liseré clair sous chaque trait, le bord du papier qui prend la lumière, et une ombre légère au-dessus. Ils s'appliquent sans JS (`html:not(.js)`) et quand le relief s'efface (`data-relief="off"`). Le sceau s'affiche alors posé, sans sa chute.
+- Impact : 0 octet, aucune requête, rien ne change pour le LCP. L'effet suit le texte à toutes les tailles, et `forced-colors` le retire de lui-même.
