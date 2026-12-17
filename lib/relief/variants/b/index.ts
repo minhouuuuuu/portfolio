@@ -166,7 +166,7 @@ export const mount: Mount = (o) =>
         }
 
         program.use()
-        scene.setUniforms(program, { cssW: f.cssW, cssH: f.cssH, dpr: f.dpr, depth: f.depth, ink: f.ink, diep: f.diep, state: f.state, paper: f.paper, ink3: f.ink3 })
+        scene.setUniforms(program, f)
         if (sim) sim.bind(ctx, 2)
         program.setInt('uSim', 2)
         program.set('uSimOn', sim ? 1 : 0)

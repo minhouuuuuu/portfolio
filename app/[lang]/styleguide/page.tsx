@@ -375,8 +375,8 @@ export default async function StyleguidePage({ params }: PageProps<'/[lang]/styl
             <Button variant="outline" href="/CV_NGUYEN_EN.pdf" download>
               Download CV
             </Button>
-            <Button variant="quiet" href="/lab/hero">
-              Hero lab
+            <Button variant="quiet" href="/">
+              The hero
             </Button>
             <Button disabled>Disabled</Button>
             <Button variant="outline" disabled>
@@ -389,11 +389,11 @@ export default async function StyleguidePage({ params }: PageProps<'/[lang]/styl
           <h3 className="ui m-0 text-ink-muted">Link</h3>
           <p className="m-0 max-w-[60ch]">
             The display face is <Link href="https://fonts.google.com/specimen/Fraunces">Fraunces</Link>, cut to one static
-            instance. The relief it carries is on the <Link href="/lab/hero">hero lab page</Link>.
+            instance. The relief it carries is on the <Link href="/">home page</Link>.
           </p>
           <div className="flex flex-wrap gap-6">
-            <Link href="/lab/hero" variant="ui">
-              Hero lab
+            <Link href="/" variant="ui">
+              The hero
             </Link>
             <Link href="https://github.com/minhouuuuuu" variant="ui">
               GitHub

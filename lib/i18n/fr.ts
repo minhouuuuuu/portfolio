@@ -10,6 +10,8 @@ export const fr: Dictionary = {
       'Nguyễn Minh, creative developer installé à Hanoï. Du motion et du WebGL en React et Next.js, et le côté moins visible aussi : imports de données, tests et suivi en production.',
     ogDescription: 'Creative developer à Hanoï. Des études de cas qui montrent les décisions derrière chaque projet.',
     ogLocale: 'fr_FR',
+    /** What the home's card shows, for those who can't see it. */
+    ogImageAlt: 'Le nom Nguyễn Minh imprimé en creux dans le papier, avec un sceau NM rouge, et les mots Creative Developer · Hanoï.',
   },
   chrome: {
     skip: 'Aller au contenu',

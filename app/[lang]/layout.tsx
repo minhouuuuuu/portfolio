@@ -8,6 +8,7 @@ import { ScrollProvider } from '@/components/scroll/ScrollProvider'
 import { cssMotionVars } from '@/lib/motion'
 import { color } from '@/lib/design/tokens'
 import { getDictionary, hasLocale, locales, SITE_URL } from '@/lib/i18n'
+import { socialMeta } from '@/lib/seo'
 import './tokens.css'
 import './hero.css'
 import './chrome.css'
@@ -72,14 +73,7 @@ export async function generateMetadata({ params }: LayoutProps<'/[lang]'>): Prom
     description: meta.description,
     authors: [{ name: 'Nguyễn Minh', url: SITE_URL }],
     creator: 'Nguyễn Minh',
-    openGraph: {
-      type: 'website',
-      locale: meta.ogLocale,
-      siteName: 'Nguyễn Minh',
-      title: meta.title,
-      description: meta.ogDescription,
-    },
-    twitter: { card: 'summary_large_image', title: meta.title, description: meta.ogDescription },
+    ...socialMeta({ lang, title: meta.title, description: meta.ogDescription, locale: meta.ogLocale }),
     formatDetection: { email: false, address: false, telephone: false },
   }
 }

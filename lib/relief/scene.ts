@@ -2,7 +2,11 @@ import { bindTexture, createTexture, type GL, type Program } from './engine/gl'
 import { buildField } from './heightmap/field'
 import { rasterizeHero, type Box } from './heightmap/rasterize'
 import type { InteractionState, Point } from './interaction'
+import type { FrameInput } from './runtime'
 import type { Stage } from './types'
+
+/** Out of the way of the units the variants use for their own textures. */
+const GRAIN_UNIT = 7
 
 /** CSS hex to the 0..1 triple the shaders take. */
 export function rgb(hex: string): [number, number, number] {
@@ -85,11 +89,7 @@ export class ReliefScene {
     return [c.x + state.lamp.x * reach * 0.9 * m, c.y + state.lamp.y * reach * 0.9 * m, 0.45 * m]
   }
 
-  setUniforms(
-    p: Program,
-    u: { cssW: number; cssH: number; dpr: number; depth: number; ink: number; diep: number; state: InteractionState; paper: number[]; ink3: number[] },
-    unit = 0,
-  ) {
+  setUniforms(p: Program, u: Pick<FrameInput, 'cssW' | 'cssH' | 'dpr' | 'depth' | 'ink' | 'diep' | 'state' | 'paper' | 'ink3' | 'docX' | 'docY' | 'grain'>, unit = 0) {
     if (!this.field || !this.ink) return
     bindTexture(this.ctx, unit, this.field)
     p.setInt('uField', unit)
@@ -114,6 +114,11 @@ export class ReliefScene {
     p.set('uLamp', ...this.lamp(u.state, u.cssW, u.cssH))
     p.set('uPaper', u.paper[0], u.paper[1], u.paper[2])
     p.set('uInkColor', u.ink3[0], u.ink3[1], u.ink3[2])
+    if (u.grain) bindTexture(this.ctx, GRAIN_UNIT, u.grain.tex)
+    p.setInt('uGrain', GRAIN_UNIT)
+    p.set('uGrainOn', u.grain ? 1 : 0)
+    p.set('uGrainPx', u.grain?.size ?? 1)
+    p.set('uDoc', u.docX, u.docY)
   }
 
   dispose() {

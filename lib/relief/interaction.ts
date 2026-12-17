@@ -74,6 +74,8 @@ export function createInteraction(opts: {
 
   const pressDown = (at: Point) => {
     pressing = true
+    // For styles, and for the tests: the plate is held.
+    opts.hero.dataset.pressing = ''
     pressAt = at
     press.setPreset(presets.default)
     press.setTarget(1)
@@ -83,6 +85,7 @@ export function createInteraction(opts: {
   const pressUp = () => {
     if (!pressing) return
     pressing = false
+    delete opts.hero.dataset.pressing
     // The paper comes back with the momentum it has, and bounces once.
     press.setPreset(opts.reducedMotion ? presets.default : presets.release)
     press.setTarget(0)
@@ -178,6 +181,7 @@ export function createInteraction(opts: {
     },
     destroy() {
       for (const c of cleanups) c()
+      delete opts.hero.dataset.pressing
     },
   }
 }

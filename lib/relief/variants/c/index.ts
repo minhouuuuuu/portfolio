@@ -71,6 +71,7 @@ uniform float uSlots;
 uniform vec2 uCellDev;
 uniform vec2 uGrid;
 uniform vec2 uRes;
+uniform vec2 uOrigin;      // the view's corner in the shared canvas, device px
 uniform float uSet;        // 0: the proof (plain relief), 1: all type set
 uniform float uTime;
 uniform float uShuffleHz;
@@ -84,7 +85,8 @@ float lut(float t, vec2 cell) {
   return pick < 1.0 ? four.x : pick < 2.0 ? four.y : pick < 3.0 ? four.z : four.w;
 }
 void main() {
-  vec2 dev = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
+  vec2 fc = gl_FragCoord.xy - uOrigin;
+  vec2 dev = vec2(fc.x, uRes.y - fc.y);
   vec2 cell = floor(dev / uCellDev);
   vec2 css = dev / uDpr;
   // The compositor sets the lines left to right, a little out of order.
@@ -189,7 +191,6 @@ function buildAtlas(ctx: GL, cellW: number, cellH: number, family: string): Atla
 export const mount: Mount = (o) =>
   mountRelief(o, async (ctx, scene) => {
     const { gl } = ctx
-    const canvas = gl.canvas as HTMLCanvasElement
     const family = monoFamily()
     await document.fonts.load(`32px ${family}`, SORTS).catch(() => [])
     const [cells, compose] = await Promise.all([createProgram(ctx, FULLSCREEN_VS, CELLS_FS), createProgram(ctx, FULLSCREEN_VS, COMPOSE_FS)])
@@ -248,7 +249,7 @@ export const mount: Mount = (o) =>
       draw(f) {
         layout(f)
         const now = performance.now()
-        const rect = trail.length ? canvas.getBoundingClientRect() : null
+        const rect = trail.length ? o.hero.getBoundingClientRect() : null
         for (let i = 0; i < TRAIL; i++) {
           const p = trail[i]
           if (p && rect) {
@@ -259,10 +260,9 @@ export const mount: Mount = (o) =>
             trailBuf[i * 3 + 2] = -1
           }
         }
-        const u = { cssW: f.cssW, cssH: f.cssH, dpr: f.dpr, depth: f.depth, ink: f.ink, diep: f.diep, state: f.state, paper: f.paper, ink3: f.ink3 }
 
         cells.use()
-        scene.setUniforms(cells, u)
+        scene.setUniforms(cells, f)
         cells.set('uCellCss', cellW / f.dpr, cellH / f.dpr)
         cells.setArray('uTrail', 3, trailBuf)
         cells.set('uRadius', (typeset.radiusCells * cellH) / f.dpr)
@@ -270,7 +270,7 @@ export const mount: Mount = (o) =>
         drawFullscreen(ctx, grid, cols, rows)
 
         compose.use()
-        scene.setUniforms(compose, u)
+        scene.setUniforms(compose, f)
         bindTexture(ctx, 2, grid!.tex)
         compose.setInt('uCells', 2)
         bindTexture(ctx, 3, atlas!.tex)
@@ -281,6 +281,7 @@ export const mount: Mount = (o) =>
         compose.set('uCellDev', cellW, cellH)
         compose.set('uGrid', cols, rows)
         compose.set('uRes', f.width, f.height)
+        compose.set('uOrigin', f.x, f.y)
         // The plate going in is the compositor setting the type.
         compose.set('uSet', f.depth)
         compose.set('uTime', f.time)

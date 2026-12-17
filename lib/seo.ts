@@ -1,7 +1,7 @@
-import type { MetadataRoute } from 'next'
-import { homeUpdated } from '@/content/site'
+import type { Metadata, MetadataRoute } from 'next'
+import { homeUpdated, person } from '@/content/site'
 import { getProject } from '@/content/projects'
-import { alternates, locales, SITE_URL } from './i18n/config'
+import { alternates, localePath, locales, SITE_URL, type Lang } from './i18n/config'
 
 // What search engines see of the site (SITEMAP §8): the real pages in both
 // languages with their hreflang alternates, on the apex, dated by their
@@ -63,5 +63,54 @@ export function buildRobots(): MetadataRoute.Robots {
   return {
     rules: { userAgent: '*', allow: '/', disallow: DISALLOWED },
     sitemap: `${SITE_URL}/sitemap.xml`,
+  }
+}
+
+export interface SocialImage {
+  /** Path from the site root. */
+  url: string
+  width: number
+  height: number
+  alt: string
+}
+
+/**
+ * The Open Graph and Twitter card of a page, whole: Next merges metadata
+ * shallowly, so a page that sets `openGraph` replaces the layout's.
+ */
+export function socialMeta(o: { lang: Lang; title: string; description: string; locale: string; path?: string; image?: SocialImage }): Pick<Metadata, 'openGraph' | 'twitter'> {
+  const images = o.image ? [o.image] : undefined
+  return {
+    openGraph: {
+      type: 'website',
+      locale: o.locale,
+      siteName: person.name,
+      title: o.title,
+      description: o.description,
+      ...(o.path ? { url: alternates(o.lang, o.path).canonical } : {}),
+      ...(images ? { images } : {}),
+    },
+    twitter: { card: 'summary_large_image', title: o.title, description: o.description, ...(images ? { images } : {}) },
+  }
+}
+
+/** The home's card: the relief itself, captured by scripts/make-og.mjs. */
+export function homeImage(lang: Lang, alt: string): SocialImage {
+  return { url: `/og/home-${lang}.jpg`, width: 1200, height: 630, alt }
+}
+
+/** Who the site is about, as schema.org reads it (D-004, D-005). */
+export function personJsonLd(lang: Lang) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': `${SITE_URL}/#person`,
+    name: person.name,
+    alternateName: [...person.alternateNames],
+    url: absolute(localePath(lang, '/')),
+    jobTitle: person.jobTitle,
+    email: `mailto:${person.email}`,
+    address: { '@type': 'PostalAddress', addressLocality: person.city[lang], addressCountry: person.country },
+    sameAs: Object.values(person.links),
   }
 }

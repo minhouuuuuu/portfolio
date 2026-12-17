@@ -116,11 +116,15 @@ export function PrototypeOverlay({
       </button>
       <aside id="proto-overlay" className="overlay mono" hidden={!open} aria-label="Prototype measurements">
         <div className="row">
-          {(['a', 'b', 'c'] as const).map((v) => (
-            <a key={v} href={`/lab/hero-${v}`} aria-current={pathname === `/lab/hero-${v}` ? 'page' : undefined}>
-              {v.toUpperCase()}
-            </a>
-          ))}
+          {(['a', 'b', 'c'] as const).map((v) => {
+            // A is the hero of the site, on the home (D-029).
+            const href = v === 'a' ? '/' : `/lab/hero-${v}`
+            return (
+              <a key={v} href={href} aria-current={pathname === href ? 'page' : undefined}>
+                {v.toUpperCase()}
+              </a>
+            )
+          })}
           <span style={{ marginLeft: 'auto', alignSelf: 'center' }}>O toggles</span>
         </div>
         <dl>

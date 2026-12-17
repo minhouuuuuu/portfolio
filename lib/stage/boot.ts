@@ -1,11 +1,11 @@
-import { isSoftwareRenderer, parseTierParam, resolveTier, type GpuInfo, type Tier } from '../tier'
+import { isSoftwareRenderer, parseTierParam, resolveTier, type GpuInfo, type Tier } from '@/lib/relief/tier'
 import type { Probe } from './probe'
 
 export interface TierDecision {
   tier: Tier
   /** What detect-gpu said, for the overlay. Null when overridden or failed. */
   gpu: (GpuInfo & { gpu?: string; fps?: number }) | null
-  source: 'override' | 'save-data' | 'too-slow' | 'probe-timeout' | 'software' | 'detect-gpu' | 'detect-failed'
+  source: 'override' | 'save-data' | 'forced-colors' | 'too-slow' | 'probe-timeout' | 'software' | 'detect-gpu' | 'detect-failed'
 }
 
 const SLOW_KEY = 'relief:slow'
@@ -29,13 +29,15 @@ const low = (source: TierDecision['source']): TierDecision => ({ tier: 'low', gp
 
 /**
  * What can be decided before the page creates a WebGL context: the URL
- * override, Save-Data, a session already found too slow, and what the
- * renderer probe saw (engine/probe.ts). Null: it takes detect-gpu.
+ * override, Save-Data, forced colours, a session already found too slow, and
+ * what the renderer probe saw (probe.ts). Null: it takes detect-gpu.
  */
 export async function decideBeforeContext(probe: () => Promise<Probe>): Promise<TierDecision | null> {
   const override = parseTierParam(location.search)
   if (override) return { tier: override, gpu: null, source: 'override' }
   if ((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return low('save-data')
+  // The system palette replaces ours: the ink name stays in the DOM, in its colours.
+  if (matchMedia('(forced-colors: active)').matches) return low('forced-colors')
   if (wasTooSlow()) return low('too-slow')
   const seen = await probe()
   if (seen.kind === 'timeout') return low('probe-timeout')

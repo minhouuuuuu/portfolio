@@ -58,7 +58,6 @@ export function HeroCanvas({
   /** `cursor` is the ink cursor's label over the hero once it can be pressed. */
   labels: { hold: string; tilt: string; cursor: string }
 }) {
-  const canvasRef = useRef<HTMLCanvasElement>(null)
   const counterRef = useRef<HTMLParagraphElement>(null)
   const pressRef = useRef<HTMLButtonElement>(null)
   const handleRef = useRef<ReliefHandle | null>(null)
@@ -70,8 +69,7 @@ export function HeroCanvas({
 
   useEffect(() => {
     if (!hydrated) return
-    const canvas = canvasRef.current!
-    const hero = canvas.closest<HTMLElement>('.hero')!
+    const hero = counterRef.current!.closest<HTMLElement>('.hero')!
     const name = hero.querySelector<HTMLElement>('.hero-name')!
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
     const firstVisit = !sessionStorage.getItem(PRINTED_KEY)
@@ -117,7 +115,7 @@ export function HeroCanvas({
       try {
         const { mount } = await loaders[variant]()
         onStage('chunk')
-        const handle = await mount({ canvas, hero, name, pressButton: pressRef.current, reducedMotion, onStage, onSlow })
+        const handle = await mount({ hero, name, pressButton: pressRef.current, reducedMotion, onStage, onSlow })
         if (disposed || tooSlow) return handle?.destroy()
         if (!handle) return stepAside()
         handleRef.current = handle
@@ -168,7 +166,6 @@ export function HeroCanvas({
 
   return (
     <>
-      <canvas ref={canvasRef} className="hero-canvas" aria-hidden="true" />
       <PrintRunCounter elRef={counterRef} />
       {hydrated ? (
         <button ref={pressRef} type="button" className="hero-press ui">

@@ -1,5 +1,5 @@
 import type { Tier } from './tier'
-import type { TierDecision } from './engine/boot'
+import type { TierDecision } from '@/lib/stage/boot'
 
 export type VariantId = 'a' | 'b' | 'c'
 
@@ -7,7 +7,7 @@ export type VariantId = 'a' | 'b' | 'c'
 export type Stage = 'chunk' | 'tier' | 'fonts' | 'heightmap' | 'frame'
 
 export interface MountOptions {
-  canvas: HTMLCanvasElement
+  /** The view's element: the relief is drawn on the shared canvas, over it. */
   hero: HTMLElement
   name: HTMLElement
   pressButton: HTMLButtonElement | null

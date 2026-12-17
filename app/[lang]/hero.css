@@ -14,23 +14,8 @@
   overflow: hidden;
 }
 
-.hero-canvas {
-  position: absolute;
-  inset: 0;
-  z-index: var(--z-canvas);
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  pointer-events: none;
-  /* Press mode: the first frame is ink on flat paper, the same picture as the
-     text above it, so this fade is invisible. Fade mode (reduced motion, repeat
-     visit) turns it into the crossfade. */
-  transition: opacity var(--motion-ui) var(--motion-ease-reveal);
-}
-
-.hero[data-relief='ready'] .hero-canvas {
-  opacity: 1;
-}
+/* The relief is drawn on the site's one canvas (lib/stage), under the page,
+   where the hero is. The hero has no background, so it shows through. */
 
 .hero-name {
   margin: 0;
@@ -43,13 +28,25 @@
   text-transform: uppercase;
   text-rendering: optimizeLegibility;
   color: var(--color-ink);
-  transition: color var(--motion-micro) ease-out;
+  transition:
+    color var(--motion-micro) ease-out,
+    text-shadow var(--motion-ui) ease-out;
 }
 
 /* The relief now draws the name. The text stays in the DOM, readable by
    assistive tech, selectable, and visible again on selection. */
 .hero[data-relief='ready'] .hero-name {
   color: transparent;
+}
+
+/* No relief (low tier, no JS, or a device too slow for it): the ink name is
+   pressed into the page by CSS alone. The paper's rim under each stroke
+   catches the light; the edge above it falls in shadow. */
+html:not(.js) .hero-name,
+.hero[data-relief='off'] .hero-name {
+  text-shadow:
+    0 0.012em 0 rgb(255 255 255 / 0.7),
+    0 -0.006em 0.008em rgb(14 14 12 / 0.22);
 }
 
 .hero-name .line {
@@ -88,6 +85,8 @@
   height: 100%;
 }
 
+/* Without JS the seal is simply there, already stamped. */
+html:not(.js) .stamp,
 .hero[data-stamp='down'] .stamp {
   opacity: 1;
 }

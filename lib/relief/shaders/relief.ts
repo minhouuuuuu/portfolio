@@ -1,7 +1,7 @@
 // GLSL for the paper and the plate impression (ART_DIRECTION §4), shared by
 // the prototypes. Everything is a deviation from flat paper: where nothing is
-// pressed and the grain averages out, the output is exactly the CSS --paper
-// colour, so the canvas edge never shows against the page.
+// pressed, the output is the page's own paper, its colour and its grain tile
+// at the same place (D-032), so the edge of the view never shows.
 
 export const NOISE_GLSL = /* glsl */ `
 float hash12(vec2 p) {
@@ -47,6 +47,10 @@ uniform float uInkPulse;    // the print left by a hold, fading
 uniform float uDiep;        // strength of the nacre glints
 uniform vec3 uPaper;
 uniform vec3 uInkColor;
+uniform sampler2D uGrain;   // the page's paper grain tile (RGBA, straight alpha)
+uniform float uGrainOn;     // 0 where the page shows no grain (more contrast)
+uniform float uGrainPx;     // tile size, CSS px
+uniform vec2 uDoc;          // top left of the hero in the document, CSS px
 `
 
 // A variant can extend the shading by defining, before RELIEF_GLSL:
@@ -69,16 +73,18 @@ float plateHeight(vec2 d) {
 
 float plateAt(vec2 css) { return plateHeight(fieldAt(css)); }
 
-// How much paper texture shows: none along the bottom edge of the hero, where
-// the canvas meets the plain page.
+// How much of the hero's own texture shows (fibres, tooth, nacre): none along
+// its bottom edge, where the page goes on with its grain alone.
 float textureFade(vec2 css) { return smoothstep(0.0, 140.0, uCss.y - css.y); }
 
-// Flat paper: grain and the odd long fibre of dó paper, lighter than the sheet.
+// Flat paper: the page's grain tile, composited the way CSS draws it over the
+// paper colour, and the odd long fibre of dó paper, lighter than the sheet.
 vec3 paperAt(vec2 css, float texFade) {
-  float grain = (vnoise(css * 1.7) - 0.5) * 0.022 * texFade;
+  vec4 g = texture(uGrain, (uDoc + css) / uGrainPx);
+  vec3 paper = mix(uPaper, g.rgb, g.a * uGrainOn);
   vec2 fp = mat2(0.866, -0.5, 0.5, 0.866) * css;
   float fibre = smoothstep(0.9, 0.98, vnoise(fp * vec2(0.02, 1.1))) * 0.018 * texFade;
-  return uPaper * (1.0 + grain) + fibre;
+  return paper + fibre;
 }
 
 // Short march toward the lamp: walls cast a shadow across the floor of the

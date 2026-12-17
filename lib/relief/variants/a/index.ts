@@ -25,7 +25,7 @@ export const mount: Mount = (o) =>
     return {
       draw(f) {
         p.use()
-        scene.setUniforms(p, { cssW: f.cssW, cssH: f.cssH, dpr: f.dpr, depth: f.depth, ink: f.ink, diep: f.diep, state: f.state, paper: f.paper, ink3: f.ink3 })
+        scene.setUniforms(p, f)
         drawFullscreen(ctx, null, f.width, f.height)
       },
       dispose() {

@@ -1,22 +1,32 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { HeroShell } from '@/components/relief/HeroShell'
-import { alternates, hasLocale } from '@/lib/i18n'
+import { JsonLd } from '@/components/site/JsonLd'
+import { alternates, getDictionary, hasLocale } from '@/lib/i18n'
 import { engineSettings, hero } from '@/lib/relief/hero'
+import { homeImage, personJsonLd, socialMeta } from '@/lib/seo'
 
-// The home. Slice S0 has the hero only; each later slice adds its section
-// below it (SITEMAP §3).
+// The home. Each slice adds its section below the hero (SITEMAP §3).
 
 const settings = engineSettings(hero)
 
 export async function generateMetadata({ params }: PageProps<'/[lang]'>): Promise<Metadata> {
   const { lang } = await params
   if (!hasLocale(lang)) return {}
-  return { alternates: alternates(lang, '/') }
+  const { meta } = getDictionary(lang)
+  return {
+    alternates: alternates(lang, '/'),
+    ...socialMeta({ lang, title: meta.title, description: meta.ogDescription, locale: meta.ogLocale, path: '/', image: homeImage(lang, meta.ogImageAlt) }),
+  }
 }
 
 export default async function Home({ params }: PageProps<'/[lang]'>) {
   const { lang } = await params
   if (!hasLocale(lang)) notFound()
-  return <HeroShell lang={lang} variant={hero.variant} display={hero.display} settings={settings} />
+  return (
+    <>
+      <JsonLd data={personJsonLd(lang)} />
+      <HeroShell lang={lang} variant={hero.variant} display={hero.display} settings={settings} />
+    </>
+  )
 }
