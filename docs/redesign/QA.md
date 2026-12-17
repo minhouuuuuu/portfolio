@@ -16,16 +16,16 @@ Les colonnes :
 | --- | --- | --- | --- | --- | --- | --- |
 | Phase 3 (`/lab/hero`) | 147,5 KB | 161,2 KB | — | — | — | — |
 | S0 Fondations | 149,9 KB | 212,1 KB | 100 / 100 / 100 / 100 | 753 ms | 2 ms | 100 partout, LCP ≈ 760 ms, TBT ≈ 41 ms |
-| S1 Chrome | 155,3 KB | 217,7 KB | 100 / 100 / 100 / 100 | 753 ms | 3 ms | voir la PR |
+| S1 Chrome | 155,3 KB | 218,3 KB | 100 / 100 / 100 / 100 | 753 ms | 3 ms | voir la PR |
 
 Ce qui change :
 
 - **S0** : Lenis, GSAP et ScrollTrigger (≈ 50 KB) chargés après le `load`.
-- **S1** : le menu, le lien de langue et le curseur. `chrome.css` a d'abord coûté 150 ms de LCP en devenant une feuille de style à part (D-033).
+- **S1** : le menu, le lien de langue et le curseur. `chrome.css` a d'abord coûté 150 ms de LCP en devenant une feuille de style à part (D-033). La première CI a trouvé un TBT de 62 s : le relief tournait sur le rendu logiciel du runner. Les rendus logiciels n'ont plus de WebGL (D-035).
 
 ## Vérifications par tranche
 
 | Tranche | Unit | e2e | axe | Captures 1440 / 390 | Reduced motion | Sans JS |
 | --- | --- | --- | --- | --- | --- | --- |
 | S0 | 86 | 23 | 0 violation (`/`, `/fr`) | EN, FR | Lenis absent | h1 et rôle visibles |
-| S1 | 90 | 39 | 0 violation (`/`, `/fr`, menu ouvert) | EN, FR, menu ouvert, milieu d'animation | menu en fondu, pas de curseur | nav en liens visibles |
+| S1 | 96 | 39 | 0 violation (`/`, `/fr`, menu ouvert) | EN, FR, menu ouvert, milieu d'animation | menu en fondu, pas de curseur | nav en liens visibles |
