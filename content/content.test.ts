@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { locales } from '@/lib/i18n/config'
-import { formatFigure, pages, projects, proofs, type Figure } from './projects'
+import { byYear, filterCounts, formatFigure, pages, projects, proofs, type Figure } from './projects'
 import { stats } from './site'
 import { caseStudies } from './case-studies'
 
@@ -97,5 +97,20 @@ describe('case studies', () => {
         }
       }
     }
+  })
+})
+
+describe('the Index', () => {
+  it('counts each filter, and each project once under All', () => {
+    expect(filterCounts()).toEqual({ all: 9, client: 4, personal: 2, engineering: 3, lab: 0, archive: 1 })
+  })
+
+  it('groups the projects by year, newest first, the Proofs in their order', () => {
+    expect(byYear().map((g) => [g.year, g.projects.map((p) => p.slug)])).toEqual([
+      [2026, ['askar', 'our-future']],
+      [2025, ['brasserie-licorne', 'salpa', 'filedrop']],
+      [2024, ['art', 'wattwiller']],
+      [2023, ['epic-saas', 'grilli']],
+    ])
   })
 })
