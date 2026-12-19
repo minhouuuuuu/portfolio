@@ -30,7 +30,7 @@ export function NextProof({ slug, lang, t }: { slug: string; lang: Lang; t: Dict
         <div className="next-ink" aria-hidden="true" />
       </div>
       <p className="ui col-span-full m-0">
-        <NextLink href={localePath(lang, '/work')} prefetch={false} className="ink-line [--ink-rest:transparent]">
+        <NextLink href={localePath(lang, '/work')} className="ink-line [--ink-rest:transparent]">
           {t.work.allWork} →
         </NextLink>
       </p>

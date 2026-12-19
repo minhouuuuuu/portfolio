@@ -69,3 +69,234 @@
     transform: scaleX(1);
   }
 }
+
+/* ── The Index (components/work/WorkIndex.tsx) ───────────────────────────
+   Filters without JavaScript: each pill links to an anchor at the top of the
+   list, and while that anchor is the :target the rows and years of other
+   types are hidden. With the island, data-filter on the root does the same
+   and the :target rules step aside. */
+
+.filter-target {
+  position: absolute;
+  top: 0;
+  left: 0;
+  scroll-margin-top: 7rem;
+}
+
+.work-index:not([data-filter]):has(#client:target) :is(.index-year, .index-row):not([data-types~='client']),
+.work-index[data-filter='client'] :is(.index-year, .index-row):not([data-types~='client']),
+.work-index:not([data-filter]):has(#personal:target) :is(.index-year, .index-row):not([data-types~='personal']),
+.work-index[data-filter='personal'] :is(.index-year, .index-row):not([data-types~='personal']),
+.work-index:not([data-filter]):has(#engineering:target) :is(.index-year, .index-row):not([data-types~='engineering']),
+.work-index[data-filter='engineering'] :is(.index-year, .index-row):not([data-types~='engineering']),
+.work-index:not([data-filter]):has(#lab:target) :is(.index-year, .index-row):not([data-types~='lab']),
+.work-index[data-filter='lab'] :is(.index-year, .index-row):not([data-types~='lab']),
+.work-index:not([data-filter]):has(#archive:target) :is(.index-year, .index-row):not([data-types~='archive']),
+.work-index[data-filter='archive'] :is(.index-year, .index-row):not([data-types~='archive']) {
+  display: none;
+}
+
+.index-pill {
+  border-color: var(--color-control-border);
+  color: var(--color-ink);
+}
+
+.index-pill:hover {
+  border-color: var(--color-ink);
+}
+
+.index-pill-count {
+  color: var(--color-ink-muted);
+}
+
+.work-index:not([data-filter]):has(#client:target) [data-pill='client'],
+.work-index[data-filter='client'] [data-pill='client'],
+.work-index:not([data-filter]):has(#personal:target) [data-pill='personal'],
+.work-index[data-filter='personal'] [data-pill='personal'],
+.work-index:not([data-filter]):has(#engineering:target) [data-pill='engineering'],
+.work-index[data-filter='engineering'] [data-pill='engineering'],
+.work-index:not([data-filter]):has(#lab:target) [data-pill='lab'],
+.work-index[data-filter='lab'] [data-pill='lab'],
+.work-index:not([data-filter]):has(#archive:target) [data-pill='archive'],
+.work-index[data-filter='archive'] [data-pill='archive'],
+.work-index:not([data-filter]):not(:has(.filter-target:not(#all):target)) [data-pill='all'],
+.work-index[data-filter='all'] [data-pill='all'] {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-paper-raised);
+
+  & .index-pill-count {
+    color: var(--color-paper-raised);
+  }
+
+  @media (forced-colors: active) {
+    border-width: 2px;
+    background: Highlight;
+    color: HighlightText;
+  }
+}
+
+/* The layout switch needs the island. */
+html:not(.js) .index-views {
+  display: none;
+}
+
+.index-view[aria-pressed='true'] {
+  background: var(--color-ink);
+  color: var(--color-paper-raised);
+
+  @media (forced-colors: active) {
+    outline: 2px solid CanvasText;
+  }
+}
+
+/* List: one line a project, title, role, filters, arrow. */
+.index-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.25rem 1rem;
+  align-items: baseline;
+  padding-block: 1.1rem;
+}
+
+.index-row {
+  border-top: 1px solid var(--color-rule);
+}
+
+/* No rule above the first row a filter leaves in each year. */
+.index-row:first-child,
+.work-index:not([data-filter]):has(#client:target) .index-row:nth-child(1 of [data-types~='client']),
+.work-index[data-filter='client'] .index-row:nth-child(1 of [data-types~='client']),
+.work-index:not([data-filter]):has(#personal:target) .index-row:nth-child(1 of [data-types~='personal']),
+.work-index[data-filter='personal'] .index-row:nth-child(1 of [data-types~='personal']),
+.work-index:not([data-filter]):has(#engineering:target) .index-row:nth-child(1 of [data-types~='engineering']),
+.work-index[data-filter='engineering'] .index-row:nth-child(1 of [data-types~='engineering']),
+.work-index:not([data-filter]):has(#lab:target) .index-row:nth-child(1 of [data-types~='lab']),
+.work-index[data-filter='lab'] .index-row:nth-child(1 of [data-types~='lab']),
+.work-index:not([data-filter]):has(#archive:target) .index-row:nth-child(1 of [data-types~='archive']),
+.work-index[data-filter='archive'] .index-row:nth-child(1 of [data-types~='archive']) {
+  border-top: 0;
+}
+
+.index-title {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.index-role,
+.index-types {
+  grid-column: 1;
+}
+
+.index-arrow {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  transition: translate var(--motion-micro) var(--motion-ease-reveal);
+}
+
+.index-row:hover .index-arrow {
+  translate: 0.25rem 0;
+}
+
+.index-media {
+  display: none;
+}
+
+@media (min-width: 48rem) {
+  .index-row {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 3fr) 1.5rem;
+  }
+
+  .index-role,
+  .index-types,
+  .index-arrow {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+
+/* Grid: the same rows as cards, each with its picture in a raised plate. */
+.work-index[data-view='grid'] {
+  & .index-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: 2.5rem var(--gutter);
+    padding-block: 1rem;
+  }
+
+  & .index-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-content: start;
+    padding-block: 0;
+    border-top: 0;
+  }
+
+  & .index-media {
+    position: relative;
+    display: grid;
+    grid-column: 1 / -1;
+    align-items: end;
+    aspect-ratio: 3 / 2;
+    margin-bottom: 0.75rem;
+    padding: 6%;
+    overflow: hidden;
+    background: var(--color-paper-raised);
+    border-radius: var(--radius-card);
+    box-shadow:
+      inset 1px 1px 0 rgb(255 255 255 / 0.7),
+      var(--shadow-lift);
+  }
+
+  & .index-title {
+    font-size: 1.5rem;
+  }
+
+  & .index-role,
+  & .index-types {
+    grid-column: 1 / -1;
+  }
+
+  & .index-arrow {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
+
+/* The picture that trails the pointer (components/work/IndexThumb.tsx). */
+.index-thumb {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-handoff);
+  aspect-ratio: 3 / 2;
+  pointer-events: none;
+  background: var(--color-paper-raised);
+  border-radius: var(--radius-card);
+  box-shadow:
+    inset 1px 1px 0 rgb(255 255 255 / 0.7),
+    inset -1px -1px 0 rgb(14 14 12 / 0.06),
+    var(--shadow-lift);
+  transform-origin: left center;
+  will-change: transform, opacity;
+}
+
+.index-thumb[data-armed='true'] {
+  display: block;
+}
+
+.index-thumb-img {
+  position: absolute;
+  inset: 8px;
+  overflow: hidden;
+  opacity: 0;
+  box-shadow:
+    -1px -1px 0 rgb(14 14 12 / 0.12),
+    1px 1px 0 rgb(255 255 255 / 0.85);
+}
+
+.index-thumb-img[data-on='true'] {
+  opacity: 1;
+}
