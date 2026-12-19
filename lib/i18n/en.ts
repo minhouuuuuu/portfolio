@@ -91,6 +91,10 @@ export const en = {
     source: 'Source:',
     next: 'Next proof',
     allWork: 'All work',
+    /** Under the next project's picture, at the very end of a case study. */
+    /** The link from the end of a case study to the Proofs, at the next project. */
+    allProofs: 'All Proofs',
+    loopHint: 'Keep scrolling to go back to the Proofs',
     /** The Index, /work (slice S5). */
     index: {
       eyebrow: 'Index',

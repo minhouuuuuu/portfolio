@@ -61,6 +61,75 @@
   }
 }
 
+/* ── The loop back (components/work/LoopBack.tsx) ────────────────────────
+   Past the links, the next project's picture rises and grows with --loop,
+   the runway's progress set by the island, and a bar fills to its end.
+   Decoration over the links above: hidden without JS and under reduced
+   motion, where nothing navigates by scroll. */
+
+.loop-runway {
+  position: relative;
+}
+
+.loop-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1rem;
+  padding-inline: var(--gutter);
+  text-align: center;
+}
+
+.loop-media,
+.loop-bar {
+  width: min(80vw, 40rem);
+}
+
+@media (min-width: 48rem) {
+  .loop-media,
+  .loop-bar {
+    width: min(46vw, 40rem);
+  }
+}
+
+.loop-media {
+  /* --from: loopBack.fromScale, set inline from lib/motion.ts. */
+  transform: scale(calc(var(--from) + (1 - var(--from)) * var(--loop, 0)));
+  transform-origin: center bottom;
+}
+
+.loop-bar {
+  height: 2px;
+  background: var(--color-rule);
+}
+
+.loop-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--color-ink);
+  transform: scaleX(calc(var(--loop, 0) * 0.85));
+  transform-origin: left center;
+}
+
+/* At the end: the last part of the bar is the wait before the page changes. */
+.loop-runway[data-loop-state] .loop-bar > span {
+  transform: scaleX(1);
+  transition: transform var(--motion-loopCommit) linear;
+}
+
+html:not(.js) .loop-runway {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loop-runway {
+    display: none;
+  }
+}
+
 @keyframes next-ink {
   from {
     transform: scaleX(0);
