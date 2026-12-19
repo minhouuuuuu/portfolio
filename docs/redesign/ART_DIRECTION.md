@@ -42,7 +42,7 @@ Le web est son atelier d'impression. Le site est une feuille de papier posée su
 - Pas de chapeau conique, de dragon, de lanterne, de bambou décoratif ni de faux parchemin.
 - Aucune estampe de Đông Hồ reproduite ou retracée : les motifs sont originaux.
 - Pas de « vieux papier » sali ou brûlé : le papier est neuf, propre et épais.
-- Rien de cloné d'Immersive Garden.
+- Immersive Garden est suivi au plus près pour le style (D-042), mais leurs modèles, leur code, leurs textures et leurs textes ne sont pas repris.
 - Aucun effet ajouté parce qu'il est joli. S'il ne sert ni le concept ni le contenu, on le coupe.
 
 ## 3. Couleur

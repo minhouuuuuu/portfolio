@@ -611,7 +611,6 @@ Pour chaque section : desktop, mobile, `reduced-motion`, no-JS.
 
 ## 14. Interdits
 
-- ❌ Cloner Immersive Garden (assets, modèles, code, textes, mise en page à l'identique).
 - ❌ Utiliser du code Annnimate ou d'une autre lib payante sans licence.
 - ❌ Inventer des chiffres, des clients, des témoignages ou des récompenses.
 - ❌ Montrer des données réelles de l'app privée Our Future.
