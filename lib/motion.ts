@@ -174,3 +174,22 @@ export const workIndex = {
   tiltGain: 0.004,
   tiltMax: 5,
 } as const
+
+/**
+ * The footer's name (D-NEXT-footer). As the page reaches its end, the lower
+ * stems of each capital are drawn down, each to its own length. Progress
+ * follows the scroll from the moment the name enters the viewport to the
+ * bottom of the page; no time is involved, only distance.
+ */
+export const footerStretch = {
+  /** The longest stretch, in em of the name. The footer reserves this much
+   *  room under the name, so the page never changes height. Phones get a
+   *  longer one: the name is small there, so the same drop looks weak. */
+  maxEm: 1.5,
+  maxEmNarrow: 2.6,
+  /** Share of `maxEm` for each letter, in order, spaces skipped: the second
+   *  letter goes furthest, some barely move. */
+  lengths: [0.42, 1, 0.3, 0.74, 0.14, 0.86, 0.36, 0.94, 0.22, 0.6],
+  /** Scroll progress to stretch: slow to start, slow to land on the last row. */
+  ease: [0.37, 0, 0.63, 1],
+} as const
