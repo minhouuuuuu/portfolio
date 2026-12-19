@@ -234,7 +234,7 @@ Le principe : **tout ce qui bouge a une cause physique**, que ce soit la lumièr
 | 07 Colophon | Portrait en halftone et relief (ou sceau), « Set in / Built with / Printed at 60 fps » avec métriques live, Image compare ancien/nouveau | Pareil, en une colonne | Image compare sans animation | Texte, métriques remplacées par celles de QA.md |
 | 08 Contact | Grande phrase en serif, email copié au clic (press 0,97 et coche animée), horloge de Hanoi, badge de disponibilité, réseaux, CV EN/FR | Pareil | Coche sans animation | Lien `mailto:` et liens directs |
 | Footer | Wordmark géant embossé, Gradient ASCII vietnamien qui se brouille sous le curseur, bouton Backstage, © avec l'année, Hanoi | ASCII statique | ASCII statique | Wordmark en texte |
-| Menu | Une feuille `--paper-raised` glisse par-dessus la page avec une ombre portée. Les liens sont en grande serif, et la section survolée émerge en relief. | Plein écran | Fondu | Nav en liens dans le header |
+| Menu | La page glisse vers la gauche et découvre un panneau `--paper-raised` posé dessous, sur la moitié droite, page assombrie (D-NEXT-nav). Les liens sont en grande serif, et le lien survolé émerge en relief. | Plein écran, même poussée | Fondu, sans poussée | Nav en liens dans le header |
 | Curseur | Point d'encre de 8 px, se déforme en label | Désactivé | Pas de déformation | Curseur système |
 | 404 « Erratum » | « This page was never printed. », plaques mal repérées, yeux d'encre (bonus) | Pareil, sans les yeux | Plaques fixes | Texte et liens |
 
