@@ -88,5 +88,18 @@ export const fr: Dictionary = {
     source: 'Source :',
     next: 'Next proof',
     allWork: 'Tous les projets',
+    index: {
+      eyebrow: 'Index',
+      title: 'Tous les projets',
+      intro: 'Sites clients, projets perso et ingénierie, du plus récent au plus ancien.',
+      description: 'Tous les projets de Nguyễn Minh, par année : sites clients, projets perso et ingénierie.',
+      filters: 'Filtrer les projets',
+      filter: { all: 'Tous', client: 'Client', personal: 'Perso', engineering: 'Ingénierie', lab: 'Lab', archive: 'Archive' },
+      projects: 'projets',
+      shown: { one: '1 projet affiché', other: '{n} projets affichés' },
+      view: 'Affichage',
+      list: 'Liste',
+      grid: 'Grille',
+    },
   },
 }

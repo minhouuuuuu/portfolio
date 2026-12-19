@@ -91,6 +91,21 @@ export const en = {
     source: 'Source:',
     next: 'Next proof',
     allWork: 'All work',
+    /** The Index, /work (slice S5). */
+    index: {
+      eyebrow: 'Index',
+      title: 'All work',
+      intro: 'Client sites, personal projects and engineering, newest first.',
+      description: 'Every project by Nguyễn Minh, by year: client sites, personal projects and engineering.',
+      filters: 'Filter the projects',
+      filter: { all: 'All', client: 'Client', personal: 'Personal', engineering: 'Engineering', lab: 'Lab', archive: 'Archive' },
+      projects: 'projects',
+      /** Read out after a filter changes; {n} is the count. */
+      shown: { one: '1 project shown', other: '{n} projects shown' },
+      view: 'Layout',
+      list: 'List',
+      grid: 'Grid',
+    },
   },
 }
 

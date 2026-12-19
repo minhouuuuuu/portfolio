@@ -665,3 +665,19 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
 - **Impact** (build de prod, Chrome for Testing 159) :
   - JS : la home ne change pas (163,6 KB référencés par le HTML). Un case study : 160,4 KB référencés, 220,6 KB après le chargement.
   - Lighthouse mobile : 100 dans les quatre catégories sur `/`, `/work/askar`, `/work/brasserie-licorne`, `/fr/work/our-future`, `/work/salpa`. LCP : la photo du hero, 1 278 ms en médiane sur Askar, 1 577 ms sur Licorne ; 753 ms sur Our Future, dont le hero est du texte. TBT ≤ 4 ms, CLS ≤ 0,003.
+
+## D-040
+
+**L'Index : filtres en ancres `:target`, FLIP écrit à la main, images créées à la demande.** Phase 4, tranche S5. Applique le §/work du brief et le §4 du SITEMAP.
+
+- **Les filtres sans JS.** Chaque pill est un lien vers une ancre en tête de liste (`/work#client`). Tant que cette ancre est la `:target`, `work.css` masque les lignes et les années des autres types (`:has(#client:target)`). La page reste une seule page statique par langue, et l'adresse d'un filtre se partage.
+  - Alternatives écartées : `?type=client` rend la page dynamique ; `/work/client` entre en collision avec `/work/[slug]`, qui est en `dynamicParams = false`.
+  - Avec le JS, l'îlot reprend les mêmes liens : `data-filter` sur la racine, `aria-current`, l'adresse mise à jour par `replaceState`, une région live qui annonce le nombre de projets, et la page ne bouge pas. Lenis glisse vers toute ancre cliquée, même si le clic est `preventDefault` (`anchors: true`). Le clic d'un filtre s'arrête donc à son lien (`stopPropagation`).
+  - Lab n'a pas encore de pill : sa liste est vide jusqu'à ce que le Press Room rejoigne l'Index (S6a). Le CSS de Lab est déjà là.
+- **Grid / List.** La bascule a besoin du JS, donc ses boutons ne s'affichent qu'avec lui. Le passage d'une disposition à l'autre et chaque filtre déplacent les lignes de leur ancienne place à la nouvelle (FLIP : mesurer, changer, mesurer, animer l'écart en `translate`), sur `ease.reveal` en `duration.ui`. Les lignes qui apparaissent arrivent en fondu. On anime les titres d'année et les lignes, jamais les sections : une ligne dans une section déplacée bougerait deux fois. Pas de plugin Flip, pour la même raison que D-038 : un `translate` par élément suffit. Sous reduced motion, un fondu court de la liste.
+- **La vignette.** À la souris, en List seulement, la photo du projet survolé suit le pointeur sur le spring `move`. Elle penche avec la vitesse horizontale, jusqu'à 5°, et se pose dans le cadre en relief des case studies. Aucune image cachée n'est dans le HTML. Le serveur écrit sur chaque ligne les sources optimisées de sa photo (`getImageProps`), et l'îlot crée l'`<img>` au premier survol, ou au passage en Grid. Une première version mettait des `<Image>` lazy dans des boîtes masquées. Sans JS, Chrome ignore `loading="lazy"` et chargeait les 16 photos cachées : la CI, à froid, dépassait les 30 s du test. Elle est absente sous reduced motion, en contraste renforcé et en couleurs forcées.
+  - Une première version importait `next/image` et `content/projects` dans l'îlot, ce qui embarquait le texte de tous les projets. Les filtres passent maintenant en prop (−3,3 KB).
+- **Deux clics.** « See all work → », puis une ligne. Testé en e2e sur desktop et mobile. Les projets sans page (Epic SaaS, Grilli) ouvrent leur site dans un nouvel onglet, avec l'indication lue par les lecteurs d'écran.
+- **Impact** (build de prod, Chrome for Testing 159) :
+  - JS : la home référence toujours 163,6 KB dans son HTML. Après le chargement : 248,9 KB (+7,1 KB). C'est le préchargement de `/work` par le lien du chrome, maintenant que la page existe. `/work` : 159,1 KB référencés, 227,7 KB chargés.
+  - Lighthouse mobile : 100 dans les quatre catégories sur `/work`, `/fr/work` et `/`. LCP 752 ms (le `<h1>`), TBT ≤ 7 ms, CLS ≤ 0,001.
