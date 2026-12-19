@@ -10,6 +10,7 @@
 @source '../../components/primitives';
 @source '../../components/relief';
 @source '../../components/site';
+@source '../../components/home';
 @source '.';
 
 @theme {
@@ -85,6 +86,8 @@
 
   /* Layers, from the canvas behind the page to the prototype overlay. */
   --z-canvas: -1;
+  /* The handoff's sheet flies over the page, under the chrome. */
+  --z-handoff: 10;
   --z-chrome: 20;
   --z-menu: 40;
   --z-overlay: 50;

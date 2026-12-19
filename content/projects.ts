@@ -50,6 +50,8 @@ export interface Project {
   /** Agency work is credited to the agency (D-008). */
   credit?: Localized
   summary: Localized
+  /** The serif sentence beside the card in the Proofs. */
+  line?: Localized
   stack: readonly string[]
   url: string | null
   media: readonly Media[]
@@ -83,6 +85,10 @@ export const projects: readonly Project[] = [
       en: 'Personal art direction study where typography and scroll animation are the whole subject.',
       fr: 'Étude de direction artistique perso, où la typographie et l’animation au scroll sont le sujet à part entière.',
     },
+    line: {
+      en: 'A study where the typography and the scroll animation are the whole subject.',
+      fr: 'Une étude où la typo et l’animation au scroll sont tout le sujet.',
+    },
     stack: ['Next.js', 'GSAP', 'Lenis'],
     url: 'https://nguyen-minh-fashion.vercel.app',
     media: shots('art', 1, 'the ART site'),
@@ -101,6 +107,10 @@ export const projects: readonly Project[] = [
     summary: {
       en: 'Animation layer written as custom elements and used 90+ times across 32 templates. Each element cleans up its own GSAP and ScrollTrigger instances when it leaves the page.',
       fr: 'Couche d’animation écrite en éléments personnalisés, utilisée plus de 90 fois dans 32 gabarits. Chaque élément nettoie ses propres instances GSAP et ScrollTrigger quand il quitte la page.',
+    },
+    line: {
+      en: 'One animation layer, used more than 90 times across 32 templates.',
+      fr: 'Une couche d’animation, utilisée plus de 90 fois dans 32 gabarits.',
     },
     stack: ['Web Components', 'GSAP', 'ScrollTrigger', 'Lenis', 'Taxi.js'],
     url: 'https://www.wattwiller.com/',
@@ -137,6 +147,10 @@ export const projects: readonly Project[] = [
     summary: {
       en: 'Site for a family trekking agency in Kyrgyzstan: 11 languages, prices in 11 currencies, and booking over WhatsApp so the family stops paying platform commissions.',
       fr: 'Site pour une agence de trek familiale au Kirghizistan : 11 langues, prix en 11 devises, et réservation par WhatsApp pour que la famille arrête de payer des commissions aux plateformes.',
+    },
+    line: {
+      en: 'Bookings over WhatsApp, so a family agency stops paying commissions.',
+      fr: 'Des réservations par WhatsApp, pour qu’une agence familiale arrête de payer des commissions.',
     },
     stack: ['Next.js 16', 'React 19', 'TypeScript', 'Sanity CMS'],
     url: 'https://askar-site.vercel.app/',
@@ -179,6 +193,10 @@ export const projects: readonly Project[] = [
       en: 'Site for an Alsatian brewery with 150 years of history. Besides the GSAP animations, I built the retailer map: 50,000+ rows of ERP exports turned into 2,250 geolocated points of sale.',
       fr: 'Site d’une brasserie alsacienne vieille de 150 ans. En plus des animations GSAP, j’ai construit la carte des revendeurs : plus de 50 000 lignes d’export ERP transformées en 2 250 points de vente géolocalisés.',
     },
+    line: {
+      en: '50,000+ rows of ERP exports, turned into a map of 2,250 retailers.',
+      fr: 'Plus de 50 000 lignes d’export ERP, devenues une carte de 2 250 revendeurs.',
+    },
     stack: ['PHP', 'WordPress', 'WP-Cron', 'Leaflet', 'GSAP'],
     url: 'https://www.brasserielicorne.com/',
     media: shots('licorne', 3, 'the Brasserie Licorne site'),
@@ -216,6 +234,10 @@ export const projects: readonly Project[] = [
       en: 'Website for a catering company, built at the agency. Editorial layout with GSAP scroll animations.',
       fr: 'Site d’un traiteur, réalisé en agence. Mise en page éditoriale et animations au scroll avec GSAP.',
     },
+    line: {
+      en: 'An editorial layout for a caterer, animated on scroll.',
+      fr: 'Une mise en page éditoriale pour un traiteur, animée au scroll.',
+    },
     stack: ['PHP', 'Tailwind', 'GSAP'],
     url: 'https://salpa-restauration.fr/',
     media: shots('salpa', 1, 'the Salpa site'),
@@ -233,6 +255,10 @@ export const projects: readonly Project[] = [
     summary: {
       en: 'A private planning app for two people: a dozen apps in a macOS-style desktop that turns into an iPhone home-screen web app, on one generic data layer.',
       fr: 'Une app de planification privée, pour deux personnes : une douzaine d’apps dans un bureau façon macOS qui devient une web app d’écran d’accueil sur iPhone, sur une seule couche de données générique.',
+    },
+    line: {
+      en: 'A dozen apps for two people, on one data layer.',
+      fr: 'Une douzaine d’apps pour deux personnes, sur une seule couche de données.',
     },
     stack: ['Next.js 16', 'React 19', 'TypeScript', 'PostgreSQL (Neon)', 'Cloudflare R2'],
     // Private app: no link, and demo data only in its media (D-008). The

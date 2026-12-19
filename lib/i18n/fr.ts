@@ -44,4 +44,28 @@ export const fr: Dictionary = {
     hold: 'Maintenez Espace pour presser la plaque',
     tilt: 'Éclairer en inclinant',
   },
+  foreword: {
+    eyebrow: 'Foreword',
+    title: 'De l’animation au scroll à la tâche cron.',
+    body: [
+      'Je construis ce qui bouge à l’écran, et ce qui le fait tourner derrière : imports de données, tests, suivi en production.',
+      'Chaque projet ci-dessous dit ce que j’ai décidé, et ce que je ferais autrement.',
+    ],
+  },
+  proofs: {
+    eyebrow: 'Proofs',
+    title: 'Projets choisis',
+    open: 'Ouvrir',
+    privatePlate: 'App privée. Une démo avec des données fictives arrive.',
+  },
+  work: {
+    back: 'Retour aux Proofs',
+    role: 'Rôle',
+    year: 'Année',
+    credit: 'Réalisé',
+    stack: 'Stack',
+    visit: 'Voir le site',
+    private: 'App privée, sans lien public',
+    soon: 'L’étude de cas complète est en cours de composition.',
+  },
 }
