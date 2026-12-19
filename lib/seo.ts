@@ -1,6 +1,6 @@
 import type { Metadata, MetadataRoute } from 'next'
 import { homeUpdated, person } from '@/content/site'
-import { getProject } from '@/content/projects'
+import { getProject, pages } from '@/content/projects'
 import { alternates, localePath, locales, SITE_URL, type Lang } from './i18n/config'
 
 // What search engines see of the site (SITEMAP §8): the real pages in both
@@ -22,6 +22,7 @@ const LEGACY_CASE_STUDIES = ['askar', 'brasserie-licorne', 'filedrop', 'wattwill
 export function sitePages(): SitePage[] {
   return [
     { path: '/', updated: homeUpdated },
+    ...pages.map((p) => ({ path: `/work/${p.slug}`, updated: p.updated })),
     ...LEGACY_CASE_STUDIES.map((slug) => ({
       path: `/projects/${slug}`,
       updated: getProject(slug)!.updated,

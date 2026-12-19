@@ -44,6 +44,33 @@ export const en = {
     hold: 'Hold Space to press the plate',
     tilt: 'Light with tilt',
   },
+  foreword: {
+    eyebrow: 'Foreword',
+    title: 'From the scroll animation to the cron job.',
+    body: [
+      'I build what moves on the screen, and what keeps it running behind: data imports, tests, monitoring in production.',
+      'Each project below says what I decided, and what I would do differently.',
+    ],
+  },
+  proofs: {
+    eyebrow: 'Proofs',
+    title: 'Selected work',
+    /** The ink cursor's label over a card. */
+    open: 'Open',
+    /** Our Future has no public pictures yet (D-008). */
+    privatePlate: 'Private app. A demo with sample data is on its way.',
+  },
+  work: {
+    back: 'Back to Proofs',
+    role: 'Role',
+    year: 'Year',
+    credit: 'Made',
+    stack: 'Stack',
+    visit: 'Visit the site',
+    private: 'Private app, no public link',
+    /** The case study itself arrives with slice S4. */
+    soon: 'The full case study is being typeset.',
+  },
 }
 
 export type Dictionary = typeof en

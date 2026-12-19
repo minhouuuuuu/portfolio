@@ -624,3 +624,30 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
   - il faudrait la retirer en contraste renforcé et en couleurs forcées.
 - Décision : deux `text-shadow` en `em`. Un liseré clair sous chaque trait, le bord du papier qui prend la lumière, et une ombre légère au-dessus. Ils s'appliquent sans JS (`html:not(.js)`) et quand le relief s'efface (`data-relief="off"`). Le sceau s'affiche alors posé, sans sa chute.
 - Impact : 0 octet, aucune requête, rien ne change pour le LCP. L'effet suit le texte à toutes les tailles, et `forced-colors` le retire de lui-même.
+
+## D-038
+
+**Les Proofs : impression en trame, révélation à l'encre, handoff sans Flip.** Phase 4, tranche S3. Applique le §03 du brief.
+
+- **L'impression** (`lib/proofs/`). Chaque photo des Proofs a une vue sur le stage (D-036), dessinée par un seul shader.
+  - Deux plaques en trame, l'encre à 45° et le vermillon à 15°, imprimées par multiplication sur le papier relevé. La taille de chaque point vient de la photo sous son centre.
+  - À l'entrée dans l'écran, les cellules passent à la photo chacune à son moment, en 1,1 s : l'image sèche au lieu de glisser. Une carte déjà imprimée dans l'onglet revient directement en photo.
+  - Au survol (souris seulement), les plaques se décalent selon la vitesse du pointeur, jusqu'à 6 px, et se recalent sur le spring `release`. Un peu de trame revient sous le pointeur.
+  - La feuille se courbe avec la vitesse du scroll, mesurée sur `scrollY` : ça marche avec Lenis comme sans. Le papier de la page apparaît là où elle se soulève.
+  - La parallaxe (trois profondeurs, 0, 6 et 12 % de l'écart au centre de l'écran) est écrite dans le `step` des vues, avant la lecture des rects. Le DOM et l'image bougent dans la même frame. Une vue peut maintenant demander à être redessinée à chaque scroll (`View.scroll`).
+  - La photo est décodée et réduite à la taille de la boîte par `createImageBitmap`, hors du thread principal. Donner l'`<img>` à `texImage2D` la décodait sur le thread principal : jusqu'à 0,9 s de blocage mesuré en 390 px.
+  - Sans WebGL (palier low, rendu logiciel), la parallaxe reste, sur sa propre boucle. Sous reduced motion : ni impression ni parallaxe, la photo du DOM telle quelle. Sans JS : les `<img>` et les liens.
+- **Le Foreword.** Le texte est complet dans le HTML. Seules les lignes encore sous le pli à l'hydratation sont masquées, puis révélées à l'entrée dans l'écran.
+  - Le masque est un sprite de 16 étapes de bruit coupé à un seuil qui monte (`public/textures/ink-mask.png`, 7,9 KB, généré par `scripts/make-ink-mask.mjs`), joué en `steps()` sur `mask-position`. Aucun filtre SVG animé.
+  - SplitText découpe les lignes une fois la page au repos, avec un décalage de 50 ms. Il est retiré après la révélation, et le DOM redevient celui du serveur. Son option `aria` par défaut posait un `aria-label` sur un `<p>`, ce qu'axe refuse : elle est à `none`.
+- **Le handoff** (`lib/handoff.ts`). Au clic, la boîte de la carte est copiée dans une feuille fixe. La route change dessous, puis la feuille vole jusqu'au hero de `/work/[slug]`, sur la courbe `page` en 0,9 s. Le retour, par le lien ou par le bouton Back du navigateur, refait le chemin inverse jusqu'à la carte, au scroll où la home a été quittée.
+  - Pas de plugin Flip : un seul élément va d'un rect à un autre. Une courbe de Bézier résolue à la main (`lib/easing.ts`, testée) et une boucle rAF suffisent. Le module part avec la home, il reste petit et sans GSAP.
+  - C'est l'événement `onNavigate` de `next/link` qui lance la copie : il ne part que pour une navigation client. Un clic avec modificateur ou un nouvel onglet ouvre la page normalement.
+  - Le Back du navigateur : le `popstate` arrive avant que Next ne rende la page précédente, donc le hero est encore là pour être copié. Le retour ne part que si l'adresse est celle de la home.
+  - Sous reduced motion, pas de feuille : la page change.
+- **Ce qui n'a pas marché.** `getImageProps` pour se passer du runtime de `next/image` (≈ 5 KB) : l'entrée `next/image` importe aussi le composant client, donc le runtime part quand même. On garde `<Image>`.
+- **Impact** (build de prod, Chrome for Testing 159) :
+  - JS : 163,6 KB référencés par le HTML (+8,3 KB, voir QA), 241,7 KB après le chargement. Le shader d'impression pèse 4,9 KB gzip, SplitText 3,4 KB.
+  - Lighthouse mobile : 100 dans les quatre catégories sur `/` et `/fr`, LCP 753 ms, toujours le `<h1>`, TBT 3 à 8 ms. `/work/askar` : 100, LCP 1 128 ms.
+  - fps, sur Mac M (Metal), fenêtre visible, scroll de 1 500 px/s à travers les Proofs avec le pointeur qui balaie les cartes : 120 fps stables (l'écran est à 120 Hz) en 1440 et en 390, aussi au ralenti CPU ×4. Pire frame 9,4 ms, 0,2 ms de CPU par frame pour le stage.
+  - Mesuré au passage : le stage calculait le débit sur la dernière seconde en mélangeant plusieurs séries de frames, avec les pauses entre elles. Avec les Proofs, qui dessinent en séries courtes, le filet de D-035 baissait le DPR sans raison. Le débit se mesure maintenant dans chaque série.

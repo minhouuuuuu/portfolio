@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { Foreword } from '@/components/home/Foreword'
+import { Proofs } from '@/components/home/Proofs'
 import { HeroShell } from '@/components/relief/HeroShell'
 import { JsonLd } from '@/components/site/JsonLd'
 import { alternates, getDictionary, hasLocale } from '@/lib/i18n'
@@ -23,10 +25,13 @@ export async function generateMetadata({ params }: PageProps<'/[lang]'>): Promis
 export default async function Home({ params }: PageProps<'/[lang]'>) {
   const { lang } = await params
   if (!hasLocale(lang)) notFound()
+  const t = getDictionary(lang)
   return (
     <>
       <JsonLd data={personJsonLd(lang)} />
       <HeroShell lang={lang} variant={hero.variant} display={hero.display} settings={settings} />
+      <Foreword t={t.foreword} />
+      <Proofs lang={lang} t={t.proofs} motionLabels={{ open: t.proofs.open }} />
     </>
   )
 }
