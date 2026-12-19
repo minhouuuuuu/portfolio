@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { LEGACY_DYNAMIC, redirects, rewrites } from './routing'
+import { pages } from '@/content/projects'
+import { redirects, rewrites } from './routing'
 
 // A small model of how Next matches `source` patterns: named params with an
 // optional (regex) group, and `:name*` for any number of segments. Enough for
@@ -64,11 +65,9 @@ describe('rewrites', () => {
     expect(apply(rewrites, '/projectsx')).toBe('/en/projectsx')
   })
 
-  it('leave the legacy dynamic routes to app/(legacy)', () => {
-    for (const segment of LEGACY_DYNAMIC) {
-      expect(apply(rewrites, `/${segment}`)).toBeNull()
-      expect(apply(rewrites, `/${segment}/askar`)).toBeNull()
-    }
+  it('hand the old /projects URLs to the redirect, not to a missing page', () => {
+    // Redirects run before rewrites; this one is matched first.
+    expect(apply(redirects, '/projects/askar')).toBe('/work/askar')
   })
 })
 
@@ -77,6 +76,15 @@ describe('redirects', () => {
     expect(apply(redirects, '/en')).toBe('/')
     expect(apply(redirects, '/en/work/askar')).toBe('/work/askar')
     expect(apply(redirects, '/en/')).toBe('/')
+  })
+
+  it('send every old case study to a page that exists', () => {
+    const slugs = new Set(pages.map((p) => p.slug))
+    for (const slug of ['askar', 'brasserie-licorne', 'filedrop', 'wattwiller']) {
+      const to = apply(redirects, `/projects/${slug}`)
+      expect(to).toBe(`/work/${slug}`)
+      expect(slugs.has(slug)).toBe(true)
+    }
   })
 
   it('are all permanent', () => {

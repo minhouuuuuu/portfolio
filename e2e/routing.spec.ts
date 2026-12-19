@@ -28,11 +28,10 @@ test('/en redirects permanently to the bare URL', async ({ request }) => {
   }
 })
 
-test('files, legacy routes and unknown URLs are left alone', async ({ request }) => {
+test('files, the remaining legacy routes and unknown URLs are left alone', async ({ request }) => {
   const expectations: [string, number][] = [
     ['/CV_NGUYEN_EN.pdf', 200],
     ['/CV_NGUYEN.pdf', 200],
-    ['/projects/askar', 200],
     ['/donut', 200],
     ['/performancetest', 200],
     ['/nope', 404],
