@@ -35,6 +35,21 @@ export const en = {
     cv: 'CV',
     pdf: '(PDF)',
     elsewhere: 'Elsewhere',
+    /** Section 08 of the home (slice S10). */
+    eyebrow: 'Imprint',
+    title: 'Have a site to build, or a team that needs a creative developer? Write to me.',
+    /** D-006. */
+    status: 'Previously at Izhak Interact · Available now',
+    terms: 'Remote, full-time or freelance.',
+    /** {time} is the time in Hanoi, HH:MM. */
+    time: "It's {time} in Hanoi. I usually reply within 24 hours.",
+    /** Before the clock is known, and without JavaScript. */
+    timeFallback: 'I live in Hanoi (GMT+7). I usually reply within 24 hours.',
+    copy: 'Copy',
+    copied: 'Copied',
+    /** Read out by screen readers once the address is on the clipboard. */
+    announce: 'Email address copied',
+    mailApp: 'Open in your mail app',
   },
   cursor: {
     hold: 'Hold',
