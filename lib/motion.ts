@@ -159,3 +159,18 @@ export const proofPrint = {
 
 /** Parallax of the Proofs: offset per px from the viewport centre, by depth. */
 export const parallaxDepths = [0, 0.06, 0.12] as const
+
+/**
+ * The Index (slice S5). Its rows move to their new place when a filter or
+ * the layout changes, and on a mouse a framed picture of the hovered project
+ * trails the pointer on the `move` spring, leaning with its speed.
+ */
+export const workIndex = {
+  /** Width of the trailing picture, CSS px. */
+  thumbWidth: 288,
+  /** Gap between the pointer and the picture's left edge, CSS px. */
+  thumbOffset: 32,
+  /** Lean in degrees per px/s of horizontal speed, and its limit. */
+  tiltGain: 0.004,
+  tiltMax: 5,
+} as const

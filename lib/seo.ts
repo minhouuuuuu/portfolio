@@ -1,6 +1,6 @@
 import type { Metadata, MetadataRoute } from 'next'
 import { homeUpdated, person } from '@/content/site'
-import { pages, type Project } from '@/content/projects'
+import { pages, projects, type Project } from '@/content/projects'
 import { alternates, localePath, locales, SITE_URL, type Lang } from './i18n/config'
 
 // What search engines see of the site (SITEMAP §8): the real pages in both
@@ -16,9 +16,13 @@ export interface SitePage {
   englishOnly?: boolean
 }
 
+/** The Index changes whenever a project does. */
+const workUpdated = projects.map((p) => p.updated).sort().at(-1)!
+
 export function sitePages(): SitePage[] {
   return [
     { path: '/', updated: homeUpdated },
+    { path: '/work', updated: workUpdated },
     ...pages.map((p) => ({ path: `/work/${p.slug}`, updated: p.updated })),
   ]
 }
