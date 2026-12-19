@@ -3,6 +3,7 @@
 import { useEffect } from 'react'
 import type { IndexFilter } from '@/content/projects'
 import { duration, easeCss } from '@/lib/motion'
+import { placePicture } from './picture'
 
 // The moving part of the Index (components/work/WorkIndex.tsx). It takes the
 // filter links over from the :target fallback, switches the layout between
@@ -15,7 +16,7 @@ type View = 'list' | 'grid'
 
 // The filters come as a prop: importing them from content/projects would
 // bring every project's text into the client bundle.
-export function IndexMotion({ filters, shown }: { filters: readonly IndexFilter[]; shown: { one: string; other: string } }) {
+export function IndexMotion({ filters, shown, sizes }: { filters: readonly IndexFilter[]; shown: { one: string; other: string }; sizes: string }) {
   useEffect(() => {
     const root = document.querySelector<HTMLElement>('.work-index')
     if (!root) return
@@ -89,6 +90,12 @@ export function IndexMotion({ filters, shown }: { filters: readonly IndexFilter[
     }
 
     const setView = (view: View) => {
+      if (view === 'grid') {
+        for (const row of root.querySelectorAll<HTMLElement>('.index-row')) {
+          const box = row.querySelector<HTMLElement>('.index-media')
+          if (box) placePicture(box, row, sizes)
+        }
+      }
       root.dataset.view = view
       for (const b of viewButtons) b.setAttribute('aria-pressed', String(b.dataset.viewSet === view))
     }
@@ -103,7 +110,7 @@ export function IndexMotion({ filters, shown }: { filters: readonly IndexFilter[
       for (const p of pills) p.removeEventListener('click', onPill)
       for (const b of viewButtons) b.removeEventListener('click', onView)
     }
-  }, [filters, shown])
+  }, [filters, shown, sizes])
 
   return null
 }

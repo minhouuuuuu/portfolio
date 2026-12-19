@@ -20,7 +20,7 @@ Les colonnes :
 | S2 Hero | 155,3 KB | 220,0 KB | 100 / 100 / 100 / 100 | 752 ms | 2 ms | 100 sur les 6 runs, LCP ≈ 760 ms, TBT 46 ms (`/`) et 43 ms (`/fr`) |
 | S3 Foreword, Proofs, handoff | 163,6 KB | 241,7 KB | 100 / 100 / 100 / 100 | 753 ms | 3 ms | 100 sur les 6 runs, LCP ≈ 763 ms, TBT 38 ms (`/`) et 43 ms (`/fr`) |
 | S4 Case study | 163,6 KB | 241,8 KB | 100 / 100 / 100 / 100 | 753 ms | 4 ms | 100 sur les 6 runs, LCP ≈ 758 ms, TBT 19 ms (`/`) et 21 ms (`/fr`) |
-| S5 Index | 163,6 KB | 248,7 KB | 100 / 100 / 100 / 100 | 753 ms | 3 ms | à venir |
+| S5 Index | 163,6 KB | 248,9 KB | 100 / 100 / 100 / 100 | 753 ms | 3 ms | à venir |
 
 Ce qui change :
 
@@ -29,7 +29,7 @@ Ce qui change :
 - **S2** : le canvas unique ancré dans le document (D-036). Le moteur pèse 13 KB gzip. Sans WebGL, le nom est imprimé en CSS (D-037).
 - **S3** : le Foreword et les Proofs (D-038). +8,3 KB dans le HTML : le runtime client de `next/image` (≈ 5 KB, les premières photos de la home) et le code du handoff et des îlots (≈ 3 KB). Après le `load` : le shader d'impression (4,9 KB) et SplitText (3,4 KB). `/work/askar` : 100 partout, LCP 1 128 ms (sa photo).
 - **S4** : les case studies (D-039). La home ne change pas. Un case study référence 160,4 KB et en charge 220,6 KB. Lighthouse mobile 100 partout sur cinq case studies ; LCP 1 278 ms (Askar, sa photo, médiane de 3), 1 577 ms (Licorne), 1 353 ms (SALPA), 753 ms (Our Future, texte).
-- **S5** : l'Index (D-040). Le HTML de la home ne change pas. +6,9 KB après le `load` : le préchargement de `/work` par « See all work → ». `/work` : 100 partout, LCP 752 ms (le `<h1>`), 158,9 KB référencés.
+- **S5** : l'Index (D-040). Le HTML de la home ne change pas. +7,1 KB après le `load` : le préchargement de `/work` par « See all work → ». `/work` : 100 partout, LCP 752 ms (le `<h1>`), 159,1 KB référencés.
 
 ## Vérifications par tranche
 

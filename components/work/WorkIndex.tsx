@@ -1,8 +1,7 @@
-import Image from 'next/image'
+import { getImageProps } from 'next/image'
 import NextLink from 'next/link'
 import { byYear, filterCounts, indexFilters, type Project } from '@/content/projects'
 import { localePath, type Dictionary, type Lang } from '@/lib/i18n'
-import { workIndex } from '@/lib/motion'
 import { IndexMotion } from './IndexMotion'
 import { IndexThumb } from './IndexThumb'
 
@@ -20,7 +19,13 @@ import { IndexThumb } from './IndexThumb'
 const LINK =
   'index-link ink-line [--ink-rest:transparent] group-hover:[background-size:100%_1px,100%_1px] focus-visible:outline-none after:absolute after:inset-0'
 
-const SIZES = '(min-width: 64rem) 30vw, (min-width: 40rem) 45vw, 100vw'
+export const GRID_SIZES = '(min-width: 64rem) 30vw, (min-width: 40rem) 45vw, 100vw'
+
+/** The optimised sources of a picture, for the islands to place (picture.ts). */
+function sources(src: string) {
+  const { props } = getImageProps({ src, alt: '', fill: true, sizes: GRID_SIZES })
+  return { 'data-src': props.src, 'data-srcset': props.srcSet }
+}
 
 function href(project: Project, lang: Lang) {
   return project.template === 'row' ? project.url! : localePath(lang, `/work/${project.slug}`)
@@ -32,7 +37,6 @@ export function WorkIndex({ lang, t }: { lang: Lang; t: Dictionary }) {
   // A filter with nothing in it yet (Lab, until the Press Room) has no pill.
   const filters = indexFilters.filter((f) => counts[f] > 0)
   const groups = byYear()
-  const thumbs = groups.flatMap((g) => g.projects).flatMap((p) => (p.media[0] ? [{ slug: p.slug, src: p.media[0].src }] : []))
 
   return (
     <div className="work-index grid-page gap-y-12" data-view="list">
@@ -84,14 +88,11 @@ export function WorkIndex({ lang, t }: { lang: Lang; t: Dictionary }) {
                   key={p.slug}
                   data-types={p.types.join(' ')}
                   data-thumb={p.media[0] ? p.slug : undefined}
+                  {...(p.media[0] ? sources(p.media[0].src) : {})}
                   className="index-row group relative has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-ink"
                 >
                   <div className="index-media" aria-hidden="true">
-                    {p.media[0] ? (
-                      <Image src={p.media[0].src} alt="" fill sizes={SIZES} className="object-cover" />
-                    ) : (
-                      <p className="serif m-0 text-h3">{p.title}</p>
-                    )}
+                    {p.media[0] ? null : <p className="serif m-0 text-h3">{p.title}</p>}
                   </div>
                   <h3 className="index-title serif m-0">
                     {external ? (
@@ -117,14 +118,8 @@ export function WorkIndex({ lang, t }: { lang: Lang; t: Dictionary }) {
         </section>
       ))}
 
-      <IndexMotion filters={filters} shown={ti.shown} />
-      <IndexThumb>
-        {thumbs.map((th) => (
-          <div key={th.slug} data-thumb-slug={th.slug} data-on="false" className="index-thumb-img">
-            <Image src={th.src} alt="" fill sizes={`${workIndex.thumbWidth}px`} className="object-cover" />
-          </div>
-        ))}
-      </IndexThumb>
+      <IndexMotion filters={filters} shown={ti.shown} sizes={GRID_SIZES} />
+      <IndexThumb />
     </div>
   )
 }

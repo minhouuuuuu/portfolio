@@ -1,22 +1,22 @@
 'use client'
 
-import { useEffect, useRef, type ReactNode } from 'react'
+import { useEffect, useRef } from 'react'
 import { spring, workIndex } from '@/lib/motion'
 import { Spring } from '@/lib/relief/spring'
+import { placePicture } from './picture'
 
 // The picture that trails the pointer over the Index's list (BRIEF §/work).
 // It follows on the `move` spring, leans with the pointer's horizontal speed,
 // as a print held by one corner would, and sits in the case studies' raised
 // frame. Only with a mouse, in the List layout, and never under reduced
 // motion, more contrast or forced colours. It is decoration: hidden from
-// assistive tech. The pictures come from the server (WorkIndex), lazy, in a
-// box that stays display: none until the first hover, so a touch screen never
-// loads them.
+// assistive tech. Each picture is made at its first hover, from the sources
+// the server wrote on its row (picture.ts), so a touch screen loads none.
 
 const WANTED = '(hover: hover) and (pointer: fine)'
 const UNWANTED = ['(prefers-reduced-motion: reduce)', '(forced-colors: active)', '(prefers-contrast: more)']
 
-export function IndexThumb({ children }: { children: ReactNode }) {
+export function IndexThumb() {
   const boxRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -64,7 +64,17 @@ export function IndexThumb({ children }: { children: ReactNode }) {
       if (e.pointerType !== 'mouse' || root.dataset.view !== 'list' || !allowed()) return show(null)
       const row = (e.target as Element).closest<HTMLElement>('.index-row[data-thumb]')
       const slug = row?.dataset.thumb ?? null
-      if (slug) box.dataset.armed = 'true'
+      if (row && slug) {
+        box.dataset.armed = 'true'
+        let frame = box.querySelector<HTMLElement>(`[data-thumb-slug="${slug}"]`)
+        if (!frame) {
+          frame = document.createElement('div')
+          frame.className = 'index-thumb-img'
+          frame.dataset.thumbSlug = slug
+          box.append(frame)
+          placePicture(frame, row, `${workIndex.thumbWidth}px`)
+        }
+      }
       // From nothing, the picture appears where the pointer is, without sliding in.
       if (slug && !active && shown.value < 0.01) {
         x.snap(e.clientX)
@@ -92,7 +102,6 @@ export function IndexThumb({ children }: { children: ReactNode }) {
 
   return (
     <div ref={boxRef} className="index-thumb" aria-hidden="true" style={{ width: workIndex.thumbWidth, opacity: 0 }}>
-      {children}
     </div>
   )
 }
