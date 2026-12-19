@@ -14,6 +14,7 @@ const loaders: Record<VariantId, () => Promise<{ mount: Mount }>> = {
   a: () => import('@/lib/relief/variants/a'),
   b: () => import('@/lib/relief/variants/b'),
   c: () => import('@/lib/relief/variants/c'),
+  d: () => import('@/lib/relief/variants/d'),
 }
 
 const PRINTED_KEY = 'relief:printed'

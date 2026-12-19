@@ -1,7 +1,7 @@
 import type { Tier } from './tier'
 import type { TierDecision } from '@/lib/stage/boot'
 
-export type VariantId = 'a' | 'b' | 'c'
+export type VariantId = 'a' | 'b' | 'c' | 'd'
 
 /** Steps of the Print run counter (D-012), in the order they finish. */
 export type Stage = 'chunk' | 'tier' | 'fonts' | 'heightmap' | 'frame'
