@@ -12,16 +12,14 @@
  */
 
 import type * as MatterNS from 'matter-js'
+import { hostCanvas } from '../canvas'
+import { rgba, type Palette } from '../palette'
+import type { Mount } from '../types'
 
-// ─── Constants ────────────────────────────────────────────────────────────────
-
-const TECH_LABELS = [
-  'REACT', 'NEXT.JS', 'GSAP', 'THREE.JS', 'TYPESCRIPT', 'TAILWIND',
-  'FRAMER', 'LENIS', 'SUPABASE', 'NESTJS', 'FIGMA', 'WEBGL',
-  'NODE.JS', 'VITE', 'PRISMA', 'ZUSTAND', 'RADIX', 'FRAMER',
-]
-
-const BODY_COLORS = ['#c8ff00', '#7b61ff', '#ff6b35']
+// The bodies are pieces of type cut from paper, each carrying a word of the
+// stack (passed in from content/projects.ts, so only tools the projects
+// really use). One in six is printed in the seal's red.
+const SEAL_EVERY = 6
 
 interface DeviceMotionEventIOS extends EventTarget {
   requestPermission?: () => Promise<'granted' | 'denied'>
@@ -59,7 +57,11 @@ export class PhysicsParticles {
   private dragPrevY = 0
   private wasDragging = false
 
-  constructor(canvas: HTMLCanvasElement) {
+  constructor(
+    canvas: HTMLCanvasElement,
+    private readonly palette: Palette,
+    private readonly words: readonly string[],
+  ) {
     this.canvas = canvas
     this.ctx = canvas.getContext('2d')!
     this.init()
@@ -203,8 +205,8 @@ export class PhysicsParticles {
         density: 0.002,
       })
       this.bodyMeta.set(body, {
-        label: TECH_LABELS[i % TECH_LABELS.length],
-        color: BODY_COLORS[i % BODY_COLORS.length],
+        label: this.words[i % this.words.length].toUpperCase(),
+        color: i % SEAL_EVERY === 0 ? this.palette.seal : this.palette.ink,
       })
       this.bodies.push(body)
     }
@@ -386,7 +388,7 @@ export class PhysicsParticles {
 
     // Fill buffer
     ctx.clearRect(0, 0, this.canvas.width, this.canvas.height)
-    ctx.fillStyle = '#050505'
+    ctx.fillStyle = this.palette.paper
     ctx.fillRect(0, 0, this.canvas.width, this.canvas.height)
 
     // Scale once — draw everything in CSS pixel (world) coordinates
@@ -396,7 +398,7 @@ export class PhysicsParticles {
     const fontSize = 10
     ctx.textAlign = 'center'
     ctx.textBaseline = 'middle'
-    ctx.font = `bold ${fontSize}px "JetBrains Mono", monospace`
+    ctx.font = `bold ${fontSize}px ${this.palette.mono}`
 
     for (const body of this.bodies) {
       const meta = this.bodyMeta.get(body)
@@ -407,17 +409,17 @@ export class PhysicsParticles {
 
       ctx.beginPath()
       ctx.arc(x, y, r, 0, Math.PI * 2)
-      ctx.fillStyle = meta.color + (isDragged ? '40' : '26')
+      ctx.fillStyle = this.palette.raised
       ctx.fill()
 
-      ctx.strokeStyle = meta.color + (isDragged ? 'cc' : '66')
+      ctx.strokeStyle = rgba(meta.color, isDragged ? 0.9 : 0.55)
       ctx.lineWidth = isDragged ? 2 : 1.5
       ctx.stroke()
 
       ctx.save()
       ctx.translate(x, y)
       ctx.rotate(body.angle)
-      ctx.fillStyle = '#f0ede8'
+      ctx.fillStyle = meta.color
       const maxW = r * 1.6
       const textW = ctx.measureText(meta.label).width
       if (textW > maxW) ctx.scale(maxW / textW, maxW / textW)
@@ -431,7 +433,7 @@ export class PhysicsParticles {
       ctx.beginPath()
       ctx.moveTo(this.dragPrevX, this.dragPrevY)
       ctx.lineTo(x, y)
-      ctx.strokeStyle = 'rgba(200,255,0,0.3)'
+      ctx.strokeStyle = rgba(this.palette.seal, 0.4)
       ctx.lineWidth = 1
       ctx.stroke()
     }
@@ -455,5 +457,18 @@ export class PhysicsParticles {
       this.MatterLib.Engine.clear(this.engine)
       this.MatterLib.World.clear(this.engine.world, false)
     }
+  }
+}
+
+export const mount: Mount = async (host, { palette, words }) => {
+  const { canvas, dispose } = hostCanvas(host)
+  const physics = new PhysicsParticles(canvas, palette, words.length ? words : ['type'])
+  return {
+    pause: () => physics.pause(),
+    resume: () => physics.resume(),
+    destroy: () => {
+      physics.destroy()
+      dispose()
+    },
   }
 }

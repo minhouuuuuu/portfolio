@@ -1,26 +1,31 @@
 /**
- * AsciiFluid — Canvas 2D ASCII heat map simulation.
- * No WebGL required.
+ * ASCII Fluid: a canvas 2D heat map drawn in type. No WebGL.
  *
- * A grid of ASCII characters reacts to mouse/touch:
- * - Characters heat up under the cursor (denser symbols, accent color)
- * - Heat dissipates outward via Gaussian falloff
- * - Heat cools over time (* 0.95 per frame)
+ * A grid of characters reacts to the pointer:
+ * - characters heat up under it, into denser signs and the seal's red;
+ * - the heat spreads with a Gaussian falloff;
+ * - it cools by 5% a frame.
+ *
+ * On paper, a cool cell is faint ink and a hot one is the seal.
  */
+
+import { hostCanvas } from '../canvas'
+import { rgb, type Palette, type Rgb } from '../palette'
+import type { Mount } from '../types'
 
 // Light → dense
 const CHARS = ['.', ',', '-', '~', ':', ';', '=', '!', '*', '#', '@'] as const
 
-// #c8ff00 — accent hot
-const HOT = { r: 200, g: 255, b: 0 }
-// rgba(240,237,232,0.15) — default cool
-const COOL = { r: 240, g: 237, b: 232, a: 0.15 }
+/** Opacity of a cold cell. */
+const COOL_ALPHA = 0.15
 
 // ─── AsciiFluid ───────────────────────────────────────────────────────────────
 
 export class AsciiFluid {
   private readonly canvas: HTMLCanvasElement
   private readonly ctx: CanvasRenderingContext2D
+  private readonly hot: Rgb
+  private readonly cool: Rgb
 
   private raf = 0
   private destroyed = false
@@ -39,9 +44,14 @@ export class AsciiFluid {
   private mouseX = -1
   private mouseY = -1
 
-  constructor(canvas: HTMLCanvasElement) {
+  constructor(
+    canvas: HTMLCanvasElement,
+    private readonly palette: Palette,
+  ) {
     this.canvas = canvas
     this.ctx = canvas.getContext('2d')!
+    this.hot = rgb(palette.seal)
+    this.cool = rgb(palette.ink)
     this.resize()
     this.bindEvents()
     this.loop()
@@ -56,7 +66,7 @@ export class AsciiFluid {
     const fontSize = Math.round(cssFontSize * dpr)
 
     // Measure true monospace advance width once
-    this.ctx.font = `${fontSize}px "JetBrains Mono", monospace`
+    this.ctx.font = `${fontSize}px ${this.palette.mono}`
     const measured = this.ctx.measureText('M').width
     this.cellW = measured > 0 ? measured : fontSize * 0.6
     this.cellH = fontSize * 1.2
@@ -106,7 +116,7 @@ export class AsciiFluid {
     const fontSize = Math.round((canvas.clientWidth < 768 ? 12 : 14) * dpr)
 
     // Background
-    ctx.fillStyle = '#050505'
+    ctx.fillStyle = this.palette.paper
     ctx.fillRect(0, 0, w, h)
 
     // Cool all cells
@@ -120,7 +130,7 @@ export class AsciiFluid {
     }
 
     // Draw chars
-    ctx.font = `${fontSize}px "JetBrains Mono", monospace`
+    ctx.font = `${fontSize}px ${this.palette.mono}`
     ctx.textBaseline = 'top'
 
     let lastStyle = ''
@@ -133,11 +143,12 @@ export class AsciiFluid {
         const charIdx = Math.min(CHARS.length - 1, Math.floor(t * CHARS.length))
         const char = CHARS[charIdx]
 
-        // Interpolate color: COOL → HOT
-        const r = Math.round(COOL.r + t * (HOT.r - COOL.r))
-        const g = Math.round(COOL.g + t * (HOT.g - COOL.g))
-        const b = Math.round(COOL.b + t * (HOT.b - COOL.b))
-        const a = COOL.a + t * (1 - COOL.a)
+        // From faint ink to the seal.
+        const { hot, cool } = this
+        const r = Math.round(cool.r + t * (hot.r - cool.r))
+        const g = Math.round(cool.g + t * (hot.g - cool.g))
+        const b = Math.round(cool.b + t * (hot.b - cool.b))
+        const a = COOL_ALPHA + t * (1 - COOL_ALPHA)
         const style = `rgba(${r},${g},${b},${a.toFixed(2)})`
 
         if (style !== lastStyle) {
@@ -235,5 +246,18 @@ export class AsciiFluid {
     this.canvas.removeEventListener('mouseleave', this.onMouseLeave)
     this.canvas.removeEventListener('touchmove', this.onTouchMove)
     this.canvas.removeEventListener('touchend', this.onTouchEnd)
+  }
+}
+
+export const mount: Mount = async (host, { palette }) => {
+  const { canvas, dispose } = hostCanvas(host)
+  const fluid = new AsciiFluid(canvas, palette)
+  return {
+    pause: () => fluid.pause(),
+    resume: () => fluid.resume(),
+    destroy: () => {
+      fluid.destroy()
+      dispose()
+    },
   }
 }

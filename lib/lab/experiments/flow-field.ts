@@ -1,11 +1,20 @@
 /**
- * GenerativeFlowField — Canvas 2D flow field using simplex noise.
+ * Flow Field: a canvas 2D flow field steered by simplex noise.
  *
- * 3000 particles follow noise-guided vector field, leaving thin trails.
- * Result: organic, painterly lines accumulating over time.
+ * 3,000 particles follow the field and leave thin ink trails that build up
+ * on the paper; a faint paper wash fades the oldest ones.
  *
- * Mobile bonus: long press (500ms) → Web Share API (PNG) or direct download.
+ * On touch screens, a long press (500 ms) shares the picture as a PNG
+ * through the Web Share API, or downloads it.
  */
+
+import { hostCanvas } from '../canvas'
+import { rgba, type Palette } from '../palette'
+import type { Tier } from '@/lib/relief/tier'
+import type { Mount } from '../types'
+
+/** Share of the particles on the low tier. */
+const LOW_TIER_SHARE = 0.3
 
 interface Particle {
   x: number
@@ -37,7 +46,12 @@ export class GenerativeFlowField {
   private onFirstInteraction?: () => void
   private hasInteracted = false
 
-  constructor(canvas: HTMLCanvasElement, onFirstInteraction?: () => void) {
+  constructor(
+    canvas: HTMLCanvasElement,
+    private readonly palette: Palette,
+    private readonly tier: Tier,
+    onFirstInteraction?: () => void,
+  ) {
     this.canvas = canvas
     this.ctx = canvas.getContext('2d', { alpha: false })!
     this.onFirstInteraction = onFirstInteraction
@@ -67,8 +81,7 @@ export class GenerativeFlowField {
 
   private spawnParticles() {
     const isMobile = window.innerWidth < 768
-    // detect-gpu particle reduction is handled in LabSection before init
-    const count = isMobile ? 1800 : 3000
+    const count = Math.round((isMobile ? 1800 : 3000) * (this.tier === 'low' ? LOW_TIER_SHARE : 1))
     this.particles = Array.from({ length: count }, () => this.makeParticle())
   }
 
@@ -86,7 +99,7 @@ export class GenerativeFlowField {
   }
 
   private clearCanvas() {
-    this.ctx.fillStyle = '#050505'
+    this.ctx.fillStyle = this.palette.paper
     this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height)
   }
 
@@ -113,13 +126,15 @@ export class GenerativeFlowField {
     const w = this.canvas.width
     const h = this.canvas.height
 
-    // Thin dark veil each frame creates trail fade-out
-    ctx.fillStyle = 'rgba(5, 5, 5, 0.015)'
+    // A thin paper wash each frame fades the oldest trails.
+    // Strong enough to bring the paper back: at 0.015 the 8-bit rounding
+    // left a grey cast that never cleared.
+    ctx.fillStyle = rgba(this.palette.paper, 0.03)
     ctx.fillRect(0, 0, w, h)
 
     this.noiseTime += 0.0004
 
-    ctx.strokeStyle = 'rgba(240, 237, 232, 0.45)'
+    ctx.strokeStyle = this.palette.ink
     ctx.lineWidth = 0.9
 
     for (const p of this.particles) {
@@ -137,7 +152,7 @@ export class GenerativeFlowField {
 
       // Alpha fades at end of life
       const lifeFrac = p.life / p.maxLife
-      const alpha = Math.sin(lifeFrac * Math.PI) * 0.45
+      const alpha = Math.sin(lifeFrac * Math.PI) * 0.3
 
       ctx.beginPath()
       ctx.moveTo(p.x, p.y)
@@ -252,5 +267,18 @@ export class GenerativeFlowField {
     this.canvas.removeEventListener('touchend', this.onTouchEnd)
     this.canvas.removeEventListener('touchcancel', this.onTouchEnd)
     if (this.longPressTimer !== null) clearTimeout(this.longPressTimer)
+  }
+}
+
+export const mount: Mount = async (host, { palette, tier }) => {
+  const { canvas, dispose } = hostCanvas(host)
+  const field = new GenerativeFlowField(canvas, palette, tier)
+  return {
+    pause: () => field.pause(),
+    resume: () => field.resume(),
+    destroy: () => {
+      field.destroy()
+      dispose()
+    },
   }
 }
