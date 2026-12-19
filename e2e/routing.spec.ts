@@ -42,7 +42,7 @@ test('files and unknown URLs are left alone', async ({ request }) => {
 test('robots.txt keeps the tools out and points to the sitemap', async ({ request }) => {
   const robots = await (await request.get('/robots.txt')).text()
   expect(robots).toContain('Disallow: /styleguide')
-  expect(robots).toContain('Disallow: /lab/hero')
+  expect(robots).not.toContain('Disallow: /lab')
   expect(robots).toContain('Sitemap: https://nguyen-minh.dev/sitemap.xml')
 })
 

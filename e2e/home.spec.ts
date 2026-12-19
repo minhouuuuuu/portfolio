@@ -77,7 +77,7 @@ test.describe('smooth scroll', () => {
 })
 
 test('the tools are not indexed', async ({ request }) => {
-  for (const path of ['/styleguide', '/lab/hero-b']) {
+  for (const path of ['/styleguide']) {
     const html = await (await request.get(path)).text()
     expect(html, path).toMatch(/<meta name="robots" content="noindex, nofollow"/)
   }

@@ -18,6 +18,15 @@ test('the server HTML holds every project, by year, with the filters and their c
   expect(html).toContain('<link rel="alternate" hrefLang="fr" href="https://nguyen-minh.dev/fr/work"')
 })
 
+test('Lab lists the experiments, which open in the Press Room', async ({ page }) => {
+  await page.goto('/work')
+  await page.locator('[data-pill="lab"]').click()
+  await expect(shownRows(page)).toHaveCount(7)
+  await expect(page.locator('[data-index-status]')).toHaveText('7 projects shown')
+  await page.getByRole('link', { name: 'Crystal Morphing' }).click()
+  await expect(page).toHaveURL(/\/lab\/donut$/)
+})
+
 test('a project is two clicks from the home, through See all work', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('link', { name: /See all work/ }).first().click()
@@ -29,7 +38,7 @@ test('a project is two clicks from the home, through See all work', async ({ pag
 
 test('a filter shows its projects in place, and says how many', async ({ page }) => {
   await page.goto('/work')
-  await expect(shownRows(page)).toHaveCount(9)
+  await expect(shownRows(page)).toHaveCount(16)
   const y = await page.evaluate(() => scrollY)
   await page.locator('[data-pill="personal"]').click()
   await expect(shownRows(page)).toHaveCount(2)
@@ -39,7 +48,7 @@ test('a filter shows its projects in place, and says how many', async ({ page })
   await expect(page).toHaveURL(/\/work#personal$/)
   expect(await page.evaluate(() => scrollY)).toBe(y)
   await page.locator('[data-pill="all"]').click()
-  await expect(shownRows(page)).toHaveCount(9)
+  await expect(shownRows(page)).toHaveCount(16)
   await expect(page).toHaveURL(/\/work$/)
 })
 
@@ -112,13 +121,13 @@ test.describe('without JavaScript', () => {
 
   test('the filters are links that still filter', async ({ page }) => {
     await page.goto('/work')
-    await expect(shownRows(page)).toHaveCount(9)
+    await expect(shownRows(page)).toHaveCount(16)
     await page.locator('[data-pill="engineering"]').click()
     expect(await titles(page)).toEqual(['OUR FUTURE', 'FILEDROP', 'EPIC SAAS'])
     await page.locator('[data-pill="client"]').click()
     await expect(shownRows(page)).toHaveCount(4)
     await page.locator('[data-pill="all"]').click()
-    await expect(shownRows(page)).toHaveCount(9)
+    await expect(shownRows(page)).toHaveCount(16)
   })
 
   test('the layout switch is not offered', async ({ page }) => {
