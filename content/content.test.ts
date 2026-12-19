@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { locales } from '@/lib/i18n/config'
 import { formatFigure, pages, projects, proofs, type Figure } from './projects'
 import { stats } from './site'
+import { caseStudies } from './case-studies'
 
 const allFigures: Figure[] = [...stats, ...projects.flatMap((p) => p.figures)]
 
@@ -74,5 +75,27 @@ describe('figures', () => {
 
   it('keep the three stats of D-007', () => {
     expect(stats.map((s) => formatFigure(s, 'en'))).toEqual(['4', '~60', '9'])
+  })
+})
+
+describe('case studies', () => {
+  it('exist for every full-template project, and only for those', () => {
+    const full = pages.filter((p) => p.template === 'full').map((p) => p.slug).sort()
+    expect(caseStudies.map((c) => c.slug).sort()).toEqual(full)
+  })
+
+  it('have text in every language', () => {
+    for (const c of caseStudies) {
+      for (const lang of locales) {
+        expect(c.brief[lang].length, c.slug).toBe(c.brief.en.length)
+        for (const para of c.brief[lang]) expect(para.trim(), c.slug).not.toBe('')
+        expect(c.forWho[lang].trim(), c.slug).not.toBe('')
+        for (const point of [...c.craft, ...c.engineering, ...c.leftOut]) {
+          expect(point.title[lang].trim(), c.slug).not.toBe('')
+          expect(point.body[lang].trim(), c.slug).not.toBe('')
+          if (point.code) expect(point.code.note[lang].trim(), c.slug).not.toBe('')
+        }
+      }
+    }
   })
 })
