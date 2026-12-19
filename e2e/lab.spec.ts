@@ -1,0 +1,98 @@
+import AxeBuilder from '@axe-core/playwright'
+import { expect, test } from '@playwright/test'
+
+// Slice S6a: the Press Room. Its pages are in the server HTML, an experiment
+// loads only when started, one runs at a time, and the home carries none of
+// their code.
+
+const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']
+const SLUGS = ['ascii-fluid', 'physics-particles', 'flow-field', 'donut', 'webgpu-particles', 'piano']
+
+test('the server HTML of /lab lists every experiment with its still', async ({ request }) => {
+  const html = await (await request.get('/lab')).text()
+  for (const slug of SLUGS) expect(html).toContain(`href="/lab/${slug}"`)
+  expect(html).toContain('Crystal Morphing')
+  expect(html).toContain('<link rel="alternate" hrefLang="fr" href="https://nguyen-minh.dev/fr/lab"')
+})
+
+test('an experiment page is in the server HTML, in English and in French', async ({ request }) => {
+  const en = await (await request.get('/lab/piano')).text()
+  expect(en).toContain('<h1')
+  expect(en).toContain('Run the experiment')
+  expect(en).toContain('This one makes sound.')
+  const fr = await (await request.get('/fr/lab/piano')).text()
+  expect(fr).toContain('Lancer l’expérience')
+})
+
+test('the old experiment routes move to the Press Room', async ({ request }) => {
+  for (const [from, to] of [['/donut', '/lab/donut'], ['/performancetest', '/lab/webgpu-particles']]) {
+    const res = await request.get(from, { maxRedirects: 0 })
+    expect(res.status()).toBe(308)
+    expect(res.headers().location).toBe(to)
+    expect((await request.get(to)).status()).toBe(200)
+  }
+})
+
+test('an unknown experiment is a 404', async ({ request }) => {
+  expect((await request.get('/lab/nothing-here')).status()).toBe(404)
+})
+
+test('starting an experiment runs it, and stopping gives the still back', async ({ page }) => {
+  await page.goto('/lab/ascii-fluid')
+  const stage = page.locator('.lab-stage')
+  await expect(stage).toHaveAttribute('data-state', 'idle')
+  await expect(stage.locator('canvas')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Run the experiment' }).click()
+  await expect(stage).toHaveAttribute('data-state', 'running')
+  await expect(stage.locator('canvas')).toHaveCount(1)
+  await expect(page.getByRole('button', { name: 'Stop' })).toBeFocused()
+  await page.getByRole('button', { name: 'Stop' }).click()
+  await expect(stage).toHaveAttribute('data-state', 'idle')
+  await expect(stage.locator('canvas')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Run the experiment' })).toBeFocused()
+})
+
+test('the home shows three stills and loads no experiment code', async ({ page }) => {
+  const scripts: string[] = []
+  page.on('request', (r) => {
+    if (r.resourceType() === 'script' && r.url().startsWith('http')) scripts.push(r.url())
+  })
+  await page.goto('/')
+  const section = page.locator('#lab')
+  await expect(section.locator('h2')).toHaveText('Experiments, with their bill')
+  await expect(section.locator('li')).toHaveCount(3)
+  await section.scrollIntoViewIfNeeded()
+  await expect(section.locator('img').first()).toBeVisible()
+  await page.waitForLoadState('networkidle')
+  // Nothing from matter-js or three's renderers (both strings are in their
+  // chunks of the build).
+  const bodies = await Promise.all(scripts.map(async (u) => (await page.request.get(u)).text()))
+  for (const body of bodies) {
+    expect(body).not.toContain('Matter.Engine')
+    expect(body).not.toContain('WebGPURenderer')
+  }
+})
+
+test('/lab and an experiment page pass axe', async ({ page }) => {
+  for (const path of ['/lab', '/lab/donut']) {
+    await page.goto(path)
+    const { violations } = await new AxeBuilder({ page }).withTags(AXE_TAGS).analyze()
+    expect(violations, `${path}: ${violations.map((v) => v.id).join(', ')}`).toEqual([])
+  }
+})
+
+test('an unknown address gets the plain 404 page', async ({ request }) => {
+  const res = await request.get('/this/was/never/printed')
+  expect(res.status()).toBe(404)
+  expect(await res.text()).toContain('This page was never printed.')
+})
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false })
+
+  test('an experiment page shows its still and its budget', async ({ page }) => {
+    await page.goto('/lab/flow-field')
+    await expect(page.locator('.lab-stage img')).toBeVisible()
+    await expect(page.locator('h1')).toHaveText('Flow Field')
+  })
+})

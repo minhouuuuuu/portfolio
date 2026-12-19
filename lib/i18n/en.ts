@@ -107,6 +107,28 @@ export const en = {
       grid: 'Grid',
     },
   },
+  /** The Press Room, /lab and the home's section 04 (slice S6a). */
+  lab: {
+    eyebrow: 'Press Room',
+    title: 'Press Room',
+    intro: 'Experiments. Each one says what it costs: the frame rate measured, the JavaScript it loads, the GPU it needs.',
+    description: 'Experiments by Nguyễn Minh in canvas, WebGL, WebGPU and Web Audio, each with its measured frame rate and weight.',
+    homeTitle: 'Experiments, with their bill',
+    all: 'All experiments',
+    back: 'Press Room',
+    start: 'Run the experiment',
+    stop: 'Stop',
+    running: 'Running.',
+    stopped: 'Stopped.',
+    failed: 'This experiment could not start in this browser. The picture shows what it draws.',
+    sound: 'This one makes sound.',
+    tierNote: 'Your GPU is below the tier it needs: it may run slowly.',
+    budget: { fps: 'fps', kb: 'KB', tier: { low: 'any GPU', mid: 'mid GPU', high: 'strong GPU' } },
+    budgetLabel: 'Budget',
+    stack: 'Stack',
+    use: 'How to use it',
+    poster: 'A still of the experiment',
+  },
 }
 
 export type Dictionary = typeof en

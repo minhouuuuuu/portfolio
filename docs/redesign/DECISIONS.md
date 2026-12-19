@@ -681,3 +681,30 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
 - **Impact** (build de prod, Chrome for Testing 159) :
   - JS : la home référence toujours 163,6 KB dans son HTML. Après le chargement : 248,9 KB (+7,1 KB). C'est le préchargement de `/work` par le lien du chrome, maintenant que la page existe. `/work` : 159,1 KB référencés, 227,7 KB chargés.
   - Lighthouse mobile : 100 dans les quatre catégories sur `/work`, `/fr/work` et `/`. LCP 752 ms (le `<h1>`), TBT ≤ 7 ms, CLS ≤ 0,001.
+
+## D-041
+
+**Le Press Room : des expériences chargées au clic, sur papier, avec leur facture ; `(legacy)` supprimé.** Phase 4, tranche S6a. Applique le §04 du brief et le §2 du SITEMAP.
+
+- **Une page par expérience, rien sur la home.** `/lab` liste les six expériences, `/lab/[slug]` en montre une, les deux en SSG. Chaque page porte un poster (une image de l'expérience) et un bouton « Run the experiment ». Le code de l'expérience n'est importé qu'au clic (`lib/lab/registry.ts`, un `import()` par slug). La section 04 de la home ne montre que trois posters et un lien : aucun script. Une seule expérience tourne à la fois : un module garde celle qui tourne et l'arrête si une autre démarre, et elle se met en pause hors écran et quand l'onglet est caché. Sans JS, on voit le poster, le texte et le budget.
+- **Le contrat d'une expérience.** `mount(container, { palette, tier, words })` rend `{ pause, resume, destroy }` (`lib/lab/types.ts`). Les six anciennes expériences (AsciiFluid, PhysicsParticles, GenerativeFlowField, CrystalCanvas, la page de test WebGPU, le piano de l'ancienne 404) y passent, en palette papier : fond `paper`, encre `ink`, le vermillon du sceau en rare accent. Les disques de Physics Particles portent les outils tirés des stacks des projets, à la place des étiquettes de l'ancienne version. Le zoom à la molette est retiré partout : la molette fait défiler la page. Le piano lit `e.code`, donc la rangée du milieu marche en AZERTY comme en QWERTY. La page de test WebGPU perd son bloom et son compteur de fps : le badge remplace le compteur.
+  - Le piano était cadré sur deux touches. Le vieux code faisait `scene.add(light).position.set(-5, 3, 5)` : `add()` rend la scène, donc la scène entière était décalée vers la caméra. La lumière est placée à part, et la caméra recule à 13,5 pour que les 18 touches tiennent dans le cadre.
+- **Le badge.** fps, KB et palier, mesurés, jamais estimés. KB : le JS gzip chargé après le clic. fps : médiane sur 10 s, fenêtre visible. Sur un Mac Apple silicon à écran 120 Hz, Chrome 159, toutes tiennent les 120 fps de l'écran, et la page le dit.
+
+  | Expérience | KB après le clic | fps | Palier |
+  | --- | --- | --- | --- |
+  | ASCII Fluid | 4,9 | 120 | low |
+  | Physics Particles | 31,3 | 120 | low |
+  | Flow Field | 5,8 | 120 | low |
+  | Crystal Morphing | 286,2 | 120 | mid |
+  | WebGPU Particles | 285,9 | 120 | high |
+  | Piano | 187,2 | 120 | mid |
+
+  - **Hors budget, signalé.** Crystal Morphing et WebGPU Particles chargent `three/webgpu`, 286 KB gzip, au-dessus des 200 KB du §9 pour le WebGL. Ce budget vise le WebGL du site, chargé après le LCP sur chaque page. Ici, il ne se charge que sur la page de l'expérience, quand le visiteur clique, et le badge affiche le chiffre. Je le garde, avec D-011. L'autre voie serait de les récrire en WebGL brut, à faire seulement si tu le demandes.
+- **Les posters.** `scripts/make-lab-posters.mjs` lance chaque expérience dans Chrome, attend, et capture la scène en JPEG 1584 × 990 (31 à 160 KB). `next/image` les sert en AVIF à la bonne taille.
+- **`(legacy)` supprimé.** Plus aucune route, composant ou police de l'ancien site : `app/(legacy)`, `components/{providers,layout,ui,analytics,sections}`, les anciens composants du lab, les polices PP (7 fichiers OTF), la carte en points et les SVG de démarrage. `/donut` et `/performancetest` redirigent en 308 vers `/lab/donut` et `/lab/webgpu-particles`. La 404 globale devient une page papier simple, en attendant S11.
+  - Dépendances retirées : `@react-three/fiber`, `@react-three/drei`, `next-themes`, `svg-dotted-map`, `framer-motion`, `tailwind-merge`, `clsx`. `@types/matter-js` passe en dev, et `@types/three` arrive en dev (il venait de R3F).
+- **Impact** (build de prod, Chrome for Testing 159) :
+  - Build : 48 fichiers JS, 2 684 KB bruts, 796 KB gzip, CSS 22 KB gzip avant ; 50 fichiers, 2 602 KB, 769 KB gzip, CSS 10 KB gzip après. Les six expériences y sont incluses. `node_modules` : 609 Mo → 481 Mo.
+  - Home : 163,7 KB référencés par le HTML, 249,0 KB au `load` (+0,1 KB). `/lab` : 157,4 KB référencés, 232,6 KB au `load`. `/lab/donut` : 159,9 KB, puis 232,6 KB.
+  - Lighthouse mobile : 100 dans les quatre catégories sur `/`, `/lab`, `/fr/lab`, `/lab/donut` et `/lab/ascii-fluid`. Le LCP de `/lab` et des pages d'expérience est le poster : 2 056 ms en lazy, 1 053 ms une fois préchargé (`preload` de `next/image`, le premier poster seulement). Sur `/lab`, les cartes étaient des `<h3>` sous le `<h1>` (A11y 98) : elles sont des `<h2>` sur cette page.

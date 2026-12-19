@@ -40,10 +40,12 @@ describe('sitemap', () => {
     expect(buildSitemap()).toEqual(entries)
   })
 
-  it('lists the Index and every case study in both languages, and no legacy URL', () => {
+  it('lists the Index, the Press Room and every case study in both languages, and no legacy URL', () => {
     const urls = entries.map((e) => e.url)
     expect(urls).toContain('https://nguyen-minh.dev/work')
     expect(urls).toContain('https://nguyen-minh.dev/fr/work')
+    expect(urls).toContain('https://nguyen-minh.dev/lab')
+    expect(urls).toContain('https://nguyen-minh.dev/fr/lab/webgpu-particles')
     for (const p of projects.filter((p) => p.template !== 'row')) {
       expect(urls).toContain(`https://nguyen-minh.dev/work/${p.slug}`)
       expect(urls).toContain(`https://nguyen-minh.dev/fr/work/${p.slug}`)
@@ -70,7 +72,10 @@ describe('isPublished', () => {
     expect(isPublished('/projects/askar')).toBe(false)
     expect(isPublished('/work/grilli')).toBe(false)
     expect(isPublished('/styleguide')).toBe(false)
-    expect(isPublished('/lab')).toBe(false)
+    expect(isPublished('/lab')).toBe(true)
+    expect(isPublished('/lab/piano')).toBe(true)
+    expect(isPublished('/#lab')).toBe(true)
+    expect(isPublished('/about')).toBe(false)
   })
 })
 

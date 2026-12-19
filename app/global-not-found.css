@@ -1,12 +1,54 @@
-/* Styles of the global 404 only. It must not import app/(legacy)/globals.css:
-   that file shares a CSS chunk with the legacy layout and its Monument
-   @font-face rules, and Next would then preload those fonts on every route,
-   since every page embeds the global 404 as its not-found boundary. */
-@import "tailwindcss";
+/* The global 404's own sheet: the site's paper and ink, system fonts, no
+   import of the site's stylesheets (see global-not-found.tsx). */
 
 body {
   margin: 0;
-  background: #0a0a0c;
-  font-family: 'PP Neue Machina', monospace;
-  overflow-x: hidden;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  background: #eae8e3;
+  color: #0e0e0c;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+main {
+  padding: 2rem;
+  max-width: 40rem;
+}
+
+.eyebrow,
+nav {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.eyebrow {
+  color: #55544f;
+}
+
+h1 {
+  margin: 0.5rem 0;
+  font-size: clamp(2.25rem, 6vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.25em;
+}
+
+a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
 }
