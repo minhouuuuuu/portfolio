@@ -115,6 +115,17 @@ export const stampDrop = {
 /** The Print run counter only shows if loading takes longer than this (s). */
 export const printRunDelay = 0.4
 
+/**
+ * The printer's corrections of the Errata (S7). Each stroke draws in
+ * `duration.reveal`; a mark's second stroke (the deleatur's loop) starts
+ * `followOn` seconds after its first, and each card waits `perCard` after the
+ * one above when several enter together.
+ */
+export const proofMarks = {
+  followOn: 0.5,
+  perCard: 0.12,
+} as const
+
 /** Prototype C: type knocked loose by the pointer, then reset by hand. */
 export const typeset = {
   /** Seconds for a disturbed cell to settle back into its sort. */
