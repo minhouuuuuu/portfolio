@@ -168,4 +168,26 @@ export const notes: readonly LabNote[] = [
       ],
     },
   },
+  {
+    id: 'decorative-map',
+    title: {
+      en: 'The profiler blamed my JavaScript. It was a decorative map.',
+      fr: 'Le profileur accusait mon JavaScript. C’était une carte décorative.',
+    },
+    date: { en: 'September 2026', fr: 'Septembre 2026' },
+    body: {
+      en: [
+        'The old home scored 64 on Lighthouse desktop while it painted fast: LCP 1.0 s, CLS 0.001. Almost all of the gap was Total Blocking Time, 2,386 ms.',
+        'Lighthouse put 3,025 ms on one chunk. I suspected the WebGPU and Three.js startup, but those only loaded on other pages. The chunk was React DOM and the App Router runtime: during hydration React calls everything, so it gets the blame.',
+        'The trace showed one task of 2,485 ms with about 2,000 UpdateLayoutTree and 3,578 UpdateLayer events: layout, not GPU work. It came from a dotted world map below the fold, computed during render and drawn as 1,881 circle elements, 79% of the home’s DOM. Taking out that one component brought TBT down to 6 ms.',
+        'The map never changed, so it is now computed once at build time and drawn as a single path. Desktop TBT went from 2,386 ms to 9 ms, mobile from 9,755 ms to 448 ms, and the home from 2,392 elements to 560. The Route on this site keeps its line under 200 nodes for the same reason.',
+      ],
+      fr: [
+        'L’ancienne home faisait 64 sur Lighthouse desktop alors qu’elle s’affichait vite : LCP 1,0 s, CLS 0,001. Presque tout l’écart venait du Total Blocking Time, 2 386 ms.',
+        'Lighthouse attribuait 3 025 ms à un seul chunk. Je soupçonnais le démarrage de WebGPU et Three.js, mais ils ne se chargeaient que sur d’autres pages. Le chunk, c’était React DOM et le runtime de l’App Router : pendant l’hydratation, React appelle tout, alors c’est lui qu’on accuse.',
+        'La trace montrait une seule tâche de 2 485 ms, avec environ 2 000 UpdateLayoutTree et 3 578 UpdateLayer : de la mise en page, pas du GPU. Elle venait d’une carte du monde en points sous la ligne de flottaison, calculée au rendu et dessinée en 1 881 éléments circle, 79 % du DOM de la home. Retirer ce seul composant ramenait le TBT à 6 ms.',
+        'La carte ne changeait jamais : elle est maintenant calculée une fois au build et dessinée en un seul tracé. Le TBT desktop est passé de 2 386 à 9 ms, le mobile de 9 755 à 448 ms, et la home de 2 392 éléments à 560. La Route de ce site garde sa ligne sous 200 nœuds pour la même raison.',
+      ],
+    },
+  },
 ]

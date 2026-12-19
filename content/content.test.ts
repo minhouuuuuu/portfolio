@@ -4,6 +4,8 @@ import { formatFigure, pages, projects, proofs, type Figure } from './projects'
 import { byYear, filterCounts } from './work-index'
 import { stats } from './site'
 import { caseStudies } from './case-studies'
+import { errata, splitTitle } from './errata'
+import { notes } from './lab'
 
 const allFigures: Figure[] = [...stats, ...projects.flatMap((p) => p.figures)]
 
@@ -113,5 +115,27 @@ describe('the Index', () => {
       [2024, ['art', 'wattwiller']],
       [2023, ['epic-saas', 'grilli']],
     ])
+  })
+})
+
+describe('the Errata', () => {
+  it('are the brief’s four, in its order', () => {
+    expect(errata.map((e) => e.id)).toEqual(['deleted-lines', 'decorative-map', 'lazymotion', 'security-test'])
+  })
+
+  it('mark a phrase of their title, in every language', () => {
+    for (const e of errata)
+      for (const lang of locales) {
+        const [, phrase] = splitTitle(e, lang)
+        expect(phrase, `${e.id} ${lang}`).toBe(e.mark.phrase[lang])
+        for (const step of ['thought', 'happened', 'learned'] as const) expect(e[step][lang].length, `${e.id} ${step} ${lang}`).toBeGreaterThan(0)
+      }
+  })
+
+  it('link to a case study or a Lab note that exists', () => {
+    for (const e of errata) {
+      if (e.source === 'case') expect(caseStudies.map((c) => `/work/${c.slug}`)).toContain(e.href)
+      else expect(notes.map((n) => `/lab#${n.id}`)).toContain(e.href)
+    }
   })
 })
