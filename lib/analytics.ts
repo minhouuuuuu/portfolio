@@ -15,6 +15,7 @@ export type AnalyticsEvent =
   | { name: 'cv_download'; locale: string }
   | { name: 'contact_click'; method: 'email' }
   | { name: 'lab_enter' }
+  | { name: 'lab_run'; slug: string }
 
 export function track(event: AnalyticsEvent) {
   const { name, ...props } = event

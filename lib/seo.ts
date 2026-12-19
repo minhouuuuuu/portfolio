@@ -1,5 +1,6 @@
 import type { Metadata, MetadataRoute } from 'next'
 import { homeUpdated, person } from '@/content/site'
+import { experiments } from '@/content/lab'
 import { pages, projects, type Project } from '@/content/projects'
 import { alternates, localePath, locales, SITE_URL, type Lang } from './i18n/config'
 
@@ -16,6 +17,9 @@ export interface SitePage {
   englishOnly?: boolean
 }
 
+/** The Press Room's content changed last with slice S6a. */
+const labUpdated = '2026-12-19'
+
 /** The Index changes whenever a project does. */
 const workUpdated = projects.map((p) => p.updated).sort().at(-1)!
 
@@ -24,6 +28,8 @@ export function sitePages(): SitePage[] {
     { path: '/', updated: homeUpdated },
     { path: '/work', updated: workUpdated },
     ...pages.map((p) => ({ path: `/work/${p.slug}`, updated: p.updated })),
+    { path: '/lab', updated: labUpdated },
+    ...experiments.map((e) => ({ path: `/lab/${e.slug}`, updated: labUpdated })),
   ]
 }
 

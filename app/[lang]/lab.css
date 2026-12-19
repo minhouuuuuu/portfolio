@@ -1,0 +1,22 @@
+/* The Press Room (slice S6a). Loaded by the root layout with the tokens. */
+
+/* The still stays under the experiment until it has drawn, then steps out. */
+.lab-still {
+  transition: opacity var(--motion-ui) var(--motion-ease-reveal);
+}
+
+.lab-stage[data-state='running'] .lab-still {
+  opacity: 0;
+}
+
+/* A loading experiment keeps its still, a little paler. */
+.lab-stage[data-state='loading'] .lab-still {
+  opacity: 0.7;
+}
+
+/* The stills sit on raised paper, as the Proofs do. */
+.lab-poster {
+  box-shadow:
+    inset 1px 1px 0 rgb(255 255 255 / 0.7),
+    var(--shadow-lift);
+}
