@@ -30,9 +30,9 @@ export function ProofMedia({ project, lang, t, sizes = SIZES, preload }: { proje
   // No public picture yet (Our Future, D-008): a set plate in its place.
   return (
     <figure className="m-0">
-      <div data-plane={project.slug} className="proof-plate relative grid overflow-hidden rounded-card bg-paper-raised p-6" style={{ aspectRatio: RATIO }}>
+      <div data-plane={project.slug} className="proof-plate relative grid grid-rows-[1fr_auto] gap-3 overflow-hidden rounded-card bg-paper-raised p-[6%]" style={{ aspectRatio: RATIO }}>
         <p className="serif m-0 self-end text-h3">{project.title}</p>
-        <p className="ui m-0 max-w-[30ch] self-start text-ink-muted">{t.privatePlate}</p>
+        <p className="ui m-0 max-w-[30ch] text-ink-muted">{t.privatePlate}</p>
       </div>
     </figure>
   )
