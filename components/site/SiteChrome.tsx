@@ -27,6 +27,8 @@ export function SiteChrome({ lang }: { lang: Lang }) {
     { ...page('/#contact'), label: t.nav.contact },
   ]
   const work = page('/work')
+  // Fixed at build time, like the rest of the static pages.
+  const year = new Date().getFullYear()
   const socials = [
     { href: person.links.github, label: 'GitHub' },
     { href: person.links.linkedin, label: 'LinkedIn' },
@@ -54,58 +56,67 @@ export function SiteChrome({ lang }: { lang: Lang }) {
       </nav>
 
       <Menu labels={{ open: t.chrome.menu, close: t.chrome.close, title: t.chrome.menu }}>
-        <div className="grid-page gap-y-12">
-          <nav className="col-span-full md:col-span-7" aria-label={t.chrome.navLabel}>
-            <ul className="grid gap-1">
-              {nav.map((l) => (
-                <li key={l.href}>
-                  <NextLink className="serif text-h2 ink-line [--ink-rest:transparent]" href={l.href} prefetch={l.prefetch}>
-                    {l.label}
-                  </NextLink>
+        <nav className="menu-nav" aria-label={t.chrome.navLabel}>
+          <ol>
+            {nav.map((l, i) => (
+              <li key={l.href}>
+                <NextLink className="menu-link serif" href={l.href} prefetch={l.prefetch}>
+                  <span className="menu-link-index mono" aria-hidden="true">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <span className="menu-link-label ink-line [--ink-rest:transparent]">{l.label}</span>
+                </NextLink>
+              </li>
+            ))}
+          </ol>
+        </nav>
+        <div className="menu-meta mono">
+          <section aria-labelledby="menu-email">
+            <h2 id="menu-email" className="menu-meta-label">
+              {t.contact.email}
+            </h2>
+            <p>
+              <Link variant="ui" className="menu-meta-link" href={`mailto:${person.email}`}>
+                {person.email}
+              </Link>
+            </p>
+          </section>
+          <section aria-labelledby="menu-cv">
+            <h2 id="menu-cv" className="menu-meta-label">
+              {t.contact.cv}
+            </h2>
+            <ul>
+              {(['en', 'fr'] as const).map((l) => (
+                <li key={l}>
+                  <Link variant="ui" className="menu-meta-link" href={cv[l]} hrefLang={l} type="application/pdf">
+                    {t.contact.cv} {l.toUpperCase()}
+                    <span className="sr-only"> {t.contact.pdf}</span>
+                  </Link>
                 </li>
               ))}
             </ul>
-          </nav>
-          <div className="col-span-full grid content-start gap-8 md:col-span-4 md:col-start-9">
-            <section className="grid gap-2" aria-labelledby="menu-email">
-              <h2 id="menu-email" className="ui text-ink-muted">
-                {t.contact.email}
-              </h2>
-              <p>
-                <Link href={`mailto:${person.email}`}>{person.email}</Link>
-              </p>
-            </section>
-            <section className="grid gap-2" aria-labelledby="menu-cv">
-              <h2 id="menu-cv" className="ui text-ink-muted">
-                {t.contact.cv}
-              </h2>
-              <ul className="flex gap-6">
-                {(['en', 'fr'] as const).map((l) => (
-                  <li key={l}>
-                    <Link variant="ui" href={cv[l]} hrefLang={l} type="application/pdf">
-                      {t.contact.cv} {l.toUpperCase()}
-                      <span className="sr-only"> {t.contact.pdf}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
-            <section className="grid gap-2" aria-labelledby="menu-elsewhere">
-              <h2 id="menu-elsewhere" className="ui text-ink-muted">
-                {t.contact.elsewhere}
-              </h2>
-              <ul className="flex flex-wrap gap-x-6 gap-y-2">
-                {socials.map((s) => (
-                  <li key={s.href}>
-                    <Link variant="ui" href={s.href} externalHint={t.chrome.externalHint}>
-                      {s.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          </div>
+          </section>
+          <section aria-labelledby="menu-elsewhere">
+            <h2 id="menu-elsewhere" className="menu-meta-label">
+              {t.contact.elsewhere}
+            </h2>
+            <ul>
+              {socials.map((s) => (
+                <li key={s.href}>
+                  <Link variant="ui" className="menu-meta-link" href={s.href} externalHint={t.chrome.externalHint}>
+                    {s.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
         </div>
+        <p className="menu-colophon mono">
+          <span>
+            © {year} {person.name}
+          </span>
+          <span>{person.city[lang]}</span>
+        </p>
       </Menu>
 
       <NextLink className="chrome-bl ui ink-line [--ink-rest:transparent]" href={work.href} prefetch={work.prefetch}>
