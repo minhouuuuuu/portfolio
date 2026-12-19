@@ -17,8 +17,8 @@ export interface Rewrite {
 
 /**
  * First segments that the bare URL must not hand to [lang]: the languages
- * themselves. Static legacy pages (/donut, /performancetest) and files in
- * public/ need no entry: Next serves them before afterFiles rewrites run.
+ * themselves. Files in public/ need no entry: Next serves them before
+ * afterFiles rewrites run.
  */
 const reserved = locales.join('|')
 
@@ -36,11 +36,13 @@ export const rewrites: Rewrite[] = [
 
 /**
  * A page exists at one address only: /en/… goes to the bare URL. The old
- * site's case studies moved from /projects to /work (slice S4); each of them
- * has a page there.
+ * site's case studies moved from /projects to /work (slice S4), and its two
+ * WebGPU pages into the Press Room (slice S6a); each has a page there.
  */
 export const redirects: Redirect[] = [
   { source: '/projects/:slug', destination: '/work/:slug', permanent: true },
+  { source: '/donut', destination: '/lab/donut', permanent: true },
+  { source: '/performancetest', destination: '/lab/webgpu-particles', permanent: true },
   { source: `/${defaultLocale}`, destination: '/', permanent: true },
   { source: `/${defaultLocale}/:path*`, destination: '/:path*', permanent: true },
 ]

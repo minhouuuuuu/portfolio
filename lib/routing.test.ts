@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { experiments } from '@/content/lab'
 import { pages } from '@/content/projects'
 import { redirects, rewrites } from './routing'
 
@@ -83,6 +84,17 @@ describe('redirects', () => {
     for (const slug of ['askar', 'brasserie-licorne', 'filedrop', 'wattwiller']) {
       const to = apply(redirects, `/projects/${slug}`)
       expect(to).toBe(`/work/${slug}`)
+      expect(slugs.has(slug)).toBe(true)
+    }
+  })
+
+  it('send the old WebGPU pages to their experiments in the Press Room', () => {
+    const slugs = new Set(experiments.map((e) => e.slug))
+    for (const [from, slug] of [
+      ['/donut', 'donut'],
+      ['/performancetest', 'webgpu-particles'],
+    ]) {
+      expect(apply(redirects, from)).toBe(`/lab/${slug}`)
       expect(slugs.has(slug)).toBe(true)
     }
   })
