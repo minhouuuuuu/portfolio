@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { Foreword } from '@/components/home/Foreword'
+import { PressRoom } from '@/components/home/PressRoom'
 import { Proofs } from '@/components/home/Proofs'
 import { HeroShell } from '@/components/relief/HeroShell'
 import { JsonLd } from '@/components/site/JsonLd'
@@ -32,6 +33,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
       <HeroShell lang={lang} variant={hero.variant} display={hero.display} settings={settings} />
       <Foreword t={t.foreword} />
       <Proofs lang={lang} t={t.proofs} motionLabels={{ open: t.proofs.open }} />
+      <PressRoom lang={lang} t={t.lab} />
     </>
   )
 }
