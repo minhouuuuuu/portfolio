@@ -37,7 +37,7 @@ export function Card({ href, title, media, eyebrow, meta, tags, lede, headingLev
         {eyebrow}
         <Heading className="serif m-0 text-h3">
           {handoff ? (
-            <HandoffLink href={href} slug={handoff} className={linkClass}>
+            <HandoffLink href={href} slug={handoff} className={linkClass} data-handoff-title="">
               {title}
             </HandoffLink>
           ) : (

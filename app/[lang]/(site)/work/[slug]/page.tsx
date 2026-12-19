@@ -74,7 +74,10 @@ export default async function CaseStudyPage({ params }: PageProps<'/[lang]/work/
 
         <header className="col-span-full grid gap-4 md:col-span-9">
           {project.proof ? <Eyebrow index={String(project.proof).padStart(2, '0')}>Proofs</Eyebrow> : null}
-          <h1 className="serif m-0 text-hero">{project.title}</h1>
+          {/* The card's title lands here and the focus follows it (lib/handoff.ts). */}
+          <h1 className="serif m-0 text-hero focus:outline-none" tabIndex={-1} data-handoff-title="">
+            {project.title}
+          </h1>
           {project.line ? <p className="serif m-0 max-w-[30ch] text-h3">{project.line[lang]}</p> : null}
         </header>
 

@@ -5,10 +5,10 @@ import { useRouter } from 'next/navigation'
 import type { ReactNode } from 'react'
 import { cameFromHome, startReturn } from '@/lib/handoff'
 
-// Back to the Proofs, by the path the picture came: the hero flies back to
-// its card. Arrived from the home, it goes back in history, so the home
-// returns at the scroll it was left at; arrived from elsewhere, it opens the
-// home at the card.
+// Back to the Proofs, by the path the picture came: the hero and the title
+// fly back to the card. Arrived from the home, it goes back in history, so
+// the home returns at the scroll it was left at; arrived from elsewhere, it
+// opens the home at the card. Without JS, it is a link to the card.
 
 export function HandoffBack({ slug, href, className, children }: { slug: string; href: string; className?: string; children: ReactNode }) {
   const router = useRouter()
@@ -17,12 +17,11 @@ export function HandoffBack({ slug, href, className, children }: { slug: string;
       href={href}
       className={className}
       onNavigate={(e) => {
+        e.preventDefault()
         const box = document.querySelector<HTMLElement>(`[data-handoff-target="${slug}"] [data-plane]`)
-        startReturn(slug, box)
-        if (cameFromHome(slug)) {
-          e.preventDefault()
-          router.back()
-        }
+        const title = document.querySelector<HTMLElement>('h1[data-handoff-title]')
+        const back = cameFromHome(slug)
+        startReturn(slug, box, title, () => (back ? router.back() : router.push(href, { scroll: false })), !back)
       }}
     >
       {children}
