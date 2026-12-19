@@ -35,6 +35,9 @@ export interface StageFrame {
 
 export interface View {
   readonly el: Element
+  /** Draws again on every scroll while in reach: the view moves against the
+   *  page (parallax) or reacts to the scroll speed. */
+  readonly scroll?: boolean
   /** Advances what must move even off the canvas; true while it does. */
   step?(dt: number): boolean
   /** The view's size changed, in device or CSS px. Called before `draw`. */
@@ -291,6 +294,9 @@ function createStage(canvas: HTMLCanvasElement, ctx: GL, decision: TierDecision,
     if (raf || gaveUp || !visible) return
     last = 0
     chained = false
+    // A new run of frames: the rate is measured within it, never across the
+    // idle gap before it (the Proofs draw in many short runs).
+    samples.length = 0
     raf = requestAnimationFrame(tick)
   }
 
@@ -308,7 +314,8 @@ function createStage(canvas: HTMLCanvasElement, ctx: GL, decision: TierDecision,
   // ─── What wakes it ────────────────────────────────────────
 
   const onScroll = () => {
-    if (!dirty && nextTop({ scrollY, viewportH, docH, height, top }) !== null) request()
+    if (!dirty && nextTop({ scrollY, viewportH, docH, height, top }) !== null) return request()
+    for (const [view, slot] of views) if (slot.on && view.scroll) return request()
   }
   const onResize = () => {
     dirty = true
