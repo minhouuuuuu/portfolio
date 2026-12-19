@@ -719,3 +719,21 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
 - **La Lab note LazyMotion**, sur `/lab#lazymotion`, avec les chiffres de l'audit de juin 2026 (`PERF_AUDIT_RESULTS.md`, retiré du dépôt depuis) : 328 → 336 KB gzip, annulé. Les Errata (S7) y renverront.
 - **Lab dans l'Index.** Les sept expériences ont leur ligne sous 2026 et le filtre Lab (7), avec leur poster en vignette. All passe de 9 à 16 lignes. Le modèle de l'Index devient `content/work-index.ts` : une ligne vient d'un projet ou d'une expérience.
 - **Immersive Garden.** La règle « on ne clone rien d'Immersive Garden » avait été ajoutée par erreur, d'après toi. Le style d'Immersive Garden est donc suivi au plus près : fond plâtre, bas-reliefs 3D en lumière rasante, curseur qui pilote la scène. Leur code, leurs modèles, leurs textures et leurs textes ne sont pas repris : ce sont leurs œuvres, et ce site doit tenir par lui-même. CLAUDE.md et ART_DIRECTION sont à jour. Le hero en 3D fera l'objet de sa propre tranche.
+
+## D-043
+
+**Le hero en profondeur : un mur de plâtre, le nom en caractère encré, vu en 3D depuis le curseur.** Phase 4, tranche S2b (issue #25), 20 décembre 2026. Remplace le relief rasant de D-029 sur la home ; A reste dans le code.
+
+- **Ta demande.** Un hero « plus wow », avec un fond 3D dans le style d'Immersive Garden et un effet au curseur. Tu as choisi une scène de relief profonde, où le curseur pilote la 3D, plutôt qu'un champ de particules ou un objet sculpté (three.js, ≈ 130 KB).
+- **Ce que c'est.** Une variante D du moteur de relief, sur le même canvas.
+  - Une passe de cuisson, une fois par taille, écrit dans une texture RGBA16F le caractère (le nom en relief, face plate, épaule arrondie, depuis le champ de distance existant), les plis du plâtre (bandes en biais courbées par un bruit à deux octaves, des crêtes étroites et du plâtre plat entre elles, tenus à l'écart du nom et effacés vers le bas) et les marques d'imprimeur, creusées.
+  - Le rendu suit, pour chaque pixel, le rayon depuis un œil placé au-dessus du mur, à travers le relief (parallax occlusion mapping). Le pas est linéaire, puis 5 pas de dichotomie : les flancs des lettres tombent juste, sans marches. L'œil penche vers le pointeur (spring de la lampe) : on voit les côtés des lettres et des plis bouger. Un point à hauteur 0 est vu à sa place, donc le bas de la vue reste raccord avec le papier de la page (D-032).
+  - La lampe suit le pointeur, plus basse que dans A, avec des ombres portées marchées vers elle. Le départ de chaque pixel est décalé au hasard, sinon les pas dessinent des copies de chaque lettre en bandes. L'encre n'est que sur la face du caractère, et elle suit les lettres quand l'œil penche.
+  - Les plis gonflent sous le pointeur (+55 % sur un rayon de 16 % de la largeur). Ils montent à l'entrée (le Print run), s'enfoncent de 80 % quand le hero sort par le scroll, et l'œil remonte. Un appui enfonce le mur.
+  - Pas de modèle ni d'image : 4,1 KB gzip de code, chargé après le `load` comme A.
+- **Paliers.** High : 32 pas, 12 pas d'ombre. Mid : 16 et 6. Low et sans JS : le nom encré en CSS, comme avant. Sous reduced motion, la scène est fixe : la lampe reste en haut à gauche, rien ne suit le curseur, pas d'enfoncement au scroll.
+- **Écarté.** 40 pas en high : 83 fps en 1920 × 1080 à DPR 2, minimum 42. Les premiers plis (5 octaves de bruit, ombres fortes) ressemblaient à un relief de carte, pas à du plâtre.
+- **Impact** (build de prod, Chrome for Testing 159, Mac Apple silicon à écran 120 Hz) :
+  - fps, pointeur en mouvement 10 s, médiane : 122 en 1440 × 900 à DPR 2 (high), 123 (mid), 97 en 1920 × 1080 à DPR 2 (high), minimum 88.
+  - JS de la home : 162,3 KB référencés (inchangé), 251,4 KB au `load` (+3,8 KB).
+  - Lighthouse mobile : 100 partout sur `/` et `/fr`, LCP 753 ms, toujours le `<h1>`.
