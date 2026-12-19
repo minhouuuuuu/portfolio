@@ -126,3 +126,36 @@ export const typeset = {
   radiusCells: 2.6,
 } as const
 
+
+/**
+ * The ink reveal of the Foreword: each line is uncovered by a mask that soaks
+ * in like ink in paper, a sprite of thresholded noise (public/textures/
+ * ink-mask.png, scripts/make-ink-mask.mjs) played in steps.
+ */
+export const inkReveal = {
+  /** Frames in the sprite; the CSS plays them in this many steps. */
+  frames: 16,
+} as const
+
+/**
+ * The print of a Proof (D-038): halftone plates in ink and vermillion that
+ * resolve into the photo, plates knocked out of register by the pointer, and
+ * a bend from the scroll speed.
+ */
+export const proofPrint = {
+  /** Seconds from the first dots to the whole photo. */
+  resolve: 1.1,
+  /** Halftone cell, CSS px. */
+  cell: 7,
+  /** Registration offset per px/s of pointer speed, and its limit, CSS px. */
+  regGain: 0.006,
+  regMax: 6,
+  /** How much of the halftone comes back while the pointer is over a card. */
+  hoverPrint: 0.18,
+  /** Bend per px/s of scroll speed, and its limit, as a share of the height. */
+  bendGain: 0.000012,
+  bendMax: 0.05,
+} as const
+
+/** Parallax of the Proofs: offset per px from the viewport centre, by depth. */
+export const parallaxDepths = [0, 0.06, 0.12] as const
