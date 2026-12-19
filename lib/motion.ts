@@ -20,8 +20,8 @@ export const duration = {
   ui: 0.32,
   reveal: 0.9,
   page: 0.9,
-  /** The menu sheet: a page-sized surface, quicker than a page change. */
-  sheet: 0.6,
+  /** The menu drawer: the page slides aside to show the menu under it. */
+  drawer: 0.8,
   press: 0.1,
   stagger: 0.05,
   /** How long the ink print left by a hold takes to fade. */
@@ -72,6 +72,7 @@ export function cssMotionVars(): Record<string, string> {
   }
   for (const [name, seconds] of Object.entries(duration)) vars[`--motion-${name}`] = `${seconds}s`
   vars['--motion-press-scale'] = String(pressScale)
+  vars['--motion-drawer-lag'] = String(drawer.lag)
   return vars
 }
 
@@ -94,6 +95,15 @@ export const inkCursor = {
   size: 8,
   /** Height of the label pill it opens into, CSS px. */
   labelHeight: 28,
+} as const
+
+/**
+ * The menu drawer (D-NEXT-nav). The page and the panel's edge move together
+ * over `duration.drawer`; the panel's content lags behind its edge by this
+ * share of the panel's width, so it reads as lying under the page.
+ */
+export const drawer = {
+  lag: 0.3,
 } as const
 
 /** Rubber-band constant past the end of a drag. */

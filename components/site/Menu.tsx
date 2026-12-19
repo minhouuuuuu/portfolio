@@ -1,16 +1,19 @@
 'use client'
 
-import { useCallback, useEffect, useRef, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react'
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react'
 import { lockScroll } from '@/lib/scroll-lock'
 
-// The menu: a sheet of paper laid over the page from the top, where the
-// trigger is. A modal <dialog> gives the focus trap, Esc and the return of
-// focus to the button; chrome.css animates it in and out on the same path.
-// The links are server-rendered children.
+// The menu: a drawer on the right edge. When it opens, the page slides left
+// by the drawer's width and the drawer is revealed where the page was, as if
+// it had been lying under it (D-NEXT-nav). chrome.css moves both on the same
+// curve, from the dialog's [open] state, and they leave by the same path.
+// A modal <dialog> gives the focus trap, Esc, the inert page behind and the
+// return of focus to the button. The links are server-rendered children.
 
 export function Menu({ labels, children }: { labels: { open: string; close: string; title: string }; children: ReactNode }) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const releaseRef = useRef<(() => void) | null>(null)
+  const [expanded, setExpanded] = useState(false)
 
   const release = useCallback(() => {
     releaseRef.current?.()
@@ -18,7 +21,7 @@ export function Menu({ labels, children }: { labels: { open: string; close: stri
   }, [])
 
   const close = useCallback(() => {
-    // Unlock first: a same-page anchor scrolls as the sheet leaves.
+    // Unlock first: a same-page anchor scrolls as the drawer leaves.
     release()
     dialogRef.current?.close()
   }, [release])
@@ -26,9 +29,13 @@ export function Menu({ labels, children }: { labels: { open: string; close: stri
   useEffect(() => {
     const dialog = dialogRef.current!
     // Esc closes the dialog natively; this catches every way it closes.
-    dialog.addEventListener('close', release)
+    const onClose = () => {
+      release()
+      setExpanded(false)
+    }
+    dialog.addEventListener('close', onClose)
     return () => {
-      dialog.removeEventListener('close', release)
+      dialog.removeEventListener('close', onClose)
       release()
     }
   }, [release])
@@ -38,13 +45,14 @@ export function Menu({ labels, children }: { labels: { open: string; close: stri
     if (dialog.open) return
     releaseRef.current = lockScroll()
     dialog.showModal()
+    setExpanded(true)
   }
 
   const onDialogClick = (e: MouseEvent<HTMLDialogElement>) => {
     const dialog = e.currentTarget
-    // Following a link closes the sheet; the navigation goes on.
+    // Following a link closes the drawer; the navigation goes on.
     if ((e.target as Element).closest('a')) return close()
-    // A click on the backdrop, below the sheet, closes it too.
+    // A click on the dimmed page, left of the drawer, closes it too.
     if (e.target === dialog) {
       const r = dialog.getBoundingClientRect()
       const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom
@@ -53,7 +61,7 @@ export function Menu({ labels, children }: { labels: { open: string; close: stri
   }
 
   // A modal dialog lets Tab leave for the browser's own toolbar after its last
-  // link; the sheet keeps the focus going round inside instead.
+  // link; the drawer keeps the focus going round inside instead.
   const onKeyDown = (e: KeyboardEvent<HTMLDialogElement>) => {
     if (e.key !== 'Tab') return
     const items = [...e.currentTarget.querySelectorAll<HTMLElement>('a[href], button:not(:disabled)')]
@@ -71,14 +79,22 @@ export function Menu({ labels, children }: { labels: { open: string; close: stri
 
   return (
     <>
-      <button type="button" className="chrome-tr menu-toggle ui" aria-haspopup="dialog" aria-controls="site-menu" onClick={open}>
+      <button
+        type="button"
+        className="chrome-tr menu-toggle ui"
+        aria-haspopup="dialog"
+        aria-controls="site-menu"
+        aria-expanded={expanded}
+        onClick={open}
+      >
         {labels.open}
       </button>
-      <dialog ref={dialogRef} id="site-menu" className="menu-sheet" aria-label={labels.title} onClick={onDialogClick} onKeyDown={onKeyDown}>
+      <dialog ref={dialogRef} id="site-menu" className="menu-drawer" aria-label={labels.title} onClick={onDialogClick} onKeyDown={onKeyDown}>
+        {/* Outside the scrolling body, so it stays where "Menu" was. */}
         <button type="button" className="menu-close ui" onClick={close}>
           {labels.close}
         </button>
-        {children}
+        <div className="menu-drawer-body">{children}</div>
       </dialog>
     </>
   )

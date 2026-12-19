@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
-// The fixed chrome (slice S1): skip link, menu sheet, language link, cursor.
+// The fixed chrome (slice S1): skip link, menu drawer, language link, cursor.
 
 test('the skip link is the first stop and lands on the content', async ({ page }) => {
   await page.goto('/')
@@ -58,6 +58,57 @@ test.describe('the menu', () => {
     await page.waitForTimeout(1000)
     const { violations } = await new AxeBuilder({ page }).include('#site-menu').withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()
     expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' ')}`)).toEqual([])
+  })
+
+  test('pushes the page aside, holds it still and inert, and brings it back', async ({ page }, info) => {
+    await page.goto('/')
+    await page.waitForLoadState('load')
+    await page.evaluate(() => window.scrollTo(0, 600))
+    await page.waitForFunction(() => Math.round(scrollY) === 600)
+    const button = page.getByRole('button', { name: 'Menu' })
+    await expect(button).toHaveAttribute('aria-expanded', 'false')
+    await expect(button).toHaveAttribute('aria-controls', 'site-menu')
+    await button.click()
+    await expect(button).toHaveAttribute('aria-expanded', 'true')
+    const dialog = page.getByRole('dialog', { name: 'Menu' })
+    // Focus starts on Close, at the place "Menu" was.
+    await expect(dialog.getByRole('button', { name: 'Close' })).toBeFocused()
+    // Once settled, the page sits a drawer's width to the left, and the drawer's right edge is the window's.
+    const drawerW = await dialog.evaluate((d) => d.getBoundingClientRect().width)
+    await expect.poll(() => page.locator('#main').evaluate((m) => Math.round(m.getBoundingClientRect().left))).toBe(-Math.round(drawerW))
+    await expect.poll(() => dialog.evaluate((d) => Math.round(d.getBoundingClientRect().right))).toBe(page.viewportSize()!.width)
+    // The page behind takes no focus, and the wheel does not scroll it.
+    await page.locator('#main a').first().evaluate((a: HTMLElement) => a.focus())
+    expect(await page.evaluate(() => !!document.activeElement?.closest('#main'))).toBe(false)
+    await page.mouse.wheel(0, 800)
+    await page.waitForTimeout(300)
+    expect(Math.round(await page.evaluate(() => scrollY))).toBe(600)
+    // Half the window on desktop: a click on the dimmed page closes. Full width on phones: Esc.
+    if (info.project.name === 'desktop') {
+      expect(Math.round(drawerW)).toBe(720)
+      await page.mouse.click(200, 450)
+    } else {
+      expect(Math.round(drawerW)).toBe(page.viewportSize()!.width)
+      await page.keyboard.press('Escape')
+    }
+    await expect(dialog).toBeHidden()
+    await expect(button).toHaveAttribute('aria-expanded', 'false')
+    await expect.poll(() => page.locator('#main').evaluate((m) => getComputedStyle(m).translate)).toBe('none')
+    expect(Math.round(await page.evaluate(() => scrollY))).toBe(600)
+  })
+
+  test.describe('under reduced motion', () => {
+    test.use({ reducedMotion: 'reduce' })
+
+    test('fades in without moving the page', async ({ page }) => {
+      await page.goto('/')
+      await page.getByRole('button', { name: 'Menu' }).click()
+      const dialog = page.getByRole('dialog', { name: 'Menu' })
+      await expect(dialog).toBeVisible()
+      await page.waitForTimeout(400)
+      expect(await page.locator('#main').evaluate((m) => getComputedStyle(m).translate)).toBe('none')
+      expect(await dialog.evaluate((d) => getComputedStyle(d).opacity)).toBe('1')
+    })
   })
 
   test.describe('without JavaScript', () => {

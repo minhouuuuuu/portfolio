@@ -1,4 +1,4 @@
-/* RELIEF: the fixed chrome of the site pages, the menu sheet, the skip link
+/* RELIEF: the fixed chrome of the site pages, the menu drawer, the skip link
    and the ink cursor. Values come from tokens.css and lib/motion.ts. */
 
 /* ─── Skip link ─────────────────────────────────────────── */
@@ -108,92 +108,272 @@ html:not(.js) .chrome-nav {
   text-align: center;
 }
 
-/* ─── Menu sheet ────────────────────────────────────────── */
+/* ─── Menu drawer (D-NEXT-nav) ─────────────────────────── */
 
-/* A sheet of paper laid over the page from the top edge, where its button
-   is. The light comes from the upper left, so its shadow falls below it
-   (ART_DIRECTION §4). It leaves the way it came. */
-.menu-sheet {
-  position: fixed;
-  inset: 0 0 auto;
-  width: 100%;
-  max-width: none;
-  height: auto;
-  max-height: 100dvh;
-  margin: 0;
-  /* The grid inside (grid-page) brings the side margins. */
-  padding: calc(var(--chrome-y) + 72px) 0 56px;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  border: 0;
-  background: var(--color-paper-raised) var(--paper-grain);
-  color: var(--color-ink);
-  box-shadow: var(--shadow-sheet);
-  translate: 0 0;
-  transition:
-    translate var(--motion-sheet) var(--motion-ease-page),
-    display var(--motion-sheet) allow-discrete,
-    overlay var(--motion-sheet) allow-discrete;
+/* The drawer lies under the right edge of the page. Opening slides the page
+   left by the drawer's width; the drawer's edge travels with the page's edge,
+   and its content lags a little behind (--motion-drawer-lag), so it reads as
+   uncovered rather than laid on top. Everything runs off the dialog's [open]
+   state on one curve, on `translate` only, and closing takes the same path
+   back. Full width on phones, half the page from 768 px. */
+:root {
+  --drawer-w: 100vw;
+  /* The pushed page darkens a little: the drawer is the lit surface. */
+  --drawer-dim: rgb(14 14 12 / 0.4);
+  --drawer-in: var(--motion-drawer) var(--motion-ease-page);
 }
 
-/* Off the top, shadow included. */
-.menu-sheet:not([open]) {
-  translate: 0 calc(-100% - 96px);
-}
-
-@starting-style {
-  .menu-sheet[open] {
-    translate: 0 calc(-100% - 96px);
+@media (min-width: 48rem) {
+  :root {
+    --drawer-w: 50vw;
   }
 }
 
-.menu-sheet::backdrop {
-  background: transparent;
+.menu-drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: var(--drawer-w);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  /* The thin rule where the page meets the drawer. */
+  border-left: 1px solid var(--color-rule);
+  background: var(--color-paper-raised) var(--paper-grain);
+  color: var(--color-ink);
+  translate: 0 0;
   transition:
-    background-color var(--motion-sheet) var(--motion-ease-page),
-    display var(--motion-sheet) allow-discrete,
-    overlay var(--motion-sheet) allow-discrete;
+    translate var(--drawer-in),
+    display var(--motion-drawer) allow-discrete,
+    overlay var(--motion-drawer) allow-discrete;
 }
 
-.menu-sheet[open]::backdrop {
-  background: var(--color-rule);
+.menu-drawer:not([open]) {
+  translate: var(--drawer-w) 0;
 }
 
 @starting-style {
-  .menu-sheet[open]::backdrop {
+  .menu-drawer[open] {
+    translate: var(--drawer-w) 0;
+  }
+}
+
+.menu-drawer-body {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  height: 100%;
+  padding: calc(var(--chrome-y) + 64px) var(--spacing-margin) calc(var(--chrome-y) + 4px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  translate: 0 0;
+  transition: translate var(--drawer-in);
+}
+
+/* Closed, the edge is a full width out and the content only part of it:
+   the content starts this far in from where it will rest. */
+.menu-drawer:not([open]) .menu-drawer-body {
+  translate: calc(var(--drawer-w) * (var(--motion-drawer-lag) - 1)) 0;
+}
+
+@starting-style {
+  .menu-drawer[open] .menu-drawer-body {
+    translate: calc(var(--drawer-w) * (var(--motion-drawer-lag) - 1)) 0;
+  }
+}
+
+.menu-drawer::backdrop {
+  background: transparent;
+  transition:
+    background-color var(--drawer-in),
+    display var(--motion-drawer) allow-discrete,
+    overlay var(--motion-drawer) allow-discrete;
+}
+
+.menu-drawer[open]::backdrop {
+  background: var(--drawer-dim);
+}
+
+@starting-style {
+  .menu-drawer[open]::backdrop {
     background: transparent;
   }
 }
 
-.menu-close {
-  position: absolute;
+/* The page and its fixed chrome (and the canvas under it, lib/stage) slide
+   aside together. `translate: none` at rest, so nothing becomes a containing
+   block for fixed children while the menu is shut. */
+.chrome-tl,
+.chrome-tr,
+.chrome-bl,
+.chrome-br,
+#main,
+.stage {
+  transition: translate var(--drawer-in);
 }
 
-.menu-sheet ul {
+html:has(#site-menu[open]) :is(.chrome-tl, .chrome-tr, .chrome-bl, .chrome-br, #main, .stage) {
+  translate: calc(-1 * var(--drawer-w)) 0;
+}
+
+/* "Menu" hands over to "Close", which sits at the same place in the drawer. */
+.menu-toggle {
+  transition:
+    translate var(--drawer-in),
+    opacity var(--motion-ui) var(--motion-ease-reveal);
+}
+
+html:has(#site-menu[open]) .menu-toggle {
+  opacity: 0;
+}
+
+.menu-close {
+  position: absolute;
+  z-index: 1;
+}
+
+.menu-drawer ol,
+.menu-drawer ul {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.menu-sheet h2 {
+.menu-drawer h2,
+.menu-drawer p {
   margin: 0;
 }
 
-/* The page behind holds still (Lenis is stopped through lib/scroll-lock). */
-html:has(.menu-sheet[open]) {
+/* The links, stacked in the display serif. */
+.menu-nav ol {
+  display: grid;
+  gap: 0.06em;
+  font-size: clamp(2.75rem, 16vw, 6.5rem);
+  line-height: 1;
+}
+
+@media (min-width: 48rem) {
+  .menu-nav ol {
+    font-size: clamp(3.5rem, 7vw, 8.5rem);
+  }
+}
+
+.menu-link {
+  display: flex;
+  width: fit-content;
+  align-items: flex-start;
+  gap: 0.25em;
+  color: var(--color-ink);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+  /* A raking light from the upper left lifts the hovered link (ART_DIRECTION §8). */
+  transition: text-shadow var(--motion-ui) var(--motion-ease-reveal);
+}
+
+.menu-link-label {
+  padding-bottom: 0.06em;
+  background-size: 0% 2px, 100% 2px;
+}
+
+.menu-link:is(:hover, :focus-visible) {
+  text-shadow:
+    -1px -1px 0 rgb(255 255 255 / 0.9),
+    2px 3px 4px rgb(58 44 28 / 0.28);
+}
+
+.menu-link:hover .menu-link-label {
+  background-size: 100% 2px, 100% 2px;
+}
+
+.menu-link-index {
+  padding-top: 0.6em;
+  color: var(--color-ink-muted);
+  font-size: var(--text-mono);
+  letter-spacing: 0;
+}
+
+/* Email, CVs and other sites, small and in the mono. */
+.menu-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 24px 32px;
+  margin-top: auto;
+}
+
+.menu-meta section:first-child {
+  grid-column: 1 / -1;
+}
+
+.menu-meta section {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+
+.menu-meta-label {
+  color: var(--color-ink-muted);
+  font: inherit;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.menu-meta ul {
+  display: grid;
+  gap: 4px;
+}
+
+/* 24 px tall targets (WCAG 2.5.8). */
+.menu-meta-link {
+  display: inline-block;
+  padding-block: 5px;
+  background-origin: content-box;
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: 0;
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+
+.menu-colophon {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-rule);
+  color: var(--color-ink-muted);
+}
+
+/* The page behind holds still (Lenis is stopped through lib/scroll-lock);
+   the gutter stays so the page does not widen as its scrollbar goes. */
+html:has(#site-menu[open]) {
   overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+/* A solid veil instead of a see-through one. */
+@media (prefers-reduced-transparency: reduce) {
+  .menu-drawer[open]::backdrop {
+    background: var(--color-ink);
+  }
 }
 
 @media (prefers-contrast: more) {
-  .menu-sheet {
-    border-bottom: 1px solid var(--color-ink);
-    box-shadow: none;
+  .menu-drawer {
+    border-left-color: var(--color-ink);
+  }
+
+  .menu-drawer[open]::backdrop {
+    background: var(--color-ink);
   }
 }
 
 @media (forced-colors: active) {
-  .menu-sheet {
-    border-bottom: 1px solid CanvasText;
+  .menu-drawer {
+    border-left: 1px solid CanvasText;
   }
 }
 
@@ -236,12 +416,12 @@ html.ink-cursor-on :is(input, textarea, select, [contenteditable='true']) {
 }
 
 /* The menu sits in the top layer, above the dot: give the pointer back. */
-html.ink-cursor-on:has(.menu-sheet[open]),
-html.ink-cursor-on:has(.menu-sheet[open]) * {
+html.ink-cursor-on:has(#site-menu[open]),
+html.ink-cursor-on:has(#site-menu[open]) * {
   cursor: auto;
 }
 
-html:has(.menu-sheet[open]) .ink-cursor {
+html:has(#site-menu[open]) .ink-cursor {
   opacity: 0;
 }
 
@@ -252,8 +432,16 @@ html:has(.menu-sheet[open]) .ink-cursor {
     transition: none;
   }
 
-  .menu-sheet {
+  /* No push: the page stays put and the drawer fades in over it. */
+  .menu-drawer,
+  .menu-drawer:not([open]),
+  .menu-drawer-body,
+  .menu-drawer:not([open]) .menu-drawer-body,
+  html:has(#site-menu[open]) :is(.chrome-tl, .chrome-tr, .chrome-bl, .chrome-br, #main, .stage) {
     translate: none;
+  }
+
+  .menu-drawer {
     opacity: 1;
     transition:
       opacity var(--motion-fadeReduced) linear,
@@ -261,16 +449,30 @@ html:has(.menu-sheet[open]) .ink-cursor {
       overlay var(--motion-fadeReduced) allow-discrete;
   }
 
-  .menu-sheet:not([open]) {
-    translate: none;
+  .menu-drawer:not([open]) {
     opacity: 0;
   }
 
+  .menu-drawer::backdrop {
+    transition:
+      background-color var(--motion-fadeReduced) linear,
+      display var(--motion-fadeReduced) allow-discrete,
+      overlay var(--motion-fadeReduced) allow-discrete;
+  }
+
   @starting-style {
-    .menu-sheet[open] {
+    .menu-drawer[open] {
       translate: none;
       opacity: 0;
     }
+
+    .menu-drawer[open] .menu-drawer-body {
+      translate: none;
+    }
+  }
+
+  .menu-link {
+    transition: none;
   }
 }
 
