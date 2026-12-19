@@ -1,6 +1,6 @@
 import type { Metadata, MetadataRoute } from 'next'
 import { homeUpdated, person } from '@/content/site'
-import { getProject, pages } from '@/content/projects'
+import { pages, type Project } from '@/content/projects'
 import { alternates, localePath, locales, SITE_URL, type Lang } from './i18n/config'
 
 // What search engines see of the site (SITEMAP §8): the real pages in both
@@ -12,22 +12,14 @@ export interface SitePage {
   path: string
   /** ISO date of its last content change. */
   updated: string
-  /** Pages that exist in English only (the legacy case studies). */
+  /** Pages that exist in one language only. */
   englishOnly?: boolean
 }
-
-/** The legacy case studies, served by app/(legacy) until slice S4. */
-const LEGACY_CASE_STUDIES = ['askar', 'brasserie-licorne', 'filedrop', 'wattwiller']
 
 export function sitePages(): SitePage[] {
   return [
     { path: '/', updated: homeUpdated },
     ...pages.map((p) => ({ path: `/work/${p.slug}`, updated: p.updated })),
-    ...LEGACY_CASE_STUDIES.map((slug) => ({
-      path: `/projects/${slug}`,
-      updated: getProject(slug)!.updated,
-      englishOnly: true,
-    })),
   ]
 }
 
@@ -98,6 +90,30 @@ export function socialMeta(o: { lang: Lang; title: string; description: string; 
 /** The home's card: the relief itself, captured by scripts/make-og.mjs. */
 export function homeImage(lang: Lang, alt: string): SocialImage {
   return { url: `/og/home-${lang}.jpg`, width: 1200, height: 630, alt }
+}
+
+/** A case study's card: its title and first picture, captured by scripts/make-og.mjs. */
+export function workImage(slug: string, alt: string): SocialImage {
+  return { url: `/og/work-${slug}.jpg`, width: 1200, height: 630, alt }
+}
+
+/** A project, as schema.org reads it: a work by the person of the site. */
+export function projectJsonLd(project: Project, lang: Lang) {
+  const path = localePath(lang, `/work/${project.slug}`)
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    '@id': `${absolute(path)}#work`,
+    name: project.title,
+    url: absolute(path),
+    description: project.summary[lang],
+    inLanguage: lang,
+    dateCreated: String(project.year),
+    creator: { '@id': `${SITE_URL}/#person` },
+    keywords: project.stack.join(', '),
+    image: absolute(`/og/work-${project.slug}.jpg`),
+    ...(project.url ? { sameAs: project.url } : {}),
+  }
 }
 
 /** Who the site is about, as schema.org reads it (D-004, D-005). */
