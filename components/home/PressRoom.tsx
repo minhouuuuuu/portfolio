@@ -21,7 +21,7 @@ export function PressRoom({ lang, t }: { lang: Lang; t: Dictionary['lab'] }) {
           {t.homeTitle}
         </h2>
       </header>
-      <ol className="grid-page m-0 list-none gap-y-16 p-0">
+      <ol className="grid-page m-0 list-none gap-y-16">
         {experiments.slice(0, ON_HOME).map((e, i) => (
           <li key={e.slug} className="col-span-full md:col-span-4">
             <LabCard experiment={e} index={i + 1} lang={lang} t={t} sizes="(min-width: 48rem) 30vw, 100vw" />

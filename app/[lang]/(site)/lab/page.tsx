@@ -38,7 +38,7 @@ export default async function LabPage({ params }: PageProps<'/[lang]/lab'>) {
         <h1 className="serif col-span-full m-0 text-hero">{t.lab.title}</h1>
         <p className="serif col-span-full m-0 max-w-[34ch] text-h3">{t.lab.intro}</p>
       </header>
-      <ol className="grid-page m-0 list-none gap-y-16 p-0">
+      <ol className="grid-page m-0 list-none gap-y-16">
         {experiments.map((e, i) => (
           <li key={e.slug} className="col-span-full md:col-span-6 lg:col-span-4">
             <LabCard experiment={e} index={i + 1} lang={lang} t={t.lab} headingLevel={2} preload={i === 0} sizes="(min-width: 64rem) 30vw, (min-width: 48rem) 45vw, 100vw" />
