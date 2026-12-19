@@ -13,6 +13,7 @@ import './tokens.css'
 import './hero.css'
 import './chrome.css'
 import './home.css'
+import './work.css'
 
 // Root layout of the RELIEF site (D-021), one per language (D-016): every page
 // lives under [lang], built statically for each language in lib/i18n, and

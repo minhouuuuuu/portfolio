@@ -68,8 +68,29 @@ export const en = {
     stack: 'Stack',
     visit: 'Visit the site',
     private: 'Private app, no public link',
-    /** The case study itself arrives with slice S4. */
-    soon: 'The full case study is being typeset.',
+    client: 'Client',
+    personal: 'Personal project',
+    links: 'Links',
+    sections: {
+      brief: 'The brief',
+      forWho: 'For',
+      craft: 'The craft',
+      engineering: 'The engineering',
+      leftOut: 'Left out on purpose',
+      numbers: 'The numbers',
+      measure: 'What I would measure',
+      differently: 'What I would do differently',
+      media: 'Pictures',
+    },
+    /** Where each number comes from (content/projects.ts, Source). */
+    sources: {
+      'cv-2026-12': 'CV, December 2026',
+      'case-study': 'This case study',
+      decision: 'Decision log',
+    },
+    source: 'Source:',
+    next: 'Next proof',
+    allWork: 'All work',
   },
 }
 

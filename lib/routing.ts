@@ -17,14 +17,10 @@ export interface Rewrite {
 
 /**
  * First segments that the bare URL must not hand to [lang]: the languages
- * themselves, and the legacy routes still served from app/(legacy) whose
- * pages are dynamic. Static legacy pages (/donut, /performancetest) and files
- * in public/ need no entry: Next serves them before afterFiles rewrites run.
- * Each slice that replaces a legacy route removes it from here.
+ * themselves. Static legacy pages (/donut, /performancetest) and files in
+ * public/ need no entry: Next serves them before afterFiles rewrites run.
  */
-export const LEGACY_DYNAMIC = ['projects'] as const
-
-const reserved = [...locales, ...LEGACY_DYNAMIC].join('|')
+const reserved = locales.join('|')
 
 /**
  * The bare URL is English. Rewrites rather than redirects, so the address
@@ -38,8 +34,13 @@ export const rewrites: Rewrite[] = [
   { source: `/:path((?!(?:${reserved})(?:/|$)).+)`, destination: `/${defaultLocale}/:path` },
 ]
 
-/** A page exists at one address only: /en/… goes to the bare URL. */
+/**
+ * A page exists at one address only: /en/… goes to the bare URL. The old
+ * site's case studies moved from /projects to /work (slice S4); each of them
+ * has a page there.
+ */
 export const redirects: Redirect[] = [
+  { source: '/projects/:slug', destination: '/work/:slug', permanent: true },
   { source: `/${defaultLocale}`, destination: '/', permanent: true },
   { source: `/${defaultLocale}/:path*`, destination: '/:path*', permanent: true },
 ]

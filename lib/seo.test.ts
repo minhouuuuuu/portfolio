@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { projects } from '@/content/projects'
 import { person } from '@/content/site'
-import { buildRobots, buildSitemap, DISALLOWED, homeImage, isPublished, personJsonLd, sitePages, socialMeta } from './seo'
+import { buildRobots, buildSitemap, DISALLOWED, homeImage, isPublished, personJsonLd, projectJsonLd, sitePages, socialMeta } from './seo'
 
 describe('sitemap', () => {
   const entries = buildSitemap()
@@ -40,10 +40,14 @@ describe('sitemap', () => {
     expect(buildSitemap()).toEqual(entries)
   })
 
-  it('only lists legacy case studies that have a project', () => {
-    const slugs = new Set(projects.map((p) => p.slug))
-    for (const page of sitePages().filter((p) => p.path.startsWith('/projects/')))
-      expect(slugs.has(page.path.split('/')[2])).toBe(true)
+  it('lists every case study in both languages, and no legacy URL', () => {
+    const urls = entries.map((e) => e.url)
+    for (const p of projects.filter((p) => p.template !== 'row')) {
+      expect(urls).toContain(`https://nguyen-minh.dev/work/${p.slug}`)
+      expect(urls).toContain(`https://nguyen-minh.dev/fr/work/${p.slug}`)
+    }
+    expect(urls.some((u) => u.includes('/projects/'))).toBe(false)
+    expect(sitePages().some((p) => p.englishOnly)).toBe(false)
   })
 })
 
@@ -59,7 +63,9 @@ describe('isPublished', () => {
   it('knows which pages exist, anchors aside', () => {
     expect(isPublished('/')).toBe(true)
     expect(isPublished('/#about')).toBe(true)
-    expect(isPublished('/projects/askar')).toBe(true)
+    expect(isPublished('/work/askar')).toBe(true)
+    expect(isPublished('/projects/askar')).toBe(false)
+    expect(isPublished('/work/grilli')).toBe(false)
     expect(isPublished('/styleguide')).toBe(false)
   })
 })
@@ -92,5 +98,26 @@ describe('personJsonLd', () => {
 
   it('links the profiles the site links, and nothing else', () => {
     expect(personJsonLd('en').sameAs).toEqual(Object.values(person.links))
+  })
+})
+
+describe('projectJsonLd', () => {
+  it('describes a case study as a work by the person of the site', () => {
+    const askar = projects.find((p) => p.slug === 'askar')!
+    expect(projectJsonLd(askar, 'fr')).toMatchObject({
+      '@type': 'CreativeWork',
+      name: 'ASKAR',
+      url: 'https://nguyen-minh.dev/fr/work/askar',
+      inLanguage: 'fr',
+      dateCreated: '2026',
+      creator: { '@id': 'https://nguyen-minh.dev/#person' },
+      image: 'https://nguyen-minh.dev/og/work-askar.jpg',
+      sameAs: 'https://askar-site.vercel.app/',
+    })
+  })
+
+  it('has no outside link for a private project', () => {
+    const ourFuture = projects.find((p) => p.slug === 'our-future')!
+    expect(projectJsonLd(ourFuture, 'en')).not.toHaveProperty('sameAs')
   })
 })
