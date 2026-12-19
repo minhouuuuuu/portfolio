@@ -18,12 +18,14 @@ Les colonnes :
 | S0 Fondations | 149,9 KB | 212,1 KB | 100 / 100 / 100 / 100 | 753 ms | 2 ms | 100 partout, LCP ≈ 760 ms, TBT ≈ 41 ms |
 | S1 Chrome | 155,3 KB | 218,3 KB | 100 / 100 / 100 / 100 | 753 ms | 3 ms | 100 partout en médiane, LCP ≈ 760 ms, TBT 67 ms (`/`) et 40 ms (`/fr`) |
 | S2 Hero | 155,3 KB | 220,0 KB | 100 / 100 / 100 / 100 | 752 ms | 2 ms | 100 sur les 6 runs, LCP ≈ 760 ms, TBT 46 ms (`/`) et 43 ms (`/fr`) |
+| S3 Foreword, Proofs, handoff | 163,6 KB | 241,7 KB | 100 / 100 / 100 / 100 | 753 ms | 3 ms | à venir |
 
 Ce qui change :
 
 - **S0** : Lenis, GSAP et ScrollTrigger (≈ 50 KB) chargés après le `load`.
 - **S1** : le menu, le lien de langue et le curseur. `chrome.css` a d'abord coûté 150 ms de LCP en devenant une feuille de style à part (D-033). La première CI a trouvé un TBT de 62 s : le relief tournait sur le rendu logiciel du runner. Les rendus logiciels n'ont plus de WebGL (D-035). Dans la CI, la plus longue tâche restante est l'évaluation de react-dom (≈ 120 ms au ralenti ×4). Un run de `/` est monté à 270 ms de TBT à cause de tâches du navigateur avant le `load`, absentes des autres runs.
 - **S2** : le canvas unique ancré dans le document (D-036). Le moteur pèse 13 KB gzip. Sans WebGL, le nom est imprimé en CSS (D-037).
+- **S3** : le Foreword et les Proofs (D-038). +8,3 KB dans le HTML : le runtime client de `next/image` (≈ 5 KB, les premières photos de la home) et le code du handoff et des îlots (≈ 3 KB). Après le `load` : le shader d'impression (4,9 KB) et SplitText (3,4 KB). `/work/askar` : 100 partout, LCP 1 128 ms (sa photo).
 
 ## Vérifications par tranche
 
@@ -32,3 +34,4 @@ Ce qui change :
 | S0 | 86 | 23 | 0 violation (`/`, `/fr`) | EN, FR | Lenis absent | h1 et rôle visibles |
 | S1 | 96 | 39 | 0 violation (`/`, `/fr`, menu ouvert) | EN, FR, menu ouvert, milieu d'animation | menu en fondu, pas de curseur | nav en liens visibles |
 | S2 | 112 | 53 | 0 violation (`/`, `/fr`) | 1440 et 390, normal et reduced motion, comparées à celles d'avant ; palier low, sans JS, raccord du grain ×12, cartes OG | fondu croisé, pas de Print run | nom imprimé en CSS, sceau posé |
+| S3 | 123 | 79 | 0 violation (`/`, `/fr`, `/work/askar`, `/fr/work/brasserie-licorne`, `/work/our-future`) | 1440 et 390, normal et reduced motion : Foreword en cours de révélation et fini, Proofs en trame puis en photo ; handoff aller, atterrissage, retour par le lien et par le bouton Back | photos du DOM, ni impression ni parallaxe, Foreword en fondu | Foreword, photos et liens présents |
