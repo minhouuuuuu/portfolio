@@ -12,6 +12,7 @@ precision highp float;
 
 uniform sampler2D uImage;
 uniform vec4 uCover;      // xy scale, zw offset: object-fit: cover in UV
+uniform vec2 uPan;        // x zoom, y shift (share of the height): the photo's pan
 uniform vec2 uOrigin;     // the view's bottom left in the buffer, device px
 uniform vec2 uCss;        // box size, CSS px
 uniform float uDpr;
@@ -35,6 +36,8 @@ float hash12(vec2 p) {
 
 vec3 photo(vec2 css) {
   vec2 uv = clamp(css / uCss, 0.0, 1.0);
+  // The same crop as the DOM photo: scaled about the centre, then moved.
+  uv = (uv - 0.5 - vec2(0.0, uPan.y)) / uPan.x + 0.5;
   return texture(uImage, uv * uCover.xy + uCover.zw).rgb;
 }
 

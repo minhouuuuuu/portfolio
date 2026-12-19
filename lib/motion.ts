@@ -72,6 +72,7 @@ export function cssMotionVars(): Record<string, string> {
   }
   for (const [name, seconds] of Object.entries(duration)) vars[`--motion-${name}`] = `${seconds}s`
   vars['--motion-press-scale'] = String(pressScale)
+  vars['--motion-loopCommit'] = `${loopBack.commit}s`
   return vars
 }
 
@@ -159,6 +160,53 @@ export const proofPrint = {
 
 /** Parallax of the Proofs: offset per px from the viewport centre, by depth. */
 export const parallaxDepths = [0, 0.06, 0.12] as const
+
+/**
+ * The parallax list (D-NEXT-showcase). Each Proof has three layers: the card
+ * with its title at its wall depth, the media box a little deeper (it trails
+ * the title), and the photo panning inside its box, deepest of all.
+ */
+export const proofLayers = {
+  /** The box trails its card by this much per px from the viewport centre. */
+  media: 0.035,
+  /** …never further than this, CSS px: less than the gap above the title. */
+  mediaMax: 12,
+  /** The photo is drawn this much larger than its box, so it can pan. */
+  zoom: 1.12,
+} as const
+
+/**
+ * The invisible page change (D-NEXT-showcase). The rest of the page steps
+ * away under a sheet of paper while the media lifts, the route changes under
+ * it, then the media flies to its new place as the paper clears. Exit and
+ * flight together take `duration.page`.
+ */
+export const handoffTiming = {
+  /** The page steps away; the route changes once it is covered. */
+  exit: 0.3,
+  /** The media flies to its new place. */
+  flight: duration.page - 0.3,
+} as const
+
+/**
+ * The loop back (D-NEXT-showcase): past the end of a case study, the next
+ * project's picture rises; scrolling on to the end of it, by wheel, touch or
+ * pointer only, takes the reader back to the Proofs, at that project.
+ */
+export const loopBack = {
+  /** The runway, in viewport heights: the picture rises for one, then holds. */
+  runway: 1.6,
+  /** Share of the runway that counts as its end. */
+  end: 0.995,
+  /** Below this share the loop re-arms (after a Back, or a cancel). */
+  rearm: 0.9,
+  /** A gesture older than this, in seconds, does not count. */
+  gesture: 0.8,
+  /** Seconds at the end before the page changes; scrolling up cancels. */
+  commit: 0.45,
+  /** The picture's scale at the start of the runway. */
+  fromScale: 0.62,
+} as const
 
 /**
  * The Index (slice S5). Its rows move to their new place when a filter or
