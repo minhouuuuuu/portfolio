@@ -22,7 +22,7 @@ Les colonnes :
 | S4 Case study | 163,6 KB | 241,8 KB | 100 / 100 / 100 / 100 | 753 ms | 4 ms | 100 sur les 6 runs, LCP ≈ 758 ms, TBT 19 ms (`/`) et 21 ms (`/fr`) |
 | S5 Index | 163,6 KB | 248,9 KB | 100 / 100 / 100 / 100 | 753 ms | 3 ms | 5 runs sur 6 à 100, LCP ≈ 759 ms, TBT 25 ms (`/`) et 25 ms (`/fr`) en médiane ; un run de `/` à 90 (TBT 430 ms) |
 | S6a Press Room | 163,7 KB | 249,0 KB | 100 / 100 / 100 / 100 | 753 ms | 3 ms | 100 sur les 6 runs, LCP ≈ 760 ms, TBT 28 ms (`/`) et 27 ms (`/fr`) en médiane |
-| S6b Press Room, suite | 162,3 KB | 247,6 KB | 100 / 100 / 100 / 100 | 753 ms | 3 ms | CI_S6B |
+| S6b Press Room, suite | 162,3 KB | 247,6 KB | 100 / 100 / 100 / 100 | 753 ms | 3 ms | 100 sur les 6 runs, LCP ≈ 759 ms, TBT 22 ms (`/`) et 20 ms (`/fr`) en médiane |
 
 Ce qui change :
 
