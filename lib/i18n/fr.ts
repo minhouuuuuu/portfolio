@@ -36,6 +36,9 @@ export const fr: Dictionary = {
     pdf: '(PDF)',
     elsewhere: 'Ailleurs',
   },
+  footer: {
+    navLabel: 'Pied de page',
+  },
   cursor: {
     hold: 'Maintenir',
   },

@@ -36,6 +36,9 @@ export const en = {
     pdf: '(PDF)',
     elsewhere: 'Elsewhere',
   },
+  footer: {
+    navLabel: 'Footer',
+  },
   cursor: {
     hold: 'Hold',
   },

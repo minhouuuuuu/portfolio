@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation'
+import { Footer } from '@/components/site/Footer'
 import { InkCursor } from '@/components/site/InkCursor'
 import { SiteChrome } from '@/components/site/SiteChrome'
 import { getDictionary, hasLocale } from '@/lib/i18n'
@@ -22,6 +23,7 @@ export default async function SiteLayout({ children, params }: LayoutProps<'/[la
       <main id="main" tabIndex={-1}>
         {children}
       </main>
+      <Footer lang={lang} />
       <InkCursor />
     </>
   )
