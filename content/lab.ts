@@ -9,7 +9,7 @@ import type { Localized } from './projects'
 export interface Budget {
   /** Frames per second, median over 10 s, on the machine of `measuredOn`. */
   fps: number
-  /** JavaScript loaded when it starts, gzip, KB. */
+  /** JavaScript it loads, gzip, KB: on the click, or after the page for a relief. */
   kb: number
 }
 
@@ -25,6 +25,12 @@ export interface LabExperiment {
   tier: Tier
   /** It makes sound once started. */
   sound?: boolean
+  /**
+   * Drawn by the hero's relief engine on the site's canvas (lib/relief), not
+   * mounted in a stage: the variant it runs, loaded after the page like the
+   * home's hero.
+   */
+  relief?: 'b' | 'c'
   budget: Budget | null
 }
 
@@ -84,18 +90,6 @@ export const experiments: readonly LabExperiment[] = [
     budget: { fps: 120, kb: 286 },
   },
   {
-    slug: 'webgpu-particles',
-    title: 'WebGPU Particles',
-    stack: ['three.js', 'TSL', 'compute shaders'],
-    note: {
-      en: '3,072 trails of 80 points steered by curl noise. Compute shaders move all 245,760 points every frame; the CPU only sends the time.',
-      fr: '3 072 traînées de 80 points guidées par un bruit de curl. Des compute shaders déplacent les 245 760 points à chaque image ; le CPU n’envoie que le temps.',
-    },
-    hint: { en: 'Drag to orbit.', fr: 'Glissez pour tourner autour.' },
-    tier: 'high',
-    budget: { fps: 120, kb: 286 },
-  },
-  {
     slug: 'piano',
     title: 'Piano',
     stack: ['three.js', 'Web Audio'],
@@ -108,6 +102,32 @@ export const experiments: readonly LabExperiment[] = [
     sound: true,
     budget: { fps: 120, kb: 187 },
   },
+  {
+    slug: 'ink-diffusion',
+    title: 'Ink Diffusion',
+    stack: ['WebGPU', 'WGSL', 'WebGL2'],
+    note: {
+      en: 'The name is printed, and its ink and water soak into the paper: the ink creeps along the fibres and collects at the edge of each stroke, then dries in about two seconds. A drop of water lifts the dried ink and pushes it to the rim, like a watercolour backrun. The ink runs in WebGPU compute shaders, or in WebGL2.',
+      fr: 'Le nom est imprimé, et son encre et son eau pénètrent le papier : l’encre file le long des fibres et s’accumule au bord de chaque trait, puis sèche en deux secondes environ. Une goutte d’eau soulève l’encre sèche et la repousse vers son bord, comme une auréole d’aquarelle. L’encre tourne en compute shaders WebGPU, ou en WebGL2.',
+    },
+    hint: { en: 'Click or tap the paper to drop water on it.', fr: 'Cliquez ou touchez le papier pour y poser une goutte d’eau.' },
+    tier: 'mid',
+    relief: 'b',
+    budget: { fps: 120, kb: 26 },
+  },
+  {
+    slug: 'typeset',
+    title: 'Typeset',
+    stack: ['WebGL2', 'GLSL'],
+    note: {
+      en: 'The relief of the name, set in Vietnamese letters. Each cell takes the letter whose ink matches the tone under it: a lone tone mark where the paper barely dips, a plain vowel in the light shadows, a vowel with two diacritics where it is darkest.',
+      fr: 'Le relief du nom, composé en lettres vietnamiennes. Chaque case prend la lettre dont l’encre correspond au ton en dessous : un accent seul là où le papier se creuse à peine, une voyelle simple dans les ombres légères, une voyelle à deux diacritiques là où c’est le plus sombre.',
+    },
+    hint: { en: 'Move the pointer across the sheet: the letters under it come loose, then drop back into place.', fr: 'Passez le pointeur sur la feuille : les lettres dessous se détachent, puis reprennent leur place.' },
+    tier: 'mid',
+    relief: 'c',
+    budget: { fps: 120, kb: 24 },
+  },
 ]
 
 export function getExperiment(slug: string): LabExperiment | undefined {
@@ -118,3 +138,34 @@ export function getExperiment(slug: string): LabExperiment | undefined {
 export function stackWords(stacks: readonly (readonly string[])[]): string[] {
   return [...new Set(stacks.flat())]
 }
+
+/** A Lab note: a short engineering story, told with its numbers. */
+export interface LabNote {
+  id: string
+  title: Localized
+  date: Localized
+  body: { en: readonly string[]; fr: readonly string[] }
+}
+
+export const notes: readonly LabNote[] = [
+  {
+    id: 'lazymotion',
+    title: {
+      en: 'LazyMotion made my bundle bigger, so I reverted it.',
+      fr: 'LazyMotion a alourdi mon bundle, alors je l’ai retiré.',
+    },
+    date: { en: 'June 2026', fr: 'Juin 2026' },
+    body: {
+      en: [
+        'On the old site I moved Framer Motion to LazyMotion with domAnimation, the textbook way to ship less of it: motion.* became m.* in the four components that used it, and the features loaded on their own.',
+        'Then I measured the home. First-load JS went from 328 KB to 336 KB gzip, 8 KB worse. A magnetic button and the tilt of the project cards, both on screen from the start, still needed the spring engine, so domAnimation loaded it anyway, and the wrapper cost more than it saved.',
+        'I reverted it. This site has no Framer Motion: its springs are a small class of its own, about 1 KB.',
+      ],
+      fr: [
+        'Sur l’ancien site, j’ai passé Framer Motion en LazyMotion avec domAnimation, la façon classique d’en livrer moins : motion.* est devenu m.* dans les quatre composants qui s’en servaient, et les fonctions se chargeaient à part.',
+        'Puis j’ai mesuré la home. Le JS du premier chargement est passé de 328 à 336 KB gzip, 8 KB de plus. Un bouton magnétique et l’inclinaison des cartes de projet, visibles dès l’arrivée, avaient toujours besoin du moteur de springs : domAnimation le chargeait quand même, et l’enveloppe coûtait plus qu’elle ne faisait gagner.',
+        'J’ai annulé le changement. Ce site n’a pas de Framer Motion : ses springs sont une petite classe à lui, environ 1 KB.',
+      ],
+    },
+  },
+]

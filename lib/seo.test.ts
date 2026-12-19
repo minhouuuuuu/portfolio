@@ -45,7 +45,7 @@ describe('sitemap', () => {
     expect(urls).toContain('https://nguyen-minh.dev/work')
     expect(urls).toContain('https://nguyen-minh.dev/fr/work')
     expect(urls).toContain('https://nguyen-minh.dev/lab')
-    expect(urls).toContain('https://nguyen-minh.dev/fr/lab/webgpu-particles')
+    expect(urls).toContain('https://nguyen-minh.dev/fr/lab/donut')
     for (const p of projects.filter((p) => p.template !== 'row')) {
       expect(urls).toContain(`https://nguyen-minh.dev/work/${p.slug}`)
       expect(urls).toContain(`https://nguyen-minh.dev/fr/work/${p.slug}`)
@@ -58,7 +58,7 @@ describe('sitemap', () => {
 describe('robots', () => {
   it('allows the site, keeps the tools out, and points to the apex sitemap', () => {
     const robots = buildRobots()
-    expect(robots.rules).toEqual({ userAgent: '*', allow: '/', disallow: ['/styleguide', '/lab/hero'] })
+    expect(robots.rules).toEqual({ userAgent: '*', allow: '/', disallow: ['/styleguide'] })
     expect(robots.sitemap).toBe('https://nguyen-minh.dev/sitemap.xml')
   })
 })

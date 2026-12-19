@@ -128,6 +128,7 @@ export const en = {
     stack: 'Stack',
     use: 'How to use it',
     poster: 'A still of the experiment',
+    notes: 'Lab notes',
   },
 }
 

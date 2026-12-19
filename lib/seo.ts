@@ -44,7 +44,7 @@ export function isPublished(path: string): boolean {
 }
 
 /** Tools that are never indexed and leave before the launch (SITEMAP §2). */
-export const DISALLOWED = ['/styleguide', '/lab/hero']
+export const DISALLOWED = ['/styleguide']
 
 const absolute = (path: string) => (path === '/' ? SITE_URL : `${SITE_URL}${path}`)
 

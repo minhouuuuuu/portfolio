@@ -20,3 +20,10 @@
     inset 1px 1px 0 rgb(255 255 255 / 0.7),
     var(--shadow-lift);
 }
+
+/* A relief experiment: the hero, framed as a stage on its page. */
+.lab-relief .hero {
+  min-height: min(80svh, 62vw);
+  border-radius: var(--radius-card);
+  box-shadow: inset 0 0 0 1px var(--color-rule);
+}

@@ -3,7 +3,6 @@ import { getDictionary, type Lang } from '@/lib/i18n'
 import type { DisplayFace } from '@/lib/relief/hero'
 import type { VariantId } from '@/lib/relief/types'
 import { HeroCanvas } from './HeroCanvas'
-import type { OverlayOption } from './PrototypeOverlay'
 import { Seal } from './Seal'
 
 // The hero as the server renders it: the name in ink is the LCP element and
@@ -18,7 +17,8 @@ export function HeroShell({
   variant,
   display = 'fraunces',
   settings,
-  options,
+  nameAs: Name = 'h1',
+  className = '',
   children,
 }: {
   lang: Lang
@@ -26,15 +26,16 @@ export function HeroShell({
   display?: DisplayFace
   /** Engine options applied once the relief is mounted (lib/relief/hero.ts). */
   settings?: Record<string, string>
-  /** The prototype panel of the lab pages; the site itself has none. */
-  options?: OverlayOption[]
+  /** On an experiment page the name is not the page's title: a <p>. */
+  nameAs?: 'h1' | 'p'
+  className?: string
   children?: ReactNode
 }) {
   const t = getDictionary(lang)
   return (
     <>
-      <section className="hero" aria-labelledby="hero-name" data-display={display === 'fraunces' ? undefined : display}>
-        <h1 id="hero-name" className="hero-name" lang="vi">
+      <section className={`hero ${className}`} aria-labelledby="hero-name" data-display={display === 'fraunces' ? undefined : display}>
+        <Name id="hero-name" className="hero-name" lang="vi">
           <span className="line">Nguyễn</span>{' '}
           <span className="line">
             Minh
@@ -42,12 +43,14 @@ export function HeroShell({
               <Seal />
             </span>
           </span>
-        </h1>
+        </Name>
         {/* Only the role in the hero: the status moves to the Contact (D-006). */}
-        <div className="hero-meta ui">
-          <p>{t.hero.role}</p>
-        </div>
-        <HeroCanvas variant={variant} settings={settings} options={options} labels={{ ...t.hero, cursor: t.cursor.hold }} />
+        {Name === 'h1' ? (
+          <div className="hero-meta ui">
+            <p>{t.hero.role}</p>
+          </div>
+        ) : null}
+        <HeroCanvas variant={variant} settings={settings} labels={{ ...t.hero, cursor: t.cursor.hold }} />
       </section>
       {children}
     </>
