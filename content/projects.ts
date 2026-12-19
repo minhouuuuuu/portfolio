@@ -372,35 +372,3 @@ export function formatFigure(figure: Figure, lang: Lang): string {
   const suffix = typeof figure.suffix === 'object' ? figure.suffix[lang] : (figure.suffix ?? '')
   return `${figure.prefix ?? ''}${value}${suffix}`
 }
-
-/**
- * The filters of the Index, in the order of the pills (SITEMAP §4). Lab
- * gathers the Press Room's experiments, which join the Index in slice S6a.
- */
-export const indexFilters = ['all', 'client', 'personal', 'engineering', 'lab', 'archive'] as const
-export type IndexFilter = (typeof indexFilters)[number]
-
-/** How many projects each filter shows. All counts each project once. */
-export function filterCounts(list: readonly Project[] = projects): Record<IndexFilter, number> {
-  const counts = Object.fromEntries(indexFilters.map((f) => [f, 0])) as Record<IndexFilter, number>
-  counts.all = list.length
-  for (const p of list) for (const type of p.types) counts[type]++
-  return counts
-}
-
-/**
- * The Index's groups: the newest year first. Within a year the Proofs come in
- * their order, then the other projects in the order of the model.
- */
-export function byYear(list: readonly Project[] = projects): { year: number; projects: Project[] }[] {
-  const rank = (p: Project) => p.proof ?? Number.POSITIVE_INFINITY
-  const years = [...new Set(list.map((p) => p.year))].sort((a, b) => b - a)
-  return years.map((year) => ({
-    year,
-    projects: list
-      .map((p, i) => ({ p, i }))
-      .filter(({ p }) => p.year === year)
-      .sort((a, b) => rank(a.p) - rank(b.p) || a.i - b.i)
-      .map(({ p }) => p),
-  }))
-}

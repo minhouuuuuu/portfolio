@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { locales } from '@/lib/i18n/config'
-import { byYear, filterCounts, formatFigure, pages, projects, proofs, type Figure } from './projects'
+import { formatFigure, pages, projects, proofs, type Figure } from './projects'
+import { byYear, filterCounts } from './work-index'
 import { stats } from './site'
 import { caseStudies } from './case-studies'
 
@@ -101,13 +102,13 @@ describe('case studies', () => {
 })
 
 describe('the Index', () => {
-  it('counts each filter, and each project once under All', () => {
-    expect(filterCounts()).toEqual({ all: 9, client: 4, personal: 2, engineering: 3, lab: 0, archive: 1 })
+  it('counts each filter, and each row once under All', () => {
+    expect(filterCounts()).toEqual({ all: 16, client: 4, personal: 2, engineering: 3, lab: 7, archive: 1 })
   })
 
   it('groups the projects by year, newest first, the Proofs in their order', () => {
-    expect(byYear().map((g) => [g.year, g.projects.map((p) => p.slug)])).toEqual([
-      [2026, ['askar', 'our-future']],
+    expect(byYear().map((g) => [g.year, g.entries.map((p) => p.slug)])).toEqual([
+      [2026, ['askar', 'our-future', 'ascii-fluid', 'physics-particles', 'flow-field', 'donut', 'piano', 'ink-diffusion', 'typeset']],
       [2025, ['brasserie-licorne', 'salpa', 'filedrop']],
       [2024, ['art', 'wattwiller']],
       [2023, ['epic-saas', 'grilli']],

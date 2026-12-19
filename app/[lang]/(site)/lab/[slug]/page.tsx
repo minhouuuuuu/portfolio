@@ -6,13 +6,15 @@ import { Eyebrow } from '@/components/primitives/Eyebrow'
 import { TagList } from '@/components/primitives/Tag'
 import { Budget } from '@/components/lab/Budget'
 import { ExperimentPlayer } from '@/components/lab/ExperimentPlayer'
+import { HeroShell } from '@/components/relief/HeroShell'
 import { experiments, getExperiment, measuredOn, stackWords } from '@/content/lab'
 import { projects } from '@/content/projects'
 import { alternates, getDictionary, hasLocale, localePath, locales } from '@/lib/i18n'
 import { socialMeta } from '@/lib/seo'
 
 // An experiment on its own page (SITEMAP §2): its still, Start, its bill, a
-// short note and the way back to the Press Room. It loads on the click.
+// short note and the way back to the Press Room. It loads on the click, but
+// for the two reliefs, which load like the home's hero.
 
 export const dynamicParams = false
 
@@ -50,6 +52,14 @@ export default async function ExperimentPage({ params }: PageProps<'/[lang]/lab/
         <h1 className="serif m-0 text-hero">{experiment.title}</h1>
         <p className="serif m-0 max-w-[36ch] text-h3">{experiment.note[lang]}</p>
       </header>
+      {experiment.relief ? (
+        // The relief engine draws on the site's canvas under this block, as
+        // on the home, once the page has loaded; the inked name is its
+        // fallback (no JS, low tier, no WebGL).
+        <div className="lab-relief col-span-full">
+          <HeroShell lang={lang} variant={experiment.relief} nameAs="p" />
+        </div>
+      ) : (
       <div className="col-span-full">
         <ExperimentPlayer
           slug={slug}
@@ -67,6 +77,7 @@ export default async function ExperimentPage({ params }: PageProps<'/[lang]/lab/
           <Image src={`/lab/${slug}.jpg`} alt={`${t.lab.poster}: ${experiment.title}`} fill sizes="100vw" preload className="object-cover" />
         </ExperimentPlayer>
       </div>
+      )}
       <dl className="col-span-full grid gap-6 md:grid-cols-3">
         <div className="grid gap-1">
           <dt className="ui text-ink-muted">{t.lab.budgetLabel}</dt>

@@ -122,5 +122,6 @@ export const fr: Dictionary = {
     stack: 'Stack',
     use: 'Comment s’en servir',
     poster: 'Une image de l’expérience',
+    notes: 'Notes de labo',
   },
 }

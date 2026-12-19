@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
-import type { IndexFilter } from '@/content/projects'
+import type { IndexFilter } from '@/content/work-index'
 import { duration, easeCss } from '@/lib/motion'
 import { placePicture } from './picture'
 

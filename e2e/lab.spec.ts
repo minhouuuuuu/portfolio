@@ -6,7 +6,7 @@ import { expect, test } from '@playwright/test'
 // their code.
 
 const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']
-const SLUGS = ['ascii-fluid', 'physics-particles', 'flow-field', 'donut', 'webgpu-particles', 'piano']
+const SLUGS = ['ascii-fluid', 'physics-particles', 'flow-field', 'donut', 'piano', 'ink-diffusion', 'typeset']
 
 test('the server HTML of /lab lists every experiment with its still', async ({ request }) => {
   const html = await (await request.get('/lab')).text()
@@ -25,12 +25,25 @@ test('an experiment page is in the server HTML, in English and in French', async
 })
 
 test('the old experiment routes move to the Press Room', async ({ request }) => {
-  for (const [from, to] of [['/donut', '/lab/donut'], ['/performancetest', '/lab/webgpu-particles']]) {
+  for (const [from, to] of [['/donut', '/lab/donut'], ['/performancetest', '/lab']]) {
     const res = await request.get(from, { maxRedirects: 0 })
     expect(res.status()).toBe(308)
     expect(res.headers().location).toBe(to)
     expect((await request.get(to)).status()).toBe(200)
   }
+})
+
+test('the reliefs have their page, the name pressed under their title', async ({ page }) => {
+  await page.goto('/lab/ink-diffusion')
+  await expect(page.locator('h1')).toHaveText('Ink Diffusion')
+  await expect(page.locator('.lab-relief p.hero-name')).toContainText('Nguyễn')
+  await expect(page.locator('.lab-relief .hero')).toHaveAttribute('data-relief', /ready|off/, { timeout: 15_000 })
+})
+
+test('the Lab note tells the LazyMotion revert with its numbers', async ({ request }) => {
+  const html = await (await request.get('/lab')).text()
+  expect(html).toContain('id="lazymotion"')
+  expect(html).toContain('First-load JS went from 328 KB to 336 KB gzip')
 })
 
 test('an unknown experiment is a 404', async ({ request }) => {
@@ -74,7 +87,7 @@ test('the home shows three stills and loads no experiment code', async ({ page }
 })
 
 test('/lab and an experiment page pass axe', async ({ page }) => {
-  for (const path of ['/lab', '/lab/donut']) {
+  for (const path of ['/lab', '/lab/donut', '/lab/typeset']) {
     await page.goto(path)
     const { violations } = await new AxeBuilder({ page }).withTags(AXE_TAGS).analyze()
     expect(violations, `${path}: ${violations.map((v) => v.id).join(', ')}`).toEqual([])

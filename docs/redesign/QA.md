@@ -22,6 +22,7 @@ Les colonnes :
 | S4 Case study | 163,6 KB | 241,8 KB | 100 / 100 / 100 / 100 | 753 ms | 4 ms | 100 sur les 6 runs, LCP ≈ 758 ms, TBT 19 ms (`/`) et 21 ms (`/fr`) |
 | S5 Index | 163,6 KB | 248,9 KB | 100 / 100 / 100 / 100 | 753 ms | 3 ms | 5 runs sur 6 à 100, LCP ≈ 759 ms, TBT 25 ms (`/`) et 25 ms (`/fr`) en médiane ; un run de `/` à 90 (TBT 430 ms) |
 | S6a Press Room | 163,7 KB | 249,0 KB | 100 / 100 / 100 / 100 | 753 ms | 3 ms | 100 sur les 6 runs, LCP ≈ 760 ms, TBT 28 ms (`/`) et 27 ms (`/fr`) en médiane |
+| S6b Press Room, suite | 162,3 KB | 247,6 KB | 100 / 100 / 100 / 100 | 753 ms | 3 ms | CI_S6B |
 
 Ce qui change :
 
@@ -32,6 +33,7 @@ Ce qui change :
 - **S4** : les case studies (D-039). La home ne change pas. Un case study référence 160,4 KB et en charge 220,6 KB. Lighthouse mobile 100 partout sur cinq case studies ; LCP 1 278 ms (Askar, sa photo, médiane de 3), 1 577 ms (Licorne), 1 353 ms (SALPA), 753 ms (Our Future, texte).
 - **S5** : l'Index (D-040). Le HTML de la home ne change pas. +7,1 KB après le `load` : le préchargement de `/work` par « See all work → ». `/work` : 100 partout, LCP 752 ms (le `<h1>`), 159,1 KB référencés. Dans la CI, un run de `/` est tombé à 90 : une tâche « unattributable » de 454 ms à 0,68 s, avant tout script du site, comme le run de 270 ms de S1. Les deux autres runs sont à 24 et 25 ms.
 - **S6a** : le Press Room (D-041). La home ne change pas (+0,1 KB) : la section 04 n'a que des images. Une expérience ne charge son code qu'au clic, de 4,9 KB (ASCII Fluid) à 286 KB (`three/webgpu`). `/lab` et `/lab/donut` : 100 partout, LCP 1 053 ms (le premier poster, préchargé ; sans préchargement il était à 2 056 ms). Build : 769 KB gzip au lieu de 796, CSS 10 KB au lieu de 22, `node_modules` 481 Mo au lieu de 609.
+- **S6b** : B et C dans le Press Room, la Lab note, Lab dans l'Index (D-042). La home perd 1,4 KB (le panneau de prototype du hero est supprimé). `/lab/typeset` : 100 partout, LCP 752 ms (le titre). `/work` : 100 partout avec ses 16 lignes, 159,1 KB référencés. Ink Diffusion coûte 26,4 KB gzip et Typeset 23,6 KB après le `load`.
 
 ## Vérifications par tranche
 
@@ -44,3 +46,4 @@ Ce qui change :
 | S4 | 128 | 97 | 0 violation (`/work/askar`, `/fr/work/brasserie-licorne`, `/work/our-future`, `/work/wattwiller`, `/work/salpa`, `/fr/work/filedrop`) | 1440 et 390, normal et reduced motion : gabarit complet (Licorne), Our Future en FR, gabarit court (SALPA) | barre d'encre tracée, pas de handoff | case study complet, Next proof en lien |
 | S5 | 130 | 119 (+2 à la souris seulement) | 0 violation (`/work`, `/fr/work`, Grid) | 1440 et 390 : List, Grid, filtre avec et sans JS, vignette au survol, FR | pas de vignette, fondu de la liste | filtres par ancres, pas de bascule Grid |
 | S6a | 133 | 137 (+2 à la souris seulement) | 0 violation (`/lab`, `/lab/donut`) | 1440 et 390 : `/lab`, FR, une expérience au repos et en marche, le piano sur mobile, la section 04, la 404 | posters seulement, aucune expérience ne démarre seule | poster, texte et budget |
+| S6b | 133 | 145 (+2 à la souris seulement) | 0 violation (`/lab`, `/lab/donut`, `/lab/typeset`) | 1440 et 390 : Typeset, Ink Diffusion sur mobile, `/work#lab`, la Lab note | le relief en fondu, sans Print run | nom encré en CSS, note et Index lisibles |

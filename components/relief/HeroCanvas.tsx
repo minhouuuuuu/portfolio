@@ -1,11 +1,10 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { spring as presets, stampDrop } from '@/lib/motion'
 import { Spring } from '@/lib/relief/spring'
 import type { Mount, ReliefHandle, Stage, VariantId } from '@/lib/relief/types'
 import { createPrintRun, PrintRunCounter } from './PrintRun'
-import { PrototypeOverlay, type OverlayOption } from './PrototypeOverlay'
 
 // The client island of the hero. The name is already on screen in ink (server
 // HTML, the LCP element); this loads the engine only after the page has
@@ -48,13 +47,10 @@ function dropStamp(hero: HTMLElement) {
 export function HeroCanvas({
   variant,
   settings,
-  options,
   labels,
 }: {
   variant: VariantId
   settings?: Record<string, string>
-  /** Shows the prototype panel (lab pages only). */
-  options?: OverlayOption[]
   /** `cursor` is the ink cursor's label over the hero once it can be pressed. */
   labels: { hold: string; tilt: string; cursor: string }
 }) {
@@ -63,7 +59,6 @@ export function HeroCanvas({
   const handleRef = useRef<ReliefHandle | null>(null)
   const [hydrated, setHydrated] = useState(false)
   const [tilt, setTilt] = useState<'hidden' | 'offer' | 'on'>('hidden')
-  const getHandle = useCallback(() => handleRef.current, [])
 
   useEffect(() => setHydrated(true), [])
 
@@ -184,7 +179,6 @@ export function HeroCanvas({
           {labels.tilt}
         </button>
       ) : null}
-      {hydrated && options ? <PrototypeOverlay getHandle={getHandle} options={options} /> : null}
     </>
   )
 }

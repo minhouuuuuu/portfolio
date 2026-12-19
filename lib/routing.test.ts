@@ -51,7 +51,7 @@ describe('rewrites', () => {
     expect(apply(rewrites, '/')).toBe('/en')
     expect(apply(rewrites, '/styleguide')).toBe('/en/styleguide')
     expect(apply(rewrites, '/work/askar')).toBe('/en/work/askar')
-    expect(apply(rewrites, '/lab/hero-b')).toBe('/en/lab/hero-b')
+    expect(apply(rewrites, '/lab/donut')).toBe('/en/lab/donut')
   })
 
   it('leave language prefixes alone', () => {
@@ -88,15 +88,11 @@ describe('redirects', () => {
     }
   })
 
-  it('send the old WebGPU pages to their experiments in the Press Room', () => {
-    const slugs = new Set(experiments.map((e) => e.slug))
-    for (const [from, slug] of [
-      ['/donut', 'donut'],
-      ['/performancetest', 'webgpu-particles'],
-    ]) {
-      expect(apply(redirects, from)).toBe(`/lab/${slug}`)
-      expect(slugs.has(slug)).toBe(true)
-    }
+  it('send the old WebGPU pages to the Press Room', () => {
+    expect(apply(redirects, '/donut')).toBe('/lab/donut')
+    expect(experiments.some((e) => e.slug === 'donut')).toBe(true)
+    // The particles test was dropped (D-042): its old address goes to /lab.
+    expect(apply(redirects, '/performancetest')).toBe('/lab')
   })
 
   it('are all permanent', () => {

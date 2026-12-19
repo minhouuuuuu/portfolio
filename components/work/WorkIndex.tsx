@@ -1,6 +1,6 @@
 import { getImageProps } from 'next/image'
 import NextLink from 'next/link'
-import { byYear, filterCounts, indexFilters, type Project } from '@/content/projects'
+import { byYear, filterCounts, indexFilters, type IndexEntry } from '@/content/work-index'
 import { localePath, type Dictionary, type Lang } from '@/lib/i18n'
 import { IndexMotion } from './IndexMotion'
 import { IndexThumb } from './IndexThumb'
@@ -27,14 +27,14 @@ function sources(src: string) {
   return { 'data-src': props.src, 'data-srcset': props.srcSet }
 }
 
-function href(project: Project, lang: Lang) {
-  return project.template === 'row' ? project.url! : localePath(lang, `/work/${project.slug}`)
+function href(entry: IndexEntry, lang: Lang) {
+  return entry.external ? entry.href : localePath(lang, entry.href)
 }
 
 export function WorkIndex({ lang, t }: { lang: Lang; t: Dictionary }) {
   const ti = t.work.index
   const counts = filterCounts()
-  // A filter with nothing in it yet (Lab, until the Press Room) has no pill.
+  // A filter with nothing in it has no pill.
   const filters = indexFilters.filter((f) => counts[f] > 0)
   const groups = byYear()
 
@@ -70,29 +70,29 @@ export function WorkIndex({ lang, t }: { lang: Lang; t: Dictionary }) {
 
       <p className="sr-only" aria-live="polite" data-index-status />
 
-      {groups.map(({ year, projects }) => (
+      {groups.map(({ year, entries }) => (
         <section
           key={year}
           aria-labelledby={`year-${year}`}
-          data-types={[...new Set(projects.flatMap((p) => p.types))].join(' ')}
+          data-types={[...new Set(entries.flatMap((p) => p.types))].join(' ')}
           className="index-year col-span-full grid gap-4 border-t border-rule pt-4 md:grid-cols-12 md:gap-x-(--gutter)"
         >
           <h2 id={`year-${year}`} className="mono m-0 text-[0.9375rem] tabular-nums text-ink-muted md:col-span-2">
             {year}
           </h2>
           <ul className="index-list m-0 list-none p-0 md:col-span-10">
-            {projects.map((p) => {
-              const external = p.template === 'row'
+            {entries.map((p) => {
+              const external = p.external
               return (
                 <li
                   key={p.slug}
                   data-types={p.types.join(' ')}
-                  data-thumb={p.media[0] ? p.slug : undefined}
-                  {...(p.media[0] ? sources(p.media[0].src) : {})}
+                  data-thumb={p.picture ? p.slug : undefined}
+                  {...(p.picture ? sources(p.picture) : {})}
                   className="index-row group relative has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-ink"
                 >
                   <div className="index-media" aria-hidden="true">
-                    {p.media[0] ? null : <p className="serif m-0 text-h3">{p.title}</p>}
+                    {p.picture ? null : <p className="serif m-0 text-h3">{p.title}</p>}
                   </div>
                   <h3 className="index-title serif m-0">
                     {external ? (
