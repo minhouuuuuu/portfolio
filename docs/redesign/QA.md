@@ -19,7 +19,7 @@ Les colonnes :
 | S1 Chrome | 155,3 KB | 218,3 KB | 100 / 100 / 100 / 100 | 753 ms | 3 ms | 100 partout en médiane, LCP ≈ 760 ms, TBT 67 ms (`/`) et 40 ms (`/fr`) |
 | S2 Hero | 155,3 KB | 220,0 KB | 100 / 100 / 100 / 100 | 752 ms | 2 ms | 100 sur les 6 runs, LCP ≈ 760 ms, TBT 46 ms (`/`) et 43 ms (`/fr`) |
 | S3 Foreword, Proofs, handoff | 163,6 KB | 241,7 KB | 100 / 100 / 100 / 100 | 753 ms | 3 ms | 100 sur les 6 runs, LCP ≈ 763 ms, TBT 38 ms (`/`) et 43 ms (`/fr`) |
-| S4 Case study | 163,6 KB | 241,8 KB | 100 / 100 / 100 / 100 | 753 ms | 4 ms | à venir |
+| S4 Case study | 163,6 KB | 241,8 KB | 100 / 100 / 100 / 100 | 753 ms | 4 ms | 100 sur les 6 runs, LCP ≈ 758 ms, TBT 19 ms (`/`) et 21 ms (`/fr`) |
 
 Ce qui change :
 
