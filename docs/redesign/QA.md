@@ -20,6 +20,7 @@ Les colonnes :
 | S2 Hero | 155,3 KB | 220,0 KB | 100 / 100 / 100 / 100 | 752 ms | 2 ms | 100 sur les 6 runs, LCP ≈ 760 ms, TBT 46 ms (`/`) et 43 ms (`/fr`) |
 | S3 Foreword, Proofs, handoff | 163,6 KB | 241,7 KB | 100 / 100 / 100 / 100 | 753 ms | 3 ms | 100 sur les 6 runs, LCP ≈ 763 ms, TBT 38 ms (`/`) et 43 ms (`/fr`) |
 | S4 Case study | 163,6 KB | 241,8 KB | 100 / 100 / 100 / 100 | 753 ms | 4 ms | 100 sur les 6 runs, LCP ≈ 758 ms, TBT 19 ms (`/`) et 21 ms (`/fr`) |
+| S5 Index | 163,6 KB | 248,7 KB | 100 / 100 / 100 / 100 | 753 ms | 3 ms | à venir |
 
 Ce qui change :
 
@@ -28,6 +29,7 @@ Ce qui change :
 - **S2** : le canvas unique ancré dans le document (D-036). Le moteur pèse 13 KB gzip. Sans WebGL, le nom est imprimé en CSS (D-037).
 - **S3** : le Foreword et les Proofs (D-038). +8,3 KB dans le HTML : le runtime client de `next/image` (≈ 5 KB, les premières photos de la home) et le code du handoff et des îlots (≈ 3 KB). Après le `load` : le shader d'impression (4,9 KB) et SplitText (3,4 KB). `/work/askar` : 100 partout, LCP 1 128 ms (sa photo).
 - **S4** : les case studies (D-039). La home ne change pas. Un case study référence 160,4 KB et en charge 220,6 KB. Lighthouse mobile 100 partout sur cinq case studies ; LCP 1 278 ms (Askar, sa photo, médiane de 3), 1 577 ms (Licorne), 1 353 ms (SALPA), 753 ms (Our Future, texte).
+- **S5** : l'Index (D-040). Le HTML de la home ne change pas. +6,9 KB après le `load` : le préchargement de `/work` par « See all work → ». `/work` : 100 partout, LCP 752 ms (le `<h1>`), 158,9 KB référencés.
 
 ## Vérifications par tranche
 
@@ -38,3 +40,4 @@ Ce qui change :
 | S2 | 112 | 53 | 0 violation (`/`, `/fr`) | 1440 et 390, normal et reduced motion, comparées à celles d'avant ; palier low, sans JS, raccord du grain ×12, cartes OG | fondu croisé, pas de Print run | nom imprimé en CSS, sceau posé |
 | S3 | 123 | 79 | 0 violation (`/`, `/fr`, `/work/askar`, `/fr/work/brasserie-licorne`, `/work/our-future`) | 1440 et 390, normal et reduced motion : Foreword en cours de révélation et fini, Proofs en trame puis en photo ; handoff aller, atterrissage, retour par le lien et par le bouton Back | photos du DOM, ni impression ni parallaxe, Foreword en fondu | Foreword, photos et liens présents |
 | S4 | 128 | 97 | 0 violation (`/work/askar`, `/fr/work/brasserie-licorne`, `/work/our-future`, `/work/wattwiller`, `/work/salpa`, `/fr/work/filedrop`) | 1440 et 390, normal et reduced motion : gabarit complet (Licorne), Our Future en FR, gabarit court (SALPA) | barre d'encre tracée, pas de handoff | case study complet, Next proof en lien |
+| S5 | 130 | 119 (+2 à la souris seulement) | 0 violation (`/work`, `/fr/work`, Grid) | 1440 et 390 : List, Grid, filtre avec et sans JS, vignette au survol, FR | pas de vignette, fondu de la liste | filtres par ancres, pas de bascule Grid |
