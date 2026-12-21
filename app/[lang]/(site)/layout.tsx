@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation'
+import { BackstageKey } from '@/components/site/Backstage'
 import { InkCursor } from '@/components/site/InkCursor'
 import { SiteChrome } from '@/components/site/SiteChrome'
 import { getDictionary, hasLocale } from '@/lib/i18n'
@@ -23,6 +24,7 @@ export default async function SiteLayout({ children, params }: LayoutProps<'/[la
         {children}
       </main>
       <InkCursor />
+      <BackstageKey labels={t.backstage} />
     </>
   )
 }

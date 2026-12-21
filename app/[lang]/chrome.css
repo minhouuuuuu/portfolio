@@ -273,3 +273,31 @@ html:has(.menu-sheet[open]) .ink-cursor {
     }
   }
 }
+
+/* The Backstage switch, for now in the chrome (components/site/Backstage.tsx). */
+.backstage-toggle {
+  padding: 6px 0;
+  border: 0;
+  background-color: transparent;
+  background-origin: content-box;
+  color: inherit;
+}
+
+.backstage-toggle[aria-pressed='true'] {
+  color: var(--color-seal);
+}
+
+/* On a phone the bottom corners share one line: the switch takes a row of
+   its own above the clock. */
+@media (max-width: 47.99rem) {
+  .chrome-br {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    row-gap: 0;
+  }
+
+  .backstage-toggle {
+    flex-basis: 100%;
+    text-align: right;
+  }
+}

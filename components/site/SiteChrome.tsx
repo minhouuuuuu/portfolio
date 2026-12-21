@@ -5,6 +5,7 @@ import { Seal } from '@/components/relief/Seal'
 import { cv, person } from '@/content/site'
 import { getDictionary, localePath, type Lang } from '@/lib/i18n'
 import { isPublished } from '@/lib/seo'
+import { BackstageToggle } from './Backstage'
 import { LangSwitch } from './LangSwitch'
 import { Menu } from './Menu'
 
@@ -113,6 +114,8 @@ export function SiteChrome({ lang }: { lang: Lang }) {
       </NextLink>
 
       <div className="chrome-br ui">
+        {/* Until the footer (slice S11) carries the Backstage button. */}
+        <BackstageToggle className="backstage-toggle ui ink-line [--ink-rest:transparent]" label={t.backstage.toggle} />
         <HanoiClock label={t.chrome.clock} />
         <LangSwitch lang={lang} short={t.chrome.otherLanguage.short} name={t.chrome.otherLanguage.name} />
       </div>

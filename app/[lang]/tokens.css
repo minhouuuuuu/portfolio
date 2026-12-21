@@ -123,6 +123,107 @@
   color-scheme: dark;
 }
 
+/* What Backstage draws over the page (ART_DIRECTION §9). It sits in this
+   stylesheet, not in the lazy chunk, so a reload in Backstage paints it at
+   once: the colours above, UI text in the mono, the 12 columns in lime at
+   15 %, and a lime rule at 40 % around each block. */
+[data-theme='backstage'] {
+  --backstage-line: rgb(200 255 0 / 0.4);
+  --backstage-column: rgb(200 255 0 / 0.15);
+  --col: calc((100% - (var(--columns) - 1) * var(--gutter)) / var(--columns));
+}
+
+[data-theme='backstage'] .ui {
+  font-family: var(--font-mono);
+}
+
+[data-theme='backstage'] body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-chrome);
+  padding-inline: var(--spacing-margin);
+  pointer-events: none;
+  background: repeating-linear-gradient(
+      to right,
+      var(--backstage-column) 0 1px,
+      transparent 1px calc(var(--col) - 1px),
+      var(--backstage-column) calc(var(--col) - 1px) var(--col),
+      transparent var(--col) calc(var(--col) + var(--gutter))
+    )
+    content-box;
+}
+
+/* The plate flip: the whole page turns over on its vertical axis, the old
+   face going away as the new one comes round (lib/backstage.ts). It leaves
+   by the way it came: out of Backstage, it turns back. */
+:root {
+  --plate-back: #050505;
+}
+
+html[data-flip]::view-transition {
+  background: var(--plate-back);
+}
+
+html[data-flip]::view-transition-group(root) {
+  animation-duration: var(--motion-page);
+}
+
+html[data-flip='in']::view-transition-old(root),
+html[data-flip='in']::view-transition-new(root),
+html[data-flip='out']::view-transition-old(root),
+html[data-flip='out']::view-transition-new(root) {
+  animation-duration: var(--motion-page);
+  animation-timing-function: var(--motion-ease-page);
+  animation-fill-mode: both;
+  backface-visibility: hidden;
+  mix-blend-mode: normal;
+}
+
+html[data-flip='in']::view-transition-old(root) {
+  animation-name: plate-away;
+}
+
+html[data-flip='in']::view-transition-new(root) {
+  animation-name: plate-round;
+}
+
+html[data-flip='out']::view-transition-old(root) {
+  animation-name: plate-round;
+  animation-direction: reverse;
+}
+
+html[data-flip='out']::view-transition-new(root) {
+  animation-name: plate-away;
+  animation-direction: reverse;
+}
+
+@keyframes plate-away {
+  from {
+    transform: perspective(2400px) rotateY(0deg);
+  }
+  to {
+    transform: perspective(2400px) rotateY(180deg);
+  }
+}
+
+@keyframes plate-round {
+  from {
+    transform: perspective(2400px) rotateY(-180deg);
+  }
+  to {
+    transform: perspective(2400px) rotateY(0deg);
+  }
+}
+
+/* Reduced motion (lib/backstage.ts sets 'fade'): the browser's own
+   cross-fade, short. */
+html[data-flip='fade']::view-transition-group(root),
+html[data-flip='fade']::view-transition-old(root),
+html[data-flip='fade']::view-transition-new(root) {
+  animation-duration: var(--motion-ui);
+}
+
 /* After Backstage, so it wins in both themes. */
 @media (prefers-contrast: more) {
   :root {
@@ -177,6 +278,18 @@
 
   :focus-visible {
     outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  /* Backstage: the blocks of the page outlined. In the base layer, so the
+     utilities' own outlines win; the focus ring below wins over both. */
+  [data-theme='backstage'] main :where(section, article, header, footer, nav, figure, ol, ul, li, p, h1, h2, h3, h4, dl, blockquote, img, picture) {
+    outline: 1px solid var(--backstage-line);
+    outline-offset: -1px;
+  }
+
+  [data-theme='backstage'] :focus-visible {
+    outline: 2px solid var(--color-seal);
     outline-offset: 2px;
   }
 

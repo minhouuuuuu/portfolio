@@ -174,3 +174,11 @@ export const workIndex = {
   tiltGain: 0.004,
   tiltMax: 5,
 } as const
+
+/** The Backstage HUD and its motion labels (lib/backstage/tools.ts). */
+export const backstageHud = {
+  /** Seconds between two readings of the HUD. */
+  refresh: 0.5,
+  /** Gap between the pointer and the label, CSS px. */
+  offset: 16,
+} as const

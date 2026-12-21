@@ -9,6 +9,7 @@ import { cssMotionVars } from '@/lib/motion'
 import { color } from '@/lib/design/tokens'
 import { getDictionary, hasLocale, locales, SITE_URL } from '@/lib/i18n'
 import { socialMeta } from '@/lib/seo'
+import { backstageScript } from '@/lib/backstage'
 import './tokens.css'
 import './hero.css'
 import './chrome.css'
@@ -96,13 +97,14 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
       lang={lang}
       className={`${fraunces.variable} ${newsreader.variable} ${beVietnam.variable} ${jetbrains.variable}`}
       style={motionVars}
-      // The script below adds a class before hydration.
+      // The script below adds a class, and maybe data-theme, before hydration.
       suppressHydrationWarning
     >
       <head>
-        {/* Marks the page as scripted before the first paint, so the CSS can
-            offer the no-JS fallbacks (the visible nav instead of the menu). */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        {/* Before the first paint: marks the page as scripted, so the CSS can
+            offer the no-JS fallbacks (the visible nav instead of the menu),
+            and puts Backstage back if it was on (lib/backstage.ts). */}
+        <script dangerouslySetInnerHTML={{ __html: `document.documentElement.classList.add('js');${backstageScript}` }} />
       </head>
       <body>
         <ScrollProvider>{children}</ScrollProvider>
