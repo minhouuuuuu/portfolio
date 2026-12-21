@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
 // Slice S4: the full and short case-study templates, their structured data,
-// the Next proof and the old /projects URLs.
+// the Next work and the old /projects URLs.
 
 const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']
 
@@ -33,13 +33,13 @@ test('the case study describes itself as a CreativeWork by the site owner', asyn
   expect(html).toContain('/og/work-askar.jpg')
 })
 
-test('Next proof leads to the next project, and the last to the first', async ({ page }) => {
+test('Next work leads to the next project, and the last to the first', async ({ page }) => {
   await page.goto('/work/brasserie-licorne')
-  const next = page.getByRole('navigation', { name: 'Next proof' })
+  const next = page.getByRole('navigation', { name: 'Next work' })
   await next.getByRole('link', { name: /SALPA/ }).click()
   await expect(page).toHaveURL(/\/work\/salpa$/)
   await page.goto('/fr/work/our-future')
-  await expect(page.getByRole('navigation', { name: 'Next proof' }).getByRole('link', { name: /ART/ }).first()).toHaveAttribute(
+  await expect(page.getByRole('navigation', { name: 'Projet suivant' }).getByRole('link', { name: /ART/ }).first()).toHaveAttribute(
     'href',
     '/fr/work/art',
   )
@@ -60,7 +60,7 @@ test.describe('without JavaScript', () => {
     await page.goto('/work/wattwiller')
     await expect(page.locator('h1')).toBeVisible()
     await expect(page.locator('section[aria-labelledby="engineering-title"]')).toBeVisible()
-    await expect(page.getByRole('navigation', { name: 'Next proof' }).getByRole('link').first()).toBeVisible()
+    await expect(page.getByRole('navigation', { name: 'Next work' }).getByRole('link').first()).toBeVisible()
   })
 })
 

@@ -12,10 +12,9 @@ import { LoopBack, LoopLink } from './LoopBack'
 // to the first. An ink bar under it fills as the reader scrolls it into view,
 // a CSS scroll-driven animation (work.css) with no script.
 //
-// Below it, the loop back (D-048): the next project's picture
-// rises and grows, and scrolling on to the end of it takes the reader back
-// to the Proofs on the home, at that project, the picture landing on its
-// card (LoopBack). It is decoration over real links: without JS or under
+// Below it, the loop (D-048, D-055): the next project's picture rises and
+// grows, and scrolling on to the end of it opens that project, the picture
+// landing on its hero (LoopBack). It is decoration over real links: without JS or under
 // reduced motion it is not shown, and the three links above do the same in
 // one click.
 
@@ -27,7 +26,7 @@ export function nextProof(slug: string) {
 export function NextProof({ slug, lang, t }: { slug: string; lang: Lang; t: Dictionary }) {
   const next = nextProof(slug)
   const project = getProject(next.slug)!
-  const overview = `${localePath(lang, '/')}#proof-${project.slug}`
+  const overview = `${localePath(lang, '/')}#work-${project.slug}`
   return (
     <div data-handoff-scope="">
       <nav aria-label={t.work.next} className="next-proof grid-page gap-y-6 border-t border-rule pt-16 pb-section">
@@ -68,7 +67,7 @@ export function NextProof({ slug, lang, t }: { slug: string; lang: Lang; t: Dict
           </div>
         </div>
       </div>
-      <LoopBack next={project.slug} href={overview} />
+      <LoopBack next={project.slug} href={localePath(lang, `/work/${project.slug}`)} />
     </div>
   )
 }

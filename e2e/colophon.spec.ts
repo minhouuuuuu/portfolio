@@ -96,6 +96,7 @@ test.describe('without JavaScript', () => {
     for (const v of ['4', '~60', '9']) await expect(about.locator('[data-roll]', { hasText: new RegExp(`^${v}$`) })).toBeVisible()
     await expect(page.locator('[data-metric="note"]')).toHaveText(/last lab run/)
     await expect(page.locator('[data-metric="lcp"]')).toHaveText('753 ms')
+    await expect(about.getByRole('img', { name: /Minh, smiling/ })).toBeVisible()
     await expect(about.getByRole('img', { name: /The old home page/ })).toBeAttached()
     await expect(about.getByRole('img', { name: /This home page/ })).toBeAttached()
     // An input that moves nothing would only confuse.

@@ -34,12 +34,15 @@ export function ExperimentPlayer({
   needs,
   words,
   labels,
+  autostart = false,
   children,
 }: {
   slug: string
   needs: Tier
   words: readonly string[]
   labels: Labels
+  /** Start once on screen, without a click. */
+  autostart?: boolean
   /** The still, rendered by the server. */
   children: ReactNode
 }) {
@@ -52,6 +55,8 @@ export function ExperimentPlayer({
   const [state, setState] = useState<State>('idle')
   const [status, setStatus] = useState('')
   const [slow, setSlow] = useState(false)
+  // A start nobody asked for leaves the focus where it is.
+  const autoRef = useRef(false)
 
   const teardown = () => {
     experimentRef.current?.destroy()
@@ -92,8 +97,39 @@ export function ExperimentPlayer({
 
   // Focus follows the control that replaces the one pressed.
   useEffect(() => {
-    if (state === 'running') stopRef.current?.focus()
+    if (state === 'running' && !autoRef.current) stopRef.current?.focus()
   }, [state])
+
+  const startNow = useRef(start)
+  startNow.current = start
+  useEffect(() => {
+    const host = hostRef.current
+    if (!autostart || !host) return
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || saveData) return
+    let io: IntersectionObserver | null = null
+    let idle = 0
+    const watch = () => {
+      io = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return
+        io?.disconnect()
+        autoRef.current = true
+        void startNow.current()
+      }, { threshold: 0.25 })
+      io.observe(host)
+    }
+    const afterLoad = () => {
+      idle = window.requestIdleCallback ? window.requestIdleCallback(watch, { timeout: 2000 }) : window.setTimeout(watch, 200)
+    }
+    if (document.readyState === 'complete') afterLoad()
+    else addEventListener('load', afterLoad, { once: true })
+    return () => {
+      removeEventListener('load', afterLoad)
+      window.cancelIdleCallback?.(idle)
+      clearTimeout(idle)
+      io?.disconnect()
+    }
+  }, [autostart])
 
   // Out of view or in a hidden tab, the experiment rests.
   useEffect(() => {
@@ -139,7 +175,10 @@ export function ExperimentPlayer({
               <button
                 ref={startRef}
                 type="button"
-                onClick={start}
+                onClick={() => {
+                  autoRef.current = false
+                  void start()
+                }}
                 disabled={state === 'loading'}
                 className="press ui inline-flex min-h-10 items-center rounded-pill bg-ink px-5 text-paper-raised not-disabled:hover:bg-ink-muted disabled:opacity-60"
               >
@@ -156,6 +195,7 @@ export function ExperimentPlayer({
         </p>
         {live ? (
           <button ref={stopRef} type="button" onClick={() => {
+            autoRef.current = false
             stop()
             requestAnimationFrame(() => startRef.current?.focus())
           }} className="press ui inline-flex min-h-10 items-center rounded-pill border border-control-border px-5 not-disabled:hover:border-ink">

@@ -41,7 +41,7 @@ export const fr: Dictionary = {
       seal: 'sceau',
       light: 'lumière rasante',
       menu: 'menu',
-      proof: 'épreuve',
+      proof: 'tirage',
       thumb: 'vignette',
       filter: 'filtre',
       reveal: 'encrage',
@@ -99,13 +99,13 @@ export const fr: Dictionary = {
     ],
   },
   proofs: {
-    eyebrow: 'Proofs',
+    eyebrow: 'Projets',
     title: 'Projets choisis',
     open: 'Ouvrir',
     privatePlate: 'App privée. Une démo avec des données fictives arrive.',
   },
   work: {
-    back: 'Retour aux Proofs',
+    back: 'Retour aux projets',
     role: 'Rôle',
     year: 'Année',
     credit: 'Réalisé',
@@ -132,10 +132,10 @@ export const fr: Dictionary = {
       decision: 'Journal des décisions',
     },
     source: 'Source :',
-    next: 'Next proof',
+    next: 'Projet suivant',
     allWork: 'Tous les projets',
-    allProofs: 'Tous les Proofs',
-    loopHint: 'Continuez à défiler pour revenir aux Proofs',
+    allProofs: 'Projets choisis',
+    loopHint: 'Continuez à défiler pour le projet suivant',
     index: {
       eyebrow: 'Index',
       title: 'Tous les projets',
@@ -216,7 +216,7 @@ export const fr: Dictionary = {
   colophon: {
     eyebrow: 'Colophon',
     title: 'Qui je suis, et comment ce site est fait',
-    sealCaption: 'Mon sceau, en attendant un portrait.',
+    portraitAlt: 'Minh, souriant, en lunettes et t-shirt noir, devant un fond jaune.',
     about: [
       'Je m’appelle Minh, je suis vietnamien. J’ai passé huit ans à Strasbourg et je vis maintenant à Hanoï.',
       'Jusqu’en septembre 2026, j’étais creative front-end developer chez Izhak Interact, une agence strasbourgeoise. Avant, j’ai passé deux ans chez BDR Thermea comme développeur front-end et ingénieur test, si bien que je commence souvent par chercher comment une fonctionnalité peut casser.',

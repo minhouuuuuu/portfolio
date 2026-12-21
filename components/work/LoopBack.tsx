@@ -3,21 +3,22 @@
 import NextLink from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useEffect, type ReactNode } from 'react'
-import { startReturn } from '@/lib/handoff'
+import { startHandoff, startReturn } from '@/lib/handoff'
 import { loopBack } from '@/lib/motion'
 
-// The loop back at the end of a case study (D-048, NextProof).
-// The runway's progress, 0 when it enters the screen and 1 at its end, goes
-// to CSS as --loop: the next project's picture grows and an ink bar fills.
-// Reaching the end by a scroll gesture (wheel, touch or pointer) arms a short
-// commit, shown by the bar; then the picture and the title fly to their card
-// on the home, the route changing under the veil (lib/handoff.ts).
+// The loop at the end of a case study (D-048, D-055). The runway's
+// progress, 0 when it enters the screen and 1 at its end, goes to CSS as
+// --loop: the next project's picture grows and an ink bar fills. Reaching
+// the end by a scroll gesture (wheel, touch or pointer) arms a short commit,
+// shown by the bar; then the picture and the title fly to the next case
+// study's hero, the route changing under the veil (lib/handoff.ts). Reading
+// goes on from one project to the next, and the last leads to the first.
 //
 // It never navigates on the keyboard's scroll: a key press cancels, and the
-// "All Proofs" link (LoopLink) is there. Scrolling back up or Escape cancels too. After
-// a Back that restores the scroll at the end, nothing happens until the
-// reader has scrolled up past `rearm`. Under reduced motion, the runway is
-// hidden (work.css) and only the link's handoff, a cross-fade, remains.
+// title link above does the same in one click. Scrolling back up or Escape
+// cancels too. After a Back that restores the scroll at the end, nothing
+// happens until the reader has scrolled up past `rearm`. Under reduced
+// motion, the runway is hidden (work.css) and only the links remain.
 
 type Router = ReturnType<typeof useRouter>
 
@@ -29,6 +30,16 @@ function loopTo(next: string, href: string, router: Router) {
   const box = runway?.querySelector<HTMLElement>('[data-plane]') ?? null
   const title = runway?.querySelector<HTMLElement>('[data-handoff-title]') ?? null
   startReturn(next, box, title, () => router.push(href, { scroll: false }), true)
+}
+
+/** Goes on to the next case study: the runway's picture and title fly to its hero. */
+function continueTo(next: string, href: string, router: Router) {
+  const runway = document.querySelector<HTMLElement>(`[data-loop="${next}"]`)
+  if (runway?.dataset.loopState === 'left') return
+  if (runway) runway.dataset.loopState = 'left'
+  const box = runway?.querySelector<HTMLElement>('[data-plane]') ?? null
+  const title = runway?.querySelector<HTMLElement>('[data-handoff-title]') ?? null
+  startHandoff(next, box, title, () => router.push(href), false)
 }
 
 /** The plain link to the same place, in one click (any input, any motion setting). */
@@ -55,7 +66,7 @@ export function LoopBack({ next, href }: { next: string; href: string }) {
     const runway = document.querySelector<HTMLElement>(`[data-loop="${next}"]`)
     if (!runway || matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const left = () => runway.dataset.loopState === 'left'
-    const go = () => loopTo(next, href, router)
+    const go = () => continueTo(next, href, router)
 
     let gestureAt = -Infinity
     let armed = false

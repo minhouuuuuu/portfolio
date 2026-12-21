@@ -908,3 +908,14 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
 - **La Route qui grandit** : la section s'allonge de sa longueur épinglée après `load`. Si elle est au-dessus de l'écran, la page doit défiler d'autant. L'ancrage de défilement de Chrome faisait parfois déjà cette correction, et la page sautait deux fois (≈ 830 px, test du Colophon instable 7 fois sur 16). Désormais la correction se mesure sur l'élément qui suit la section, tout de suite puis à la frame suivante : on ne corrige que ce qui a vraiment bougé, avec ou sans ancrage (Safari n'en a pas).
 - **Colophon** : la note sous les chiffres change de texte quand les mesures arrivent. Sur mobile, elle passait d'une à deux lignes et la page grandissait de 15 px. L'autre texte occupe maintenant la même cellule en `::after`, invisible et non lu, donc la hauteur ne bouge plus.
 - **Vérifié** : `tsc` propre, Vitest 187/187, Playwright 280 réussis et 9 ignorés (souris seule ou tactile seul), aucun échec. Les échecs « load qui n'arrive jamais » vus en cours de route venaient de l'encodage AVIF de `/_next/image` sous charge, pas du code.
+
+## D-055
+
+**Retours de Minh sur la preview combinée (21/12/2026).**
+
+- **Portrait** : la photo LinkedIn de Minh remplace le sceau dans le Colophon (fin de D-008). JPEG de 1000 × 1500, 67 KB, métadonnées de l'appareil retirées ; `next/image` le sert en AVIF à la taille de la colonne, en lazy (sous la ligne de flottaison, aucun effet sur le LCP). Le sceau est tamponné sur son coin, comme sur un tirage.
+- **Bouton Copier** : la pilule faisait la largeur de « ✓ Copied » même en affichant « Copy ». CopyEmail mesure les deux libellés une fois les polices chargées, et la pilule passe de l'un à l'autre sur `duration.ui` / `ease.reveal` (instantané en reduced motion).
+- **Fin d'un case study** : continuer à défiler ouvre maintenant le projet suivant (comme thomasmonavon.com), l'image et le titre volant vers son hero, au lieu de revenir à la liste sur la home. Le lien « Selected works » garde le retour à la home, à ce projet.
+- **« Proofs » disparaît du texte visible** : « Works » en EN, « Projets » en FR (« Back to the works », « Next work », « Projet suivant », « Keep scrolling for the next work »). Les ancres deviennent `#work-<slug>`. Les noms internes du code (`Proofs.tsx`, `data-proof`) ne changent pas, personne ne les voit.
+- **Physics Particles de retour** : la physique était déjà celle de l'ancien site (mêmes rayons, lancer, explosion, inclinaison), mais elle n'apparaissait qu'en petite image fixe. Elle tourne de nouveau en grand, en tête du Press Room, aux couleurs du papier. `ExperimentPlayer` gagne `autostart` : démarrage une fois à l'écran, après `load` et un moment idle, jamais en reduced motion ni en Save-Data, sans prendre le focus. Matter.js (31 KB) n'arrive donc qu'après le LCP de /lab.
+- **Vérifié** : `tsc` propre, Vitest 187/187, Playwright 286 réussis et 9 ignorés.

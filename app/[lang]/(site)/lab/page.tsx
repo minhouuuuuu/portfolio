@@ -1,13 +1,21 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
+import NextLink from 'next/link'
 import { notFound } from 'next/navigation'
 import { Eyebrow } from '@/components/primitives/Eyebrow'
+import { ExperimentPlayer } from '@/components/lab/ExperimentPlayer'
 import { LabCard } from '@/components/lab/LabCard'
-import { experiments, measuredOn, notes } from '@/content/lab'
-import { alternates, getDictionary, hasLocale, locales } from '@/lib/i18n'
+import { experiments, getExperiment, measuredOn, notes, stackWords } from '@/content/lab'
+import { projects } from '@/content/projects'
+import { alternates, getDictionary, hasLocale, localePath, locales } from '@/lib/i18n'
 import { socialMeta } from '@/lib/seo'
 
 // The Press Room (BRIEF §04, SITEMAP §2): every experiment as a still with
-// its bill. None of them is loaded here; each starts on its own page.
+// its bill, each starting on its own page. One runs here, full width, once
+// it is on screen and the page is idle (D-055): the physics, as on the old
+// site, in the paper's colours.
+
+const LIVE = 'physics-particles'
 
 export const dynamicParams = false
 
@@ -31,6 +39,7 @@ export default async function LabPage({ params }: PageProps<'/[lang]/lab'>) {
   const { lang } = await params
   if (!hasLocale(lang)) notFound()
   const t = getDictionary(lang)
+  const live = getExperiment(LIVE)!
   return (
     <div className="pt-28 pb-section">
       <header className="grid-page mb-16 gap-y-4">
@@ -38,6 +47,32 @@ export default async function LabPage({ params }: PageProps<'/[lang]/lab'>) {
         <h1 className="serif col-span-full m-0 text-hero">{t.lab.title}</h1>
         <p className="serif col-span-full m-0 max-w-[34ch] text-h3">{t.lab.intro}</p>
       </header>
+      <section aria-labelledby="lab-live" className="grid-page mb-section gap-y-4">
+        <div className="col-span-full">
+          <ExperimentPlayer
+            slug={LIVE}
+            needs={live.tier}
+            words={stackWords(projects.map((p) => p.stack))}
+            autostart
+            labels={{
+              start: t.lab.start,
+              stop: t.lab.stop,
+              running: t.lab.running,
+              stopped: t.lab.stopped,
+              failed: t.lab.failed,
+              tierNote: t.lab.tierNote,
+            }}
+          >
+            <Image src={`/lab/${LIVE}.jpg`} alt={`${t.lab.poster}: ${live.title}`} fill sizes="100vw" className="object-cover" />
+          </ExperimentPlayer>
+        </div>
+        <h2 id="lab-live" className="serif col-span-full m-0 text-h3 md:col-span-6">
+          <NextLink href={localePath(lang, `/lab/${LIVE}`)} className="ink-line [--ink-rest:transparent]">
+            {live.title}
+          </NextLink>
+        </h2>
+        <p className="col-span-full m-0 md:col-span-6 md:justify-self-end">{live.hint[lang]}</p>
+      </section>
       <ol className="grid-page m-0 list-none gap-y-16">
         {experiments.map((e, i) => (
           <li key={e.slug} className="col-span-full md:col-span-6 lg:col-span-4">

@@ -7,7 +7,7 @@ import { expect, test, type Page } from '@playwright/test'
 const SLUGS = ['art', 'wattwiller', 'askar', 'brasserie-licorne', 'salpa', 'our-future']
 const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']
 
-const proofLink = (page: Page, slug: string) => page.locator(`#proof-${slug} h3 a`)
+const proofLink = (page: Page, slug: string) => page.locator(`#work-${slug} h3 a`)
 
 test('the server HTML holds the Foreword and the six Proofs in order, with their pictures', async ({ request }) => {
   const html = await (await request.get('/')).text()
@@ -15,7 +15,7 @@ test('the server HTML holds the Foreword and the six Proofs in order, with their
   expect(html).toContain('id="foreword"')
   expect(html).toContain('id="work"')
   expect(html).toContain('id="projects"')
-  const order = SLUGS.map((s) => html.indexOf(`id="proof-${s}"`))
+  const order = SLUGS.map((s) => html.indexOf(`id="work-${s}"`))
   expect(order.every((i) => i > 0)).toBe(true)
   expect([...order].sort((a, b) => a - b)).toEqual(order)
   for (const s of SLUGS) expect(html).toContain(`href="/work/${s}"`)
@@ -32,8 +32,8 @@ test('a Proof opens its case study in one click, and Back returns to the card', 
   await expect(page.locator('.handoff-sheet')).toHaveCount(0, { timeout: 5_000 })
   await expect(page.locator('[data-handoff]')).toHaveCount(0)
 
-  await page.getByRole('link', { name: /Back to Proofs/ }).click()
-  await expect(page).toHaveURL(/\/(#proof-askar)?$/)
+  await page.getByRole('link', { name: /Back to the works/ }).click()
+  await expect(page).toHaveURL(/\/(#work-askar)?$/)
   await expect(page.locator('.handoff-sheet')).toHaveCount(0, { timeout: 5_000 })
   await expect(proofLink(page, 'askar')).toBeInViewport()
 })
@@ -55,8 +55,8 @@ test.describe('with WebGL', () => {
     const hero = page.locator('.hero')
     await expect(hero).toHaveAttribute('data-relief', /^(ready|off)$/, { timeout: 15_000 })
     test.skip((await hero.getAttribute('data-relief')) === 'off', 'this machine draws without a GPU')
-    await page.locator('#proof-art').scrollIntoViewIfNeeded()
-    await expect(page.locator('#proof-art [data-plane]')).toHaveAttribute('data-print', 'gl', { timeout: 10_000 })
+    await page.locator('#work-art').scrollIntoViewIfNeeded()
+    await expect(page.locator('#work-art [data-plane]')).toHaveAttribute('data-print', 'gl', { timeout: 10_000 })
     // Still one canvas for the whole site.
     await expect(page.locator('canvas')).toHaveCount(1)
   })
@@ -68,10 +68,10 @@ test.describe('under reduced motion', () => {
   test('shows the photos as they are, without parallax or print', async ({ page }) => {
     await page.goto('/')
     await page.waitForLoadState('load')
-    await page.locator('#proof-askar').scrollIntoViewIfNeeded()
+    await page.locator('#work-askar').scrollIntoViewIfNeeded()
     await page.waitForTimeout(1500)
     await expect(page.locator('[data-print]')).toHaveCount(0)
-    await expect(page.locator('#proof-askar img')).toBeVisible()
+    await expect(page.locator('#work-askar img')).toBeVisible()
     expect(await page.locator('[data-proof]').evaluateAll((els) => els.map((e) => (e as HTMLElement).style.transform).filter(Boolean))).toEqual([])
   })
 })
@@ -83,7 +83,7 @@ test.describe('without JavaScript', () => {
     await page.goto('/')
     await expect(page.getByRole('heading', { name: 'From the scroll animation to the cron job.' })).toBeVisible()
     for (const s of SLUGS) await expect(proofLink(page, s)).toHaveAttribute('href', `/work/${s}`)
-    const photo = page.locator('#proof-wattwiller img')
+    const photo = page.locator('#work-wattwiller img')
     await photo.scrollIntoViewIfNeeded()
     await expect(photo).toBeVisible()
     expect(await photo.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true)

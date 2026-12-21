@@ -123,7 +123,7 @@ const toc = [
 /** Where the site plays each sound (lib/sound and its callers). */
 const soundWhere: Record<SoundName, string> = {
   paper: 'The menu sheet coming in and leaving, and opening or leaving a case study.',
-  brush: 'A mouse over a card: Proofs, the Index, the Lab.',
+  brush: 'A mouse over a card: the works, the Index, the Lab.',
   press: 'Holding the plate in the hero (pointer or Space).',
   release: 'Letting go of the plate.',
   seal: 'The seal landing at the end of the first print.',
@@ -447,7 +447,7 @@ export default async function StyleguidePage({ params }: PageProps<'/[lang]/styl
               <Card
                 href="/projects/wattwiller"
                 title="Wattwiller"
-                eyebrow={<Eyebrow index="02">Proof</Eyebrow>}
+                eyebrow={<Eyebrow index="02">Work</Eyebrow>}
                 meta="Client · 2024"
                 tags={['Web Components', 'Custom Elements']}
                 media={
@@ -465,7 +465,7 @@ export default async function StyleguidePage({ params }: PageProps<'/[lang]/styl
               <Card
                 href="/projects/askar"
                 title="Askar"
-                eyebrow={<Eyebrow index="03">Proof</Eyebrow>}
+                eyebrow={<Eyebrow index="03">Work</Eyebrow>}
                 meta="Client · 2026"
                 tags={['Next.js', 'Lenis', 'Framer Motion', '3D']}
                 media={

@@ -68,12 +68,12 @@ export default async function CaseStudyPage({ params }: PageProps<'/[lang]/work/
     <>
       <JsonLd data={projectJsonLd(project, lang)} />
       <article className="grid-page gap-y-16 pt-28 pb-section">
-        <HandoffBack slug={slug} href={`${home}#proof-${slug}`} className="ui ink-line col-span-full justify-self-start [--ink-rest:transparent]">
+        <HandoffBack slug={slug} href={`${home}#work-${slug}`} className="ui ink-line col-span-full justify-self-start [--ink-rest:transparent]">
           ← {t.work.back}
         </HandoffBack>
 
         <header className="col-span-full grid gap-4 md:col-span-9">
-          {project.proof ? <Eyebrow index={String(project.proof).padStart(2, '0')}>Proofs</Eyebrow> : null}
+          {project.proof ? <Eyebrow index={String(project.proof).padStart(2, '0')}>{t.proofs.eyebrow}</Eyebrow> : null}
           {/* The card's title lands here and the focus follows it (lib/handoff.ts). */}
           <h1 className="serif m-0 text-hero focus:outline-none" tabIndex={-1} data-handoff-title="">
             {project.title}

@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import type { CSSProperties } from 'react'
 import { Eyebrow } from '@/components/primitives/Eyebrow'
 import { Link } from '@/components/primitives/Link'
@@ -8,8 +9,8 @@ import { ImageCompare } from './ImageCompare'
 import { PrintedAt } from './PrintedAt'
 import { StatRoll } from './StatRoll'
 
-// 07, the Colophon (BRIEF §07): who made the site and how. The seal stands
-// in for the portrait until there is one (D-008). The three stats are in the
+// 07, the Colophon (BRIEF §07): who made the site and how. The portrait is
+// printed on the paper, with the seal stamped on its corner (D-055). The three stats are in the
 // server HTML at their real value (D-007); StatRoll only rolls them into
 // place when they come into view. "Printed at" shows the last lab run until
 // the visitor's own figures arrive, after the LCP (PrintedAt). The compare
@@ -32,11 +33,20 @@ export function Colophon({ lang, t, pdf }: { lang: Lang; t: Dictionary['colophon
       </header>
 
       <div className="grid-page gap-y-12">
-        <figure className="col-span-full m-0 grid content-start gap-3 md:col-span-4">
-          <div className="w-40 md:w-[min(100%,14rem)]">
-            <Seal />
+        <figure className="col-span-full m-0 grid content-start md:col-span-4">
+          <div className="colophon-portrait relative w-[min(100%,20rem)]">
+            <Image
+              src="/colophon/portrait.jpg"
+              alt={t.portraitAlt}
+              width={1000}
+              height={1500}
+              sizes="(min-width: 48rem) 20rem, min(100vw - 2.5rem, 20rem)"
+              className="block h-auto w-full"
+            />
+            <div className="absolute -right-5 -bottom-5 w-16 rotate-[-6deg] md:w-20" aria-hidden="true">
+              <Seal />
+            </div>
           </div>
-          <figcaption className="ui text-ink-muted">{t.sealCaption}</figcaption>
         </figure>
         <div className="col-span-full grid max-w-[60ch] content-start gap-5 md:col-start-6 md:col-end-13">
           {t.about.map((p) => (

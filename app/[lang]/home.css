@@ -183,13 +183,24 @@
   background-size: 100% 1px;
 }
 
-/* Both states share one cell, so the swap moves nothing. */
+/* Both states share one cell; the pill takes the width of the one shown
+   (CopyEmail measures both) and eases to the other when they swap. */
 .copy-email-state {
   display: inline-grid;
+  box-sizing: content-box;
+  inline-size: var(--w-idle, auto);
+  overflow: hidden;
+  white-space: nowrap;
   border: 1px solid var(--color-control-border);
   border-radius: var(--radius-pill);
   padding: 0.35rem 0.85rem;
-  transition: border-color var(--motion-micro) ease-out;
+  transition:
+    border-color var(--motion-micro) ease-out,
+    inline-size var(--motion-ui) var(--motion-ease-reveal);
+}
+
+.copy-email[data-copied] .copy-email-state {
+  inline-size: var(--w-done, auto);
 }
 
 .copy-email:hover .copy-email-state {
@@ -199,6 +210,7 @@
 .copy-email-idle,
 .copy-email-done {
   grid-area: 1 / 1;
+  justify-self: start;
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -240,7 +252,8 @@ html:not(.js) .copy-email-state {
 
 /* Reduced motion: the check is there at once (ART_DIRECTION §8). */
 @media (prefers-reduced-motion: reduce) {
-  .copy-email-done path {
+  .copy-email-done path,
+  .copy-email-state {
     transition: none;
   }
 }

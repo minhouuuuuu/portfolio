@@ -43,7 +43,7 @@ export const en = {
       seal: 'seal',
       light: 'raking light',
       menu: 'menu',
-      proof: 'proof print',
+      proof: 'print',
       thumb: 'thumbnail',
       filter: 'filter',
       reveal: 'ink reveal',
@@ -106,7 +106,7 @@ export const en = {
     ],
   },
   proofs: {
-    eyebrow: 'Proofs',
+    eyebrow: 'Works',
     title: 'Selected work',
     /** The ink cursor's label over a card. */
     open: 'Open',
@@ -114,7 +114,7 @@ export const en = {
     privatePlate: 'Private app. A demo with sample data is on its way.',
   },
   work: {
-    back: 'Back to Proofs',
+    back: 'Back to the works',
     role: 'Role',
     year: 'Year',
     credit: 'Made',
@@ -142,12 +142,12 @@ export const en = {
       decision: 'Decision log',
     },
     source: 'Source:',
-    next: 'Next proof',
+    next: 'Next work',
     allWork: 'All work',
+    /** The link from the end of a case study to the selected works on the home, at the next project. */
+    allProofs: 'Selected works',
     /** Under the next project's picture, at the very end of a case study. */
-    /** The link from the end of a case study to the Proofs, at the next project. */
-    allProofs: 'All Proofs',
-    loopHint: 'Keep scrolling to go back to the Proofs',
+    loopHint: 'Keep scrolling for the next work',
     /** The Index, /work (slice S5). */
     index: {
       eyebrow: 'Index',
@@ -233,7 +233,7 @@ export const en = {
   colophon: {
     eyebrow: 'Colophon',
     title: 'About me, and how this site is made',
-    sealCaption: 'My seal, until there is a portrait.',
+    portraitAlt: 'Minh, smiling, in glasses and a black T-shirt, in front of a yellow backdrop.',
     about: [
       'I’m Minh, from Vietnam. I spent eight years in Strasbourg, France, and now live in Hanoi.',
       'Until September 2026 I was a creative front-end developer at Izhak Interact, an agency in Strasbourg. Before that, I spent two years at BDR Thermea as a front-end developer and test engineer, so I tend to start with how a feature can fail.',

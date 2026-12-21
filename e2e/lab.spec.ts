@@ -65,6 +65,29 @@ test('starting an experiment runs it, and stopping gives the still back', async 
   await expect(page.getByRole('button', { name: 'Run the experiment' })).toBeFocused()
 })
 
+test('the Press Room runs the physics on its own, without taking the focus', async ({ page }) => {
+  await page.goto('/lab')
+  await page.waitForLoadState('load')
+  const stage = page.locator('#lab-live').locator('xpath=ancestor::section').locator('.lab-stage')
+  await stage.scrollIntoViewIfNeeded()
+  await expect(stage).toHaveAttribute('data-state', 'running', { timeout: 10_000 })
+  await expect(stage.locator('canvas')).toHaveCount(1)
+  await expect(page.getByRole('button', { name: 'Stop' })).not.toBeFocused()
+})
+
+test.describe('under reduced motion', () => {
+  test.use({ reducedMotion: 'reduce' })
+
+  test('the Press Room keeps the physics as a still until Run', async ({ page }) => {
+    await page.goto('/lab')
+    await page.waitForLoadState('load')
+    const stage = page.locator('#lab-live').locator('xpath=ancestor::section').locator('.lab-stage')
+    await stage.scrollIntoViewIfNeeded()
+    await page.waitForTimeout(2500)
+    await expect(stage).toHaveAttribute('data-state', 'idle')
+  })
+})
+
 test('the home shows three stills and loads no experiment code', async ({ page }) => {
   const scripts: string[] = []
   page.on('request', (r) => {

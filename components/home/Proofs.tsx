@@ -55,7 +55,7 @@ export function Proofs({ lang, t, motionLabels }: { lang: Lang; t: Dictionary['p
         {proofs.map((project, i) => (
           <li
             key={project.slug}
-            id={`proof-${project.slug}`}
+            id={`work-${project.slug}`}
             data-proof={project.slug}
             data-depth={wall[i].depth}
             data-cursor={motionLabels.open}

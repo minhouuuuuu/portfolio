@@ -43,6 +43,18 @@ test.describe('contact', () => {
     await expect(section.locator('[data-copy-status]')).toHaveText('')
   })
 
+  test('the Copy pill hugs the label it shows', async ({ page }) => {
+    await page.goto('/#contact')
+    const copy = page.locator('#contact a.copy-email')
+    const pill = copy.locator('.copy-email-state')
+    const width = () => pill.evaluate((el) => el.getBoundingClientRect().width)
+    const label = (cls: string) => pill.locator(cls).evaluate((el) => (el as HTMLElement).offsetWidth)
+    await expect.poll(async () => Math.abs((await width()) - (await label('.copy-email-idle')) - 2 * 13.6 - 2)).toBeLessThan(2)
+    const idle = await width()
+    await copy.click()
+    await expect.poll(width).toBeGreaterThan(idle + 10)
+  })
+
   test('the CVs are one click away, in both languages, and the click is counted', async ({ page }) => {
     await page.goto('/')
     const cvs = page.locator('#contact').getByRole('link', { name: /^CV (EN|FR)/ })
