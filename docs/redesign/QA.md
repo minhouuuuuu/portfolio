@@ -27,6 +27,7 @@ Les colonnes :
 | S11 Footer, menu, 404 | 203,6 KB (base 200,9 KB) | + 13,0 KB (relief du footer, après le load, à l'approche) | — | — | — | — |
 | S10 Contact | +0,7 KB | — | — | — | — | — |
 | S8 Route | +1,8 KB (A/B : 205 076 → 206 884 o gzip, tous les scripts du HTML) | — | — | — | — | — |
+| S9 Colophon | +1,5 KB (gzip -9, A/B contre la base : 205 076 → 206 563 o) | +1,9 KB après le `load` (web-vitals, quand la section approche) | — | — | — | — |
 
 Ce qui change :
 
@@ -57,3 +58,6 @@ Ce qui change :
 | S11 | 144 | 188 passés, 5 ignorés (souris ou tactile seulement) | 0 violation (footer en fin de page, 404) | 1440 et 390 : footer à 30 %, 60 % et 100 % de l'étirement, glow sous le pointeur, menu ouvert sur le footer, Backstage, 404 EN et FR | pas de relief, glow fixe, plaques fixes | nom à l'encre, pas de bouton Backstage ni de glow, 404 dans les deux langues |
 | S10 | 134 | 159 (+2 à la souris seulement) | 0 violation (`#contact`, copié ou non, desktop et mobile ; `/`, `/fr`) | 1440 et 390 : repos, copié, coche à mi-tracé, FR, reduced motion, sans JS | coche sans tracé | lien `mailto:`, CV en liens, phrase sans horloge, pas de « Copy » |
 | S8 | 152 | 157 (6 ignorés : desktop seulement ou mobile seulement) | 0 violation (`/`, `/fr`) | 1440 : épinglée à 0, 35, 70 et 100 % ; 390 : carte et colonne ; 1440 reduced motion | colonne, ligne entière, 8 841 km, pas de pin ni de scrubber | jalons et distance en texte, scrubber masqué |
+| S9 | 138 | 154 passés (dont 14 de `colophon.spec.ts`), 2 ignorés, 3 en échec sans rapport (note S9 ci-dessous) | 0 violation (`#about`, desktop et mobile) | 1440 et 390 : Colophon EN, FR après 25 flèches, sans JS, reduced motion | stats en fondu, compare sans easing | stats à leur valeur, chiffres du labo, pas de slider |
+
+Note S9 : `/lab`, `/work/salpa` et le gabarit court dépassent 30 s au `goto` sur desktop, parce que l'optimiseur de `next/image` ne finit pas l'AVIF de `public/photo/salpa.png` (1,9 Mo) en 60 s sur cette machine, chargée par d'autres builds en parallèle. Aucun de ces fichiers n'est touché par S9 ; à revérifier sur une machine calme ou en CI.

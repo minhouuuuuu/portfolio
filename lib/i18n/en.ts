@@ -202,6 +202,45 @@ export const en = {
       },
     },
   },
+  /** Section 07 of the home, Colophon: About and how the site is made (slice S9). */
+  colophon: {
+    eyebrow: 'Colophon',
+    title: 'About me, and how this site is made',
+    sealCaption: 'My seal, until there is a portrait.',
+    about: [
+      'I’m Minh, from Vietnam. I spent eight years in Strasbourg, France, and now live in Hanoi.',
+      'Until September 2026 I was a creative front-end developer at Izhak Interact, an agency in Strasbourg. Before that, I spent two years at BDR Thermea as a front-end developer and test engineer, so I tend to start with how a feature can fail.',
+      'I studied web development at the University of Strasbourg, then did a work-study Master’s in software development at Ynov Strasbourg.',
+      'I speak Vietnamese, French and English. I’m available now, for remote work from anywhere.',
+    ],
+    statsLabel: 'In figures',
+    madeLabel: 'How this site is made',
+    setIn: 'Set in',
+    setInValue: 'Fraunces for the titles, Be Vietnam Pro for the text, JetBrains Mono for the figures.',
+    builtWith: 'Built with',
+    builtWithValue: 'Next.js 16, React 19, TypeScript, Tailwind CSS 4, GSAP, Lenis and Three.js. Hosted on Vercel.',
+    printedAt: 'Printed at',
+    fps: 'fps',
+    lcp: 'Largest paint (LCP)',
+    js: 'JavaScript loaded',
+    ms: 'ms',
+    kb: 'KB',
+    lab: 'Figures from the last lab run, on a simulated phone. 60 fps is the target.',
+    live: 'Measured in your browser, on this visit.',
+    /** After a figure this browser cannot measure, which keeps the lab one. */
+    labTag: '(lab)',
+    compare: {
+      label: 'Old site or new site',
+      /** Read out by screen readers; {n} is the share of the old site shown. */
+      value: '{n}% old site',
+      caption: 'The old site on the left, this one on the right.',
+      /** Only shown once the line can move. */
+      hint: 'Drag the line, or use the arrow keys.',
+      oldAlt: 'The old home page: the name in white capitals on black, lime wireframe shapes, and the title Product Engineer.',
+      newAlt: 'This home page: the name Nguyễn Minh pressed into pale paper, with a red NM seal and the words Creative Developer · Hanoi.',
+    },
+    cv: 'The rest is in my CV',
+  },
 }
 
 export type Dictionary = typeof en

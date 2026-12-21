@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { Errata } from '@/components/home/Errata'
 import { Contact } from '@/components/home/Contact'
+import { Colophon } from '@/components/home/Colophon'
 import { Foreword } from '@/components/home/Foreword'
 import { PressRoom } from '@/components/home/PressRoom'
 import { Proofs } from '@/components/home/Proofs'
@@ -40,6 +41,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
       <Errata lang={lang} t={t.errata} />
       <Contact lang={lang} t={t.contact} externalHint={t.chrome.externalHint} />
       <Route lang={lang} t={t.route} />
+      <Colophon lang={lang} t={t.colophon} pdf={t.contact.pdf} />
     </>
   )
 }
