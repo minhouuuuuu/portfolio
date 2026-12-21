@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { Colophon } from '@/components/home/Colophon'
 import { Foreword } from '@/components/home/Foreword'
 import { PressRoom } from '@/components/home/PressRoom'
 import { Proofs } from '@/components/home/Proofs'
@@ -34,6 +35,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
       <Foreword t={t.foreword} />
       <Proofs lang={lang} t={t.proofs} motionLabels={{ open: t.proofs.open }} />
       <PressRoom lang={lang} t={t.lab} />
+      <Colophon lang={lang} t={t.colophon} pdf={t.contact.pdf} />
     </>
   )
 }

@@ -83,3 +83,121 @@
   height: 100%;
   box-shadow: var(--shadow-lift);
 }
+
+/* ── 07 Colophon (components/home/Colophon.tsx) ─────────────────────────── */
+
+/* The stats, in the server HTML at their value. StatRoll lowers a figure
+   still below the fold under its baseline, then rolls it up into place. */
+.stat-roll {
+  display: inline-block;
+  overflow: hidden;
+  padding-block: 0.06em;
+  font-size: clamp(3.5rem, 8vw, 8rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  font-variant-numeric: lining-nums;
+}
+
+.stat-roll > span {
+  display: inline-block;
+}
+
+[data-roll='armed'] > span {
+  transform: translateY(110%);
+}
+
+[data-roll='on'] > span {
+  transform: none;
+  transition: transform var(--motion-reveal) var(--motion-ease-reveal) calc(var(--roll-index, 0) * var(--motion-stagger));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-roll='armed'] > span {
+    transform: none;
+    opacity: 0;
+  }
+
+  [data-roll='on'] > span {
+    opacity: 1;
+    transition: opacity var(--motion-fadeReduced) linear;
+  }
+}
+
+/* The compare: the old site clipped at the line, over the new one. The range
+   input's thumb is as wide as the handle, so the line is computed the way the
+   browser places the thumb's centre. */
+.compare {
+  --compare-thumb: 2.75rem;
+  --split-x: calc(var(--compare-thumb) / 2 + (100% - var(--compare-thumb)) * var(--split, 50) / 100);
+  aspect-ratio: 16 / 10;
+}
+
+.compare-before {
+  clip-path: inset(0 calc(100% - var(--split-x)) 0 0);
+}
+
+.compare-handle {
+  position: absolute;
+  inset-block: 0;
+  left: var(--split-x);
+  width: 2px;
+  translate: -50% 0;
+  background: var(--color-paper-raised);
+  box-shadow: 0 0 0 1px rgb(14 14 12 / 0.3);
+  pointer-events: none;
+}
+
+.compare-handle::after {
+  content: '\2039\00a0\203A';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: var(--compare-thumb);
+  height: var(--compare-thumb);
+  translate: -50% -50%;
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-paper-raised);
+  color: var(--color-ink);
+  font-size: 1.125rem;
+  line-height: 1;
+}
+
+.compare:has(.compare-input:focus-visible) .compare-handle::after {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+.compare-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+}
+
+.compare-input::-webkit-slider-runnable-track {
+  height: 100%;
+  background: transparent;
+}
+
+.compare-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: var(--compare-thumb);
+  height: 100%;
+  border: 0;
+}
+
+.compare-input::-moz-range-thumb {
+  width: var(--compare-thumb);
+  height: 100%;
+  border: 0;
+}

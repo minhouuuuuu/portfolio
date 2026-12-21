@@ -47,5 +47,19 @@ export const stats: Figure[] = [
   },
 ]
 
+/**
+ * What the Colophon shows before the visitor's own figures arrive, and
+ * without JavaScript (ART_DIRECTION §8): the last lab run of QA.md, row S6b
+ * (Lighthouse mobile, simulated phone). 60 fps is the budget (BRIEF §9), not
+ * a measurement.
+ */
+export const labMetrics = {
+  fps: 60,
+  lcpMs: 753,
+  /** "JS chargé": loaded at `load` and just after, gzip. */
+  jsKB: 247.6,
+  source: 'docs/redesign/QA.md, Phase 4, S6b',
+} as const
+
 /** Last change to the home's content, for the sitemap (ISO date). */
 export const homeUpdated = '2026-12-17'
