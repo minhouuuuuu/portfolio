@@ -38,6 +38,14 @@ export const en = {
   },
   footer: {
     navLabel: 'Footer',
+    backstage: 'Backstage',
+  },
+  erratum: {
+    eyebrow: 'Erratum',
+    title: 'This page was never printed.',
+    body: 'The address is wrong, or the page has moved. These ones did get printed:',
+    home: 'Home',
+    navLabel: 'Pages',
   },
   cursor: {
     hold: 'Hold',

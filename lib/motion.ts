@@ -203,3 +203,47 @@ export const footerStretch = {
   /** Scroll progress to stretch: slow to start, slow to land on the last row. */
   ease: [0.37, 0, 0.63, 1],
 } as const
+
+/**
+ * The Vietnamese ASCII glow of the footer (slice S11). Soft glows drawn in
+ * letters, which the pointer lights up and scrambles. Each swap covers one
+ * cell of a patch under `radius`, at low ink, far under the WCAG 2.3.1 flash
+ * area; the patch settles back to the still glow over `settle`.
+ */
+export const footerAscii = {
+  /** Disturbed cells change this many times a second. */
+  shuffleHz: 12,
+  /** Seconds for a disturbed cell to settle back to the still glow. */
+  settle: 0.9,
+  /** Reach of the pointer's glow, CSS px. */
+  radius: 120,
+  /** How much the pointer adds to the glow at its centre, 0 to 1. */
+  glow: 0.55,
+} as const
+
+/**
+ * The footer's wordmark in relief on the canvas (slice S11): the same lamp
+ * as the hero, but the plate stands out of the paper. The lamp rests at the
+ * top left and follows the pointer on the `light` spring.
+ */
+export const footerRelief = {
+  /** Lamp at rest, in half-sizes of the view from the name's centre. */
+  rest: { x: -0.75, y: -0.85 },
+  /** How far the lamp can stray from the name, in the same unit. */
+  reach: 1.6,
+} as const
+
+/**
+ * The 404 "Erratum": the colour plates of the headline printed out of
+ * register. The pointer pulls them further apart, up to `regMax`, and they
+ * settle over `duration.ui` on the reveal curve.
+ */
+export const erratum = {
+  /** Offset of the vermilion and the grey plate at rest, CSS px. */
+  rest: [
+    [3, -2],
+    [-2, 3],
+  ],
+  /** Extra offset the pointer can add, CSS px. */
+  regMax: 6,
+} as const

@@ -211,11 +211,21 @@ html:not(.js) .chrome-nav {
 .chrome-bl,
 .chrome-br,
 #main,
+.site-footer,
 .stage {
   transition: translate var(--drawer-in);
 }
 
-html:has(#site-menu[open]) :is(.chrome-tl, .chrome-tr, .chrome-bl, .chrome-br, #main, .stage) {
+/* The bottom corners keep their own fade (the footer, below). */
+.chrome-bl,
+.chrome-br {
+  transition:
+    translate var(--drawer-in),
+    opacity var(--motion-ui) var(--motion-ease-reveal),
+    visibility var(--motion-ui);
+}
+
+html:has(#site-menu[open]) :is(.chrome-tl, .chrome-tr, .chrome-bl, .chrome-br, #main, .site-footer, .stage) {
   translate: calc(-1 * var(--drawer-w)) 0;
 }
 
@@ -271,7 +281,9 @@ html:has(#site-menu[open]) .menu-toggle {
   letter-spacing: -0.03em;
   text-decoration: none;
   /* A raking light from the upper left lifts the hovered link (ART_DIRECTION §8). */
-  transition: text-shadow var(--motion-ui) var(--motion-ease-reveal);
+  transition:
+    text-shadow var(--motion-ui) var(--motion-ease-reveal),
+    translate var(--motion-ui) var(--motion-ease-reveal);
 }
 
 .menu-link-label {
@@ -279,10 +291,30 @@ html:has(#site-menu[open]) .menu-toggle {
   background-size: 0% 2px, 100% 2px;
 }
 
+/* Relief on hover (ART_DIRECTION §8): the link rises out of the drawer's
+   paper. The lamp is the pointer (Menu.tsx writes its direction, -1 to 1,
+   from the link's centre); at rest and for the keyboard it stands at the top
+   left. A lit rim on the side facing it, a short contact shadow and a soft
+   cast shadow on the far side, both warm. The drawer is in the top layer,
+   above the shared canvas, so this relief is CSS. */
+.menu-link {
+  --lamp-x: 0.7;
+  --lamp-y: 0.7;
+}
+
 .menu-link:is(:hover, :focus-visible) {
   text-shadow:
-    -1px -1px 0 rgb(255 255 255 / 0.9),
-    2px 3px 4px rgb(58 44 28 / 0.28);
+    calc(var(--lamp-x) * -1px) calc(var(--lamp-y) * -1px) 0 rgb(255 255 255 / 0.9),
+    calc(var(--lamp-x) * 1.5px) calc(var(--lamp-y) * 1.5px) 1px rgb(58 44 28 / 0.32),
+    calc(var(--lamp-x) * 6px) calc(var(--lamp-y) * 8px) 12px rgb(58 44 28 / 0.18);
+  translate: calc(var(--lamp-x) * -1px) calc(var(--lamp-y) * -1px);
+}
+
+@media (prefers-contrast: more), (forced-colors: active) {
+  .menu-link:is(:hover, :focus-visible) {
+    text-shadow: none;
+    translate: none;
+  }
 }
 
 .menu-link:hover .menu-link-label {
@@ -437,7 +469,7 @@ html:has(#site-menu[open]) .ink-cursor {
   .menu-drawer:not([open]),
   .menu-drawer-body,
   .menu-drawer:not([open]) .menu-drawer-body,
-  html:has(#site-menu[open]) :is(.chrome-tl, .chrome-tr, .chrome-bl, .chrome-br, #main, .stage) {
+  html:has(#site-menu[open]) :is(.chrome-tl, .chrome-tr, .chrome-bl, .chrome-br, #main, .site-footer, .stage) {
     translate: none;
   }
 
@@ -473,6 +505,11 @@ html:has(#site-menu[open]) .ink-cursor {
 
   .menu-link {
     transition: none;
+  }
+
+  /* The light still shows the relief; nothing moves. */
+  .menu-link:is(:hover, :focus-visible) {
+    translate: none;
   }
 }
 
@@ -590,4 +627,90 @@ html:has(#site-menu[open]) .ink-cursor {
 .stretch-name-letter > .stretch-name-foot {
   clip-path: inset(calc(var(--cut) * 1em) -0.3em -0.3em -0.3em);
   transform: translateY(calc(var(--x) * 1em));
+}
+
+/* ─── Footer: the bottom corners step aside (FooterStage) ─ */
+
+/* While the big letters pass under "See all work" and the clock, those
+   could not be read: they fade out, and come back once the letters have
+   gone by. A focused link stays. */
+html[data-footer-under] :is(.chrome-bl, .chrome-br):not(:focus-within) {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* ─── Footer: the ASCII glow and the relief (S11) ───────── */
+
+.site-footer-mark {
+  position: relative;
+  display: flow-root;
+}
+
+/* Vietnamese letters in faint ink behind the name (FooterAscii). On the ink
+   letters they vanish, ink on ink; on the paper they draw the glow. */
+.footer-ascii {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  font-size: 10px;
+  line-height: 1.2;
+  letter-spacing: 0;
+  white-space: pre;
+  color: var(--color-ink);
+  opacity: 0.2;
+  pointer-events: none;
+  user-select: none;
+  contain: strict;
+}
+
+.footer-ascii > span {
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .footer-ascii {
+    font-size: 12px;
+  }
+}
+
+.site-footer-mark .stretch-name {
+  position: relative;
+}
+
+/* The canvas now draws the name in relief, under the page: the DOM letters
+   stay for layout and selection, in transparent ink. */
+.site-footer[data-relief='ready'] .stretch-name-word {
+  color: transparent;
+  transition: color var(--motion-micro) ease-out;
+}
+
+/* The Backstage button, set like the other links of the row. */
+.footer-backstage {
+  min-height: 24px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.footer-backstage[aria-pressed='true'] {
+  color: var(--color-seal);
+}
+
+html:not(.js) .footer-backstage {
+  display: none;
+}
+
+@media (prefers-contrast: more), (forced-colors: active) {
+  .footer-ascii {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chrome-bl,
+  .chrome-br {
+    transition: opacity var(--motion-fadeReduced) linear, visibility var(--motion-fadeReduced);
+  }
 }

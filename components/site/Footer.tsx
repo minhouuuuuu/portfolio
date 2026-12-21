@@ -3,12 +3,18 @@ import { Link } from '@/components/primitives/Link'
 import { cv, person } from '@/content/site'
 import { getDictionary, localePath, type Lang } from '@/lib/i18n'
 import { isPublished } from '@/lib/seo'
+import { BackstageButton } from './BackstageButton'
+import { FooterAscii } from './FooterAscii'
+import { FooterStage } from './FooterStage'
 import { StretchName } from './StretchName'
 
 // The site footer (SITEMAP §6, slice S11): the pages and the contact links
 // set small on the right, the name across the whole width, and the
 // copyright line. The name stretches as the page reaches its end
-// (StretchName). The Backstage button joins it with slice S12.
+// (StretchName), over a glow of Vietnamese letters (FooterAscii), and once
+// the page has loaded it is drawn in relief on the shared canvas
+// (FooterStage). The Backstage button flips the colour tokens; the full mode
+// is slice S12.
 
 export function Footer({ lang }: { lang: Lang }) {
   const t = getDictionary(lang)
@@ -62,12 +68,17 @@ export function Footer({ lang }: { lang: Lang }) {
         </ul>
       </div>
 
-      <StretchName name={person.name} />
+      <div className="site-footer-mark">
+        <FooterAscii />
+        <StretchName name={person.name} />
+      </div>
+      <FooterStage />
 
       <div className="site-footer-base ui">
         <p>
           © {year} <span lang="vi">{person.name}</span> · {person.city[lang]}
         </p>
+        <BackstageButton label={t.footer.backstage} />
         <ul>
           {socials.map((s) => (
             <li key={s.href}>
