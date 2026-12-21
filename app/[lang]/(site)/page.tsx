@@ -5,6 +5,7 @@ import { Contact } from '@/components/home/Contact'
 import { Foreword } from '@/components/home/Foreword'
 import { PressRoom } from '@/components/home/PressRoom'
 import { Proofs } from '@/components/home/Proofs'
+import { Route } from '@/components/home/Route'
 import { HeroShell } from '@/components/relief/HeroShell'
 import { JsonLd } from '@/components/site/JsonLd'
 import { alternates, getDictionary, hasLocale } from '@/lib/i18n'
@@ -38,6 +39,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
       <PressRoom lang={lang} t={t.lab} />
       <Errata lang={lang} t={t.errata} />
       <Contact lang={lang} t={t.contact} externalHint={t.chrome.externalHint} />
+      <Route lang={lang} t={t.route} />
     </>
   )
 }

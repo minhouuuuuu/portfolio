@@ -26,6 +26,7 @@ Les colonnes :
 | S7 Errata | 162,5 KB (+0,2) | 247,9 KB (+0,3) | 100 / 100 / 100 / 100 | 903 ms | 3 ms | à venir |
 | S11 Footer, menu, 404 | 203,6 KB (base 200,9 KB) | + 13,0 KB (relief du footer, après le load, à l'approche) | — | — | — | — |
 | S10 Contact | +0,7 KB | — | — | — | — | — |
+| S8 Route | +1,8 KB (A/B : 205 076 → 206 884 o gzip, tous les scripts du HTML) | — | — | — | — | — |
 
 Ce qui change :
 
@@ -55,3 +56,4 @@ Ce qui change :
 | S7 | 136 | 155 (+2 ignorés) | 0 violation (`/`, `/fr`) | 1440 et 390 : la pile en cours, les quatre marques tracées, FR, mobile en colonne | marques déjà tracées, pas de pile animée | cartes et marques en SVG statique |
 | S11 | 144 | 188 passés, 5 ignorés (souris ou tactile seulement) | 0 violation (footer en fin de page, 404) | 1440 et 390 : footer à 30 %, 60 % et 100 % de l'étirement, glow sous le pointeur, menu ouvert sur le footer, Backstage, 404 EN et FR | pas de relief, glow fixe, plaques fixes | nom à l'encre, pas de bouton Backstage ni de glow, 404 dans les deux langues |
 | S10 | 134 | 159 (+2 à la souris seulement) | 0 violation (`#contact`, copié ou non, desktop et mobile ; `/`, `/fr`) | 1440 et 390 : repos, copié, coche à mi-tracé, FR, reduced motion, sans JS | coche sans tracé | lien `mailto:`, CV en liens, phrase sans horloge, pas de « Copy » |
+| S8 | 152 | 157 (6 ignorés : desktop seulement ou mobile seulement) | 0 violation (`/`, `/fr`) | 1440 : épinglée à 0, 35, 70 et 100 % ; 390 : carte et colonne ; 1440 reduced motion | colonne, ligne entière, 8 841 km, pas de pin ni de scrubber | jalons et distance en texte, scrubber masqué |

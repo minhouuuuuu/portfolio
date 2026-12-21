@@ -334,3 +334,17 @@ export const erratum = {
 export const copyFeedback = {
   hold: 2.4,
 } as const
+
+/**
+ * The Route (slice S8). On wide screens the section holds still while the
+ * milestones slide past, the line draws itself and the km count up, all on
+ * the scroll; on phones and under reduced motion it is a plain column.
+ */
+export const routeMotion = {
+  /** Px of page scroll per px the milestones travel sideways. */
+  scrollPerPx: 1.5,
+  /** At least this many screens of scroll while pinned, so the km never race. */
+  minScreens: 1.6,
+  /** Seconds for the line and the km on phones, once the map is in view. */
+  countUp: 1.1,
+} as const
