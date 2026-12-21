@@ -7,10 +7,11 @@ import { getDictionary, localePath, type Lang } from '@/lib/i18n'
 import { isPublished } from '@/lib/seo'
 import { LangSwitch } from './LangSwitch'
 import { Menu } from './Menu'
+import { SoundToggle } from './SoundToggle'
 
 // The fixed chrome in the four corners (BRIEF §6.01, SITEMAP §6): the seal
-// home, the menu, "See all work", and the Hanoi clock with the language link.
-// The sound toggle joins the bottom right in slice S13.
+// home, the menu, "See all work", and the Hanoi clock with the sound toggle
+// and the language link.
 
 export function SiteChrome({ lang }: { lang: Lang }) {
   const t = getDictionary(lang)
@@ -114,6 +115,7 @@ export function SiteChrome({ lang }: { lang: Lang }) {
 
       <div className="chrome-br ui">
         <HanoiClock label={t.chrome.clock} />
+        <SoundToggle label={t.chrome.sound} />
         <LangSwitch lang={lang} short={t.chrome.otherLanguage.short} name={t.chrome.otherLanguage.name} />
       </div>
     </header>

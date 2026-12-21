@@ -102,6 +102,62 @@ html:not(.js) .chrome-nav {
   color: var(--color-ink-muted);
 }
 
+/* Sound off / on (S13): the word, and a small square of ink when it is on. */
+.sound-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-block: 6px;
+  color: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+}
+
+.sound-toggle[aria-pressed='true'] {
+  color: var(--color-ink);
+}
+
+.sound-mark {
+  width: 7px;
+  height: 7px;
+  border: 1px solid currentColor;
+  transition: background-color var(--motion-micro) ease-out;
+}
+
+.sound-toggle[aria-pressed='true'] .sound-mark {
+  background: currentColor;
+}
+
+@media (forced-colors: active) {
+  .sound-toggle[aria-pressed='true'] .sound-mark {
+    forced-color-adjust: none;
+    background: ButtonText;
+  }
+}
+
+/* On a phone the corner holds two lines: the clock above, sound and
+   language below, clear of "See all work". */
+@media (width < 40rem) {
+  html.js .chrome-br {
+    /* As wide as the clock, so the box stays off the link on the left. */
+    width: min-content;
+    white-space: nowrap;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    row-gap: 0;
+  }
+
+  html.js .chrome-br > :first-child {
+    flex-basis: 100%;
+    text-align: right;
+  }
+}
+
+/* It needs JavaScript to do anything. */
+html:not(.js) .sound-toggle {
+  display: none;
+}
+
 .lang-switch {
   min-width: 24px;
   color: var(--color-ink);

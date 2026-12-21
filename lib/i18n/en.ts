@@ -23,6 +23,8 @@ export const en = {
     /** The link to the same page in the other language. */
     otherLanguage: { short: 'FR', name: 'Français' },
     externalHint: '(another site)',
+    /** The sound toggle; aria-pressed says whether it is on. */
+    sound: 'Sound',
   },
   nav: {
     work: 'Work',
