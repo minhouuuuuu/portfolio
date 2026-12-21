@@ -33,14 +33,19 @@ function isInternal(href: string, download: unknown) {
   return (href.startsWith('/') || href.startsWith('#')) && !download && !/\.[a-z0-9]+$/i.test(href)
 }
 
-export function Button(props: ButtonProps) {
-  const { variant = 'solid', className, children } = props
-  const classes = cx(
+/** The classes of a button, for an element that is not a Button (TrackedLink). */
+export function buttonClasses(variant: ButtonVariant = 'solid', className?: string) {
+  return cx(
     'press ui inline-flex min-h-10 items-center justify-center gap-2 select-none',
     'disabled:cursor-not-allowed disabled:opacity-50',
     variants[variant],
     className,
   )
+}
+
+export function Button(props: ButtonProps) {
+  const { variant = 'solid', className, children } = props
+  const classes = buttonClasses(variant, className)
 
   if (props.href !== undefined) {
     const { href, variant: _v, className: _c, children: _ch, ...rest } = props

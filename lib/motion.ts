@@ -326,3 +326,11 @@ export const erratum = {
   /** Extra offset the pointer can add, CSS px. */
   regMax: 6,
 } as const
+
+/**
+ * The Contact's copy button (slice S10): the check is drawn over `duration.ui`
+ * on the reveal easing, and stays this long before "Copy" comes back (s).
+ */
+export const copyFeedback = {
+  hold: 2.4,
+} as const

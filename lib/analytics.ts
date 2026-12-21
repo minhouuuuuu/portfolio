@@ -13,7 +13,8 @@ export type AnalyticsEvent =
   | { name: 'scroll_past_hero' }
   | { name: 'case_study_open'; slug: string }
   | { name: 'cv_download'; locale: string }
-  | { name: 'contact_click'; method: 'email' }
+  /** copy: the address went to the clipboard; mailto: the mail app opened. */
+  | { name: 'contact_click'; method: 'copy' | 'mailto' }
   | { name: 'lab_enter' }
   | { name: 'lab_run'; slug: string }
 

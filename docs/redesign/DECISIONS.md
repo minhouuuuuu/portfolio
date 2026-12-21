@@ -818,3 +818,17 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
   - LCP : toujours le texte du `<h1>` sur `/`. CLS ≤ 0,0002 sur `/` et `/work/askar` (1440 et 390), la piste est sous le pli et masquée quand elle ne sert pas.
   - e2e : 155 tests verts, dont `e2e/showcase.spec.ts` (parallaxe, focus, boucle à la molette, clavier sans effet, Back sans redéclenchement, reduced motion, sans JS).
 - **À noter pour le footer.** La boucle se déclenche à la fin de sa piste, quoi qu'il y ait après. Si le footer « Boring » passe dans le layout, il faudra soit l'omettre sur les case studies, soit mettre la piste après lui.
+## D-NEXT-contact
+
+**Le Contact : l'adresse est le bouton, le CV à un clic, sans livre d'or.** Phase 4, tranche S10, 20 décembre 2026.
+
+- **L'email.** L'adresse en grande serif est un vrai lien `mailto:`. Avec JS, un clic simple la copie : `press` à 0,97, la coche se trace en `duration.ui` sur l'easing des reveals, et une région `aria-live="polite"` lit « Email address copied ». « Copy » revient après `copyFeedback.hold` (2,4 s, dans `lib/motion.ts`) et la coche repart par le même chemin. Un clic avec Cmd, Ctrl, Shift ou Alt garde le comportement du lien. Si le presse-papiers manque ou refuse, la messagerie s'ouvre. Un lien « Open in your mail app » reste à côté pour ceux qui la préfèrent.
+  - Options écartées : un `<button>` à côté de l'adresse en texte (deux cibles pour une même action, et rien sans JS) ; un `<button>` seul (sans JS, plus d'email du tout).
+  - Sans JS, le libellé « Copy » est masqué (`html:not(.js)`), et le texte pour lecteur d'écran « (Copy) » n'est rendu qu'après l'hydratation : le lien ne promet pas une copie qu'il ne peut pas faire.
+  - En reduced motion, la coche est là d'un coup (ART_DIRECTION §8).
+- **Le CV.** Deux liens directs vers les PDF (D-006), celui de la langue de la page en premier, avec le style `outline` de `Button` (`buttonClasses`, exporté pour l'occasion).
+- **L'horloge.** « It's 22:19 in Hanoi. I usually reply within 24 hours. » La phrase du brief §08. `useHanoiTime` est sorti de `HanoiClock` et sert aux deux. Avant l'hydratation et sans JS, la phrase devient « I live in Hanoi (GMT+7). » : jamais de `--:--` dans une phrase. Le délai de 24 heures vient du brief, pas du CV : à confirmer.
+- **Le badge** reprend D-006 mot pour mot, avec un point vermillon, le seul accent de la section (un point, pas du texte). En français : « Auparavant chez Izhak Interact · Disponible dès maintenant ». Sous l'horloge, « Remote, full-time or freelance. », d'après D-006.
+- **Analytics.** `contact_click` porte maintenant `method: 'copy' | 'mailto'` au lieu de `'email'`, pour distinguer la copie de l'ouverture de la messagerie. `cv_download` porte la langue du CV. Le suivi passe par deux îlots : `CopyEmail` et `TrackedLink`, un `<a>` qui envoie un événement au clic. Le reste de la section est du HTML serveur.
+- **Pas de livre d'or** (D-009).
+- **Impact** (build de prod, gzip des scripts référencés par le HTML de la home, A/B contre `redesign/relief`) : 200,1 KB avant, 200,8 KB après (+0,7 KB), sur `/` comme sur `/fr`. Ce compte gzip chaque fichier au niveau 9 ; il diffère de la colonne « JS HTML » de QA.md, mais l'écart A/B est le même. Aucune requête réseau de plus. Lighthouse : à lancer par toi.

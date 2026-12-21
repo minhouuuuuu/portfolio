@@ -158,3 +158,109 @@
     background: var(--color-paper);
   }
 }
+
+/* ── 08 Contact (components/home/Contact.tsx, CopyEmail.tsx) ──────────────
+   The address is the button: a click copies it, the control gives a little
+   (`press`), and the check is drawn in with the ink. */
+
+.copy-email {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+  text-decoration: none;
+  transform-origin: left center;
+}
+
+.copy-email-address {
+  font-size: clamp(1.5rem, 3.6vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 100% 1px;
+}
+
+/* Both states share one cell, so the swap moves nothing. */
+.copy-email-state {
+  display: inline-grid;
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius-pill);
+  padding: 0.35rem 0.85rem;
+  transition: border-color var(--motion-micro) ease-out;
+}
+
+.copy-email:hover .copy-email-state {
+  border-color: var(--color-ink);
+}
+
+.copy-email-idle,
+.copy-email-done {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: opacity var(--motion-micro) ease-out;
+}
+
+.copy-email-done {
+  opacity: 0;
+}
+
+.copy-email[data-copied] .copy-email-idle {
+  opacity: 0;
+}
+
+.copy-email[data-copied] .copy-email-done {
+  opacity: 1;
+}
+
+.copy-email-done path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  /* It leaves the way it came: undrawn on the same curve. */
+  transition: stroke-dashoffset var(--motion-ui) var(--motion-ease-reveal);
+}
+
+.copy-email[data-copied] .copy-email-done path {
+  stroke-dashoffset: 0;
+}
+
+/* Without JavaScript the link only opens the mail app: no "Copy". */
+html:not(.js) .copy-email-state {
+  display: none;
+}
+
+/* Reduced motion: the check is there at once (ART_DIRECTION §8). */
+@media (prefers-reduced-motion: reduce) {
+  .copy-email-done path {
+    transition: none;
+  }
+}
+
+.contact-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  justify-self: start;
+  border: 1px solid var(--color-rule);
+  /* Round on one line, still tidy when a phone wraps it onto two. */
+  border-radius: 1.25rem;
+  background: var(--color-paper-raised);
+  padding: 0.4rem 0.9rem;
+}
+
+/* The one accent of the section: a dot of vermillion, never text. */
+.contact-status-dot {
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: 50%;
+  background: var(--color-seal);
+}

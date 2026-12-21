@@ -27,6 +27,17 @@ describe('dictionaries', () => {
   })
 })
 
+describe('contact', () => {
+  it('puts the Hanoi time once in the sentence, and no em dash in the copy', () => {
+    for (const lang of locales) {
+      const c = getDictionary(lang).contact
+      expect(c.time.split('{time}'), lang).toHaveLength(2)
+      expect(c.timeFallback, lang).not.toContain('{time}')
+      for (const s of leaves(c)) expect(s, lang).not.toMatch(/[—–]/)
+    }
+  })
+})
+
 describe('paths', () => {
   it('recognises only the site languages', () => {
     expect(hasLocale('en')).toBe(true)
