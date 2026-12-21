@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { Foreword } from '@/components/home/Foreword'
 import { PressRoom } from '@/components/home/PressRoom'
 import { Proofs } from '@/components/home/Proofs'
+import { Route } from '@/components/home/Route'
 import { HeroShell } from '@/components/relief/HeroShell'
 import { JsonLd } from '@/components/site/JsonLd'
 import { alternates, getDictionary, hasLocale } from '@/lib/i18n'
@@ -34,6 +35,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
       <Foreword t={t.foreword} />
       <Proofs lang={lang} t={t.proofs} motionLabels={{ open: t.proofs.open }} />
       <PressRoom lang={lang} t={t.lab} />
+      <Route lang={lang} t={t.route} />
     </>
   )
 }
