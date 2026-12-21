@@ -5,11 +5,12 @@ import { cubicBezier } from '@/lib/easing'
 import { footerStretch } from '@/lib/motion'
 
 // The name in the footer, set across the whole width, whose capitals stretch
-// down as the page reaches its end (D-NEXT-footer). Each letter is drawn
-// three times, clipped in chrome.css: the top of the glyph, which stays put;
-// a thin band across the lower stems, scaled down from its top edge; and the
-// foot with its serifs, moved down by the same length. The stems grow, the
-// serifs and the accents keep their shape. Only transforms move, under one
+// down as the page reaches its end (D-NEXT-footer). A letter that stretches
+// is drawn three times, clipped in chrome.css: the glyph above its band,
+// which stays put; the band, a thin row where every edge is vertical
+// (lib/motion.ts), scaled down from its top edge into straight bars; and the
+// glyph below the band, moved down by the same length. The serifs, bowls and
+// accents keep their shape. Only transforms move, under one
 // custom property, --stretch, and the footer reserves the room they need.
 //
 // The server sends the name fully stretched, as it is at the end of the
@@ -103,9 +104,15 @@ export function StretchName({ name }: { name: string }) {
 
   const upper = name.normalize('NFC').toLocaleUpperCase('vi')
   let index = 0
+  const vars = {
+    '--stretch-max-wide': footerStretch.maxEm,
+    '--stretch-max-narrow': footerStretch.maxEmNarrow,
+    '--stretch-reserve-wide': footerStretch.reserveEm,
+    '--stretch-reserve-narrow': footerStretch.reserveEmNarrow,
+  } as CSSProperties
 
   return (
-    <p ref={ref} className="stretch-name" style={{ '--stretch-max-wide': footerStretch.maxEm, '--stretch-max-narrow': footerStretch.maxEmNarrow } as CSSProperties}>
+    <p ref={ref} className="stretch-name" style={vars}>
       <span className="sr-only" lang="vi">
         {name}
       </span>
@@ -113,8 +120,16 @@ export function StretchName({ name }: { name: string }) {
         {Array.from(upper).map((char, i) => {
           if (char === ' ') return <span key={i} className="stretch-name-space" />
           const length = footerStretch.lengths[index++ % footerStretch.lengths.length]
+          const band = footerStretch.bands[char]
+          // A letter with no clean band, or no length, stays as it is.
+          if (!band || !length) return <span key={i} className="stretch-name-letter">{char}</span>
+          const style = {
+            '--stretch-length': length,
+            '--band-top': band.center + band.height / 2,
+            '--band': band.height,
+          } as CSSProperties
           return (
-            <span key={i} className="stretch-name-letter" style={{ '--stretch-length': length } as CSSProperties}>
+            <span key={i} className="stretch-name-letter" data-stretch="" style={style}>
               <span>{char}</span>
               <span className="stretch-name-band">{char}</span>
               <span className="stretch-name-foot">{char}</span>
