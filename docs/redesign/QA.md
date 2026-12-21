@@ -23,6 +23,7 @@ Les colonnes :
 | S5 Index | 163,6 KB | 248,9 KB | 100 / 100 / 100 / 100 | 753 ms | 3 ms | 5 runs sur 6 à 100, LCP ≈ 759 ms, TBT 25 ms (`/`) et 25 ms (`/fr`) en médiane ; un run de `/` à 90 (TBT 430 ms) |
 | S6a Press Room | 163,7 KB | 249,0 KB | 100 / 100 / 100 / 100 | 753 ms | 3 ms | 100 sur les 6 runs, LCP ≈ 760 ms, TBT 28 ms (`/`) et 27 ms (`/fr`) en médiane |
 | S6b Press Room, suite | 162,3 KB | 247,6 KB | 100 / 100 / 100 / 100 | 753 ms | 3 ms | 100 sur les 6 runs, LCP ≈ 759 ms, TBT 22 ms (`/`) et 20 ms (`/fr`) en médiane |
+| S13 Son | +1,0 KB | +1,0 KB son coupé | — | — | — | — |
 
 Ce qui change :
 
@@ -34,6 +35,7 @@ Ce qui change :
 - **S5** : l'Index (D-040). Le HTML de la home ne change pas. +7,1 KB après le `load` : le préchargement de `/work` par « See all work → ». `/work` : 100 partout, LCP 752 ms (le `<h1>`), 159,1 KB référencés. Dans la CI, un run de `/` est tombé à 90 : une tâche « unattributable » de 454 ms à 0,68 s, avant tout script du site, comme le run de 270 ms de S1. Les deux autres runs sont à 24 et 25 ms.
 - **S6a** : le Press Room (D-041). La home ne change pas (+0,1 KB) : la section 04 n'a que des images. Une expérience ne charge son code qu'au clic, de 4,9 KB (ASCII Fluid) à 286 KB (`three/webgpu`). `/lab` et `/lab/donut` : 100 partout, LCP 1 053 ms (le premier poster, préchargé ; sans préchargement il était à 2 056 ms). Build : 769 KB gzip au lieu de 796, CSS 10 KB au lieu de 22, `node_modules` 481 Mo au lieu de 609.
 - **S6b** : B et C dans le Press Room, la Lab note, Lab dans l'Index (D-042). La home perd 1,4 KB (le panneau de prototype du hero est supprimé). `/lab/typeset` : 100 partout, LCP 752 ms (le titre). `/work` : 100 partout avec ses 16 lignes, 159,1 KB référencés. Ink Diffusion coûte 26,4 KB gzip et Typeset 23,6 KB après le `load`.
+- **S13** : le son (D-NEXT-sound). +1,0 KB dans le HTML de la home (le toggle et `lib/sound/index.ts`), mesuré en A/B contre `redesign/relief`. Son coupé, rien d'autre ne charge : le synthé (1,5 KB gzip) arrive au premier clic sur le toggle. Lighthouse à mesurer de ton côté.
 
 ## Vérifications par tranche
 
@@ -47,3 +49,4 @@ Ce qui change :
 | S5 | 130 | 119 (+2 à la souris seulement) | 0 violation (`/work`, `/fr/work`, Grid) | 1440 et 390 : List, Grid, filtre avec et sans JS, vignette au survol, FR | pas de vignette, fondu de la liste | filtres par ancres, pas de bascule Grid |
 | S6a | 133 | 137 (+2 à la souris seulement) | 0 violation (`/lab`, `/lab/donut`) | 1440 et 390 : `/lab`, FR, une expérience au repos et en marche, le piano sur mobile, la section 04, la 404 | posters seulement, aucune expérience ne démarre seule | poster, texte et budget |
 | S6b | 133 | 145 (+2 à la souris seulement) | 0 violation (`/lab`, `/lab/donut`, `/lab/typeset`) | 1440 et 390 : Typeset, Ink Diffusion sur mobile, `/work#lab`, la Lab note | le relief en fondu, sans Print run | nom encré en CSS, note et Index lisibles |
+| S13 | 144 | 152 sur 155 (+12 dans `sound.spec.ts`) ; 3 en échec hors son : `/work/salpa` et `/lab/donut` attendent un `/_next/image` qui ne répond pas sur ce poste | pas de nouvelle passe axe ; toggle `aria-pressed`, nom fixe, focus visible | 1440 et 390 : toggle coupé et allumé, coin sur deux lignes de 320 à 390, `/styleguide#sound` | pas de répétition rapide (350 ms entre deux sons) | toggle masqué |

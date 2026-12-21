@@ -719,3 +719,26 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
 - **La Lab note LazyMotion**, sur `/lab#lazymotion`, avec les chiffres de l'audit de juin 2026 (`PERF_AUDIT_RESULTS.md`, retiré du dépôt depuis) : 328 → 336 KB gzip, annulé. Les Errata (S7) y renverront.
 - **Lab dans l'Index.** Les sept expériences ont leur ligne sous 2026 et le filtre Lab (7), avec leur poster en vignette. All passe de 9 à 16 lignes. Le modèle de l'Index devient `content/work-index.ts` : une ligne vient d'un projet ou d'une expérience.
 - **Immersive Garden.** La règle « on ne clone rien d'Immersive Garden » avait été ajoutée par erreur, d'après toi. Le style d'Immersive Garden est donc suivi au plus près : fond plâtre, bas-reliefs 3D en lumière rasante, curseur qui pilote la scène. Leur code, leurs modèles, leurs textures et leurs textes ne sont pas repris : ce sont leurs œuvres, et ce site doit tenir par lui-même. CLAUDE.md et ART_DIRECTION sont à jour. Le hero en 3D fera l'objet de sa propre tranche.
+
+## D-NEXT-sound
+
+**Le son : coupé par défaut, synthétisé en Web Audio, chargé seulement quand on l'allume.** Phase 4, tranche S13 (#15). Applique le §10 de ART_DIRECTION.
+
+- **Le toggle.** « Sound » (« Son » en FR) en bas à droite, entre l'horloge et la langue. Un `<button aria-pressed>` dont le nom ne change pas : l'état passe par `aria-pressed`, et à l'écran par un petit carré, plein quand le son est allumé. Il marche au clavier (Espace, Entrée). Le choix est gardé dans `localStorage` (`sound` = `on`). Sans JS, le bouton ne servirait à rien : il est masqué. Sous 40rem, le coin passe sur deux lignes (l'horloge au-dessus, son et langue en dessous), sinon il chevauchait « Voir tous les projets → » en FR.
+- **Rien ne charge avant l'activation.** `lib/sound/index.ts` part avec le chrome (≈ 1 KB gzip). Il garde l'état et expose `play(name)`, qui ne fait rien tant que le son est coupé : n'importe quelle feature peut l'appeler sans vérifier. Le synthé (`engine.ts` et `voices.ts`, 1,5 KB gzip) n'est importé qu'au premier clic sur le toggle. L'`AudioContext` est créé dans le clic lui-même, avant l'import, parce que Safari ne le démarre que dans un geste. Si le son était resté allumé à la visite précédente, le toggle s'affiche allumé, mais rien ne charge avant le premier `pointerdown` ou `keydown`. Total du son : ≈ 2,5 KB, loin des 60 KB.
+- **Pas d'échantillon.** Chaque son est fait de quelques couches de bruit filtré ou d'oscillateurs courts, avec une attaque rapide et une décroissance exponentielle. Les valeurs sont dans `lib/sound/voices.ts`. À chaque lecture, les fréquences bougent de quelques pour cent au hasard, pour que deux sons de suite ne soient pas identiques. À valider à l'écoute (D-037) :
+
+  | Son | Où | Comment |
+  | --- | --- | --- |
+  | `paper` | le menu qui entre et qui sort, ouvrir ou quitter un case study | bruit en passe-bande qui descend de 2,6 kHz à 900 Hz en 0,42 s, et 9 grains de bruit de 12 ms vers 5,2 kHz (les fibres qui craquent) |
+  | `brush` | une carte survolée à la souris (Proofs, Index, Lab) | bruit en passe-bande de 3,8 à 2,6 kHz, 0,1 s, très bas |
+  | `press` | appuyer sur la planche du hero (pointeur ou Espace) | sinus de 110 à 52 Hz sur 0,26 s (le coup sourd) et un bruit en passe-bas de 50 ms (le feutre) |
+  | `release` | relâcher la planche | bruit en passe-haut qui monte de 1,4 à 2,6 kHz, attaque lente, et 3 grains |
+  | `seal` | le sceau qui tombe à la fin du premier tirage | sinus de 150 à 70 Hz sur 0,16 s et un claquement de bois (bruit en passe-bande à 1,8 kHz, Q 3, 30 ms) |
+  | `type` | un bouton ou un filtre pressé, un lien survolé (à 40 %), la main sur le relief Typeset | un clic de bruit au-dessus de 3 kHz (8 ms), une résonance triangle vers 1,5 kHz (45 ms) et un corps sinus vers 420 Hz |
+
+  Pour écouter : `/styleguide#sound`. Chaque bouton allume le son et joue le sien, avec sa recette et sa durée.
+- **Son et image sur la même frame.** `play()` démarre au `currentTime` du contexte, dans l'événement ou le tick qui lance l'image : `showModal()` du menu, `startHandoff`, `pressDown` et `pressUp` du relief, la frame où le ressort du sceau touche le papier. Les boutons, les filtres et les liens passent par une délégation dans le synthé (`pointerdown`, `pointerover`, et `click` sans pointeur pour le clavier), donc leurs composants ne connaissent pas le son. Un élément qui fait son propre son porte `data-sound="none"`.
+- **Répétitions.** Un même son attend au moins 50 ms (`type`) à 400 ms (`seal`) avant de rejouer. En reduced motion, c'est 350 ms pour tous. Rien ne boucle, donc aucun battement autour de 0,2 Hz. Onglet caché : le contexte est suspendu et `play()` ne fait rien.
+- **Le piano du Press Room** garde son propre contexte : c'est un instrument qu'on lance soi-même, le toggle ne le coupe pas.
+- **Impact** (build de prod, gzip des scripts référencés par le HTML, A/B contre `redesign/relief`) : `/` +1,0 KB, `/work` +0,9 KB, `/lab` +0,9 KB, `/lab/typeset` +1,0 KB. C'est le toggle et `lib/sound/index.ts`. Le chunk du synthé n'est demandé qu'après l'activation (vérifié en e2e). Lighthouse : à mesurer de ton côté.
