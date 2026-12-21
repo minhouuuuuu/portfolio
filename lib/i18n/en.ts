@@ -69,9 +69,9 @@ export const en = {
     status: 'Previously at Izhak Interact · Available now',
     terms: 'Remote, full-time or freelance.',
     /** {time} is the time in Hanoi, HH:MM. */
-    time: "It's {time} in Hanoi. I usually reply within 24 hours.",
+    time: "It's {time} in Hanoi.",
     /** Before the clock is known, and without JavaScript. */
-    timeFallback: 'I live in Hanoi (GMT+7). I usually reply within 24 hours.',
+    timeFallback: 'I live in Hanoi (GMT+7).',
     copy: 'Copy',
     copied: 'Copied',
     /** Read out by screen readers once the address is on the clipboard. */

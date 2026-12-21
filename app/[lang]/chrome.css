@@ -721,7 +721,7 @@ html[data-footer-under] :is(.chrome-bl, .chrome-br):not(:focus-within) {
   letter-spacing: 0;
   white-space: pre;
   color: var(--color-ink);
-  opacity: 0.2;
+  opacity: 0.12;
   pointer-events: none;
   user-select: none;
   contain: strict;

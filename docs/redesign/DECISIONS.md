@@ -919,3 +919,15 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
 - **« Proofs » disparaît du texte visible** : « Works » en EN, « Projets » en FR (« Back to the works », « Next work », « Projet suivant », « Keep scrolling for the next work »). Les ancres deviennent `#work-<slug>`. Les noms internes du code (`Proofs.tsx`, `data-proof`) ne changent pas, personne ne les voit.
 - **Physics Particles de retour** : la physique était déjà celle de l'ancien site (mêmes rayons, lancer, explosion, inclinaison), mais elle n'apparaissait qu'en petite image fixe. Elle tourne de nouveau en grand, en tête du Press Room, aux couleurs du papier. `ExperimentPlayer` gagne `autostart` : démarrage une fois à l'écran, après `load` et un moment idle, jamais en reduced motion ni en Save-Data, sans prendre le focus. Matter.js (31 KB) n'arrive donc qu'après le LCP de /lab.
 - **Vérifié** : `tsc` propre, Vitest 187/187, Playwright 286 réussis et 9 ignorés.
+
+## D-056
+
+**Les questions ouvertes de la preview, tranchées par Claude à la demande de Minh (21/12/2026).**
+
+- **Lueur de lettres du pied de page** : trop chargée, elle disputait le nom. Encre de 0,2 à 0,12, et les trois foyers sont plus petits (rayons de 0,14 / 0,18 / 0,10 à 0,09 / 0,12 / 0,07). Le brouillage sous la souris ne change pas.
+- **G et I coupés à l'étirement maximal** : on garde. C'est ce que fait la référence (Boring) : les lettres les plus longues filent sous le bord, et la page ne change jamais de hauteur.
+- **« Je réponds en général sous 24 heures »** : retiré en EN et en FR. Le CV ne le dit pas, et la règle est de n'écrire que des faits du CV.
+- **Point de départ du comparateur ancien / nouveau site** : 50 %, comme aujourd'hui. Les deux captures sont visibles à parts égales dès l'arrivée, et c'est la valeur qu'on attend d'un comparateur.
+- **Décalage horaire de Strasbourg** : en direct (`Intl`, heure d'été comprise), comme aujourd'hui. Un UTC+1 fixe serait faux la moitié de l'année.
+- **Ville de BDR Thermea** : la ligne du CV ne nomme que le pays (« BDR Thermea France »). On garde le pays seul.
+- **Pied de page sur les case studies** : on garde le défilement qui enchaîne les projets. Le pied de page reste dans la page, après la piste, et on l'atteint au clavier (Fin), par les liens et en reduced motion, où la piste est masquée.

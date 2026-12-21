@@ -19,9 +19,9 @@ export function letterFor(intensity: number): string {
 
 /** Soft glows, in shares of the grid's width and height; r in shares of its width. */
 const GLOWS = [
-  { x: 0.12, y: 0.55, r: 0.14, a: 0.95 },
-  { x: 0.47, y: 0.95, r: 0.18, a: 0.8 },
-  { x: 0.8, y: 0.35, r: 0.1, a: 0.6 },
+  { x: 0.12, y: 0.6, r: 0.09, a: 0.95 },
+  { x: 0.47, y: 0.95, r: 0.12, a: 0.8 },
+  { x: 0.8, y: 0.4, r: 0.07, a: 0.6 },
 ] as const
 
 /**
