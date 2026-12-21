@@ -73,6 +73,103 @@ test('the name stretches with the scroll, without moving the page', async ({ pag
   expect(await pageHeight(page)).toBe(height)
 })
 
+test('slides aside with the page when the menu opens', async ({ page }) => {
+  await page.goto('/')
+  await page.waitForLoadState('load')
+  await scrollInto(page, 1)
+  const footer = page.locator('.site-footer')
+  const left = await footer.evaluate((f) => Math.round(f.getBoundingClientRect().left))
+  await page.getByRole('button', { name: 'Menu' }).click()
+  const dialog = page.getByRole('dialog', { name: 'Menu' })
+  const drawerW = await dialog.evaluate((d) => Math.round(d.getBoundingClientRect().width))
+  await expect.poll(() => footer.evaluate((f) => Math.round(f.getBoundingClientRect().left))).toBe(left - drawerW)
+  await page.keyboard.press('Escape')
+  await expect.poll(() => footer.evaluate((f) => getComputedStyle(f).translate)).toBe('none')
+})
+
+test('the bottom corners step aside while the letters pass under them', async ({ page }) => {
+  await page.goto('/')
+  await page.waitForLoadState('load')
+  const corner = page.locator('.chrome-bl')
+  await scrollInto(page, 0.5)
+  await expect.poll(() => page.evaluate(() => 'footerUnder' in document.documentElement.dataset)).toBe(true)
+  await expect.poll(() => corner.evaluate((el) => getComputedStyle(el).visibility)).toBe('hidden')
+  // At the very end the letters are above the corners again.
+  await scrollInto(page, 1)
+  await expect.poll(() => corner.evaluate((el) => getComputedStyle(el).visibility)).toBe('visible')
+  await page.evaluate(() => window.scrollTo(0, 0))
+  await expect.poll(() => page.evaluate(() => 'footerUnder' in document.documentElement.dataset)).toBe(false)
+})
+
+test('the name is drawn in relief on the canvas, or stays in ink', async ({ page }) => {
+  await page.goto('/')
+  await page.waitForLoadState('load')
+  await scrollInto(page, 1)
+  const footer = page.locator('.site-footer')
+  await expect.poll(() => footer.getAttribute('data-relief'), { timeout: 15_000 }).toMatch(/^(ready|off)$/)
+  const ink = () => page.locator('.stretch-name-word').evaluate((el) => getComputedStyle(el).color)
+  if ((await footer.getAttribute('data-relief')) === 'ready') await expect.poll(ink).toBe('rgba(0, 0, 0, 0)')
+  else expect(await ink()).toBe('rgb(14, 14, 12)')
+  // The name is read once either way.
+  await expect(footer.locator('.stretch-name .sr-only')).toHaveText('Nguyễn Minh')
+})
+
+test('the low tier keeps the ink letters', async ({ page }) => {
+  await page.goto('/?tier=low')
+  await page.waitForLoadState('load')
+  await scrollInto(page, 1)
+  await expect.poll(() => page.locator('.site-footer').getAttribute('data-relief'), { timeout: 15_000 }).toBe('off')
+  expect(await page.locator('.stretch-name-word').evaluate((el) => getComputedStyle(el).color)).toBe('rgb(14, 14, 12)')
+})
+
+test('a glow of Vietnamese letters sits behind the name, hidden from screen readers', async ({ page }) => {
+  await page.goto('/')
+  await page.waitForLoadState('load')
+  await scrollInto(page, 1)
+  const ascii = page.locator('.footer-ascii')
+  await expect(ascii).toHaveAttribute('aria-hidden', 'true')
+  await expect.poll(() => ascii.locator('span').count()).toBeGreaterThan(10)
+  const text = (await ascii.textContent()) ?? ''
+  expect(text).toMatch(/^[ aăâđeêoôơuư]+$/)
+  expect(text).toMatch(/[ơưu]/)
+  // Each row spans the width of the footer.
+  const [rowW, boxW] = await ascii.evaluate((el) => [el.firstElementChild!.getBoundingClientRect().width, el.getBoundingClientRect().width])
+  expect(rowW).toBeGreaterThan(boxW * 0.95)
+})
+
+test('the pointer scrambles the glow, on a mouse', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'touch screens get the still glow')
+  await page.goto('/')
+  await page.waitForLoadState('load')
+  await scrollInto(page, 1)
+  const ascii = page.locator('.footer-ascii')
+  await expect.poll(() => ascii.locator('span').count()).toBeGreaterThan(10)
+  const still = await ascii.textContent()
+  const box = (await page.locator('.site-footer-mark').boundingBox())!
+  for (let i = 0; i < 12; i++) await page.mouse.move(box.x + 300 + i * 30, box.y + box.height / 2 + (i % 2) * 20)
+  await expect.poll(() => ascii.textContent()).not.toBe(still)
+  // Once the pointer leaves and stops, the glow settles back.
+  await page.mouse.move(5, 5)
+  await expect.poll(() => ascii.textContent(), { timeout: 5_000 }).toBe(still)
+})
+
+test('the Backstage button switches the theme and remembers it', async ({ page }) => {
+  await page.goto('/')
+  await page.waitForLoadState('load')
+  const button = page.getByRole('contentinfo').getByRole('button', { name: 'Backstage' })
+  await expect(button).toHaveAttribute('aria-pressed', 'false')
+  await button.click()
+  await expect(button).toHaveAttribute('aria-pressed', 'true')
+  expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe('backstage')
+  expect(await page.evaluate(() => localStorage.getItem('relief:backstage'))).toBe('1')
+  await page.reload()
+  await expect(page.getByRole('contentinfo').getByRole('button', { name: 'Backstage' })).toHaveAttribute('aria-pressed', 'true')
+  expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe('backstage')
+  await page.getByRole('contentinfo').getByRole('button', { name: 'Backstage' }).click()
+  expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBeUndefined()
+  expect(await page.evaluate(() => localStorage.getItem('relief:backstage'))).toBeNull()
+})
+
 test.describe('under reduced motion', () => {
   test.use({ reducedMotion: 'reduce' })
 
@@ -88,6 +185,21 @@ test.describe('under reduced motion', () => {
     await page.waitForTimeout(300)
     expect(await band.evaluate((el) => getComputedStyle(el).transform)).toBe(before)
   })
+
+  test('no relief is loaded, and the glow stays still', async ({ page }) => {
+    await page.goto('/')
+    await page.waitForLoadState('load')
+    await scrollInto(page, 1)
+    await page.waitForTimeout(2000)
+    expect(await page.locator('.site-footer').getAttribute('data-relief')).toBeNull()
+    const ascii = page.locator('.footer-ascii')
+    await expect.poll(() => ascii.locator('span').count()).toBeGreaterThan(10)
+    const still = await ascii.textContent()
+    const box = (await page.locator('.site-footer-mark').boundingBox())!
+    for (let i = 0; i < 8; i++) await page.mouse.move(box.x + 300 + i * 30, box.y + box.height / 2)
+    await page.waitForTimeout(300)
+    expect(await ascii.textContent()).toBe(still)
+  })
 })
 
 test.describe('without JavaScript', () => {
@@ -99,5 +211,8 @@ test.describe('without JavaScript', () => {
     await expect(footer.locator('.stretch-name-word')).toBeVisible()
     await expect(footer.getByRole('link', { name: 'minhstrasbourg@gmail.com' })).toBeVisible()
     expect(await stretch(page)).toBe(1)
+    // Nothing to switch without a script, and no glow.
+    await expect(footer.getByRole('button', { name: 'Backstage' })).toBeHidden()
+    await expect(footer.locator('.footer-ascii')).toBeEmpty()
   })
 })

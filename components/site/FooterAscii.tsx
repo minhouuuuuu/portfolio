@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import { glowAt, scrambled, stillGrid } from '@/lib/footer/ascii'
+import { glowAt, RAMP, scrambled, stillGrid } from '@/lib/footer/ascii'
 import { footerAscii, spring as presets } from '@/lib/motion'
 import { Spring } from '@/lib/relief/spring'
 
@@ -35,7 +35,9 @@ export function FooterAscii() {
 
     const build = () => {
       const probe = document.createElement('span')
-      probe.textContent = 'ư'.repeat(20)
+      probe.textContent = 'a'.repeat(20)
+      // The rows are blocks (chrome.css); the probe must shrink to its text.
+      probe.style.display = 'inline-block'
       el.append(probe)
       const pr = probe.getBoundingClientRect()
       probe.remove()
@@ -89,8 +91,10 @@ export function FooterAscii() {
           const dx = (x + 0.5) * cellW - cx
           const dy = (y + 0.5) * cellH - cy
           const d2 = dx * dx + dy * dy
-          const lit = d2 < r2 ? footerAscii.glow * p * Math.exp((-3 * d2) / r2) : 0
-          if (lit > 0.01 || energy[i] > 0) live = true
+          let lit = d2 < r2 ? footerAscii.glow * p * Math.exp((-3 * d2) / r2) : 0
+          // A trace of light would leave a letter off its still glow for good.
+          if (lit < 0.01) lit = 0
+          if (lit > 0 || energy[i] > 0) live = true
           text += scrambled(still[i] + lit, energy[i], x, y, tick)
         }
         if (lines[y].textContent !== text) lines[y].textContent = text
@@ -178,7 +182,12 @@ export function FooterAscii() {
         visible = entries.some((e) => e.isIntersecting)
         if (visible && !built) {
           built = true
-          build()
+          // Measured in the web font, not in the fallback it replaces.
+          const cs = getComputedStyle(el)
+          document.fonts
+            .load(`${cs.fontSize} ${cs.fontFamily.split(',')[0]}`, RAMP.join(''))
+            .catch(() => [])
+            .then(build)
         }
         if (visible) wake()
       },

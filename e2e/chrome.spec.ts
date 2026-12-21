@@ -97,6 +97,21 @@ test.describe('the menu', () => {
     expect(Math.round(await page.evaluate(() => scrollY))).toBe(600)
   })
 
+  test('a hovered link rises in relief, lit from the pointer', async ({ page }, info) => {
+    test.skip(info.project.name !== 'desktop', 'no hover on touch screens')
+    await page.goto('/')
+    await page.waitForLoadState('load')
+    await page.getByRole('button', { name: 'Menu' }).click()
+    const link = page.locator('.menu-link').first()
+    await page.waitForTimeout(900)
+    expect(await link.evaluate((el) => getComputedStyle(el).textShadow)).toBe('none')
+    const box = (await link.boundingBox())!
+    await page.mouse.move(box.x + 10, box.y + 10)
+    await expect.poll(() => link.evaluate((el) => getComputedStyle(el).textShadow)).not.toBe('none')
+    // The light comes from the pointer, at the top left: the shadow falls to the bottom right.
+    expect(Number(await link.evaluate((el) => el.style.getPropertyValue('--lamp-x')))).toBeGreaterThan(0)
+  })
+
   test.describe('under reduced motion', () => {
     test.use({ reducedMotion: 'reduce' })
 

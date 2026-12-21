@@ -8,7 +8,7 @@
 export const RAMP = ['a', 'ă', 'â', 'đ', 'e', 'ê', 'o', 'ô', 'ơ', 'u', 'ư'] as const
 
 /** Under this, a cell is blank paper. */
-export const FLOOR = 0.12
+export const FLOOR = 0.2
 
 /** A letter of the ramp for an intensity, 0 to 1; a space below the floor. */
 export function letterFor(intensity: number): string {
@@ -19,9 +19,9 @@ export function letterFor(intensity: number): string {
 
 /** Soft glows, in shares of the grid's width and height; r in shares of its width. */
 const GLOWS = [
-  { x: 0.16, y: 0.42, r: 0.22, a: 0.95 },
-  { x: 0.55, y: 0.92, r: 0.3, a: 0.8 },
-  { x: 0.88, y: 0.3, r: 0.16, a: 0.6 },
+  { x: 0.12, y: 0.55, r: 0.14, a: 0.95 },
+  { x: 0.47, y: 0.95, r: 0.18, a: 0.8 },
+  { x: 0.8, y: 0.35, r: 0.1, a: 0.6 },
 ] as const
 
 /**
