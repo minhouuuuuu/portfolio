@@ -11,7 +11,7 @@
 // of the DOM stay.
 
 import { footerRelief, spring as presets } from '@/lib/motion'
-import { STRETCH_BAND, STRETCH_CUT } from '@/lib/footer/stretch'
+import { STRETCH_BASELINE } from '@/lib/footer/stretch'
 import { loadStage, type StageFrame, type StageStats } from '@/lib/stage/stage'
 import { createProgram, drawFullscreen, FULLSCREEN_VS } from './engine/gl'
 import { prewarmField, releaseField } from './heightmap/field'
@@ -32,22 +32,25 @@ precision highp float;
 #define RAISED
 #define EDGE_FADE
 ${RELIEF_UNIFORMS_GLSL}
-uniform vec4 uLetters[${MAX_LETTERS}]; // left, right (CSS px), stretch (CSS px), unused
+// Per letter, CSS px: left and right edges, the stretch, and the band's top
+// from the top of the view; then the band's height.
+uniform vec4 uLetters[${MAX_LETTERS}];
+uniform float uBands[${MAX_LETTERS}];
 uniform int uLetterCount;
-uniform float uCut;  // the cut line, CSS px from the top of the view
-uniform float uBand; // the band's height, CSS px
 
 // lib/footer/stretch.ts, stretchSource, per letter.
 vec2 warpCss(vec2 css) {
   float x = 0.0;
+  float cut = 0.0;
+  float band = 1.0;
   for (int i = 0; i < ${MAX_LETTERS}; i++) {
     if (i >= uLetterCount) break;
     vec4 l = uLetters[i];
-    if (css.x >= l.x && css.x < l.y) { x = l.z; break; }
+    if (css.x >= l.x && css.x < l.y) { x = l.z; cut = l.w; band = uBands[i]; break; }
   }
   float y = css.y;
-  if (x <= 0.0 || y < uCut) return css;
-  if (y < uCut + uBand + x) return vec2(css.x, uCut + (y - uCut) * uBand / (uBand + x));
+  if (x <= 0.0 || y < cut) return css;
+  if (y < cut + band + x) return vec2(css.x, cut + (y - cut) * band / (band + x));
   return vec2(css.x, y - x);
 }
 ${NOISE_GLSL}
@@ -67,6 +70,8 @@ export interface FooterReliefOptions {
   letters: HTMLElement[]
   /** Share of the longest stretch for each letter, as in lib/motion.ts. */
   lengths: readonly number[]
+  /** The band each capital stretches through, em above the baseline. */
+  bands: Record<string, { center: number; height: number }>
   /** The canvas drew the name: the DOM letters can step aside. */
   onReady: () => void
   /** The stage gave up (too slow, or the GPU dropped the context). */
@@ -78,10 +83,13 @@ export interface FooterRelief {
   destroy(): void
 }
 
+/** A stretching letter holds its capital three times (StretchName). */
+const charOf = (letter: HTMLElement) => [...(letter.textContent ?? '')][0] ?? ''
+
 /** The plain name at its DOM place, for the distance field and the ink mask. */
 async function rasterizeWordmark(view: HTMLElement, letters: HTMLElement[], scale: number, inkScale: number): Promise<ReliefLayers> {
   const cs = getComputedStyle(view)
-  const text = letters.map((l) => l.firstElementChild?.textContent ?? '').join('')
+  const text = letters.map(charOf).join('')
   await loadPrimaryFace(cs.fontStyle, cs.fontWeight, cs.fontSize, cs.fontFamily, text)
   const t0 = performance.now()
   const vr = view.getBoundingClientRect()
@@ -103,7 +111,7 @@ async function rasterizeWordmark(view: HTMLElement, letters: HTMLElement[], scal
     if ('lang' in ctx) (ctx as unknown as { lang: string }).lang = 'vi'
     const box = { l: Infinity, t: Infinity, r: -Infinity, b: -Infinity }
     for (const letter of letters) {
-      const char = letter.firstElementChild?.textContent ?? ''
+      const char = charOf(letter)
       const r = letter.getBoundingClientRect()
       const m = ctx.measureText(char)
       // CSS centres the font's ascent + descent inside the line box.
@@ -185,25 +193,31 @@ export async function mountFooterRelief(o: FooterReliefOptions): Promise<FooterR
   window.addEventListener('pointermove', onPointer, { passive: true })
 
   const letters = new Float32Array(MAX_LETTERS * 4)
+  const bands = new Float32Array(MAX_LETTERS)
+  const shares = new Float32Array(MAX_LETTERS)
   let count = 0
   let fontSize = 0
-  let cutPx = 0
   let maxEm = 0
-  // Letter columns and the cut line, in view CSS px; read again on resize.
+  // Letter columns and bands, in view CSS px; read again on resize. The
+  // lengths count letters only, as StretchName does; a letter without a
+  // clean band, or without a length, does not stretch.
   const measure = () => {
     const vr = o.view.getBoundingClientRect()
     const cs = getComputedStyle(o.view)
     fontSize = parseFloat(cs.fontSize)
     maxEm = parseFloat(cs.getPropertyValue('--stretch-max')) || 0
     count = Math.min(MAX_LETTERS, o.letters.length)
-    let top = 0
     for (let i = 0; i < count; i++) {
       const r = o.letters[i].getBoundingClientRect()
+      const band = o.bands[charOf(o.letters[i])]
+      const share = band ? (o.lengths[i % o.lengths.length] ?? 0) : 0
       letters[i * 4] = r.left - vr.left
       letters[i * 4 + 1] = r.right - vr.left
-      top = r.top - vr.top
+      // The band's top edge, from the top of the line box.
+      letters[i * 4 + 3] = r.top - vr.top + (band ? STRETCH_BASELINE - band.center - band.height / 2 : 0) * fontSize
+      bands[i] = (band?.height ?? 1) * fontSize
+      shares[i] = share
     }
-    cutPx = top + STRETCH_CUT * fontSize
   }
   measure()
 
@@ -232,13 +246,12 @@ export async function mountFooterRelief(o: FooterReliefOptions): Promise<FooterR
       moving = appear.step(f.dt) || moving
       // StretchName writes the eased progress inline; no style recalc to read it.
       const stretch = Number(o.view.style.getPropertyValue('--stretch') || 1)
-      for (let i = 0; i < count; i++) letters[i * 4 + 2] = stretch * (o.lengths[i % o.lengths.length] ?? 0) * maxEm * fontSize
+      for (let i = 0; i < count; i++) letters[i * 4 + 2] = stretch * shares[i] * maxEm * fontSize
       p.use()
       scene.setUniforms(p, { cssW: f.cssW, cssH: f.cssH, dpr: f.dpr, depth: appear.value, ink: 1, diep: 1, state: state(), paper, ink3, docX: f.docX, docY: f.docY, grain: f.grain })
       p.setArray('uLetters', 4, letters)
+      p.setArray('uBands', 1, bands)
       p.setInt('uLetterCount', count)
-      p.set('uCut', cutPx)
-      p.set('uBand', STRETCH_BAND * fontSize)
       ctx.drawCalls = 0
       drawFullscreen(ctx, null, f.width, f.height)
       if (firstFrame) {

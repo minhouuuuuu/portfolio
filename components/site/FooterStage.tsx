@@ -74,6 +74,7 @@ export function FooterStage() {
           view: name,
           letters,
           lengths: footerStretch.lengths,
+          bands: footerStretch.bands,
           onReady: () => (footer.dataset.relief = 'ready'),
           onLost: () => {
             relief = null

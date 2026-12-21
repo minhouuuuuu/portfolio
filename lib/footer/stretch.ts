@@ -5,14 +5,14 @@
 //
 // In em of the name, from the top of the line: the glyph above `cut` stays
 // put; the band from `cut` to `cut + band` is drawn down to `band + x`; the
-// foot below it moves down by `x`.
+// rest below it moves down by `x`. Each letter has its own band
+// (footerStretch.bands in lib/motion.ts).
 
-/** The cut line and the band, in em; the same numbers as chrome.css. */
-export const STRETCH_CUT = 0.79
-export const STRETCH_BAND = 0.04
+/** The baseline, in em from the top of the 1.3em line (chrome.css). */
+export const STRETCH_BASELINE = 1.0115
 
 /** Where a point at `y` of the stretched letter comes from on the plain one. */
-export function stretchSource(y: number, x: number, cut = STRETCH_CUT, band = STRETCH_BAND): number {
+export function stretchSource(y: number, x: number, cut: number, band: number): number {
   if (x <= 0 || y < cut) return y
   if (y < cut + band + x) return cut + ((y - cut) * band) / (band + x)
   return y - x
