@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react'
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from 'react'
 import { lockScroll } from '@/lib/scroll-lock'
 
 // The menu: a drawer on the right edge. When it opens, the page slides left
@@ -60,6 +60,21 @@ export function Menu({ labels, children }: { labels: { open: string; close: stri
     }
   }
 
+  // The hovered link rises out of the paper, lit from the pointer: the light
+  // falls on the side of the letters facing it, the shadow on the other
+  // (chrome.css). Only the direction is written here, -1 to 1 on each axis.
+  const onPointerMove = (e: PointerEvent<HTMLDialogElement>) => {
+    if (e.pointerType === 'touch') return
+    const link = (e.target as Element).closest<HTMLElement>('.menu-link')
+    if (!link) return
+    const r = link.getBoundingClientRect()
+    const dx = (r.left + r.width / 2 - e.clientX) / (r.width / 2)
+    const dy = (r.top + r.height / 2 - e.clientY) / (r.height / 2)
+    const len = Math.max(1, Math.hypot(dx, dy))
+    link.style.setProperty('--lamp-x', (dx / len).toFixed(3))
+    link.style.setProperty('--lamp-y', (dy / len).toFixed(3))
+  }
+
   // A modal dialog lets Tab leave for the browser's own toolbar after its last
   // link; the drawer keeps the focus going round inside instead.
   const onKeyDown = (e: KeyboardEvent<HTMLDialogElement>) => {
@@ -89,7 +104,7 @@ export function Menu({ labels, children }: { labels: { open: string; close: stri
       >
         {labels.open}
       </button>
-      <dialog ref={dialogRef} id="site-menu" className="menu-drawer" aria-label={labels.title} onClick={onDialogClick} onKeyDown={onKeyDown}>
+      <dialog ref={dialogRef} id="site-menu" className="menu-drawer" aria-label={labels.title} onClick={onDialogClick} onKeyDown={onKeyDown} onPointerMove={onPointerMove}>
         {/* Outside the scrolling body, so it stays where "Menu" was. */}
         <button type="button" className="menu-close ui" onClick={close}>
           {labels.close}
