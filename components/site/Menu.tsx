@@ -2,17 +2,20 @@
 
 import { useCallback, useEffect, useRef, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react'
 import { lockScroll } from '@/lib/scroll-lock'
+import { play } from '@/lib/sound'
 
 // The menu: a sheet of paper laid over the page from the top, where the
 // trigger is. A modal <dialog> gives the focus trap, Esc and the return of
 // focus to the button; chrome.css animates it in and out on the same path.
-// The links are server-rendered children.
+// The links are server-rendered children. The sheet rustles as it comes in
+// and as it leaves (lib/sound, a no-op while the sound is off).
 
 export function Menu({ labels, children }: { labels: { open: string; close: string; title: string }; children: ReactNode }) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const releaseRef = useRef<(() => void) | null>(null)
 
   const release = useCallback(() => {
+    if (releaseRef.current) play('paper')
     releaseRef.current?.()
     releaseRef.current = null
   }, [])
@@ -38,6 +41,7 @@ export function Menu({ labels, children }: { labels: { open: string; close: stri
     if (dialog.open) return
     releaseRef.current = lockScroll()
     dialog.showModal()
+    play('paper')
   }
 
   const onDialogClick = (e: MouseEvent<HTMLDialogElement>) => {
@@ -71,11 +75,11 @@ export function Menu({ labels, children }: { labels: { open: string; close: stri
 
   return (
     <>
-      <button type="button" className="chrome-tr menu-toggle ui" aria-haspopup="dialog" aria-controls="site-menu" onClick={open}>
+      <button type="button" className="chrome-tr menu-toggle ui" data-sound="none" aria-haspopup="dialog" aria-controls="site-menu" onClick={open}>
         {labels.open}
       </button>
       <dialog ref={dialogRef} id="site-menu" className="menu-sheet" aria-label={labels.title} onClick={onDialogClick} onKeyDown={onKeyDown}>
-        <button type="button" className="menu-close ui" onClick={close}>
+        <button type="button" className="menu-close ui" data-sound="none" onClick={close}>
           {labels.close}
         </button>
         {children}

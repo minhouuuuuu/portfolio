@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { spring as presets, stampDrop } from '@/lib/motion'
 import { Spring } from '@/lib/relief/spring'
+import { play } from '@/lib/sound'
 import type { Mount, ReliefHandle, Stage, VariantId } from '@/lib/relief/types'
 import { createPrintRun, PrintRunCounter } from './PrintRun'
 
@@ -25,12 +26,18 @@ function dropStamp(hero: HTMLElement) {
   s.setTarget(1)
   let last = 0
   let t = 0
+  let landed = false
   const tick = (now: number) => {
     const dt = last ? Math.min((now - last) / 1000, 1 / 20) : 1 / 60
     last = now
     t += dt
     const moving = s.step(dt)
     const p = s.value
+    // The knock on the frame the seal first touches the paper.
+    if (!landed && p >= 1) {
+      landed = true
+      play('seal')
+    }
     const scale = stampDrop.fromScale + (1 - stampDrop.fromScale) * p
     const rot = stampDrop.fromRotate + (stampDrop.toRotate - stampDrop.fromRotate) * p
     el.style.opacity = String(Math.min(1, t / stampDrop.appear))

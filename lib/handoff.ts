@@ -1,6 +1,7 @@
 import { cubicBezier } from './easing'
 import { duration, ease } from './motion'
 import { lerpRect, type Rect } from './proofs/geometry'
+import { play } from './sound'
 
 // The image handoff (BRIEF §03, D-001, D-038). A Proof's media box is copied
 // into a sheet fixed over the page; the route changes underneath; the sheet
@@ -75,12 +76,15 @@ function begin(slug: string, direction: Direction, box: HTMLElement) {
 /** A card was clicked: lift its media before the route changes. */
 export function startHandoff(slug: string, box: HTMLElement | null) {
   openedFromHome = slug
+  // The page turns: a sheet of paper, on the frame the route starts to change.
+  play('paper')
   if (!box || reduced()) return
   begin(slug, 'in', box)
 }
 
 /** Leaving a case study by Back: lift its hero. */
 export function startReturn(slug: string, box: HTMLElement | null) {
+  play('paper')
   if (!box || reduced()) return
   begin(slug, 'out', box)
 }

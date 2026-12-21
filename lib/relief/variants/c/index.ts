@@ -8,6 +8,7 @@
 // target, then every pixel looks up its cell and draws the sort from an atlas
 // rasterised at the exact device size of a cell.
 import { typeset } from '@/lib/motion'
+import { play, sound } from '@/lib/sound'
 import { bindTexture, createProgram, createTarget, createTexture, deleteTarget, drawFullscreen, FULLSCREEN_VS, type GL, type Target } from '../../engine/gl'
 import { mountRelief, type FrameInput } from '../../runtime'
 import { NOISE_GLSL, RELIEF_GLSL, RELIEF_UNIFORMS_GLSL } from '../../shaders/relief'
@@ -236,6 +237,11 @@ export const mount: Mount = (o) =>
       if (last && now - last.t < 40 && Math.hypot(e.clientX - last.x, e.clientY - last.y) < cellH / dpr) return
       trail.push({ x: e.clientX, y: e.clientY, t: now })
       if (trail.length > TRAIL) trail.shift()
+      // A sort knocked loose clacks, if the hand is over the type.
+      if (sound.isOn()) {
+        const r = o.name.getBoundingClientRect()
+        if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) play('type')
+      }
     }
     window.addEventListener('pointermove', onPointer, { passive: true })
     window.addEventListener('pointerdown', onPointer, { passive: true })
