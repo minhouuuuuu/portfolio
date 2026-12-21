@@ -130,6 +130,39 @@ export const en = {
     poster: 'A still of the experiment',
     notes: 'Lab notes',
   },
+  route: {
+    eyebrow: 'Itinerary',
+    title: 'Strasbourg to Hanoi',
+    intro: 'I’m Vietnamese. I spent eight years in France, in Strasbourg, and I now live in Hanoi. These are the stops in between, as my CV lists them.',
+    distance: 'km as the crow flies',
+    distanceNote: 'The great-circle distance between the two city centres, worked out from their coordinates.',
+    clocks: 'Local time',
+    timeIn: 'Time in',
+    scrub: 'Move along the route',
+    places: { strasbourg: 'Strasbourg', hanoi: 'Hanoi', france: 'France' },
+    milestones: {
+      mmi: {
+        title: 'BUT MMI, University of Strasbourg',
+        body: 'A three-year bachelor’s in computer science and web development, until September 2024.',
+      },
+      bdr: {
+        title: 'BDR Thermea',
+        body: 'Two years of work-study as a front-end developer and test engineer. I rebuilt a heat-pump diagnostics portal in React (17 screens, designed and then coded) and wrote test plans in English with the team in the Netherlands.',
+      },
+      viettel: {
+        title: 'Viettel Network',
+        body: 'A two-month full-stack internship in Hanoi: 20 REST endpoints on NestJS for network-operations dashboards.',
+      },
+      izhak: {
+        title: 'Izhak Interact and Ynov',
+        body: 'Two years as creative front-end developer at Izhak Interact, a Strasbourg agency, alongside a Master’s in software development at Ynov.',
+      },
+      hanoi: {
+        title: 'Hanoi',
+        body: 'The work-study ended in September 2026 and the Master’s in October. I live in Hanoi now and can start right away.',
+      },
+    },
+  },
 }
 
 export type Dictionary = typeof en

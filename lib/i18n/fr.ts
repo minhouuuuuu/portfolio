@@ -124,4 +124,37 @@ export const fr: Dictionary = {
     poster: 'Une image de l’expérience',
     notes: 'Notes de labo',
   },
+  route: {
+    eyebrow: 'Itinerary',
+    title: 'De Strasbourg à Hanoï',
+    intro: 'Je suis vietnamien. J’ai passé huit ans en France, à Strasbourg, et je vis maintenant à Hanoï. Voici les étapes entre les deux, telles que mon CV les donne.',
+    distance: 'km à vol d’oiseau',
+    distanceNote: 'La distance orthodromique entre les deux centres-villes, calculée à partir de leurs coordonnées.',
+    clocks: 'Heure locale',
+    timeIn: 'Heure à',
+    scrub: 'Avancer sur l’itinéraire',
+    places: { strasbourg: 'Strasbourg', hanoi: 'Hanoï', france: 'France' },
+    milestones: {
+      mmi: {
+        title: 'BUT MMI, Université de Strasbourg',
+        body: 'Un BUT de trois ans en informatique et développement web, jusqu’en septembre 2024.',
+      },
+      bdr: {
+        title: 'BDR Thermea',
+        body: 'Deux ans d’alternance comme développeur front-end et ingénieur test. J’ai refait en React un portail de diagnostic de pompes à chaleur (17 écrans, designés puis codés) et j’écrivais les plans de test en anglais avec l’équipe des Pays-Bas.',
+      },
+      viettel: {
+        title: 'Viettel Network',
+        body: 'Un stage full-stack de deux mois à Hanoï : 20 endpoints REST en NestJS pour des tableaux de bord d’exploitation réseau.',
+      },
+      izhak: {
+        title: 'Izhak Interact et Ynov',
+        body: 'Deux ans comme creative front-end developer chez Izhak Interact, une agence strasbourgeoise, en parallèle d’un master en développement logiciel à Ynov.',
+      },
+      hanoi: {
+        title: 'Hanoï',
+        body: 'L’alternance s’est terminée en septembre 2026, le master en octobre. Je vis à Hanoï et je peux commencer tout de suite.',
+      },
+    },
+  },
 }
