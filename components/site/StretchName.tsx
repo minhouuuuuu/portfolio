@@ -5,7 +5,7 @@ import { cubicBezier } from '@/lib/easing'
 import { footerStretch } from '@/lib/motion'
 
 // The name in the footer, set across the whole width, whose capitals stretch
-// down as the page reaches its end (D-NEXT-footer). A letter that stretches
+// down as the page reaches its end (D-045). A letter that stretches
 // is drawn three times, clipped in chrome.css: the glyph above its band,
 // which stays put; the band, a thin row where every edge is vertical
 // (lib/motion.ts), scaled down from its top edge into straight bars; and the

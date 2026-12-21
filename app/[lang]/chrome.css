@@ -164,7 +164,7 @@ html:not(.js) .sound-toggle {
   text-align: center;
 }
 
-/* ─── Menu drawer (D-NEXT-nav) ─────────────────────────── */
+/* ─── Menu drawer (D-046) ─────────────────────────── */
 
 /* The drawer lies under the right edge of the page. Opening slides the page
    left by the drawer's width; the drawer's edge travels with the page's edge,
@@ -616,7 +616,7 @@ html:has(#site-menu[open]) .ink-cursor {
   color: var(--color-ink);
 }
 
-/* The stretching name (components/site/StretchName.tsx, D-NEXT-footer).
+/* The stretching name (components/site/StretchName.tsx, D-045).
    Lengths are in em of the name, as unitless numbers so they can scale.
    The face is the static Fraunces whatever the display face: the bands in
    lib/motion.ts are measured on its glyphs, in em above the baseline, and

@@ -3,7 +3,7 @@ import { duration, ease, easeCss, handoffTiming } from './motion'
 import { lerpRect, type Rect } from './proofs/geometry'
 import { play } from './sound'
 
-// The invisible page change (BRIEF §03, D-001, D-038, D-NEXT-showcase).
+// The invisible page change (BRIEF §03, D-001, D-038, D-048).
 //
 // 1. Exit. The media box and the title that were clicked are copied into
 //    sheets fixed over the page, and a veil of the page's own paper covers
@@ -181,6 +181,9 @@ function hold() {
   releaseAt = 0
   if (holding) return
   holding = true
+  // Lenis (ScrollProvider) drops the inertia it still carries from the old
+  // page, which would otherwise pull the new one back to its old target.
+  dispatchEvent(new Event('handoff:hold'))
   addEventListener('wheel', swallow, { capture: true, passive: false })
   addEventListener('touchmove', swallow, { capture: true, passive: false })
 }

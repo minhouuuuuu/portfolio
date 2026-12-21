@@ -1,6 +1,6 @@
 // The footer's wordmark in relief (slice S11), a view of the shared canvas
 // (lib/stage) like the hero. The plate is the plain name, rasterised once
-// from the DOM letters; the stretch (D-NEXT-footer) is not baked in: the
+// from the DOM letters; the stretch (D-045) is not baked in: the
 // shader reads each pixel from where it was before the stretch, with the
 // same cut, band and lengths as the CSS (lib/footer/stretch.ts). So the
 // relief follows the scroll without rebuilding the distance field.
@@ -10,6 +10,7 @@
 // footer comes near; null where the tier says no WebGL, and the ink letters
 // of the DOM stay.
 
+import { isBackstage } from '@/lib/backstage'
 import { footerRelief, spring as presets } from '@/lib/motion'
 import { STRETCH_BASELINE } from '@/lib/footer/stretch'
 import { loadStage, type StageFrame, type StageStats } from '@/lib/stage/stage'
@@ -164,10 +165,15 @@ export async function mountFooterRelief(o: FooterReliefOptions): Promise<FooterR
   const root = document.documentElement
   let paper = cssColor(root, '--color-paper')
   let ink3 = cssColor(root, '--color-ink')
+  // Backstage draws the plate as lime contours, like the hero (lib/backstage.ts).
+  let accent = cssColor(root, '--color-seal')
+  let backstage = isBackstage() ? 1 : 0
   // Backstage changes the tokens under the canvas (lib/backstage.ts).
   const onTheme = () => {
     paper = cssColor(root, '--color-paper')
     ink3 = cssColor(root, '--color-ink')
+    accent = cssColor(root, '--color-seal')
+    backstage = isBackstage() ? 1 : 0
     stage.request()
   }
   window.addEventListener('backstagechange', onTheme)
@@ -248,7 +254,7 @@ export async function mountFooterRelief(o: FooterReliefOptions): Promise<FooterR
       const stretch = Number(o.view.style.getPropertyValue('--stretch') || 1)
       for (let i = 0; i < count; i++) letters[i * 4 + 2] = stretch * shares[i] * maxEm * fontSize
       p.use()
-      scene.setUniforms(p, { cssW: f.cssW, cssH: f.cssH, dpr: f.dpr, depth: appear.value, ink: 1, diep: 1, state: state(), paper, ink3, docX: f.docX, docY: f.docY, grain: f.grain })
+      scene.setUniforms(p, { cssW: f.cssW, cssH: f.cssH, dpr: f.dpr, depth: appear.value, ink: 1, diep: 1, state: state(), paper, ink3, accent, backstage, docX: f.docX, docY: f.docY, grain: f.grain })
       p.setArray('uLetters', 4, letters)
       p.setArray('uBands', 1, bands)
       p.setInt('uLetterCount', count)

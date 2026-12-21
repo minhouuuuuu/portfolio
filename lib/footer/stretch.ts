@@ -1,4 +1,4 @@
-// The geometry of the footer's stretch (D-NEXT-footer), shared by the CSS
+// The geometry of the footer's stretch (D-045), shared by the CSS
 // version (StretchName, chrome.css) and the relief on the canvas
 // (lib/relief/footer.ts), whose shader does the same thing backwards: for a
 // pixel of the stretched letter, where it was on the plain letter.

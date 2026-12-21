@@ -39,9 +39,9 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
       <Proofs lang={lang} t={t.proofs} motionLabels={{ open: t.proofs.open }} />
       <PressRoom lang={lang} t={t.lab} />
       <Errata lang={lang} t={t.errata} />
-      <Contact lang={lang} t={t.contact} externalHint={t.chrome.externalHint} />
       <Route lang={lang} t={t.route} />
       <Colophon lang={lang} t={t.colophon} pdf={t.contact.pdf} />
+      <Contact lang={lang} t={t.contact} externalHint={t.chrome.externalHint} />
     </>
   )
 }

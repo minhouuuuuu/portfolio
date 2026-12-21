@@ -20,7 +20,7 @@ export function parallaxOffset(o: { docTop: number; height: number; scrollY: num
 }
 
 /**
- * The two inner layers of a Proof (D-NEXT-showcase), from the same distance
+ * The two inner layers of a Proof (D-048), from the same distance
  * to the viewport's centre as the card: the media box trails its card by
  * `media` per px, clamped to `mediaMax`; the photo pans inside its box, from
  * -1 (card entering at the bottom: shifted up) to 1 (leaving at the top).

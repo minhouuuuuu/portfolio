@@ -1,6 +1,6 @@
 import type { SoundName } from './index'
 
-// How each sound is made (D-NEXT-sound). No samples: every voice is a few
+// How each sound is made (D-053). No samples: every voice is a few
 // layers of filtered noise or a short oscillator, each with a fast attack and
 // an exponential decay to silence. Gains are linear, before the master.
 // Loaded with the synth only, once the sound is on.

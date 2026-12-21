@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-// The seamless showcase (D-NEXT-showcase): the parallax list, the page change
+// The seamless showcase (D-048): the parallax list, the page change
 // that is not felt, and the loop back from the end of a case study to the
 // Proofs. Askar is followed by Brasserie Licorne in the Proofs' order.
 

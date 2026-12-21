@@ -12,7 +12,7 @@ import { LoopBack, LoopLink } from './LoopBack'
 // to the first. An ink bar under it fills as the reader scrolls it into view,
 // a CSS scroll-driven animation (work.css) with no script.
 //
-// Below it, the loop back (D-NEXT-showcase): the next project's picture
+// Below it, the loop back (D-048): the next project's picture
 // rises and grows, and scrolling on to the end of it takes the reader back
 // to the Proofs on the home, at that project, the picture landing on its
 // card (LoopBack). It is decoration over real links: without JS or under

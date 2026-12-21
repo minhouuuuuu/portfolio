@@ -6,7 +6,7 @@ import { useEffect, type ReactNode } from 'react'
 import { startReturn } from '@/lib/handoff'
 import { loopBack } from '@/lib/motion'
 
-// The loop back at the end of a case study (D-NEXT-showcase, NextProof).
+// The loop back at the end of a case study (D-048, NextProof).
 // The runway's progress, 0 when it enters the screen and 1 at its end, goes
 // to CSS as --loop: the next project's picture grows and an ink bar fills.
 // Reaching the end by a scroll gesture (wheel, touch or pointer) arms a short

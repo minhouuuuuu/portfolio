@@ -18,7 +18,7 @@ export function motionEntries(): [string, string, string][] {
     ['.hero-press', 'hold', fmtSpring('release', spring.release)],
     ['.stamp', 'seal', fmtSpring('seal', spring.seal)],
     ['.hero', 'light', fmtSpring('light', spring.light)],
-    ['.menu-toggle, .menu-close', 'menu', fmtEase('page', duration.sheet)],
+    ['.menu-toggle, .menu-close', 'menu', fmtEase('page', duration.drawer)],
     ['[data-plane]', 'proof', `resolve ${proofPrint.resolve}s · ${fmtSpring('release', spring.release)}`],
     ['.index-row', 'thumb', fmtSpring('move', spring.move)],
     ['.index-pill, .index-view', 'filter', fmtEase('reveal', duration.ui)],

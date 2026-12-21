@@ -734,7 +734,7 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
   - HTML de la home : 11,5 → 16,0 KB gzip (le texte des cartes, deux fois : dans le HTML et dans le payload RSC).
   - Lighthouse mobile : 100 partout sur `/` et `/fr`, 5 runs chacun. **LCP 753 → 903 ms**, toujours le `<h1>`. Les +150 ms sont un aller-retour simulé de Lighthouse : le document dépasse la première fenêtre TCP (≈ 14,6 KB), et le simulateur attend tout le document. Dans un vrai navigateur, le `<h1>` est dans les premiers paquets. Sous le budget de 2,0 s ; le footer et le menu à venir ajouteront eux aussi du HTML. Signalé, pas corrigé : couper du texte réel pour repasser sous la fenêtre serait contraire au brief.
 
-## D-NEXT-footer
+## D-045
 
 **Le footer : le nom qui s'étire au bout de la page.** Phase 4, tranche S11 (en partie), 20 décembre 2026.
 
@@ -754,7 +754,7 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
   - Lighthouse mobile sur `/` (un run) : Perf 96, A11y 100, BP 100, SEO 100, CLS 0, TBT 0 ms.
   - Scroll à travers le footer, 1440 × 900 : médiane 16,7 ms par frame, p95 16,8 ms, CPU ×1 et ×4.
 
-## D-NEXT-nav
+## D-046
 
 **Le menu devient un tiroir à droite qui pousse la page.** Demande du 20 décembre 2026, d'après le comportement du menu d'inversa.com (le geste seulement : ni leur texte, ni leur logo, ni leurs couleurs, ni leur code).
 
@@ -769,9 +769,9 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
   - Home : JS 200,6 KB avant, 200,6 KB après (660,2 → 660,3 KB bruts). CSS 9,9 → 10,5 KB. HTML 71,6 → 72,8 KB (le nouveau balisage du panneau). `/work` : JS 197,4 KB des deux côtés.
   - Tests : e2e 147 passés, 2 ignorés (desktop et mobile). Vitest 133 passés.
 
-## D-NEXT-s11
+## D-047
 
-**Footer en relief, glow ASCII vietnamien, bouton Backstage, relief du menu et 404 « Erratum ».** Phase 4, tranche S11 (issue #13), 21 décembre 2026. La branche contient aussi le footer qui s'étire (D-NEXT-footer, PR #29) et le tiroir à droite (D-NEXT-nav, PR #30).
+**Footer en relief, glow ASCII vietnamien, bouton Backstage, relief du menu et 404 « Erratum ».** Phase 4, tranche S11 (issue #13), 21 décembre 2026. La branche contient aussi le footer qui s'étire (D-045, PR #29) et le tiroir à droite (D-046, PR #30).
 
 - **Le wordmark en relief.** Une vue de plus sur le canvas partagé (`lib/relief/footer.ts`), chargée après le `load`, à l'idle, quand le footer approche. Le même shader que le hero, avec trois options ajoutées à `RELIEF_GLSL` sans rien changer pour le hero : `RAISED` (la plaque sort du papier au lieu d'y entrer : le hero est pressé, le footer embossé), `EDGE_FADE` (fibres, dent et nacre s'effacent sur les quatre bords, la vue ne touche pas les bords de la page) et `FIELD_WARP`.
   - **Étirement et relief ensemble.** Le champ de distance est construit une seule fois, sur le nom sans étirement. Le shader fait l'étirement à l'envers : pour chaque pixel, il cherche où il était sur la lettre normale, avec les mêmes bandes par lettre, les mêmes longueurs et le même `--stretch` que le CSS (`lib/footer/stretch.ts`, testé). Rien n'est recalculé au scroll : une frame redessinée, 0,1 à 0,7 ms de CPU. `ReliefScene.buildFrom` sépare la construction du relief de la rastérisation du hero.
@@ -787,7 +787,7 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
   - Home : 200,9 → 203,6 KB (+2,7 KB : glow, bouton, garde du chrome). Le relief du footer est un chunk à part de 13,0 KB gzip, chargé après le `load`, quand le footer approche : dans le budget WebGL de 200 KB. CSS 10,8 → 11,2 KB. 404 : 181,1 KB de JS (le runtime de Next, inchangé), HTML 1,6 → 2,6 KB.
   - Scroll à travers le footer, 1440 × 900, relief actif : médiane 16,6 ms par frame, p95 17,7 ms. Pointeur qui bouge sur le footer : 60 fps, 0,1 ms de CPU par frame pour le stage.
   - Tests : Vitest 144, e2e 188 passés et 5 ignorés (souris ou tactile seulement). Lighthouse : à mesurer par toi.
-## D-NEXT-showcase
+## D-048
 
 **La vitrine sans couture : une liste en parallaxe sur trois plans, un changement de page qu'on ne sent pas, et une boucle qui ramène aux Proofs.** Référence : thomasmonavon.com. Étend D-038 et D-039 sans les réécrire.
 
@@ -818,7 +818,7 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
   - LCP : toujours le texte du `<h1>` sur `/`. CLS ≤ 0,0002 sur `/` et `/work/askar` (1440 et 390), la piste est sous le pli et masquée quand elle ne sert pas.
   - e2e : 155 tests verts, dont `e2e/showcase.spec.ts` (parallaxe, focus, boucle à la molette, clavier sans effet, Back sans redéclenchement, reduced motion, sans JS).
 - **À noter pour le footer.** La boucle se déclenche à la fin de sa piste, quoi qu'il y ait après. Si le footer « Boring » passe dans le layout, il faudra soit l'omettre sur les case studies, soit mettre la piste après lui.
-## D-NEXT-contact
+## D-049
 
 **Le Contact : l'adresse est le bouton, le CV à un clic, sans livre d'or.** Phase 4, tranche S10, 20 décembre 2026.
 
@@ -832,7 +832,7 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
 - **Analytics.** `contact_click` porte maintenant `method: 'copy' | 'mailto'` au lieu de `'email'`, pour distinguer la copie de l'ouverture de la messagerie. `cv_download` porte la langue du CV. Le suivi passe par deux îlots : `CopyEmail` et `TrackedLink`, un `<a>` qui envoie un événement au clic. Le reste de la section est du HTML serveur.
 - **Pas de livre d'or** (D-009).
 - **Impact** (build de prod, gzip des scripts référencés par le HTML de la home, A/B contre `redesign/relief`) : 200,1 KB avant, 200,8 KB après (+0,7 KB), sur `/` comme sur `/fr`. Ce compte gzip chaque fichier au niveau 9 ; il diffère de la colonne « JS HTML » de QA.md, mais l'écart A/B est le même. Aucune requête réseau de plus. Lighthouse : à lancer par toi.
-## D-NEXT-route
+## D-050
 
 **06 Route : Strasbourg → Hanoï, épinglée en `position: sticky`, avancée par ScrollTrigger.** Phase 4, tranche S8, 21 décembre 2026.
 
@@ -844,7 +844,7 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
 - **Les horloges.** Les décalages sont lus dans les données de fuseau du navigateur (`lib/geo/time.ts`) : Strasbourg est UTC+1 l'hiver et UTC+2 l'été, le brief disait UTC+1 → UTC+7. L'horloge de la ville du jalon en cours passe à l'encre.
 - **Téléphone, reduced motion, sans JS.** La colonne du serveur : la ligne entière, la distance finale, les jalons le long d'un filet. Sur téléphone sans reduced motion, la ligne et les km se jouent une fois (1,1 s, courbe `reveal`) quand la carte entre.
 - **Impact** (build de prod, Chrome for Testing 159, A/B sur ce worktree) : JS référencé par le HTML de la home, 205 076 → 206 884 octets gzip (+1,8 KB : `RouteMotion` et `RouteClocks`). GSAP et ScrollTrigger sont ceux que `ScrollProvider` charge déjà après le `load`. Traversée à la molette avec Lenis, headless 1440 × 900 : 60 fps, frame max 16,8 ms, aucune frame > 20 ms. Lighthouse : à mesurer par toi.
-## D-NEXT-colophon
+## D-051
 
 **Le Colophon : le sceau à la place du portrait, un About tiré du CV, des métriques mesurées chez le visiteur, l'ancien site face au nouveau.** Phase 4, tranche S9, issue #11. Applique le §07 du brief, la ligne 07 d'ART_DIRECTION §8 et D-007, D-008.
 
@@ -860,7 +860,7 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
 - **`web-vitals` : 3,3 KB gzip pour le paquet entier, 1,9 KB pour le chunk qui ne contient que `onLCP`** (`lib/colophon/vitals.ts`). Sous les 30 KB, donc ajouté sans demander. Il ne se charge qu'après le `load`, un moment idle, et quand la section approche du viewport : jamais sur le chemin du LCP. Un e2e vérifie qu'aucun script référencé par le HTML ne contient `largest-contentful-paint`. Alternative écartée : `useReportWebVitals` de Next, qui importe sa copie de web-vitals en statique dans le bundle de la page.
 - **Image compare : deux vraies captures, 1440 × 900.** L'ancien site : `docs/redesign/baseline/screens/old-home-1440.jpg`, la capture de l'audit du 16 décembre (AUDIT.md). Le nouveau : le haut de la home du build de `redesign/relief` au 20 décembre, relief prêt, capturé dans Chrome for Testing 159. Si le hero change, la capture est à refaire. Le contrôle est un `<input type="range">` natif étiré sur les images : flèches, Page Up/Down, Home/End, `aria-valuetext` « 40% old site », et son pouce fait la largeur de la poignée pour se saisir au doigt (`touch-action: pan-y` laisse le défilement vertical à la page). Pas d'easing sur la ligne, donc rien à réduire. Sans JS, la séparation reste au milieu et l'input n'est pas rendu.
 - **Impact** (build de prod, gzip -9 des scripts référencés par le HTML de `/`, A/B contre le build de la base `origin/redesign/relief`) : 205 076 → 206 563 octets, **+1,5 KB** (les trois îlots client). Après le `load`, quand la section approche : +1,9 KB (web-vitals). Les deux captures passent par `next/image` en lazy. Lighthouse non lancé (tu le lances toi-même).
-## D-NEXT-backstage
+## D-052
 
 **Le mode Backstage : l'ancienne DA en vue de debug, appliquée avant la première peinture, retournée comme une plaque.** Phase 4, tranche S12 (#14). Applique le §9 d'ART_DIRECTION et la section Backstage du brief.
 
@@ -874,7 +874,7 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
 - **HUD et étiquettes.** `lib/backstage/tools.ts`, chargé seulement au premier passage en Backstage (ou au chargement d'une page déjà en Backstage) : 7,2 KB gzip. HUD en mono 11 px, en haut à droite (en bas sous 768 px) : fps de la page, fps du canvas et son état, draw calls, triangles, textures vivantes, tas JS (Chrome seulement, sinon « n/a »), palier et DPR. Il ne démarre jamais le canvas : `currentStage()` le lit seulement s'il existe. Les compteurs viennent de `createGL`, qui enveloppe `drawArrays`, `drawElements`, `createTexture` et `deleteTexture` du contexte. Au survol d'un élément animé (ou au focus, pour le clavier), une étiquette affiche sa config, lue dans `lib/motion.ts`, par exemple `raking light · spring.light · damping 1 · response 0.5s`. HUD et étiquette sont `aria-hidden` : ils décrivent l'état de la page, ce n'est pas du contenu, et un texte qui change deux fois par seconde serait du bruit pour un lecteur d'écran.
 - **Contrastes.** axe (WCAG 2.2 AA) sans violation en Backstage sur `/`, `/work` et `/lab`, desktop et mobile. `ink-muted` en Backstage (`rgb(240 237 232 / .57)`) donne environ 5,9:1 sur `#050505` et sur `#111`.
 - **Impact** (build de prod, gzip des scripts référencés par le HTML de `/`, même méthode avant et après) : 204 879 → 205 656 octets, soit +0,8 KB (le script inline, `lib/backstage.ts`, les deux composants et la touche B). Aucun script de plus au premier chargement (11 avant, 11 après). Les 7,2 KB du HUD ne se chargent qu'en Backstage. Lighthouse non lancé (tu le lances toi-même).
-## D-NEXT-sound
+## D-053
 
 **Le son : coupé par défaut, synthétisé en Web Audio, chargé seulement quand on l'allume.** Phase 4, tranche S13 (#15). Applique le §10 de ART_DIRECTION.
 
@@ -896,3 +896,15 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
 - **Répétitions.** Un même son attend au moins 50 ms (`type`) à 400 ms (`seal`) avant de rejouer. En reduced motion, c'est 350 ms pour tous. Rien ne boucle, donc aucun battement autour de 0,2 Hz. Onglet caché : le contexte est suspendu et `play()` ne fait rien.
 - **Le piano du Press Room** garde son propre contexte : c'est un instrument qu'on lance soi-même, le toggle ne le coupe pas.
 - **Impact** (build de prod, gzip des scripts référencés par le HTML, A/B contre `redesign/relief`) : `/` +1,0 KB, `/work` +0,9 KB, `/lab` +0,9 KB, `/lab/typeset` +1,0 KB. C'est le toggle et `lib/sound/index.ts`. Le chunk du synthé n'est demandé qu'après l'activation (vérifié en e2e). Lighthouse : à mesurer de ton côté.
+
+## D-054
+
+**Intégration des PR #28 à #38 sur une seule branche (`relief/preview-all`).** Phase 4. Les tranches ont été faites en parallèle ; leur réunion a demandé ces choix.
+
+- **Ordre de la home** : 05 Errata, 06 Route, 07 Colophon, 08 Contact. Les D-NEXT-* deviennent D-045 à D-053 dans l'ordre du fichier (D-043 reste au hero, PR #27).
+- **Backstage** : un seul module, celui de S12 (#36), avec le script avant la première peinture, la touche B et le retournement de la planche. Le bouton du pied de page (#37) devient `BackstageToggle` ; le bouton temporaire du chrome est retiré. Le relief du pied de page reçoit `accent` et `backstage`, donc il passe en contours lime comme le hero. Les libellés du HUD pointent `duration.drawer` (le menu n'est plus une feuille).
+- **Son** : le menu tiroir (#30) joue `paper` à l'ouverture et à la fermeture ; la transition de page le joue dans `leave()`, donc aussi pour le retour en boucle.
+- **Lenis et la transition de page** : sur un case study, la molette laisse à Lenis une cible lointaine. Après le changement de route, Lenis ramenait la home vers cette cible, 3 600 px sous la carte visée. Quand la transition retient la molette, elle émet `handoff:hold`, et ScrollProvider fixe la cible de Lenis là où est la page (`scrollTo` immédiat). Pas `lenis.stop()` : son `overflow: hidden` retirerait la barre de défilement pendant le vol.
+- **La Route qui grandit** : la section s'allonge de sa longueur épinglée après `load`. Si elle est au-dessus de l'écran, la page doit défiler d'autant. L'ancrage de défilement de Chrome faisait parfois déjà cette correction, et la page sautait deux fois (≈ 830 px, test du Colophon instable 7 fois sur 16). Désormais la correction se mesure sur l'élément qui suit la section, tout de suite puis à la frame suivante : on ne corrige que ce qui a vraiment bougé, avec ou sans ancrage (Safari n'en a pas).
+- **Colophon** : la note sous les chiffres change de texte quand les mesures arrivent. Sur mobile, elle passait d'une à deux lignes et la page grandissait de 15 px. L'autre texte occupe maintenant la même cellule en `::after`, invisible et non lu, donc la hauteur ne bouge plus.
+- **Vérifié** : `tsc` propre, Vitest 187/187, Playwright 280 réussis et 9 ignorés (souris seule ou tactile seul), aucun échec. Les échecs « load qui n'arrive jamais » vus en cours de route venaient de l'encodage AVIF de `/_next/image` sous charge, pas du code.

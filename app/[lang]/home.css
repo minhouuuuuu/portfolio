@@ -629,3 +629,19 @@ html:not(.js) .copy-email-state {
   height: 100%;
   border: 0;
 }
+
+/* PrintedAt: both notes take room, only one shows (the other is ::after,
+   which is not read out), so the page keeps its height when they swap. */
+.printed-note {
+  display: grid;
+}
+
+.printed-note > span,
+.printed-note::after {
+  grid-area: 1 / 1;
+}
+
+.printed-note::after {
+  content: attr(data-other);
+  visibility: hidden;
+}

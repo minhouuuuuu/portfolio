@@ -6,7 +6,7 @@ import { play } from '@/lib/sound'
 
 // The menu: a drawer on the right edge. When it opens, the page slides left
 // by the drawer's width and the drawer is revealed where the page was, as if
-// it had been lying under it (D-NEXT-nav). chrome.css moves both on the same
+// it had been lying under it (D-046). chrome.css moves both on the same
 // curve, from the dialog's [open] state, and they leave by the same path.
 // A modal <dialog> gives the focus trap, Esc, the inert page behind and the
 // return of focus to the button. The links are server-rendered children.

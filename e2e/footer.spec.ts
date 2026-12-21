@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 
-// The footer (slice S11, D-NEXT-footer): the links, and the name whose
+// The footer (slice S11, D-045): the links, and the name whose
 // capitals stretch down as the page reaches its end.
 
 const stretch = (page: Page) =>
@@ -9,6 +9,17 @@ const stretch = (page: Page) =>
 const pageHeight = (page: Page) => page.evaluate(() => document.documentElement.scrollHeight)
 
 /** Scrolls to `share` of the way from the name entering the viewport to the bottom of the page. */
+/** After `load` and an idle moment, the Route grows by its pinned length
+ *  (components/home/RouteMotion.tsx): measure the page after that. */
+async function settled(page: Page) {
+  await page.waitForLoadState('load')
+  await page.waitForFunction(() => {
+    const route = document.getElementById('route')
+    const pins = matchMedia('(min-width: 48rem) and (min-height: 34rem) and (prefers-reduced-motion: no-preference)').matches
+    return !route || !pins || route.dataset.route === 'pinned'
+  })
+}
+
 async function scrollInto(page: Page, share: number) {
   await page.evaluate((share) => {
     const start = document.querySelector('.stretch-name')!.getBoundingClientRect().top + scrollY - innerHeight
@@ -61,7 +72,7 @@ test('the French footer is in French', async ({ page }) => {
 
 test('the name stretches with the scroll, without moving the page', async ({ page }) => {
   await page.goto('/')
-  await page.waitForLoadState('load')
+  await settled(page)
   const height = await pageHeight(page)
   await scrollInto(page, 0.05)
   await expect.poll(() => stretch(page)).toBeLessThan(0.1)
@@ -89,7 +100,7 @@ test('slides aside with the page when the menu opens', async ({ page }) => {
 
 test('the bottom corners step aside while the letters pass under them', async ({ page }) => {
   await page.goto('/')
-  await page.waitForLoadState('load')
+  await settled(page)
   const corner = page.locator('.chrome-bl')
   await scrollInto(page, 0.5)
   await expect.poll(() => page.evaluate(() => 'footerUnder' in document.documentElement.dataset)).toBe(true)

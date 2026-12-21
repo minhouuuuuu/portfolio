@@ -99,7 +99,7 @@ export const inkCursor = {
 } as const
 
 /**
- * The menu drawer (D-NEXT-nav). The page and the panel's edge move together
+ * The menu drawer (D-046). The page and the panel's edge move together
  * over `duration.drawer`; the panel's content lags behind its edge by this
  * share of the panel's width, so it reads as lying under the page.
  */
@@ -183,7 +183,7 @@ export const proofPrint = {
 export const parallaxDepths = [0, 0.06, 0.12] as const
 
 /**
- * The parallax list (D-NEXT-showcase). Each Proof has three layers: the card
+ * The parallax list (D-048). Each Proof has three layers: the card
  * with its title at its wall depth, the media box a little deeper (it trails
  * the title), and the photo panning inside its box, deepest of all.
  */
@@ -197,7 +197,7 @@ export const proofLayers = {
 } as const
 
 /**
- * The invisible page change (D-NEXT-showcase). The rest of the page steps
+ * The invisible page change (D-048). The rest of the page steps
  * away under a sheet of paper while the media lifts, the route changes under
  * it, then the media flies to its new place as the paper clears. Exit and
  * flight together take `duration.page`.
@@ -210,7 +210,7 @@ export const handoffTiming = {
 } as const
 
 /**
- * The loop back (D-NEXT-showcase): past the end of a case study, the next
+ * The loop back (D-048): past the end of a case study, the next
  * project's picture rises; scrolling on to the end of it, by wheel, touch or
  * pointer only, takes the reader back to the Proofs, at that project.
  */
@@ -245,7 +245,7 @@ export const workIndex = {
 } as const
 
 /**
- * The footer's name (D-NEXT-footer). As the page reaches its end, some
+ * The footer's name (D-045). As the page reaches its end, some
  * capitals are drawn down through one thin band, each to its own length.
  * Progress follows the scroll from the moment the name enters the viewport
  * to the bottom of the page; no time is involved, only distance.

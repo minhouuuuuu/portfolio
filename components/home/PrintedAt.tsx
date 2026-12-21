@@ -147,8 +147,10 @@ export function PrintedAt({ lang, lab, t }: { lang: string; lab: { fps: number; 
             </dd>
           </div>
         </dl>
-        <p className="ui m-0 text-ink-muted" data-metric="note">
-          {measuring ? t.live : t.lab}
+        {/* The other note sits invisible in the same cell (home.css), so the
+            swap never changes the height of the page: the footer reads it. */}
+        <p className="printed-note ui m-0 text-ink-muted" data-metric="note" data-other={measuring ? t.lab : t.live}>
+          <span>{measuring ? t.live : t.lab}</span>
         </p>
       </dd>
     </div>

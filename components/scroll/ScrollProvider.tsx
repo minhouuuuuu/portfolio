@@ -43,8 +43,16 @@ async function startSmoothScroll(): Promise<Teardown> {
   if (isScrollLocked()) lenis.stop()
   const offLock = onScrollLock(setLocked)
 
+  // A page change (lib/handoff.ts) holds the wheel and moves the scroll
+  // itself. The target Lenis still eases toward belongs to the old page: pin
+  // it where the page is, so the handoff's own scroll is the last word. (Not
+  // lenis.stop(): its overflow: hidden would drop the scrollbar mid-flight.)
+  const onHold = () => lenis.scrollTo(lenis.actualScroll, { immediate: true, force: true })
+  addEventListener('handoff:hold', onHold)
+
   return () => {
     offLock()
+    removeEventListener('handoff:hold', onHold)
     gsap.ticker.remove(raf)
     lenis.destroy()
   }

@@ -84,11 +84,23 @@ export function RouteMotion({ lang, stops }: { lang: string; stops: string[] }) 
       // The section grows by the length of the pin. If it is above the
       // screen, the page scrolls by as much in the same frame, so what is on
       // screen doesn't move (no layout shift).
+      // The browser's scroll anchoring may already make that correction, at
+      // once or at the next layout, and Safari makes none: so the scroll is
+      // corrected only by what an element below has really moved, now and
+      // again on the next frame.
       const before = section.getBoundingClientRect()
+      const below = section.nextElementSibling ?? document.querySelector('footer')
+      const belowTop = below?.getBoundingClientRect().top ?? 0
+      const settle = () => {
+        const moved = (below?.getBoundingClientRect().top ?? belowTop) - belowTop
+        if (Math.abs(moved) > 0.5) scrollTo({ top: scrollY + moved, behavior: 'instant' })
+      }
       section.dataset.route = 'pinned'
       measure()
-      const grown = section.getBoundingClientRect().height - before.height
-      if (before.bottom <= 0 && grown) scrollTo({ top: scrollY + grown, behavior: 'instant' })
+      if (before.bottom <= 0) {
+        settle()
+        requestAnimationFrame(settle)
+      }
 
       const render = (p: number) => {
         track.style.transform = `translate3d(${(-p * travel).toFixed(1)}px, 0, 0)`

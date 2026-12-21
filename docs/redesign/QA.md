@@ -42,8 +42,8 @@ Ce qui change :
 - **S6a** : le Press Room (D-041). La home ne change pas (+0,1 KB) : la section 04 n'a que des images. Une expérience ne charge son code qu'au clic, de 4,9 KB (ASCII Fluid) à 286 KB (`three/webgpu`). `/lab` et `/lab/donut` : 100 partout, LCP 1 053 ms (le premier poster, préchargé ; sans préchargement il était à 2 056 ms). Build : 769 KB gzip au lieu de 796, CSS 10 KB au lieu de 22, `node_modules` 481 Mo au lieu de 609.
 - **S6b** : B et C dans le Press Room, la Lab note, Lab dans l'Index (D-042). La home perd 1,4 KB (le panneau de prototype du hero est supprimé). `/lab/typeset` : 100 partout, LCP 752 ms (le titre). `/work` : 100 partout avec ses 16 lignes, 159,1 KB référencés. Ink Diffusion coûte 26,4 KB gzip et Typeset 23,6 KB après le `load`.
 - **S7** : les Errata (D-044). +0,3 KB de JS (mesuré en A/B contre `b3be931` avec le même script, ajouté aux chiffres de S6b). Le HTML de la home passe de 11,5 à 16,0 KB gzip et dépasse la première fenêtre TCP : Lighthouse simule un aller-retour de plus, LCP 753 → 903 ms, toujours le `<h1>`, sous le budget de 2,0 s.
-- **S10** : le Contact (D-NEXT-contact). +0,7 KB gzip dans le HTML de la home (200,1 → 200,8 KB en gzip -9 fichier par fichier, A/B contre `redesign/relief`) : les îlots `CopyEmail` et `TrackedLink`. Rien après le `load`. Lighthouse à lancer à la main.
-- **S13** : le son (D-NEXT-sound). +1,0 KB dans le HTML de la home (le toggle et `lib/sound/index.ts`), mesuré en A/B contre `redesign/relief`. Son coupé, rien d'autre ne charge : le synthé (1,5 KB gzip) arrive au premier clic sur le toggle. Lighthouse à mesurer de ton côté.
+- **S10** : le Contact (D-049). +0,7 KB gzip dans le HTML de la home (200,1 → 200,8 KB en gzip -9 fichier par fichier, A/B contre `redesign/relief`) : les îlots `CopyEmail` et `TrackedLink`. Rien après le `load`. Lighthouse à lancer à la main.
+- **S13** : le son (D-053). +1,0 KB dans le HTML de la home (le toggle et `lib/sound/index.ts`), mesuré en A/B contre `redesign/relief`. Son coupé, rien d'autre ne charge : le synthé (1,5 KB gzip) arrive au premier clic sur le toggle. Lighthouse à mesurer de ton côté.
 
 ## Vérifications par tranche
 

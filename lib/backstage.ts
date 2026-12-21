@@ -1,4 +1,4 @@
-// Backstage mode (ART_DIRECTION §9, D-NEXT-backstage): the old site's black
+// Backstage mode (ART_DIRECTION §9, D-052): the old site's black
 // and lime as a debug view of the new one. Key B or a button toggles it; the
 // choice is kept in localStorage and put back on <html> by `backstageScript`
 // before the first paint, so a reload never shows the paper first.

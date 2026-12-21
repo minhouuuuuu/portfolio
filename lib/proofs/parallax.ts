@@ -1,7 +1,7 @@
 import { parallaxDepths, proofLayers } from '@/lib/motion'
 import { layerOffsets, panShift, parallaxOffset } from './geometry'
 
-// The parallax list of the Proofs (D-038, D-NEXT-showcase). Three layers per
+// The parallax list of the Proofs (D-038, D-048). Three layers per
 // card, all from one measure of the card:
 //   - the card, with its title, at its depth on the wall (wide screens);
 //   - the media box, which trails the title a little (wide screens);
