@@ -83,3 +83,45 @@
   height: 100%;
   box-shadow: var(--shadow-lift);
 }
+
+/* ── 05 Errata (components/home/Errata.tsx) ─────────────────────────────── */
+
+/* The printer's corrections: drawn as the server sends them. ErrataMarks
+   arms those below the fold (undrawn), then turns them on as they enter. */
+.proof-stroke path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+[data-mark='armed'] .proof-stroke path {
+  stroke-dashoffset: 1;
+}
+
+[data-mark='on'] .proof-stroke path {
+  transition: stroke-dashoffset var(--motion-reveal) var(--motion-ease-reveal) var(--mark-delay, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-mark] .proof-stroke path {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+}
+
+/* The stack: a plain column, and on screens tall enough to hold a whole card,
+   each card stops a little lower than the one before and the next slides
+   over it. */
+.errata-stack {
+  row-gap: 2rem;
+}
+
+@media (min-width: 48rem) and (min-height: 46rem) {
+  .errata-stack {
+    row-gap: 28vh;
+  }
+
+  .errata-card {
+    position: sticky;
+    top: calc(6.5rem + var(--i, 0) * 1.25rem);
+  }
+}

@@ -124,4 +124,12 @@ export const fr: Dictionary = {
     poster: 'Une image de l’expérience',
     notes: 'Notes de labo',
   },
+  errata: {
+    eyebrow: 'Errata',
+    title: 'Ce que j’ai supprimé, annulé ou raté',
+    label: 'Erratum',
+    steps: { thought: 'Ce que je pensais', happened: 'Ce qui s’est passé', learned: 'Ce que j’en ai tiré' },
+    readCase: 'Lire l’étude de cas',
+    readNote: 'Lire la note de labo',
+  },
 }

@@ -130,6 +130,15 @@ export const en = {
     poster: 'A still of the experiment',
     notes: 'Lab notes',
   },
+  errata: {
+    eyebrow: 'Errata',
+    title: 'What I deleted, reverted or got wrong',
+    /** Before each card's number: "Erratum 01". */
+    label: 'Erratum',
+    steps: { thought: 'What I thought', happened: 'What happened', learned: 'What I took from it' },
+    readCase: 'Read the case study',
+    readNote: 'Read the Lab note',
+  },
 }
 
 export type Dictionary = typeof en
