@@ -13,7 +13,10 @@ import { contrastRatio } from '@/lib/design/contrast'
 import { backstage, color, contrastPairs, minRatio, space, testString, type, type ColorName } from '@/lib/design/tokens'
 import { duration, ease, pressScale, spring, toMotion, type SpringPreset } from '@/lib/motion'
 import { Spring } from '@/lib/relief/spring'
+import { soundNames, type SoundName } from '@/lib/sound'
+import { voiceLength, voices, type Layer } from '@/lib/sound/voices'
 import { PillDemo } from './PillDemo'
+import { SoundBoard } from './SoundBoard'
 import { SpringReplay } from './SpringReplay'
 import { ThemeToggle } from './ThemeToggle'
 import { englishOnly, toolRobots } from '@/lib/i18n/tools'
@@ -114,7 +117,32 @@ const toc = [
   { id: 'matter', label: 'Matter' },
   { id: 'motion', label: 'Motion' },
   { id: 'primitives', label: 'Primitives' },
+  { id: 'sound', label: 'Sound' },
 ]
+
+/** Where the site plays each sound (lib/sound and its callers). */
+const soundWhere: Record<SoundName, string> = {
+  paper: 'The menu sheet coming in and leaving, and opening or leaving a case study.',
+  brush: 'A mouse over a card: Proofs, the Index, the Lab.',
+  press: 'Holding the plate in the hero (pointer or Space).',
+  release: 'Letting go of the plate.',
+  seal: 'The seal landing at the end of the first print.',
+  type: 'Pressing a button or a filter, hovering a link (quieter), the hand over the Typeset relief.',
+}
+
+function describeLayer(l: Layer) {
+  const env = `${l.attack * 1000} ms in, ${l.decay * 1000} ms out, gain ${l.gain}`
+  if (l.kind === 'tone') return `${l.wave} ${l.hz[0]} → ${l.hz[1]} Hz (${env})`
+  if (l.kind === 'noise') return `noise, ${l.filter} ${l.hz[0]} → ${l.hz[1]} Hz q ${l.q} (${env})`
+  return `${l.count} grains over ${l.spread * 1000} ms, bandpass ${l.hz} Hz (${env})`
+}
+
+const soundRows = Object.fromEntries(
+  soundNames.map((name) => [
+    name,
+    { where: soundWhere[name], recipe: voices[name].layers.map(describeLayer).join(' + ') + '.', length: voiceLength(voices[name]) },
+  ]),
+) as Record<SoundName, { where: string; recipe: string; length: number }>
 
 const springRows = Object.entries(spring).map(([name, preset]) => {
   const { points, peak } = springCurve(preset, preset.response * 1.5)
@@ -453,6 +481,10 @@ export default async function StyleguidePage({ params }: PageProps<'/[lang]/styl
             </li>
           </ul>
         </div>
+      </Section>
+
+      <Section id="sound" index="07" eyebrow="Sound" title="Paper, press and type, made in Web Audio">
+        <SoundBoard rows={soundRows} />
       </Section>
     </main>
   )

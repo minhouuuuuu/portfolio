@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from 'react'
 import { lockScroll } from '@/lib/scroll-lock'
+import { play } from '@/lib/sound'
 
 // The menu: a drawer on the right edge. When it opens, the page slides left
 // by the drawer's width and the drawer is revealed where the page was, as if
@@ -9,6 +10,7 @@ import { lockScroll } from '@/lib/scroll-lock'
 // curve, from the dialog's [open] state, and they leave by the same path.
 // A modal <dialog> gives the focus trap, Esc, the inert page behind and the
 // return of focus to the button. The links are server-rendered children.
+// The paper rustles as it opens and closes (lib/sound, a no-op while muted).
 
 export function Menu({ labels, children }: { labels: { open: string; close: string; title: string }; children: ReactNode }) {
   const dialogRef = useRef<HTMLDialogElement>(null)
@@ -16,6 +18,7 @@ export function Menu({ labels, children }: { labels: { open: string; close: stri
   const [expanded, setExpanded] = useState(false)
 
   const release = useCallback(() => {
+    if (releaseRef.current) play('paper')
     releaseRef.current?.()
     releaseRef.current = null
   }, [])
@@ -46,6 +49,7 @@ export function Menu({ labels, children }: { labels: { open: string; close: stri
     releaseRef.current = lockScroll()
     dialog.showModal()
     setExpanded(true)
+    play('paper')
   }
 
   const onDialogClick = (e: MouseEvent<HTMLDialogElement>) => {
@@ -97,6 +101,7 @@ export function Menu({ labels, children }: { labels: { open: string; close: stri
       <button
         type="button"
         className="chrome-tr menu-toggle ui"
+        data-sound="none"
         aria-haspopup="dialog"
         aria-controls="site-menu"
         aria-expanded={expanded}
@@ -106,7 +111,7 @@ export function Menu({ labels, children }: { labels: { open: string; close: stri
       </button>
       <dialog ref={dialogRef} id="site-menu" className="menu-drawer" aria-label={labels.title} onClick={onDialogClick} onKeyDown={onKeyDown} onPointerMove={onPointerMove}>
         {/* Outside the scrolling body, so it stays where "Menu" was. */}
-        <button type="button" className="menu-close ui" onClick={close}>
+        <button type="button" className="menu-close ui" data-sound="none" onClick={close}>
           {labels.close}
         </button>
         <div className="menu-drawer-body">{children}</div>

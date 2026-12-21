@@ -23,6 +23,7 @@ export const fr: Dictionary = {
     clock: 'Heure à Hanoï :',
     otherLanguage: { short: 'EN', name: 'English' },
     externalHint: '(autre site)',
+    sound: 'Son',
   },
   backstage: {
     toggle: 'Backstage',

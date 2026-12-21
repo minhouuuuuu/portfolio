@@ -1,6 +1,7 @@
 import { cubicBezier } from './easing'
 import { duration, ease, easeCss, handoffTiming } from './motion'
 import { lerpRect, type Rect } from './proofs/geometry'
+import { play } from './sound'
 
 // The invisible page change (BRIEF §03, D-001, D-038, D-NEXT-showcase).
 //
@@ -235,6 +236,8 @@ export interface Leave {
 /** Lifts the media and the title and covers the page, then calls `go`. */
 export function leave(o: Leave) {
   if (flight) clear(flight)
+  // The page turns: a sheet of paper, as the page starts to change.
+  play('paper')
   const motion = !reduced()
   const from = o.box ? rectOf(o.box) : null
   const titleFrom = o.title ? textRect(o.title) : null

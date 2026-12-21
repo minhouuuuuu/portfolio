@@ -29,6 +29,7 @@ Les colonnes :
 | S8 Route | +1,8 KB (A/B : 205 076 → 206 884 o gzip, tous les scripts du HTML) | — | — | — | — | — |
 | S9 Colophon | +1,5 KB (gzip -9, A/B contre la base : 205 076 → 206 563 o) | +1,9 KB après le `load` (web-vitals, quand la section approche) | — | — | — | — |
 | S12 Backstage | +0,8 KB gzip (A/B sur le même build) | + 7,2 KB en Backstage seulement | — | — | — | — |
+| S13 Son | +1,0 KB | +1,0 KB son coupé | — | — | — | — |
 
 Ce qui change :
 
@@ -42,6 +43,7 @@ Ce qui change :
 - **S6b** : B et C dans le Press Room, la Lab note, Lab dans l'Index (D-042). La home perd 1,4 KB (le panneau de prototype du hero est supprimé). `/lab/typeset` : 100 partout, LCP 752 ms (le titre). `/work` : 100 partout avec ses 16 lignes, 159,1 KB référencés. Ink Diffusion coûte 26,4 KB gzip et Typeset 23,6 KB après le `load`.
 - **S7** : les Errata (D-044). +0,3 KB de JS (mesuré en A/B contre `b3be931` avec le même script, ajouté aux chiffres de S6b). Le HTML de la home passe de 11,5 à 16,0 KB gzip et dépasse la première fenêtre TCP : Lighthouse simule un aller-retour de plus, LCP 753 → 903 ms, toujours le `<h1>`, sous le budget de 2,0 s.
 - **S10** : le Contact (D-NEXT-contact). +0,7 KB gzip dans le HTML de la home (200,1 → 200,8 KB en gzip -9 fichier par fichier, A/B contre `redesign/relief`) : les îlots `CopyEmail` et `TrackedLink`. Rien après le `load`. Lighthouse à lancer à la main.
+- **S13** : le son (D-NEXT-sound). +1,0 KB dans le HTML de la home (le toggle et `lib/sound/index.ts`), mesuré en A/B contre `redesign/relief`. Son coupé, rien d'autre ne charge : le synthé (1,5 KB gzip) arrive au premier clic sur le toggle. Lighthouse à mesurer de ton côté.
 
 ## Vérifications par tranche
 
@@ -63,3 +65,4 @@ Ce qui change :
 
 Note S9 : `/lab`, `/work/salpa` et le gabarit court dépassent 30 s au `goto` sur desktop, parce que l'optimiseur de `next/image` ne finit pas l'AVIF de `public/photo/salpa.png` (1,9 Mo) en 60 s sur cette machine, chargée par d'autres builds en parallèle. Aucun de ces fichiers n'est touché par S9 ; à revérifier sur une machine calme ou en CI.
 | S12 | 133 | 157 (+2 à la souris seulement) | 0 violation en Backstage (`/`, `/work`, `/lab`, desktop et mobile) | 1440 et 390 : normal, Backstage, reduced motion, milieu du retournement | fondu croisé de 320 ms au lieu du retournement | thème Backstage appliqué par le script de `<head>` seulement avec JS : sans JS, la page reste en papier |
+| S13 | 144 | 152 sur 155 (+12 dans `sound.spec.ts`) ; 3 en échec hors son : `/work/salpa` et `/lab/donut` attendent un `/_next/image` qui ne répond pas sur ce poste | pas de nouvelle passe axe ; toggle `aria-pressed`, nom fixe, focus visible | 1440 et 390 : toggle coupé et allumé, coin sur deux lignes de 320 à 390, `/styleguide#sound` | pas de répétition rapide (350 ms entre deux sons) | toggle masqué |

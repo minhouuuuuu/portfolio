@@ -1,4 +1,5 @@
 import { duration, spring as presets, type SpringPreset } from '@/lib/motion'
+import { play } from '@/lib/sound'
 import { Spring } from './spring'
 
 export interface Point {
@@ -79,6 +80,8 @@ export function createInteraction(opts: {
     pressAt = at
     press.setPreset(presets.default)
     press.setTarget(1)
+    // The platen lands on the same event that starts it moving.
+    play('press')
     opts.request()
   }
 
@@ -90,6 +93,7 @@ export function createInteraction(opts: {
     press.setPreset(opts.reducedMotion ? presets.default : presets.release)
     press.setTarget(0)
     inkPulse = 1
+    play('release')
     opts.request()
   }
 
