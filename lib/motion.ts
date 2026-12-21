@@ -186,20 +186,40 @@ export const workIndex = {
 } as const
 
 /**
- * The footer's name (D-NEXT-footer). As the page reaches its end, the lower
- * stems of each capital are drawn down, each to its own length. Progress
- * follows the scroll from the moment the name enters the viewport to the
- * bottom of the page; no time is involved, only distance.
+ * The footer's name (D-NEXT-footer). As the page reaches its end, some
+ * capitals are drawn down through one thin band, each to its own length.
+ * Progress follows the scroll from the moment the name enters the viewport
+ * to the bottom of the page; no time is involved, only distance.
  */
 export const footerStretch = {
-  /** The longest stretch, in em of the name. The footer reserves this much
-   *  room under the name, so the page never changes height. Phones get a
-   *  longer one: the name is small there, so the same drop looks weak. */
-  maxEm: 1.5,
-  maxEmNarrow: 2.6,
-  /** Share of `maxEm` for each letter, in order, spaces skipped: the second
-   *  letter goes furthest, some barely move. */
-  lengths: [0.42, 1, 0.3, 0.74, 0.14, 0.86, 0.36, 0.94, 0.22, 0.6],
+  /** The longest stretch, in em of the name, desktop and phones. */
+  maxEm: 2.2,
+  maxEmNarrow: 3.6,
+  /** The room kept under the name. It is shorter than the longest stretch:
+   *  the longest letters run on past it and are cut off, and the page never
+   *  changes height. Phones get more: the name is small there. */
+  reserveEm: 1.6,
+  reserveEmNarrow: 2.8,
+  /** Share of the longest stretch for each letter, in order, spaces skipped.
+   *  N and M stay put: a diagonal crosses every row of them. */
+  lengths: [0, 1, 0.42, 0.66, 0.22, 0, 0, 0.84, 0, 0.5],
+  /**
+   * The band each capital stretches through, in em above the baseline of
+   * the static Fraunces: `center` and `height`. Each sits where every edge
+   * crossing the row is vertical, so the band scales into straight bars.
+   * Measured once by drawing each glyph at 1000 px on a canvas and keeping
+   * the longest run of rows whose alpha differ by 6/255 at most: G its two
+   * sides at mid-height, U its stems just above the bowl, Y its stem, Ễ its
+   * stem between the arms, I and H their stems. N and M have no such row.
+   */
+  bands: {
+    G: { center: 0.3485, height: 0.009 },
+    U: { center: 0.1955, height: 0.005 },
+    Y: { center: 0.15, height: 0.02 },
+    Ễ: { center: 0.48, height: 0.02 },
+    I: { center: 0.35, height: 0.02 },
+    H: { center: 0.49, height: 0.02 },
+  } as Record<string, { center: number; height: number }>,
   /** Scroll progress to stretch: slow to start, slow to land on the last row. */
   ease: [0.37, 0, 0.63, 1],
 } as const

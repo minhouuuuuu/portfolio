@@ -562,32 +562,31 @@ html:has(#site-menu[open]) .ink-cursor {
 
 /* The stretching name (components/site/StretchName.tsx, D-NEXT-footer).
    Lengths are in em of the name, as unitless numbers so they can scale.
-   The face is the static Fraunces whatever the display face: the cut lines
-   are read from its metrics (2000 units: ascent 1956, descent 510, caps
-   1400), which put the baseline at 1.0115em in a 1.3em line and the cap top
-   at 0.3115em. The band crosses the stems at a quarter to a third of the
-   cap height, under the bars of E and H and the spur of G. */
+   The face is the static Fraunces whatever the display face: the bands in
+   lib/motion.ts are measured on its glyphs, in em above the baseline, and
+   its metrics (2000 units: ascent 1956, descent 510) put the baseline at
+   1.0115em in a 1.3em line. */
 .stretch-name {
   --lh: 1.3;
-  --cut: 0.79;
-  --band: 0.04;
+  --baseline: 1.0115;
   /* Progress of the stretch, 0 to 1. The server sends the end state. */
   --stretch: 1;
   --stretch-max: var(--stretch-max-narrow);
+  --stretch-reserve: var(--stretch-reserve-narrow);
   margin-block: 32px 24px;
   /* The advances of NGUYỄN MINH add up to 6.57em: the name fills the width. */
   font: 500 calc(100cqi / 6.62) / var(--lh) var(--font-fraunces), Georgia, serif;
   white-space: nowrap;
-  /* The room the longest letter needs at the end, so nothing moves the page:
-     its foot, less the empty descent of the line, plus the overshoot of the
-     round letters under the baseline. */
-  padding-bottom: calc((var(--stretch-max) - var(--lh) + 1.0115 + 0.02) * 1em);
+  /* The room kept under the name, below the empty descent of the line. The
+     longest letters run past it and are cut off: nothing moves the page. */
+  padding-bottom: calc((var(--stretch-reserve) - var(--lh) + var(--baseline)) * 1em);
   overflow-y: clip;
 }
 
 @media (min-width: 768px) {
   .stretch-name {
     --stretch-max: var(--stretch-max-wide);
+    --stretch-reserve: var(--stretch-reserve-wide);
   }
 }
 
@@ -601,31 +600,40 @@ html:has(#site-menu[open]) .ink-cursor {
 }
 
 .stretch-name-letter {
-  --x: calc(var(--stretch) * var(--stretch-length) * var(--stretch-max));
-  position: relative;
   display: inline-block;
 }
 
-.stretch-name-letter > span {
+.stretch-name-letter[data-stretch] {
+  /* From the top of the line box: the band's top edge, and the length. */
+  --cut: calc(var(--baseline) - var(--band-top));
+  --x: calc(var(--stretch) * var(--stretch-length) * var(--stretch-max));
+  position: relative;
+}
+
+.stretch-name-letter[data-stretch] > span {
   display: block;
-  /* The top copy keeps everything above the band: caps and accents. */
+  /* The glyph above the band, accents included, and the band itself. */
   clip-path: inset(-0.3em -0.3em calc((var(--lh) - var(--cut) - var(--band)) * 1em) -0.3em);
 }
 
-.stretch-name-letter > .stretch-name-band,
-.stretch-name-letter > .stretch-name-foot {
+.stretch-name-letter[data-stretch] > .stretch-name-band,
+.stretch-name-letter[data-stretch] > .stretch-name-foot {
   position: absolute;
   inset: 0;
 }
 
-.stretch-name-letter > .stretch-name-band {
+/* Every row of the band is the same, so scaling it gives straight bars. */
+.stretch-name-letter[data-stretch] > .stretch-name-band {
   clip-path: inset(calc(var(--cut) * 1em) -0.3em calc((var(--lh) - var(--cut) - var(--band)) * 1em) -0.3em);
   transform-origin: 0 calc(var(--cut) * 1em);
   transform: scaleY(calc(1 + var(--x) / var(--band)));
 }
 
-.stretch-name-letter > .stretch-name-foot {
-  clip-path: inset(calc(var(--cut) * 1em) -0.3em -0.3em -0.3em);
+/* The glyph from the band down. It starts a hair above the band, so it
+   overlaps the stretched bars and no seam shows where they meet, even when
+   the band is thinner than a device pixel (the U on a phone). */
+.stretch-name-letter[data-stretch] > .stretch-name-foot {
+  clip-path: inset(calc((var(--cut) - 0.03) * 1em) -0.3em -0.3em -0.3em);
   transform: translateY(calc(var(--x) * 1em));
 }
 
