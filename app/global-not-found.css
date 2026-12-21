@@ -1,19 +1,34 @@
-/* The global 404's own sheet: the site's paper and ink, system fonts, no
-   import of the site's stylesheets (see global-not-found.tsx). */
+/* The 404 "Erratum": its own sheet, the site's paper and ink from the
+   variables global-not-found.tsx sets, system fonts, no import of the site's
+   stylesheets (see global-not-found.tsx). */
 
 body {
   margin: 0;
   min-height: 100svh;
   display: grid;
   place-items: center;
-  background: #eae8e3;
-  color: #0e0e0c;
+  background: var(--paper) url('/textures/paper-grain.png');
+  color: var(--ink);
   font-family: Georgia, 'Times New Roman', serif;
 }
 
+@media (prefers-contrast: more) {
+  body {
+    background-image: none;
+  }
+}
+
 main {
+  display: grid;
+  gap: 4rem;
   padding: 2rem;
-  max-width: 40rem;
+  max-width: 48rem;
+}
+
+/* One language at a time once the script has read the path. */
+html[data-lang='en'] .erratum[lang='fr'],
+html[data-lang='fr'] .erratum[lang='en'] {
+  display: none;
 }
 
 .eyebrow,
@@ -25,25 +40,66 @@ nav {
 }
 
 .eyebrow {
-  color: #55544f;
+  margin: 0;
+  color: var(--ink-muted);
 }
 
-h1 {
-  margin: 0.5rem 0;
-  font-size: clamp(2.25rem, 6vw, 4.5rem);
+/* The headline in three plates: grey, vermilion, then the ink on top. Each
+   is offset from the others, as if the sheet had slipped between passes.
+   The plates under the ink are decoration (aria-hidden); the ink is the
+   text. --reg-x and --reg-y (-1 to 1) come from the pointer. */
+.plates {
+  position: relative;
+  display: grid;
+  margin: 0.75rem 0 1.25rem;
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
   font-weight: 400;
-  line-height: 1.05;
+  line-height: 1.02;
   letter-spacing: -0.02em;
 }
 
-nav {
+.plate {
+  grid-area: 1 / 1;
+  transition: translate var(--settle);
+}
+
+.plate-grey {
+  color: var(--ink-muted);
+  opacity: 0.35;
+  translate: calc(var(--grey-x) - var(--reg-x, 0) * var(--reg-max)) calc(var(--grey-y) - var(--reg-y, 0) * var(--reg-max));
+}
+
+.plate-seal {
+  color: var(--seal);
+  opacity: 0.85;
+  translate: calc(var(--seal-x) + var(--reg-x, 0) * var(--reg-max)) calc(var(--seal-y) + var(--reg-y, 0) * var(--reg-max));
+}
+
+/* Ink over vermilion darkens where they overlap, as on a press. */
+.plate-ink {
+  position: relative;
+  mix-blend-mode: multiply;
+}
+
+.body {
+  max-width: 34rem;
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+nav ul {
   display: flex;
   flex-wrap: wrap;
   gap: 1.5rem;
-  margin-top: 2rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
 }
 
 a {
+  display: inline-block;
+  padding-block: 4px;
   color: inherit;
   text-underline-offset: 0.25em;
 }
@@ -51,4 +107,23 @@ a {
 a:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 4px;
+}
+
+::selection {
+  background: var(--seal);
+  color: var(--paper);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plate {
+    transition: none;
+  }
+}
+
+/* Plates out of register would blur the headline: the ink alone. */
+@media (prefers-contrast: more), (forced-colors: active) {
+  .plate-grey,
+  .plate-seal {
+    display: none;
+  }
 }

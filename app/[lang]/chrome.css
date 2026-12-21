@@ -1,4 +1,4 @@
-/* RELIEF: the fixed chrome of the site pages, the menu sheet, the skip link
+/* RELIEF: the fixed chrome of the site pages, the menu drawer, the skip link
    and the ink cursor. Values come from tokens.css and lib/motion.ts. */
 
 /* ─── Skip link ─────────────────────────────────────────── */
@@ -108,92 +108,304 @@ html:not(.js) .chrome-nav {
   text-align: center;
 }
 
-/* ─── Menu sheet ────────────────────────────────────────── */
+/* ─── Menu drawer (D-NEXT-nav) ─────────────────────────── */
 
-/* A sheet of paper laid over the page from the top edge, where its button
-   is. The light comes from the upper left, so its shadow falls below it
-   (ART_DIRECTION §4). It leaves the way it came. */
-.menu-sheet {
-  position: fixed;
-  inset: 0 0 auto;
-  width: 100%;
-  max-width: none;
-  height: auto;
-  max-height: 100dvh;
-  margin: 0;
-  /* The grid inside (grid-page) brings the side margins. */
-  padding: calc(var(--chrome-y) + 72px) 0 56px;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  border: 0;
-  background: var(--color-paper-raised) var(--paper-grain);
-  color: var(--color-ink);
-  box-shadow: var(--shadow-sheet);
-  translate: 0 0;
-  transition:
-    translate var(--motion-sheet) var(--motion-ease-page),
-    display var(--motion-sheet) allow-discrete,
-    overlay var(--motion-sheet) allow-discrete;
+/* The drawer lies under the right edge of the page. Opening slides the page
+   left by the drawer's width; the drawer's edge travels with the page's edge,
+   and its content lags a little behind (--motion-drawer-lag), so it reads as
+   uncovered rather than laid on top. Everything runs off the dialog's [open]
+   state on one curve, on `translate` only, and closing takes the same path
+   back. Full width on phones, half the page from 768 px. */
+:root {
+  --drawer-w: 100vw;
+  /* The pushed page darkens a little: the drawer is the lit surface. */
+  --drawer-dim: rgb(14 14 12 / 0.4);
+  --drawer-in: var(--motion-drawer) var(--motion-ease-page);
 }
 
-/* Off the top, shadow included. */
-.menu-sheet:not([open]) {
-  translate: 0 calc(-100% - 96px);
-}
-
-@starting-style {
-  .menu-sheet[open] {
-    translate: 0 calc(-100% - 96px);
+@media (min-width: 48rem) {
+  :root {
+    --drawer-w: 50vw;
   }
 }
 
-.menu-sheet::backdrop {
-  background: transparent;
+.menu-drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: var(--drawer-w);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  /* The thin rule where the page meets the drawer. */
+  border-left: 1px solid var(--color-rule);
+  background: var(--color-paper-raised) var(--paper-grain);
+  color: var(--color-ink);
+  translate: 0 0;
   transition:
-    background-color var(--motion-sheet) var(--motion-ease-page),
-    display var(--motion-sheet) allow-discrete,
-    overlay var(--motion-sheet) allow-discrete;
+    translate var(--drawer-in),
+    display var(--motion-drawer) allow-discrete,
+    overlay var(--motion-drawer) allow-discrete;
 }
 
-.menu-sheet[open]::backdrop {
-  background: var(--color-rule);
+.menu-drawer:not([open]) {
+  translate: var(--drawer-w) 0;
 }
 
 @starting-style {
-  .menu-sheet[open]::backdrop {
+  .menu-drawer[open] {
+    translate: var(--drawer-w) 0;
+  }
+}
+
+.menu-drawer-body {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  height: 100%;
+  padding: calc(var(--chrome-y) + 64px) var(--spacing-margin) calc(var(--chrome-y) + 4px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  translate: 0 0;
+  transition: translate var(--drawer-in);
+}
+
+/* Closed, the edge is a full width out and the content only part of it:
+   the content starts this far in from where it will rest. */
+.menu-drawer:not([open]) .menu-drawer-body {
+  translate: calc(var(--drawer-w) * (var(--motion-drawer-lag) - 1)) 0;
+}
+
+@starting-style {
+  .menu-drawer[open] .menu-drawer-body {
+    translate: calc(var(--drawer-w) * (var(--motion-drawer-lag) - 1)) 0;
+  }
+}
+
+.menu-drawer::backdrop {
+  background: transparent;
+  transition:
+    background-color var(--drawer-in),
+    display var(--motion-drawer) allow-discrete,
+    overlay var(--motion-drawer) allow-discrete;
+}
+
+.menu-drawer[open]::backdrop {
+  background: var(--drawer-dim);
+}
+
+@starting-style {
+  .menu-drawer[open]::backdrop {
     background: transparent;
   }
 }
 
-.menu-close {
-  position: absolute;
+/* The page and its fixed chrome (and the canvas under it, lib/stage) slide
+   aside together. `translate: none` at rest, so nothing becomes a containing
+   block for fixed children while the menu is shut. */
+.chrome-tl,
+.chrome-tr,
+.chrome-bl,
+.chrome-br,
+#main,
+.site-footer,
+.stage {
+  transition: translate var(--drawer-in);
 }
 
-.menu-sheet ul {
+/* The bottom corners keep their own fade (the footer, below). */
+.chrome-bl,
+.chrome-br {
+  transition:
+    translate var(--drawer-in),
+    opacity var(--motion-ui) var(--motion-ease-reveal),
+    visibility var(--motion-ui);
+}
+
+html:has(#site-menu[open]) :is(.chrome-tl, .chrome-tr, .chrome-bl, .chrome-br, #main, .site-footer, .stage) {
+  translate: calc(-1 * var(--drawer-w)) 0;
+}
+
+/* "Menu" hands over to "Close", which sits at the same place in the drawer. */
+.menu-toggle {
+  transition:
+    translate var(--drawer-in),
+    opacity var(--motion-ui) var(--motion-ease-reveal);
+}
+
+html:has(#site-menu[open]) .menu-toggle {
+  opacity: 0;
+}
+
+.menu-close {
+  position: absolute;
+  z-index: 1;
+}
+
+.menu-drawer ol,
+.menu-drawer ul {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.menu-sheet h2 {
+.menu-drawer h2,
+.menu-drawer p {
   margin: 0;
 }
 
-/* The page behind holds still (Lenis is stopped through lib/scroll-lock). */
-html:has(.menu-sheet[open]) {
+/* The links, stacked in the display serif. */
+.menu-nav ol {
+  display: grid;
+  gap: 0.06em;
+  font-size: clamp(2.75rem, 16vw, 6.5rem);
+  line-height: 1;
+}
+
+@media (min-width: 48rem) {
+  .menu-nav ol {
+    font-size: clamp(3.5rem, 7vw, 8.5rem);
+  }
+}
+
+.menu-link {
+  display: flex;
+  width: fit-content;
+  align-items: flex-start;
+  gap: 0.25em;
+  color: var(--color-ink);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+  /* A raking light from the upper left lifts the hovered link (ART_DIRECTION §8). */
+  transition:
+    text-shadow var(--motion-ui) var(--motion-ease-reveal),
+    translate var(--motion-ui) var(--motion-ease-reveal);
+}
+
+.menu-link-label {
+  padding-bottom: 0.06em;
+  background-size: 0% 2px, 100% 2px;
+}
+
+/* Relief on hover (ART_DIRECTION §8): the link rises out of the drawer's
+   paper. The lamp is the pointer (Menu.tsx writes its direction, -1 to 1,
+   from the link's centre); at rest and for the keyboard it stands at the top
+   left. A lit rim on the side facing it, a short contact shadow and a soft
+   cast shadow on the far side, both warm. The drawer is in the top layer,
+   above the shared canvas, so this relief is CSS. */
+.menu-link {
+  --lamp-x: 0.7;
+  --lamp-y: 0.7;
+}
+
+.menu-link:is(:hover, :focus-visible) {
+  text-shadow:
+    calc(var(--lamp-x) * -1px) calc(var(--lamp-y) * -1px) 0 rgb(255 255 255 / 0.9),
+    calc(var(--lamp-x) * 1.5px) calc(var(--lamp-y) * 1.5px) 1px rgb(58 44 28 / 0.32),
+    calc(var(--lamp-x) * 6px) calc(var(--lamp-y) * 8px) 12px rgb(58 44 28 / 0.18);
+  translate: calc(var(--lamp-x) * -1px) calc(var(--lamp-y) * -1px);
+}
+
+@media (prefers-contrast: more), (forced-colors: active) {
+  .menu-link:is(:hover, :focus-visible) {
+    text-shadow: none;
+    translate: none;
+  }
+}
+
+.menu-link:hover .menu-link-label {
+  background-size: 100% 2px, 100% 2px;
+}
+
+.menu-link-index {
+  padding-top: 0.6em;
+  color: var(--color-ink-muted);
+  font-size: var(--text-mono);
+  letter-spacing: 0;
+}
+
+/* Email, CVs and other sites, small and in the mono. */
+.menu-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 24px 32px;
+  margin-top: auto;
+}
+
+.menu-meta section:first-child {
+  grid-column: 1 / -1;
+}
+
+.menu-meta section {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+
+.menu-meta-label {
+  color: var(--color-ink-muted);
+  font: inherit;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.menu-meta ul {
+  display: grid;
+  gap: 4px;
+}
+
+/* 24 px tall targets (WCAG 2.5.8). */
+.menu-meta-link {
+  display: inline-block;
+  padding-block: 5px;
+  background-origin: content-box;
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: 0;
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+
+.menu-colophon {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-rule);
+  color: var(--color-ink-muted);
+}
+
+/* The page behind holds still (Lenis is stopped through lib/scroll-lock);
+   the gutter stays so the page does not widen as its scrollbar goes. */
+html:has(#site-menu[open]) {
   overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+/* A solid veil instead of a see-through one. */
+@media (prefers-reduced-transparency: reduce) {
+  .menu-drawer[open]::backdrop {
+    background: var(--color-ink);
+  }
 }
 
 @media (prefers-contrast: more) {
-  .menu-sheet {
-    border-bottom: 1px solid var(--color-ink);
-    box-shadow: none;
+  .menu-drawer {
+    border-left-color: var(--color-ink);
+  }
+
+  .menu-drawer[open]::backdrop {
+    background: var(--color-ink);
   }
 }
 
 @media (forced-colors: active) {
-  .menu-sheet {
-    border-bottom: 1px solid CanvasText;
+  .menu-drawer {
+    border-left: 1px solid CanvasText;
   }
 }
 
@@ -236,12 +448,12 @@ html.ink-cursor-on :is(input, textarea, select, [contenteditable='true']) {
 }
 
 /* The menu sits in the top layer, above the dot: give the pointer back. */
-html.ink-cursor-on:has(.menu-sheet[open]),
-html.ink-cursor-on:has(.menu-sheet[open]) * {
+html.ink-cursor-on:has(#site-menu[open]),
+html.ink-cursor-on:has(#site-menu[open]) * {
   cursor: auto;
 }
 
-html:has(.menu-sheet[open]) .ink-cursor {
+html:has(#site-menu[open]) .ink-cursor {
   opacity: 0;
 }
 
@@ -252,8 +464,16 @@ html:has(.menu-sheet[open]) .ink-cursor {
     transition: none;
   }
 
-  .menu-sheet {
+  /* No push: the page stays put and the drawer fades in over it. */
+  .menu-drawer,
+  .menu-drawer:not([open]),
+  .menu-drawer-body,
+  .menu-drawer:not([open]) .menu-drawer-body,
+  html:has(#site-menu[open]) :is(.chrome-tl, .chrome-tr, .chrome-bl, .chrome-br, #main, .site-footer, .stage) {
     translate: none;
+  }
+
+  .menu-drawer {
     opacity: 1;
     transition:
       opacity var(--motion-fadeReduced) linear,
@@ -261,15 +481,244 @@ html:has(.menu-sheet[open]) .ink-cursor {
       overlay var(--motion-fadeReduced) allow-discrete;
   }
 
-  .menu-sheet:not([open]) {
-    translate: none;
+  .menu-drawer:not([open]) {
     opacity: 0;
   }
 
+  .menu-drawer::backdrop {
+    transition:
+      background-color var(--motion-fadeReduced) linear,
+      display var(--motion-fadeReduced) allow-discrete,
+      overlay var(--motion-fadeReduced) allow-discrete;
+  }
+
   @starting-style {
-    .menu-sheet[open] {
+    .menu-drawer[open] {
       translate: none;
       opacity: 0;
     }
+
+    .menu-drawer[open] .menu-drawer-body {
+      translate: none;
+    }
+  }
+
+  .menu-link {
+    transition: none;
+  }
+
+  /* The light still shows the relief; nothing moves. */
+  .menu-link:is(:hover, :focus-visible) {
+    translate: none;
+  }
+}
+
+/* ─── Footer ────────────────────────────────────────────── */
+
+.site-footer {
+  container-type: inline-size;
+  padding-top: 48px;
+  border-top: 1px solid var(--color-rule);
+  padding-inline: var(--spacing-margin);
+  /* The last row sits above the fixed corners. */
+  padding-bottom: calc(var(--chrome-y) + 48px);
+}
+
+.site-footer-links {
+  display: flex;
+  justify-content: flex-end;
+  gap: 24px 48px;
+  flex-wrap: wrap;
+  text-align: right;
+}
+
+.site-footer-links ul,
+.site-footer-base ul {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+}
+
+.site-footer-links a,
+.site-footer-base a {
+  display: inline-block;
+  padding-block: 4px;
+}
+
+.site-footer-base {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  color: var(--color-ink-muted);
+}
+
+.site-footer-base ul {
+  display: flex;
+  gap: 24px;
+  color: var(--color-ink);
+}
+
+/* The stretching name (components/site/StretchName.tsx, D-NEXT-footer).
+   Lengths are in em of the name, as unitless numbers so they can scale.
+   The face is the static Fraunces whatever the display face: the bands in
+   lib/motion.ts are measured on its glyphs, in em above the baseline, and
+   its metrics (2000 units: ascent 1956, descent 510) put the baseline at
+   1.0115em in a 1.3em line. */
+.stretch-name {
+  --lh: 1.3;
+  --baseline: 1.0115;
+  /* Progress of the stretch, 0 to 1. The server sends the end state. */
+  --stretch: 1;
+  --stretch-max: var(--stretch-max-narrow);
+  --stretch-reserve: var(--stretch-reserve-narrow);
+  margin-block: 32px 24px;
+  /* The advances of NGUYỄN MINH add up to 6.57em: the name fills the width. */
+  font: 500 calc(100cqi / 6.62) / var(--lh) var(--font-fraunces), Georgia, serif;
+  white-space: nowrap;
+  /* The room kept under the name, below the empty descent of the line. The
+     longest letters run past it and are cut off: nothing moves the page. */
+  padding-bottom: calc((var(--stretch-reserve) - var(--lh) + var(--baseline)) * 1em);
+  overflow-y: clip;
+}
+
+@media (min-width: 768px) {
+  .stretch-name {
+    --stretch-max: var(--stretch-max-wide);
+    --stretch-reserve: var(--stretch-reserve-wide);
+  }
+}
+
+.stretch-name-word {
+  display: block;
+}
+
+.stretch-name-space {
+  display: inline-block;
+  width: 0.1625em;
+}
+
+.stretch-name-letter {
+  display: inline-block;
+}
+
+.stretch-name-letter[data-stretch] {
+  /* From the top of the line box: the band's top edge, and the length. */
+  --cut: calc(var(--baseline) - var(--band-top));
+  --x: calc(var(--stretch) * var(--stretch-length) * var(--stretch-max));
+  position: relative;
+}
+
+.stretch-name-letter[data-stretch] > span {
+  display: block;
+  /* The glyph above the band, accents included, and the band itself. */
+  clip-path: inset(-0.3em -0.3em calc((var(--lh) - var(--cut) - var(--band)) * 1em) -0.3em);
+}
+
+.stretch-name-letter[data-stretch] > .stretch-name-band,
+.stretch-name-letter[data-stretch] > .stretch-name-foot {
+  position: absolute;
+  inset: 0;
+}
+
+/* Every row of the band is the same, so scaling it gives straight bars. */
+.stretch-name-letter[data-stretch] > .stretch-name-band {
+  clip-path: inset(calc(var(--cut) * 1em) -0.3em calc((var(--lh) - var(--cut) - var(--band)) * 1em) -0.3em);
+  transform-origin: 0 calc(var(--cut) * 1em);
+  transform: scaleY(calc(1 + var(--x) / var(--band)));
+}
+
+/* The glyph from the band down. It starts a hair above the band, so it
+   overlaps the stretched bars and no seam shows where they meet, even when
+   the band is thinner than a device pixel (the U on a phone). */
+.stretch-name-letter[data-stretch] > .stretch-name-foot {
+  clip-path: inset(calc((var(--cut) - 0.03) * 1em) -0.3em -0.3em -0.3em);
+  transform: translateY(calc(var(--x) * 1em));
+}
+
+/* ─── Footer: the bottom corners step aside (FooterStage) ─ */
+
+/* While the big letters pass under "See all work" and the clock, those
+   could not be read: they fade out, and come back once the letters have
+   gone by. A focused link stays. */
+html[data-footer-under] :is(.chrome-bl, .chrome-br):not(:focus-within) {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* ─── Footer: the ASCII glow and the relief (S11) ───────── */
+
+.site-footer-mark {
+  position: relative;
+  display: flow-root;
+}
+
+/* Vietnamese letters in faint ink behind the name (FooterAscii). On the ink
+   letters they vanish, ink on ink; on the paper they draw the glow. */
+.footer-ascii {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  font-size: 10px;
+  line-height: 1.2;
+  letter-spacing: 0;
+  white-space: pre;
+  color: var(--color-ink);
+  opacity: 0.2;
+  pointer-events: none;
+  user-select: none;
+  contain: strict;
+}
+
+.footer-ascii > span {
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .footer-ascii {
+    font-size: 12px;
+  }
+}
+
+.site-footer-mark .stretch-name {
+  position: relative;
+}
+
+/* The canvas now draws the name in relief, under the page: the DOM letters
+   stay for layout and selection, in transparent ink. */
+.site-footer[data-relief='ready'] .stretch-name-word {
+  color: transparent;
+  transition: color var(--motion-micro) ease-out;
+}
+
+/* The Backstage button, set like the other links of the row. */
+.footer-backstage {
+  min-height: 24px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.footer-backstage[aria-pressed='true'] {
+  color: var(--color-seal);
+}
+
+html:not(.js) .footer-backstage {
+  display: none;
+}
+
+@media (prefers-contrast: more), (forced-colors: active) {
+  .footer-ascii {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chrome-bl,
+  .chrome-br {
+    transition: opacity var(--motion-fadeReduced) linear, visibility var(--motion-fadeReduced);
   }
 }

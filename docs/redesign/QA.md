@@ -24,6 +24,7 @@ Les colonnes :
 | S6a Press Room | 163,7 KB | 249,0 KB | 100 / 100 / 100 / 100 | 753 ms | 3 ms | 100 sur les 6 runs, LCP ≈ 760 ms, TBT 28 ms (`/`) et 27 ms (`/fr`) en médiane |
 | S6b Press Room, suite | 162,3 KB | 247,6 KB | 100 / 100 / 100 / 100 | 753 ms | 3 ms | 100 sur les 6 runs, LCP ≈ 759 ms, TBT 22 ms (`/`) et 20 ms (`/fr`) en médiane |
 | S7 Errata | 162,5 KB (+0,2) | 247,9 KB (+0,3) | 100 / 100 / 100 / 100 | 903 ms | 3 ms | à venir |
+| S11 Footer, menu, 404 | 203,6 KB (base 200,9 KB) | + 13,0 KB (relief du footer, après le load, à l'approche) | — | — | — | — |
 
 Ce qui change :
 
@@ -50,3 +51,4 @@ Ce qui change :
 | S6a | 133 | 137 (+2 à la souris seulement) | 0 violation (`/lab`, `/lab/donut`) | 1440 et 390 : `/lab`, FR, une expérience au repos et en marche, le piano sur mobile, la section 04, la 404 | posters seulement, aucune expérience ne démarre seule | poster, texte et budget |
 | S6b | 133 | 145 (+2 à la souris seulement) | 0 violation (`/lab`, `/lab/donut`, `/lab/typeset`) | 1440 et 390 : Typeset, Ink Diffusion sur mobile, `/work#lab`, la Lab note | le relief en fondu, sans Print run | nom encré en CSS, note et Index lisibles |
 | S7 | 136 | 155 (+2 ignorés) | 0 violation (`/`, `/fr`) | 1440 et 390 : la pile en cours, les quatre marques tracées, FR, mobile en colonne | marques déjà tracées, pas de pile animée | cartes et marques en SVG statique |
+| S11 | 144 | 188 passés, 5 ignorés (souris ou tactile seulement) | 0 violation (footer en fin de page, 404) | 1440 et 390 : footer à 30 %, 60 % et 100 % de l'étirement, glow sous le pointeur, menu ouvert sur le footer, Backstage, 404 EN et FR | pas de relief, glow fixe, plaques fixes | nom à l'encre, pas de bouton Backstage ni de glow, 404 dans les deux langues |

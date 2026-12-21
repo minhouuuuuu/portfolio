@@ -36,6 +36,17 @@ export const fr: Dictionary = {
     pdf: '(PDF)',
     elsewhere: 'Ailleurs',
   },
+  footer: {
+    navLabel: 'Pied de page',
+    backstage: 'Backstage',
+  },
+  erratum: {
+    eyebrow: 'Erratum',
+    title: 'Cette page n’a jamais été imprimée.',
+    body: 'L’adresse est fausse, ou la page a bougé. Celles-ci ont bien été imprimées :',
+    home: 'Accueil',
+    navLabel: 'Pages',
+  },
   cursor: {
     hold: 'Maintenir',
   },

@@ -20,8 +20,8 @@ export const duration = {
   ui: 0.32,
   reveal: 0.9,
   page: 0.9,
-  /** The menu sheet: a page-sized surface, quicker than a page change. */
-  sheet: 0.6,
+  /** The menu drawer: the page slides aside to show the menu under it. */
+  drawer: 0.8,
   press: 0.1,
   stagger: 0.05,
   /** How long the ink print left by a hold takes to fade. */
@@ -72,6 +72,7 @@ export function cssMotionVars(): Record<string, string> {
   }
   for (const [name, seconds] of Object.entries(duration)) vars[`--motion-${name}`] = `${seconds}s`
   vars['--motion-press-scale'] = String(pressScale)
+  vars['--motion-drawer-lag'] = String(drawer.lag)
   return vars
 }
 
@@ -94,6 +95,15 @@ export const inkCursor = {
   size: 8,
   /** Height of the label pill it opens into, CSS px. */
   labelHeight: 28,
+} as const
+
+/**
+ * The menu drawer (D-NEXT-nav). The page and the panel's edge move together
+ * over `duration.drawer`; the panel's content lags behind its edge by this
+ * share of the panel's width, so it reads as lying under the page.
+ */
+export const drawer = {
+  lag: 0.3,
 } as const
 
 /** Rubber-band constant past the end of a drag. */
@@ -184,4 +194,87 @@ export const workIndex = {
   /** Lean in degrees per px/s of horizontal speed, and its limit. */
   tiltGain: 0.004,
   tiltMax: 5,
+} as const
+
+/**
+ * The footer's name (D-NEXT-footer). As the page reaches its end, some
+ * capitals are drawn down through one thin band, each to its own length.
+ * Progress follows the scroll from the moment the name enters the viewport
+ * to the bottom of the page; no time is involved, only distance.
+ */
+export const footerStretch = {
+  /** The longest stretch, in em of the name, desktop and phones. */
+  maxEm: 2.2,
+  maxEmNarrow: 3.6,
+  /** The room kept under the name. It is shorter than the longest stretch:
+   *  the longest letters run on past it and are cut off, and the page never
+   *  changes height. Phones get more: the name is small there. */
+  reserveEm: 1.6,
+  reserveEmNarrow: 2.8,
+  /** Share of the longest stretch for each letter, in order, spaces skipped.
+   *  N and M stay put: a diagonal crosses every row of them. */
+  lengths: [0, 1, 0.42, 0.66, 0.22, 0, 0, 0.84, 0, 0.5],
+  /**
+   * The band each capital stretches through, in em above the baseline of
+   * the static Fraunces: `center` and `height`. Each sits where every edge
+   * crossing the row is vertical, so the band scales into straight bars.
+   * Measured once by drawing each glyph at 1000 px on a canvas and keeping
+   * the longest run of rows whose alpha differ by 6/255 at most: G its two
+   * sides at mid-height, U its stems just above the bowl, Y its stem, Ễ its
+   * stem between the arms, I and H their stems. N and M have no such row.
+   */
+  bands: {
+    G: { center: 0.3485, height: 0.009 },
+    U: { center: 0.1955, height: 0.005 },
+    Y: { center: 0.15, height: 0.02 },
+    Ễ: { center: 0.48, height: 0.02 },
+    I: { center: 0.35, height: 0.02 },
+    H: { center: 0.49, height: 0.02 },
+  } as Record<string, { center: number; height: number }>,
+  /** Scroll progress to stretch: slow to start, slow to land on the last row. */
+  ease: [0.37, 0, 0.63, 1],
+} as const
+
+/**
+ * The Vietnamese ASCII glow of the footer (slice S11). Soft glows drawn in
+ * letters, which the pointer lights up and scrambles. Each swap covers one
+ * cell of a patch under `radius`, at low ink, far under the WCAG 2.3.1 flash
+ * area; the patch settles back to the still glow over `settle`.
+ */
+export const footerAscii = {
+  /** Disturbed cells change this many times a second. */
+  shuffleHz: 12,
+  /** Seconds for a disturbed cell to settle back to the still glow. */
+  settle: 0.9,
+  /** Reach of the pointer's glow, CSS px. */
+  radius: 120,
+  /** How much the pointer adds to the glow at its centre, 0 to 1. */
+  glow: 0.55,
+} as const
+
+/**
+ * The footer's wordmark in relief on the canvas (slice S11): the same lamp
+ * as the hero, but the plate stands out of the paper. The lamp rests at the
+ * top left and follows the pointer on the `light` spring.
+ */
+export const footerRelief = {
+  /** Lamp at rest, in half-sizes of the view from the name's centre. */
+  rest: { x: -0.75, y: -0.85 },
+  /** How far the lamp can stray from the name, in the same unit. */
+  reach: 1.6,
+} as const
+
+/**
+ * The 404 "Erratum": the colour plates of the headline printed out of
+ * register. The pointer pulls them further apart, up to `regMax`, and they
+ * settle over `duration.ui` on the reveal curve.
+ */
+export const erratum = {
+  /** Offset of the vermilion and the grey plate at rest, CSS px. */
+  rest: [
+    [3, -2],
+    [-2, 3],
+  ],
+  /** Extra offset the pointer can add, CSS px. */
+  regMax: 6,
 } as const

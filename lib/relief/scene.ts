@@ -1,6 +1,6 @@
 import { bindTexture, createTexture, type GL, type Program } from './engine/gl'
 import { buildField } from './heightmap/field'
-import { rasterizeHero, type Box } from './heightmap/rasterize'
+import { rasterizeHero, type Box, type ReliefLayers } from './heightmap/rasterize'
 import type { InteractionState, Point } from './interaction'
 import type { FrameInput } from './runtime'
 import type { Stage } from './types'
@@ -46,9 +46,17 @@ export class ReliefScene {
   }
 
   build(hero: HTMLElement, name: HTMLElement, scale: number, inkScale: number, onStage?: (s: Stage) => void): Promise<void> {
+    return this.buildFrom(() => rasterizeHero(hero, name, scale, inkScale), onStage)
+  }
+
+  /**
+   * Builds the relief from any rasterised text: the hero's name, or another
+   * view's (the footer's wordmark, lib/relief/footer.ts).
+   */
+  buildFrom(rasterize: () => Promise<ReliefLayers>, onStage?: (s: Stage) => void): Promise<void> {
     // A resize during a build waits for it, then builds again.
     const run = async () => {
-      const layers = await rasterizeHero(hero, name, scale, inkScale)
+      const layers = await rasterize()
       onStage?.('fonts')
       const field = await buildField(layers)
       onStage?.('heightmap')

@@ -212,11 +212,15 @@ function createStage(canvas: HTMLCanvasElement, ctx: GL, decision: TierDecision,
     gl.clear(gl.COLOR_BUFFER_BIT)
 
     const time = (performance.now() - t0) / 1000
+    // The menu drawer slides the page and this layer aside together
+    // (chrome.css): x is measured from the layer, so the shift cancels out.
+    // Zero offset and scroll otherwise, which gives r.left + scrollX.
+    const hostX = views.size ? host.getBoundingClientRect().left : 0
     for (const [view, slot] of views) {
       if (!slot.on) continue
       // The one rect read of this view in this frame.
       const r = view.el.getBoundingClientRect()
-      const doc = { x: r.left + scrollX, y: r.top + scrollY, width: r.width, height: r.height }
+      const doc = { x: r.left - hostX, y: r.top + scrollY, width: r.width, height: r.height }
       if (doc.y + doc.height <= top || doc.y >= top + height) continue
       const d = deviceRect(doc, top, dpr, bufferH)
       if (d.width < 1 || d.height < 1) continue
