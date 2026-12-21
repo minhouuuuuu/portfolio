@@ -71,11 +71,37 @@
   visibility: hidden;
 }
 
-.handoff-sheet {
+/* The title waiting for its flying copy. */
+[data-handoff-pending] {
+  visibility: hidden;
+}
+
+/* The page's own paper, over everything but the chrome and the sheets: the
+   rest of the page steps away under it while the route changes. */
+.handoff-veil {
   position: fixed;
+  inset: 0;
   z-index: var(--z-handoff);
   pointer-events: none;
+  background: var(--color-paper) var(--paper-grain);
+}
+
+.handoff-sheet,
+.handoff-title {
+  position: fixed;
+  z-index: calc(var(--z-handoff) + 1);
+  pointer-events: none;
+}
+
+.handoff-sheet {
   will-change: left, top, width, height;
+}
+
+.handoff-title {
+  margin: 0;
+  line-height: normal;
+  white-space: nowrap;
+  will-change: transform;
 }
 
 .handoff-copy {
@@ -123,5 +149,12 @@
   .errata-card {
     position: sticky;
     top: calc(6.5rem + var(--i, 0) * 1.25rem);
+  }
+}
+
+/* Solid surfaces: the veil is plain paper. */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .handoff-veil {
+    background: var(--color-paper);
   }
 }

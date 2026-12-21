@@ -1,82 +1,23 @@
 import { createProgram, drawFullscreen, FULLSCREEN_VS, type GL, type Program } from '@/lib/relief/engine/gl'
 import { Spring } from '@/lib/relief/spring'
 import type { Stage, StageFrame, View } from '@/lib/stage/stage'
-import { parallaxDepths, proofPrint, spring as presets } from '@/lib/motion'
-import { clampLength, coverUv, parallaxOffset } from './geometry'
+import { proofPrint, spring as presets } from '@/lib/motion'
+import { clampLength, coverUv } from './geometry'
+import { parallaxFor, type Parallax } from './parallax'
 import { PRINT_FS } from './shader'
 
 // The Proofs on the stage (D-038). Each card with a photo gets a print view
 // over its media box; a card without one (Our Future, for now) gets a bare
 // view that only carries its parallax. Both move their card in `step`, before
 // the stage reads the box's rect, so the DOM and the picture move together.
+// The photo's pan inside its box (lib/proofs/parallax.ts) reaches the shader
+// as uPan, so the print and the DOM photo are cropped alike.
 
 /** Largest texture side for a photo, px. */
 const MAX_TEXTURE = 2048
 
 /** Proofs already printed in this tab: coming back shows the photo. */
 const printed = new Set<string>()
-
-/** The card's slot in the parallax, measured without its own offset. */
-class Parallax {
-  private offset = 0
-  private docTop = 0
-  private height = 0
-  private measuredAt = -Infinity
-
-  constructor(
-    private readonly card: HTMLElement,
-    private readonly factor: number,
-  ) {}
-
-  apply() {
-    if (!this.factor) return
-    const now = performance.now()
-    // A forced layout at most twice a second, before this frame's writes.
-    if (now - this.measuredAt > 500) {
-      const r = this.card.getBoundingClientRect()
-      this.docTop = r.top + scrollY - this.offset
-      this.height = r.height
-      this.measuredAt = now
-    }
-    const y = parallaxOffset({ docTop: this.docTop, height: this.height, scrollY, viewportH: innerHeight, factor: this.factor })
-    const rounded = Math.round(y * 10) / 10
-    if (rounded === this.offset) return
-    this.offset = rounded
-    this.card.style.transform = `translate3d(0, ${rounded}px, 0)`
-  }
-
-  reset() {
-    this.card.style.transform = ''
-  }
-}
-
-export function depthFactor(card: HTMLElement, wall: boolean): number {
-  if (!wall) return 0
-  const depth = Number(card.dataset.depth ?? 0)
-  return parallaxDepths[Math.max(0, Math.min(parallaxDepths.length - 1, depth))]
-}
-
-/** The parallax on its own, for pages without the stage. */
-export function createParallaxLoop(cards: HTMLElement[], wall: boolean): () => void {
-  const items = cards.map((c) => new Parallax(c, depthFactor(c, wall)))
-  let raf = 0
-  const frame = () => {
-    raf = 0
-    for (const p of items) p.apply()
-  }
-  const onScroll = () => {
-    raf ||= requestAnimationFrame(frame)
-  }
-  addEventListener('scroll', onScroll, { passive: true })
-  addEventListener('resize', onScroll)
-  onScroll()
-  return () => {
-    removeEventListener('scroll', onScroll)
-    removeEventListener('resize', onScroll)
-    cancelAnimationFrame(raf)
-    for (const p of items) p.reset()
-  }
-}
 
 function rgb(value: string): [number, number, number] {
   const n = parseInt(value.trim().replace('#', ''), 16)
@@ -115,10 +56,9 @@ export async function mountProofs(stage: Stage, cards: ProofCard[], o: ProofsOpt
   let disposed = false
   for (const c of cards) {
     if (disposed) break
-    const parallax = new Parallax(c.card, depthFactor(c.card, o.wall))
+    const parallax = parallaxFor(c.card, o.wall)
     if (!c.box) {
       removers.push(stage.add({ el: c.card, scroll: true, step: () => (parallax.apply(), false), draw: () => false }))
-      removers.push(() => parallax.reset())
       continue
     }
     removers.push(printView(stage, program, c, parallax, o))
@@ -252,6 +192,7 @@ function printView(stage: Stage, program: Program, c: ProofCard, parallax: Paral
       program.setInt('uImage', 0)
       const { scale, offset } = coverUv(imageSize[0], imageSize[1], f.cssW, f.cssH)
       program.set('uCover', scale[0], scale[1], offset[0], offset[1])
+      program.set('uPan', parallax.zoom, parallax.shift)
       program.set('uOrigin', f.x, f.y)
       program.set('uCss', f.cssW, f.cssH)
       program.set('uDpr', f.dpr)
@@ -285,7 +226,6 @@ function printView(stage: Stage, program: Program, c: ProofCard, parallax: Paral
     removed = true
     removeEventListener('handoff:landed', onLanded)
     remove()
-    parallax.reset()
     delete box.dataset.print
     if (o.hover) {
       c.card.removeEventListener('pointermove', onMove)

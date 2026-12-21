@@ -787,3 +787,34 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
   - Home : 200,9 → 203,6 KB (+2,7 KB : glow, bouton, garde du chrome). Le relief du footer est un chunk à part de 13,0 KB gzip, chargé après le `load`, quand le footer approche : dans le budget WebGL de 200 KB. CSS 10,8 → 11,2 KB. 404 : 181,1 KB de JS (le runtime de Next, inchangé), HTML 1,6 → 2,6 KB.
   - Scroll à travers le footer, 1440 × 900, relief actif : médiane 16,6 ms par frame, p95 17,7 ms. Pointeur qui bouge sur le footer : 60 fps, 0,1 ms de CPU par frame pour le stage.
   - Tests : Vitest 144, e2e 188 passés et 5 ignorés (souris ou tactile seulement). Lighthouse : à mesurer par toi.
+## D-NEXT-showcase
+
+**La vitrine sans couture : une liste en parallaxe sur trois plans, un changement de page qu'on ne sent pas, et une boucle qui ramène aux Proofs.** Référence : thomasmonavon.com. Étend D-038 et D-039 sans les réécrire.
+
+- **La liste en parallaxe** (`lib/proofs/parallax.ts`). Chaque Proof a trois plans, calculés à partir d'une seule mesure de la carte :
+  - la carte et son titre, à sa profondeur sur le mur (0, 6 ou 12 %, inchangé) ;
+  - la boîte du média, qui traîne derrière le titre (3,5 % de l'écart au centre, 12 px au plus, moins que l'espace au-dessus du titre) ;
+  - la photo, agrandie de 12 % et qui glisse dans sa boîte, sur tous les écrans (sur mobile, c'est le seul plan qui bouge).
+  - Seuls la `<figure>` et la photo bougent dans la carte : une transformation sur un parent du titre rétrécirait le `::after` du lien, donc la zone cliquable de la carte.
+  - Le shader d'impression reçoit le même cadrage (`uPan`), donc la trame et la photo du DOM sont coupées pareil. La parallaxe démarre à l'hydratation, sans attendre le stage, pour qu'une feuille qui revient se pose là où la carte va rester. Une seule instance par carte, partagée par la boucle simple et les vues du stage.
+- **Le changement de page** (`lib/handoff.ts`). Au clic : le média et le titre sont copiés dans des feuilles fixes, et un voile du papier de la page couvre le reste (0,3 s, courbe `page`). La route change sous le voile, donc le saut de scroll et la nouvelle mise en page ne se voient jamais. Puis le média vole jusqu'au hero, le titre jusqu'au `<h1>`, et le voile se lève (0,6 s). Le tout tient dans `duration.page`.
+  - Le titre : au départ, une copie du texte de la carte ; à l'atterrissage, elle est remplacée par une copie du `<h1>` réduite sur la place du titre de départ (FLIP), qui arrive nette dans la typo exacte de la page. Si les deux textes n'ont pas la même forme (un retour à la ligne), le titre fait un fondu au lieu de voler.
+  - La cible est relue à chaque frame : un scroll ou la parallaxe pendant le vol ne la décalent pas. Le cadrage de la photo dans la feuille rejoint celui de la cible.
+  - La molette et le toucher sont retenus pendant le changement, puis jusqu'à ce que la molette se taise (1,5 s au plus) : l'inertie ne fait pas défiler la nouvelle page au-delà de sa carte. Capture sur `window`, avant Lenis.
+  - Le focus va au `<h1>` de la case study, ou au lien de la carte au retour. L'anneau n'apparaît que si le changement est parti du clavier (`focusVisible`). L'annonceur de route de Next lit le titre de la page.
+  - Toujours des liens : `onNavigate` de `next/link` lance la sortie puis `router.push`. Un clic avec modificateur, un nouvel onglet ou l'absence de JS donnent une navigation normale. Sous reduced motion : pas de feuilles, le voile fait un fondu de 0,2 s.
+- **La boucle** (`components/work/LoopBack.tsx`, `NextProof`). Sous le Next proof, une piste de 1,6 hauteur d'écran : la photo du projet suivant monte et grandit, une barre d'encre se remplit. Arrivé au bout par la molette, le toucher ou le pointeur, une attente de 0,45 s (la fin de la barre), puis la photo et le titre volent jusqu'à leur carte sur la home, centrée, à l'adresse `/#proof-<suivant>`. Une entrée d'historique : Back ramène à la fin de la case study.
+  - Jamais au clavier : une touche annule, End ou Espace ne déclenchent rien. Remonter ou Échap annulent aussi. Après un Back qui restaure le scroll au bout de la piste, rien ne part tant que le lecteur n'est pas remonté sous 90 %.
+  - La piste est `aria-hidden` et masquée sans JS et sous reduced motion. Les liens restent : le projet suivant, « All Proofs » (même trajet, en un clic) et « All work ».
+  - D-039 avait reporté le passage automatique parce qu'il prend la main sur le scroll. Ici, il ne part qu'au bout d'un geste explicite, s'annule, et a toujours son lien : c'est ce qui le rend acceptable.
+- **Alternatives écartées.**
+  - `experimental.viewTransition` / `<ViewTransition>` : déconseillé en prod par Next 16.2, et absent de React 19.2 stable (CLAUDE.md).
+  - GSAP Flip : deux éléments à déplacer d'un rect à un autre, une boucle rAF et WAAPI suffisent ; le module part avec la home et reste sans GSAP.
+  - Naviguer tout de suite et animer par-dessus l'ancienne page : la nouvelle page apparaît d'un coup sous la feuille, c'est la coupure qu'on veut cacher. On attend 0,3 s que le voile couvre, ce qui reste sous les 150 ms d'INP (le voile peint dès la première frame).
+  - Une boucle vers `/work` : la home montre les Proofs avec leurs photos, la feuille a une carte où se poser.
+- **Impact** (build de prod, Chrome for Testing 159, Mac M, écran 120 Hz) :
+  - JS référencé par le HTML, gzip, mesuré sur `.next` : `/` 200,6 → 203,2 KB (+2,6) ; `/work/askar` 198,8 → 202,0 KB (+3,2) ; `/work` inchangé (197,5). Aucune dépendance ajoutée.
+  - fps pendant le scroll de la liste, le changement de page, la piste et l'atterrissage : 118 à 120 en moyenne (l'écran est à 120 Hz). Pire frame 16,7 ms au changement de route, 34 ms une fois au moment du `push` de la boucle.
+  - LCP : toujours le texte du `<h1>` sur `/`. CLS ≤ 0,0002 sur `/` et `/work/askar` (1440 et 390), la piste est sous le pli et masquée quand elle ne sert pas.
+  - e2e : 155 tests verts, dont `e2e/showcase.spec.ts` (parallaxe, focus, boucle à la molette, clavier sans effet, Back sans redéclenchement, reduced motion, sans JS).
+- **À noter pour le footer.** La boucle se déclenche à la fin de sa piste, quoi qu'il y ait après. Si le footer « Boring » passe dans le layout, il faudra soit l'omettre sur les case studies, soit mettre la piste après lui.

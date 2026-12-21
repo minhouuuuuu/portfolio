@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { clampLength, coverUv, lerpRect, parallaxOffset } from './geometry'
+import { clampLength, coverUv, layerOffsets, lerpRect, panShift, parallaxOffset } from './geometry'
 
 describe('parallaxOffset', () => {
   const base = { height: 200, viewportH: 800, factor: 0.1 }
@@ -54,5 +54,36 @@ describe('lerpRect', () => {
     expect(lerpRect(a, b, 0)).toEqual(a)
     expect(lerpRect(a, b, 1)).toEqual(b)
     expect(lerpRect(a, b, 0.5)).toEqual({ x: 50, y: 100, width: 200, height: 100 })
+  })
+})
+
+describe('layerOffsets', () => {
+  const base = { height: 200, viewportH: 800, media: 0.05, mediaMax: 12 }
+
+  it('rests when the card is centred', () => {
+    const o = layerOffsets({ ...base, docTop: 1300, scrollY: 1000 })
+    expect(o.media).toBeCloseTo(0)
+    expect(o.pan).toBeCloseTo(0)
+  })
+
+  it('lets the box trail its card, never past its limit', () => {
+    expect(layerOffsets({ ...base, docTop: 1400, scrollY: 1000 }).media).toBeCloseTo(5)
+    expect(layerOffsets({ ...base, docTop: 1700, scrollY: 1000 }).media).toBe(12)
+    expect(layerOffsets({ ...base, docTop: 0, scrollY: 1000 }).media).toBe(-12)
+  })
+
+  it('pans the photo from -1 at the bottom edge to 1 at the top edge', () => {
+    // Card top at the viewport bottom: its centre is reach px below the centre.
+    expect(layerOffsets({ ...base, docTop: 1800, scrollY: 1000 }).pan).toBeCloseTo(-1)
+    expect(layerOffsets({ ...base, docTop: 800, scrollY: 1000 }).pan).toBeCloseTo(1)
+    expect(layerOffsets({ ...base, docTop: 9000, scrollY: 0 }).pan).toBe(-1)
+  })
+})
+
+describe('panShift', () => {
+  it('keeps the zoomed photo covering its box', () => {
+    expect(panShift(1, 1.12)).toBeCloseTo(0.06)
+    expect(panShift(-1, 1.12)).toBeCloseTo(-0.06)
+    expect(panShift(0, 1.12)).toBe(0)
   })
 })

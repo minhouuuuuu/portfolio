@@ -99,6 +99,8 @@ export const fr: Dictionary = {
     source: 'Source :',
     next: 'Next proof',
     allWork: 'Tous les projets',
+    allProofs: 'Tous les Proofs',
+    loopHint: 'Continuez à défiler pour revenir aux Proofs',
     index: {
       eyebrow: 'Index',
       title: 'Tous les projets',

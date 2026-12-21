@@ -20,6 +20,36 @@ export function parallaxOffset(o: { docTop: number; height: number; scrollY: num
 }
 
 /**
+ * The two inner layers of a Proof (D-NEXT-showcase), from the same distance
+ * to the viewport's centre as the card: the media box trails its card by
+ * `media` per px, clamped to `mediaMax`; the photo pans inside its box, from
+ * -1 (card entering at the bottom: shifted up) to 1 (leaving at the top).
+ */
+export function layerOffsets(o: {
+  docTop: number
+  height: number
+  scrollY: number
+  viewportH: number
+  media: number
+  mediaMax: number
+}): { media: number; pan: number } {
+  const d = o.docTop + o.height / 2 - o.scrollY - o.viewportH / 2
+  const media = Math.max(-o.mediaMax, Math.min(o.mediaMax, d * o.media))
+  const reach = o.viewportH / 2 + o.height / 2
+  const pan = reach > 0 ? Math.max(-1, Math.min(1, -d / reach)) : 0
+  return { media, pan }
+}
+
+/**
+ * Where the photo sits in its box for a pan: drawn `zoom` times larger and
+ * moved by `shift`, a share of the box height (positive is down). The DOM
+ * and the print shader use the same numbers.
+ */
+export function panShift(pan: number, zoom: number): number {
+  return (pan * (zoom - 1)) / 2
+}
+
+/**
  * The part of an image that `object-fit: cover` shows in a box, as a scale
  * and an offset in UV: uv_image = uv_box * scale + offset.
  */
