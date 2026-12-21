@@ -12,6 +12,40 @@ export interface GL {
   /** Where the view being drawn lands in the shared canvas (lib/stage), in
    *  device px from the bottom left, and its opacity. Set by the stage. */
   present: { x: number; y: number; alpha: number }
+  /** Running totals for the Backstage HUD: draw calls and triangles since the
+   *  context was made, and the textures alive now. */
+  counts: { calls: number; triangles: number; textures: number }
+}
+
+/** Counts what the context draws and holds, whoever calls it (detect-gpu too). */
+function countGl(gl: WebGL2RenderingContext): GL['counts'] {
+  const counts = { calls: 0, triangles: 0, textures: 0 }
+  const tris = (mode: number, n: number) =>
+    mode === gl.TRIANGLES ? Math.floor(n / 3) : mode === gl.TRIANGLE_STRIP || mode === gl.TRIANGLE_FAN ? Math.max(0, n - 2) : 0
+  const drawArrays = gl.drawArrays.bind(gl)
+  gl.drawArrays = (mode, first, count) => {
+    counts.calls++
+    counts.triangles += tris(mode, count)
+    drawArrays(mode, first, count)
+  }
+  const drawElements = gl.drawElements.bind(gl)
+  gl.drawElements = (mode, count, type, offset) => {
+    counts.calls++
+    counts.triangles += tris(mode, count)
+    drawElements(mode, count, type, offset)
+  }
+  const createTexture = gl.createTexture.bind(gl)
+  gl.createTexture = () => {
+    const t = createTexture()
+    if (t) counts.textures++
+    return t
+  }
+  const deleteTexture = gl.deleteTexture.bind(gl)
+  gl.deleteTexture = (t) => {
+    if (t && gl.isTexture(t)) counts.textures--
+    deleteTexture(t)
+  }
+  return counts
 }
 
 /** The context of the shared canvas: transparent where no view draws. */
@@ -32,7 +66,7 @@ export function createGL(canvas: HTMLCanvasElement | OffscreenCanvas): GL | null
   const renderer = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER))
   const floatTargets = !!gl.getExtension('EXT_color_buffer_float')
   gl.getExtension('OES_texture_float_linear')
-  return { gl, drawCalls: 0, renderer, floatTargets, vao: gl.createVertexArray()!, present: { x: 0, y: 0, alpha: 1 } }
+  return { gl, drawCalls: 0, renderer, floatTargets, vao: gl.createVertexArray()!, present: { x: 0, y: 0, alpha: 1 }, counts: countGl(gl) }
 }
 
 /** The vertex stage every pass shares: one triangle covering the viewport. */
