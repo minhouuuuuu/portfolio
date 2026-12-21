@@ -51,6 +51,8 @@ uniform sampler2D uGrain;   // the page's paper grain tile (RGBA, straight alpha
 uniform float uGrainOn;     // 0 where the page shows no grain (more contrast)
 uniform float uGrainPx;     // tile size, CSS px
 uniform vec2 uDoc;          // top left of the hero in the document, CSS px
+uniform float uBackstage;   // 1 in Backstage: the heightmap as lime contours
+uniform vec3 uAccent;       // the Backstage lime
 `
 
 // A variant can extend the shading by defining, before RELIEF_GLSL:
@@ -103,6 +105,29 @@ float castShadow(vec2 css, float h0, vec3 L) {
   return 1.0 - 0.5 * occ;
 }
 
+// A line about px device px wide wherever v crosses a multiple of spacing,
+// antialiased from how fast v changes on screen.
+float isoLine(float v, float spacing, float px) {
+  float f = abs(fract(v / spacing + 0.5) - 0.5) * spacing;
+  return 1.0 - smoothstep(0.0, max(fwidth(v), 1e-4) * px, f);
+}
+
+// Backstage (ART_DIRECTION §9): the same heightmap, drawn instead of lit.
+// Level lines of the impression, the outline of the name, distance rings
+// around it like a survey, and a grid pushed aside by the slope.
+vec3 backstageRelief(vec2 css, vec2 d, float h, vec2 grad, float texFade) {
+  float depth = clamp(-h / max(uDepthPx, 1e-3), 0.0, 1.6);
+  float levels = isoLine(depth, 0.25, 1.2) * step(0.04, depth);
+  float edge = 1.0 - smoothstep(0.0, max(fwidth(d.x), 1e-4) * 1.6, abs(d.x));
+  float rings = isoLine(d.x, 18.0, 1.0) * (1.0 - smoothstep(0.0, 220.0, d.x)) * step(2.0, d.x) * 0.55;
+  float marks = isoLine(d.y, 9.0, 1.0) * (1.0 - smoothstep(0.0, 36.0, d.y)) * step(1.0, d.y) * 0.4;
+  vec2 g = css - grad * uBevel * 3.0;
+  float grid = max(isoLine(g.x, 32.0, 1.0), isoLine(g.y, 32.0, 1.0)) * 0.16;
+  float fill = (1.0 - smoothstep(-0.5, 0.5, d.x)) * 0.1;
+  float a = max(max(max(levels, edge), max(rings, marks) * texFade), max(grid * texFade, fill));
+  return mix(uPaper, uAccent, clamp(a, 0.0, 1.0));
+}
+
 vec3 shadeRelief(vec2 css, out float inkCov) {
   float texFade = textureFade(css);
 
@@ -127,6 +152,11 @@ vec3 shadeRelief(vec2 css, out float inkCov) {
   h += dent;
   gx += dent * (-q.x / r2);
   gy += dent * (-q.y / r2);
+
+  if (uBackstage > 0.5) {
+    inkCov = 0.0;
+    return backstageRelief(css, d, h, vec2(gx, gy), texFade);
+  }
 
   // Paper tooth: tiny bumps that only show under grazing light.
   vec3 tooth = vnoised(css * 0.9);
