@@ -23,6 +23,7 @@ Les colonnes :
 | S5 Index | 163,6 KB | 248,9 KB | 100 / 100 / 100 / 100 | 753 ms | 3 ms | 5 runs sur 6 à 100, LCP ≈ 759 ms, TBT 25 ms (`/`) et 25 ms (`/fr`) en médiane ; un run de `/` à 90 (TBT 430 ms) |
 | S6a Press Room | 163,7 KB | 249,0 KB | 100 / 100 / 100 / 100 | 753 ms | 3 ms | 100 sur les 6 runs, LCP ≈ 760 ms, TBT 28 ms (`/`) et 27 ms (`/fr`) en médiane |
 | S6b Press Room, suite | 162,3 KB | 247,6 KB | 100 / 100 / 100 / 100 | 753 ms | 3 ms | 100 sur les 6 runs, LCP ≈ 759 ms, TBT 22 ms (`/`) et 20 ms (`/fr`) en médiane |
+| S8 Route | +1,8 KB (A/B : 205 076 → 206 884 o gzip, tous les scripts du HTML) | — | — | — | — | — |
 
 Ce qui change :
 
@@ -47,3 +48,4 @@ Ce qui change :
 | S5 | 130 | 119 (+2 à la souris seulement) | 0 violation (`/work`, `/fr/work`, Grid) | 1440 et 390 : List, Grid, filtre avec et sans JS, vignette au survol, FR | pas de vignette, fondu de la liste | filtres par ancres, pas de bascule Grid |
 | S6a | 133 | 137 (+2 à la souris seulement) | 0 violation (`/lab`, `/lab/donut`) | 1440 et 390 : `/lab`, FR, une expérience au repos et en marche, le piano sur mobile, la section 04, la 404 | posters seulement, aucune expérience ne démarre seule | poster, texte et budget |
 | S6b | 133 | 145 (+2 à la souris seulement) | 0 violation (`/lab`, `/lab/donut`, `/lab/typeset`) | 1440 et 390 : Typeset, Ink Diffusion sur mobile, `/work#lab`, la Lab note | le relief en fondu, sans Print run | nom encré en CSS, note et Index lisibles |
+| S8 | 152 | 157 (6 ignorés : desktop seulement ou mobile seulement) | 0 violation (`/`, `/fr`) | 1440 : épinglée à 0, 35, 70 et 100 % ; 390 : carte et colonne ; 1440 reduced motion | colonne, ligne entière, 8 841 km, pas de pin ni de scrubber | jalons et distance en texte, scrubber masqué |
