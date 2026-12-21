@@ -56,9 +56,18 @@ uniform vec2 uDoc;          // top left of the hero in the document, CSS px
 // A variant can extend the shading by defining, before RELIEF_GLSL:
 //   INK_HOOK    with  float inkHook(vec2 css, float inkCov)
 //   FINISH_HOOK with  vec3 finishHook(vec2 css, vec3 col, vec3 N, vec3 H)
+//   FIELD_WARP  with  vec2 warpCss(vec2 css): where on the plate a pixel of
+//               the view reads its height and ink (the footer's stretch)
+//   RAISED      the plate stands out of the paper instead of going in
+//   EDGE_FADE   the view's own texture fades along all four edges, not only
+//               the bottom one: for a view that does not span the page
 export const RELIEF_GLSL = /* glsl */ `
+#ifndef FIELD_WARP
+vec2 warpCss(vec2 css) { return css; }
+#endif
+
 vec2 fieldAt(vec2 css) {
-  return texture(uField, css * uFieldScale / uFieldSize).rg / uFieldScale;
+  return texture(uField, warpCss(css) * uFieldScale / uFieldSize).rg / uFieldScale;
 }
 
 // Height of the impression, CSS px, negative into the paper. The wall sits
@@ -68,14 +77,25 @@ vec2 fieldAt(vec2 css) {
 float plateHeight(vec2 d) {
   float name = 1.0 - smoothstep(-0.8 * uBevel, 0.2 * uBevel, d.x);
   float marks = (1.0 - smoothstep(-0.6 * uBevel, 0.4 * uBevel, d.y)) * 0.5;
+#ifdef RAISED
+  return max(name, marks) * uDepthPx * uDepth;
+#else
   return -max(name, marks) * uDepthPx * uDepth;
+#endif
 }
 
 float plateAt(vec2 css) { return plateHeight(fieldAt(css)); }
 
 // How much of the hero's own texture shows (fibres, tooth, nacre): none along
 // its bottom edge, where the page goes on with its grain alone.
-float textureFade(vec2 css) { return smoothstep(0.0, 140.0, uCss.y - css.y); }
+float textureFade(vec2 css) {
+#ifdef EDGE_FADE
+  vec2 e = min(css, uCss - css);
+  return smoothstep(0.0, 48.0, min(e.x, e.y));
+#else
+  return smoothstep(0.0, 140.0, uCss.y - css.y);
+#endif
+}
 
 // Flat paper: the page's grain tile, composited the way CSS draws it over the
 // paper colour, and the odd long fibre of dó paper, lighter than the sheet.
@@ -149,12 +169,13 @@ vec3 shadeRelief(vec2 css, out float inkCov) {
   // drank into the fibres; density is a little mottled. A fresh print from a
   // hold spreads by about a pixel, then fades.
   vec2 wob = (vec2(vnoise(css * 0.45), vnoise(css * 0.45 + 31.7)) - 0.5) * 0.9;
-  inkCov = smoothstep(0.3, 0.7, texture(uInkMask, (css + wob) / uCss).r);
+  vec2 inkAt = warpCss(css);
+  inkCov = smoothstep(0.3, 0.7, texture(uInkMask, (inkAt + wob) / uCss).r);
   if (uInkPulse > 0.0) {
     float o = 1.3;
     float dil = max(
-      max(texture(uInkMask, (css + vec2(o, 0.0)) / uCss).r, texture(uInkMask, (css - vec2(o, 0.0)) / uCss).r),
-      max(texture(uInkMask, (css + vec2(0.0, o)) / uCss).r, texture(uInkMask, (css - vec2(0.0, o)) / uCss).r));
+      max(texture(uInkMask, (inkAt + vec2(o, 0.0)) / uCss).r, texture(uInkMask, (inkAt - vec2(o, 0.0)) / uCss).r),
+      max(texture(uInkMask, (inkAt + vec2(0.0, o)) / uCss).r, texture(uInkMask, (inkAt - vec2(0.0, o)) / uCss).r));
     inkCov = max(inkCov, smoothstep(0.2, 0.8, dil) * uInkPulse);
   }
   float density = 0.94 + (vnoise(css * 0.07) - 0.5) * 0.08 + (vnoise(css * 0.8) - 0.5) * 0.04;
