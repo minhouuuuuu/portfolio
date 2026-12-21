@@ -97,7 +97,7 @@ export class ReliefScene {
     return [c.x + state.lamp.x * reach * 0.9 * m, c.y + state.lamp.y * reach * 0.9 * m, 0.45 * m]
   }
 
-  setUniforms(p: Program, u: Pick<FrameInput, 'cssW' | 'cssH' | 'dpr' | 'depth' | 'ink' | 'diep' | 'state' | 'paper' | 'ink3' | 'docX' | 'docY' | 'grain'>, unit = 0) {
+  setUniforms(p: Program, u: Pick<FrameInput, 'cssW' | 'cssH' | 'dpr' | 'depth' | 'ink' | 'diep' | 'state' | 'paper' | 'ink3' | 'accent' | 'backstage' | 'docX' | 'docY' | 'grain'>, unit = 0) {
     if (!this.field || !this.ink) return
     bindTexture(this.ctx, unit, this.field)
     p.setInt('uField', unit)
@@ -122,6 +122,8 @@ export class ReliefScene {
     p.set('uLamp', ...this.lamp(u.state, u.cssW, u.cssH))
     p.set('uPaper', u.paper[0], u.paper[1], u.paper[2])
     p.set('uInkColor', u.ink3[0], u.ink3[1], u.ink3[2])
+    p.set('uAccent', u.accent[0], u.accent[1], u.accent[2])
+    p.set('uBackstage', u.backstage)
     if (u.grain) bindTexture(this.ctx, GRAIN_UNIT, u.grain.tex)
     p.setInt('uGrain', GRAIN_UNIT)
     p.set('uGrainOn', u.grain ? 1 : 0)

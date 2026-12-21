@@ -3,7 +3,7 @@ import { Link } from '@/components/primitives/Link'
 import { cv, person } from '@/content/site'
 import { getDictionary, localePath, type Lang } from '@/lib/i18n'
 import { isPublished } from '@/lib/seo'
-import { BackstageButton } from './BackstageButton'
+import { BackstageToggle } from './Backstage'
 import { FooterAscii } from './FooterAscii'
 import { FooterStage } from './FooterStage'
 import { StretchName } from './StretchName'
@@ -78,7 +78,7 @@ export function Footer({ lang }: { lang: Lang }) {
         <p>
           © {year} <span lang="vi">{person.name}</span> · {person.city[lang]}
         </p>
-        <BackstageButton label={t.footer.backstage} />
+        <BackstageToggle className="footer-backstage ui" label={t.footer.backstage} />
         <ul>
           {socials.map((s) => (
             <li key={s.href}>

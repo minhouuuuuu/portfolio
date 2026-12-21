@@ -64,6 +64,11 @@ export interface StageStats {
   top: number
   views: number
   guard: string
+  /** In the last frame drawn (Backstage HUD). */
+  drawCalls: number
+  triangles: number
+  /** Textures alive on the context. */
+  textures: number
 }
 
 export interface Stage {
@@ -78,6 +83,11 @@ export interface Stage {
 }
 
 let pending: Promise<Stage | null> | null = null
+
+/** The stage if something has started it already; never starts one. */
+export function currentStage(): Promise<Stage | null> | null {
+  return pending
+}
 
 /** The stage, created on first call; null where the tier says no WebGL. */
 export function loadStage(): Promise<Stage | null> {
@@ -169,6 +179,8 @@ function createStage(canvas: HTMLCanvasElement, ctx: GL, decision: TierDecision,
   let shownTop = -1
   let dirty = true
   let grainOn = true
+  let lastCalls = 0
+  let lastTris = 0
 
   const contrast = matchMedia('(prefers-contrast: more)')
   const readGrain = () => {
@@ -205,6 +217,8 @@ function createStage(canvas: HTMLCanvasElement, ctx: GL, decision: TierDecision,
 
     let moving = false
     for (const [view, slot] of views) if (slot.on) moving = (view.step?.(dt) ?? false) || moving
+    const callsBefore = ctx.counts.calls
+    const trisBefore = ctx.counts.triangles
 
     gl.bindFramebuffer(gl.FRAMEBUFFER, null)
     gl.viewport(0, 0, bufferW, bufferH)
@@ -236,6 +250,8 @@ function createStage(canvas: HTMLCanvasElement, ctx: GL, decision: TierDecision,
     }
     ctx.present.x = ctx.present.y = 0
     ctx.present.alpha = 1
+    lastCalls = ctx.counts.calls - callsBefore
+    lastTris = ctx.counts.triangles - trisBefore
     return moving
   }
 
@@ -412,6 +428,9 @@ function createStage(canvas: HTMLCanvasElement, ctx: GL, decision: TierDecision,
         top,
         views: views.size,
         guard: guardNote,
+        drawCalls: lastCalls,
+        triangles: lastTris,
+        textures: ctx.counts.textures,
       }
     },
   }

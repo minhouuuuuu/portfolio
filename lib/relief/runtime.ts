@@ -1,3 +1,4 @@
+import { BACKSTAGE_EVENT, isBackstage } from '@/lib/backstage'
 import { spring as presets } from '@/lib/motion'
 import { loadStage, type StageFrame } from '@/lib/stage/stage'
 import type { GL } from './engine/gl'
@@ -33,6 +34,9 @@ export interface FrameInput {
   grain: { tex: WebGLTexture; size: number } | null
   paper: number[]
   ink3: number[]
+  /** The Backstage lime, and 1 while Backstage is on (lib/backstage.ts). */
+  accent: number[]
+  backstage: number
   /** Seconds since mount, for the few things that change over time. */
   time: number
   dt: number
@@ -72,8 +76,20 @@ export async function mountRelief(o: MountOptions, makeRenderer: (ctx: GL, scene
   const scene = new ReliefScene(ctx)
   const [renderer] = await Promise.all([makeRenderer(ctx, scene, decision.tier), scene.build(o.hero, o.name, settings.heightmapScale, buildDpr(), o.onStage)])
 
-  const paper = cssColor(document.documentElement, '--color-paper')
-  const ink3 = cssColor(document.documentElement, '--color-ink')
+  // The theme's colours, read again when Backstage turns on or off.
+  const root = document.documentElement
+  let paper = cssColor(root, '--color-paper')
+  let ink3 = cssColor(root, '--color-ink')
+  let accent = cssColor(root, '--color-seal')
+  let backstage = isBackstage() ? 1 : 0
+  const onTheme = () => {
+    paper = cssColor(root, '--color-paper')
+    ink3 = cssColor(root, '--color-ink')
+    accent = cssColor(root, '--color-seal')
+    backstage = isBackstage() ? 1 : 0
+    stage.request()
+  }
+  addEventListener(BACKSTAGE_EVENT, onTheme)
   const depth = new Spring(presets.move, 0)
   const ink = new Spring(presets.default, 1)
   // The view fades in over the ink name: invisible in press mode, where the
@@ -115,6 +131,8 @@ export async function mountRelief(o: MountOptions, makeRenderer: (ctx: GL, scene
     grain: f.grain,
     paper,
     ink3,
+    accent,
+    backstage,
     time: (performance.now() - t0) / 1000,
     dt: f.dt,
   })
@@ -240,6 +258,7 @@ export async function mountRelief(o: MountOptions, makeRenderer: (ctx: GL, scene
       settlePlay = null
       landed = null
       clearTimeout(rebuildTimer)
+      removeEventListener(BACKSTAGE_EVENT, onTheme)
       remove()
       interaction.destroy()
       if (!removed) {

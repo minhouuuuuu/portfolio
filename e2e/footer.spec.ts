@@ -166,7 +166,8 @@ test('the Backstage button switches the theme and remembers it', async ({ page }
   await expect(page.getByRole('contentinfo').getByRole('button', { name: 'Backstage' })).toHaveAttribute('aria-pressed', 'true')
   expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe('backstage')
   await page.getByRole('contentinfo').getByRole('button', { name: 'Backstage' }).click()
-  expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBeUndefined()
+  // The flip (lib/backstage.ts) swaps the theme inside a view transition.
+  await expect.poll(() => page.evaluate(() => document.documentElement.dataset.theme)).toBeUndefined()
   expect(await page.evaluate(() => localStorage.getItem('relief:backstage'))).toBeNull()
 })
 

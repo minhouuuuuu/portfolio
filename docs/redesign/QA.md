@@ -28,6 +28,7 @@ Les colonnes :
 | S10 Contact | +0,7 KB | — | — | — | — | — |
 | S8 Route | +1,8 KB (A/B : 205 076 → 206 884 o gzip, tous les scripts du HTML) | — | — | — | — | — |
 | S9 Colophon | +1,5 KB (gzip -9, A/B contre la base : 205 076 → 206 563 o) | +1,9 KB après le `load` (web-vitals, quand la section approche) | — | — | — | — |
+| S12 Backstage | +0,8 KB gzip (A/B sur le même build) | + 7,2 KB en Backstage seulement | — | — | — | — |
 
 Ce qui change :
 
@@ -61,3 +62,4 @@ Ce qui change :
 | S9 | 138 | 154 passés (dont 14 de `colophon.spec.ts`), 2 ignorés, 3 en échec sans rapport (note S9 ci-dessous) | 0 violation (`#about`, desktop et mobile) | 1440 et 390 : Colophon EN, FR après 25 flèches, sans JS, reduced motion | stats en fondu, compare sans easing | stats à leur valeur, chiffres du labo, pas de slider |
 
 Note S9 : `/lab`, `/work/salpa` et le gabarit court dépassent 30 s au `goto` sur desktop, parce que l'optimiseur de `next/image` ne finit pas l'AVIF de `public/photo/salpa.png` (1,9 Mo) en 60 s sur cette machine, chargée par d'autres builds en parallèle. Aucun de ces fichiers n'est touché par S9 ; à revérifier sur une machine calme ou en CI.
+| S12 | 133 | 157 (+2 à la souris seulement) | 0 violation en Backstage (`/`, `/work`, `/lab`, desktop et mobile) | 1440 et 390 : normal, Backstage, reduced motion, milieu du retournement | fondu croisé de 320 ms au lieu du retournement | thème Backstage appliqué par le script de `<head>` seulement avec JS : sans JS, la page reste en papier |

@@ -348,3 +348,11 @@ export const routeMotion = {
   /** Seconds for the line and the km on phones, once the map is in view. */
   countUp: 1.1,
 } as const
+
+/** The Backstage HUD and its motion labels (lib/backstage/tools.ts). */
+export const backstageHud = {
+  /** Seconds between two readings of the HUD. */
+  refresh: 0.5,
+  /** Gap between the pointer and the label, CSS px. */
+  offset: 16,
+} as const

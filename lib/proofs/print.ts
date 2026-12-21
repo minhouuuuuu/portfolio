@@ -1,6 +1,7 @@
 import { createProgram, drawFullscreen, FULLSCREEN_VS, type GL, type Program } from '@/lib/relief/engine/gl'
 import { Spring } from '@/lib/relief/spring'
 import type { Stage, StageFrame, View } from '@/lib/stage/stage'
+import { BACKSTAGE_EVENT } from '@/lib/backstage'
 import { proofPrint, spring as presets } from '@/lib/motion'
 import { clampLength, coverUv } from './geometry'
 import { parallaxFor, type Parallax } from './parallax'
@@ -74,9 +75,16 @@ function printView(stage: Stage, program: Program, c: ProofCard, parallax: Paral
   const box = c.box!
   const img = box.querySelector('img')
   const styles = getComputedStyle(box)
-  const paper = rgb(styles.getPropertyValue('--color-paper-raised'))
-  const ink = rgb(styles.getPropertyValue('--color-ink'))
-  const seal = rgb(styles.getPropertyValue('--color-seal'))
+  // Read again when Backstage swaps the palette (lib/backstage.ts).
+  let paper = rgb(styles.getPropertyValue('--color-paper-raised'))
+  let ink = rgb(styles.getPropertyValue('--color-ink'))
+  let seal = rgb(styles.getPropertyValue('--color-seal'))
+  const onTheme = () => {
+    paper = rgb(styles.getPropertyValue('--color-paper-raised'))
+    ink = rgb(styles.getPropertyValue('--color-ink'))
+    seal = rgb(styles.getPropertyValue('--color-seal'))
+    stage.request()
+  }
   const radius = parseFloat(styles.borderTopLeftRadius) || 0
 
   let tex: WebGLTexture | null = null
@@ -220,11 +228,13 @@ function printView(stage: Stage, program: Program, c: ProofCard, parallax: Paral
 
   const onLanded = () => stage.request()
   addEventListener('handoff:landed', onLanded)
+  addEventListener(BACKSTAGE_EVENT, onTheme)
   const remove = stage.add(view)
   void upload()
   return () => {
     removed = true
     removeEventListener('handoff:landed', onLanded)
+    removeEventListener(BACKSTAGE_EVENT, onTheme)
     remove()
     delete box.dataset.print
     if (o.hover) {
