@@ -2,6 +2,7 @@ import { BACKSTAGE_EVENT, isBackstage } from '@/lib/backstage'
 import { spring as presets } from '@/lib/motion'
 import { loadStage, type StageFrame } from '@/lib/stage/stage'
 import type { GL } from './engine/gl'
+import type { WallPainter } from './heightmap/rasterize'
 import { prewarmField, releaseField } from './heightmap/field'
 import { createInteraction, type InteractionState } from './interaction'
 import { cssColor, ReliefScene } from './scene'
@@ -62,7 +63,11 @@ export interface Renderer {
  * hero. Returns null when the tier says no WebGL: the server-rendered name
  * stays as it is.
  */
-export async function mountRelief(o: MountOptions, makeRenderer: (ctx: GL, scene: ReliefScene, tier: Tier) => Promise<Renderer>): Promise<ReliefHandle | null> {
+export async function mountRelief(
+  o: MountOptions,
+  makeRenderer: (ctx: GL, scene: ReliefScene, tier: Tier) => Promise<Renderer>,
+  extra: { wall?: WallPainter } = {},
+): Promise<ReliefHandle | null> {
   // The distance-field worker loads while the stage decides the tier. Not
   // when the answer is known already.
   const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
@@ -77,7 +82,7 @@ export async function mountRelief(o: MountOptions, makeRenderer: (ctx: GL, scene
   const settings = settingsForTier(decision.tier)
   const buildDpr = () => renderDpr(devicePixelRatio, decision.tier)
 
-  const scene = new ReliefScene(ctx)
+  const scene = new ReliefScene(ctx, extra.wall)
   const [renderer] = await Promise.all([makeRenderer(ctx, scene, decision.tier), scene.build(o.hero, o.name, settings.heightmapScale, buildDpr(), o.onStage)])
 
   // The theme's colours, read again when Backstage turns on or off.

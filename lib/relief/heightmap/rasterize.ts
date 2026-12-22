@@ -28,6 +28,10 @@ export interface ReliefLayers {
   rasterMs: number
 }
 
+/** What a variant draws in layer 1 instead of the printer's marks, in CSS px
+ *  from the hero's top-left corner, white on transparent. */
+export type WallPainter = (ctx: CanvasRenderingContext2D, info: { width: number; height: number; nameBox: Box; fontSize: number; scale: number }) => void
+
 const segmenter = typeof Intl !== 'undefined' && 'Segmenter' in Intl ? new Intl.Segmenter('vi', { granularity: 'grapheme' }) : null
 
 function graphemes(text: string): { str: string; index: number }[] {
@@ -41,7 +45,7 @@ function graphemes(text: string): { str: string; index: number }[] {
   return out
 }
 
-export async function rasterizeHero(hero: HTMLElement, name: HTMLElement, scale: number, inkScale: number): Promise<ReliefLayers> {
+export async function rasterizeHero(hero: HTMLElement, name: HTMLElement, scale: number, inkScale: number, wall?: WallPainter): Promise<ReliefLayers> {
   const cs = getComputedStyle(name)
   const font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`
   const text = name.textContent ?? ''
@@ -118,7 +122,11 @@ export async function rasterizeHero(hero: HTMLElement, name: HTMLElement, scale:
 
   // ── Layer 1: printer's marks and gouge cuts around the plate ──
   ctx.clearRect(0, 0, width / scale, height / scale)
-  drawMotifs(ctx, name, heroRect, nameBox, fontSize)
+  if (wall) {
+    ctx.save()
+    wall(ctx, { width: heroRect.width, height: heroRect.height, nameBox, fontSize, scale })
+    ctx.restore()
+  } else drawMotifs(ctx, name, heroRect, nameBox, fontSize)
   const motifLayer = readCoverage(ctx, width, height)
 
   return { width, height, scale, name: nameLayer, motifs: motifLayer, ink, nameBox, fontSize, rasterMs: performance.now() - t0 }

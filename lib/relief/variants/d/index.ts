@@ -1,11 +1,12 @@
 // Variant D, the deep relief (D-043). The hero is a wall of plaster: the name
-// stands out of it as a block of type, inked on its face, and folds carved in
-// the plaster run around it. The scene is seen in depth: each pixel marches
-// a ray down through the relief (parallax occlusion), from an eye that leans
-// with the pointer, so the walls of the letters and of the folds show their
-// sides as the visitor moves. A lamp follows the pointer and the folds swell
-// a little under it. Nothing is a model or an image: the name comes from the
-// shared distance field, the folds from noise, baked once per size.
+// stands out of it as a block of type, inked on its face, and bas-reliefs
+// come out of the plaster around it (motifs.ts: a stork, hoa sữa, a banana
+// leaf, rice). The scene is seen in depth: each pixel marches a ray down
+// through the relief (parallax occlusion), from an eye that leans with the
+// pointer, so the sides of the letters and of the reliefs show as the
+// visitor moves. A lamp follows the pointer and the reliefs swell a little
+// under it. Nothing is a model or an image: the motifs are drawn in code and
+// inflated from the shared distance field, baked once per size.
 //
 // The bottom edge of the view stays flat paper at its own place (D-032): a
 // point at height 0 is seen where it is, whatever the eye does.
@@ -13,22 +14,21 @@ import { bindTexture, createProgram, createTarget, deleteTarget, drawFullscreen,
 import { mountRelief } from '../../runtime'
 import { NOISE_GLSL, RELIEF_GLSL, RELIEF_UNIFORMS_GLSL } from '../../shaders/relief'
 import type { Mount } from '../../types'
+import { paintWall } from './motifs'
 
 /** The look of the wall, in proportion to the hero and the name. */
 export const DEEP = {
   /** Height of the type, in font sizes. */
   nameHeight: 0.085,
-  /** Height of the folds, in hero widths. */
-  wallHeight: 0.016,
-  /** Depth of the printer's marks cut in the plaster, in font sizes. */
-  markDepth: 0.02,
-  /** Width of a fold, in hero widths. */
-  foldScale: 0.42,
+  /** Height of the motifs, in hero widths. */
+  wallHeight: 0.008,
+  /** Radius of the small domes (a feather, a grain), in hero widths. */
+  domeRadius: 0.012,
   /** The eye: its height in hero sizes, and how far it leans with the pointer. */
   eyeHeight: 1.15,
   eyeLean: 0.42,
-  /** The folds under the pointer swell by this much, over this radius (hero widths). */
-  swell: 0.55,
+  /** The motifs under the pointer swell by this much, over this radius (hero widths). */
+  swell: 0.35,
   swellRadius: 0.16,
   /** Ray steps by tier; 0 is no parallax (the relief lit in place). */
   steps: { low: 0, mid: 16, high: 32 },
@@ -37,27 +37,22 @@ export const DEEP = {
   scrollSink: 0.8,
 } as const
 
-// ── Bake: name, folds and marks into one texture, once per size ──────────
-// R the type (0..1 of its height), G the folds (0..1), B the marks (0..1),
-// A where the folds are allowed at all (for the shading of their valleys).
+// ── Bake: the type and the motifs into one texture, once per size ─────────
+// R the type (0..1 of its height), G the motifs (0..1), B when each spot
+// rises (0..0.6, so they come out of the wall unevenly), A the contact shade
+// of the wall around the motifs (1 none).
 const BAKE_FS = `#version 300 es
 precision highp float;
 ${RELIEF_UNIFORMS_GLSL}
 ${NOISE_GLSL}
 uniform float uFontPx;
-uniform float uFoldPx;
+uniform float uDomeR;
 in vec2 vUv;
 out vec4 outColor;
 
-// Smooth noise: two octaves only, so the folds bend without going lumpy.
-float fbm(vec2 p) {
-  float s = 0.0, a = 0.6;
-  for (int i = 0; i < 2; i++) {
-    s += a * vnoise(p);
-    p = mat2(1.6, 1.2, -1.2, 1.6) * p + 7.31;
-    a *= 0.5;
-  }
-  return s;
+float dome(float inside, float r) {
+  float t = clamp(inside / r, 0.0, 1.0);
+  return sqrt(1.0 - (1.0 - t) * (1.0 - t));
 }
 
 void main() {
@@ -68,28 +63,18 @@ void main() {
   float n = 1.0 - smoothstep(-0.45 * uBevel, 0.55 * uBevel, d.x);
   n = n * n * (3.0 - 2.0 * n);
 
-  // The folds: long bands that run across the wall on a slant, bent by noise
-  // so no two are alike, with a finer ripple on their backs.
-  vec2 p = css / uFoldPx;
-  float w = fbm(p * 0.55 + 3.7);
-  float phase = p.y * 0.8 + p.x * 0.38 + 1.25 * w;
-  float s = 0.5 + 0.5 * sin(phase * 6.2832);
-  // Narrow rounded ridges with flat plaster between, on a slow swell.
-  float ridge = smoothstep(0.42, 1.0, s);
-  ridge = ridge * ridge * (3.0 - 2.0 * ridge);
-  float swell = 0.5 + 0.5 * sin(phase * 6.2832 * 0.5 + 1.3);
-  float folds = ridge * (0.7 + 0.3 * swell) + 0.12 * s;
+  // The motifs, inflated: a small dome for each feather, petal or grain,
+  // and a broader one that lifts the larger shapes (the body, the leaf).
+  float inside = -d.y;
+  float m = 0.55 * dome(inside, uDomeR) + 0.45 * dome(inside, uDomeR * 4.0);
+  // Kept clear of the name, and flat along the bottom edge for the page.
+  float clear = smoothstep(uFontPx * 0.06, uFontPx * 0.4, d.x);
+  float bottom = 1.0 - smoothstep(uCss.y - 90.0, uCss.y - 20.0, css.y);
+  m *= clear * bottom;
 
-  // Kept clear of the name, strongest toward the edges, gone along the
-  // bottom where the page takes over.
-  float clear = smoothstep(uFontPx * 0.12, uFontPx * 0.95, d.x);
-  vec2 c = (css / uCss - vec2(0.5, 0.45)) * vec2(1.0, 1.25);
-  float edge = mix(0.5, 1.0, smoothstep(0.1, 0.62, length(c)));
-  float bottom = 1.0 - smoothstep(uCss.y * 0.55, uCss.y - 60.0, css.y);
-  float mask = clear * edge * bottom;
-
-  float marks = 1.0 - smoothstep(-0.6 * uBevel, 0.4 * uBevel, d.y);
-  outColor = vec4(n, folds * mask, marks, mask);
+  float contact = d.y > 0.0 ? 1.0 - 0.3 * exp(-d.y / (uDomeR * 0.9)) * clear * bottom : 1.0;
+  float rise = vnoise(css / 190.0) * 0.6;
+  outColor = vec4(n, m, rise, contact);
 }`
 
 // ── The view: march down through the relief, then light what it hits ─────
@@ -101,9 +86,8 @@ ${RELIEF_GLSL}
 uniform sampler2D uBake;
 uniform float uNameH;     // CSS px
 uniform float uWallH;     // CSS px
-uniform float uMarkD;     // CSS px
 uniform float uNameAmp;   // 0..1, the type rising
-uniform float uWallAmp;   // 0..1, the folds rising (and sinking on scroll)
+uniform float uWallAmp;   // 0..1, the reliefs rising (and sinking on scroll)
 uniform vec3 uEye;        // CSS px, z above the wall
 uniform vec2 uPointer;    // CSS px
 uniform float uSwell;
@@ -120,9 +104,12 @@ float heightAt(vec2 w, out vec4 b) {
   b = texture(uBake, w / uCss);
   vec2 q = w - uPointer;
   float swell = 1.0 + uSwell * exp(-dot(q, q) / (2.0 * uSwellR * uSwellR));
+  // Each spot of the wall comes out at its own moment (B), all of it by the end.
+  float up = clamp(uWallAmp * 1.6 - b.b, 0.0, 1.0);
+  up = up * up * (3.0 - 2.0 * up);
   vec2 pq = w - uPressAt;
   float dent = uPress * uDentPx * 2.5 * exp(-dot(pq, pq) / (2.0 * uDentR * uDentR));
-  return b.r * uNameH * uNameAmp + b.g * uWallH * uWallAmp * swell - b.b * uMarkD * uNameAmp - dent;
+  return b.r * uNameH * uNameAmp + b.g * uWallH * up * swell - dent;
 }
 
 float heightAt(vec2 w) {
@@ -179,9 +166,9 @@ void main() {
   vec3 L = normalize(uLight - Pw);
   vec3 Lf = normalize(uLight - vec3(w, 0.0));
   // Flat paper keeps the page's own tone: only the slopes change it.
-  float shade = 1.0 + (max(dot(N, L), 0.0) - Lf.z) * 0.95;
+  float shade = 1.0 + (max(dot(N, L), 0.0) - Lf.z) * 0.7;
 
-  // Cast shadows: the type and the folds throw their shade across the wall.
+  // Cast shadows: the type and the reliefs throw their shade across the wall.
   if (uShadowSteps > 0) {
     float flatLen = max(length(L.xy), 1e-3);
     vec2 dir = L.xy / flatLen;
@@ -197,14 +184,11 @@ void main() {
       float fall = 1.0 - (float(i) + jitter) / float(uShadowSteps + 1);
       occ = max(occ, clamp((hs - (h + t * rise)) / (uNameH * 0.35 + 1e-3), 0.0, 1.0) * fall);
     }
-    shade *= 1.0 - 0.3 * occ;
+    shade *= 1.0 - 0.2 * occ;
   }
 
-  // Valleys of the folds hold a little shade; flat paper holds none.
-  float foldN = b.g;
-  shade *= 1.0 - 0.08 * b.a * uWallAmp * (1.0 - smoothstep(0.0, 0.55, foldN));
-  // The cut marks are darker at the bottom.
-  shade *= 1.0 - 0.12 * b.b * uNameAmp;
+  // The wall darkens a little where it meets a motif.
+  shade *= mix(1.0, b.a, clamp(uWallAmp, 0.0, 1.0));
   shade = clamp(shade, 0.5, 1.25);
 
   vec3 paper = paperAt(w, texFade);
@@ -259,9 +243,9 @@ export const mount: Mount = (o) =>
         ? createTarget(ctx, fw, fh, gl.RGBA16F, gl.RGBA, gl.HALF_FLOAT)
         : createTarget(ctx, fw, fh, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE)
       bake.use()
-      scene.setUniforms(bake, { cssW, cssH, dpr: 1, depth: 1, ink: 1, diep: 0, state: { lamp: { x: 0, y: 0 }, press: 0, pressAt: { x: 0, y: 0 }, inkPulse: 0 }, paper: [0, 0, 0], ink3: [0, 0, 0], docX: 0, docY: 0, grain: null })
+      scene.setUniforms(bake, { cssW, cssH, dpr: 1, depth: 1, ink: 1, diep: 0, state: { lamp: { x: 0, y: 0 }, press: 0, pressAt: { x: 0, y: 0 }, inkPulse: 0 }, paper: [0, 0, 0], ink3: [0, 0, 0], accent: [0, 0, 0], backstage: 0, docX: 0, docY: 0, grain: null })
       bake.set('uFontPx', scene.fontSize)
-      bake.set('uFoldPx', DEEP.foldScale * cssW)
+      bake.set('uDomeR', Math.max(4, DEEP.domeRadius * Math.min(cssW, cssH * 1.6)))
       drawFullscreen(ctx, target, fw, fh)
       baked = scene.version
       bakedW = cssW
@@ -286,7 +270,6 @@ export const mount: Mount = (o) =>
         const lamp = f.state.lamp
         view.set('uNameH', DEEP.nameHeight * fs)
         view.set('uWallH', DEEP.wallHeight * W)
-        view.set('uMarkD', DEEP.markDepth * fs)
         view.set('uNameAmp', f.depth)
         view.set('uWallAmp', f.depth * sink)
         // The eye leans toward the pointer, and rises as the hero scrolls up.
@@ -309,4 +292,4 @@ export const mount: Mount = (o) =>
         gl.deleteProgram(view.program)
       },
     }
-  })
+  }, { wall: paintWall })
