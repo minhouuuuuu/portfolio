@@ -981,6 +981,17 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
   - JS de la home : 162,3 KB référencés (inchangé), 251,4 KB au `load` (+3,8 KB).
   - Lighthouse mobile : 100 partout sur `/` et `/fr`, LCP 753 ms, toujours le `<h1>`.
 
+## D-063
+
+**L'accueil anglais répond par ses données aux navigations internes, plus par sa page HTML (22/12/2026).** Trouvé en rejouant sur la prod le parcours de D-062.
+
+- **Symptôme.** Sur nguyen-minh.dev, tout lien interne vers `/` rechargeait la page entière : pas de transition, pas de photo qui revient à sa carte. Seul le retour par l'historique y échappait, parce qu'il ne redemande rien. D'où le constat de Minh : fluide en revenant d'un projet ouvert depuis l'accueil, pas après la boucle. `/fr` n'était pas touché.
+- **Cause.** `/` est réécrit vers `/en` (D-016). Juste avant les réécritures `afterFiles`, le constructeur de Vercel ramène `/index.rsc` à `/` ; la réponse est donc le HTML de `/en`, et 404 pour les préchargements. Le routeur de Next reçoit du HTML et recharge la page. `next start` ne le montre pas : ni les tests ni les mesures locales ne pouvaient le voir.
+- **Correctif.** La réécriture de `/` passe en `beforeFiles` (`homeRewrites`, `lib/routing.ts`), avant cette conversion. Les autres restent en `afterFiles`.
+- **Alternatives écartées.** Un `proxy.ts` ajouterait une fonction devant l'accueil, donc du temps avant le LCP. Une vraie page à la racine demanderait un second layout racine.
+- **Vérifié** avec `vercel build` en local, puis en simulant ses règles de routage : l'ancienne configuration redonne les réponses de la prod (HTML, 404), la nouvelle sert `/en.rsc` et ses segments. Un test Vitest garde la règle en `beforeFiles`.
+- **Leçon.** Après un déploiement, rejouer les transitions sur la prod elle-même.
+
 ## D-062
 
 **Le retour à l'accueil après la boucle, un lien retour dans la Press Room, l'ordre des expériences (22/12/2026).** Retours de Minh sur la prod.

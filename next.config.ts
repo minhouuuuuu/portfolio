@@ -1,5 +1,5 @@
 import type { NextConfig } from "next";
-import { redirects, rewrites } from "./lib/routing";
+import { homeRewrites, redirects, rewrites } from "./lib/routing";
 
 const nextConfig: NextConfig = {
   // Pin the workspace root to this project so Next stops inferring the parent
@@ -21,7 +21,7 @@ const nextConfig: NextConfig = {
     return redirects;
   },
   async rewrites() {
-    return { beforeFiles: [], afterFiles: rewrites, fallback: [] };
+    return { beforeFiles: homeRewrites, afterFiles: rewrites, fallback: [] };
   },
 
   images: {
