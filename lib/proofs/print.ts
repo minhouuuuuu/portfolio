@@ -6,6 +6,7 @@ import { proofPrint, spring as presets } from '@/lib/motion'
 import { clampLength, coverUv } from './geometry'
 import { parallaxFor, type Parallax } from './parallax'
 import { PRINT_FS } from './shader'
+import { settled } from '@/lib/handoff'
 
 // The Proofs on the stage (D-038). Each card with a photo gets a print view
 // over its media box; a card without one (Our Future, for now) gets a bare
@@ -108,9 +109,19 @@ function printView(stage: Stage, program: Program, c: ProofCard, parallax: Paral
     if (!img) return
     let bitmap: ImageBitmap
     try {
+      // Not while a page change flies (lib/handoff.ts).
+      await settled()
+      if (removed) return
       await img.decode()
       const width = Math.min(img.naturalWidth, MAX_TEXTURE, Math.ceil(box.clientWidth * Math.min(devicePixelRatio, 2) * 1.25))
-      bitmap = await createImageBitmap(img, { resizeWidth: width, resizeHeight: Math.round((width * img.naturalHeight) / img.naturalWidth), resizeQuality: 'high' })
+      const size = { resizeWidth: width, resizeHeight: Math.round((width * img.naturalHeight) / img.naturalWidth), resizeQuality: 'high' } as const
+      // From the file, the decode and the scaling run off the main thread;
+      // from the <img>, Chrome scales on it (88 ms for one card, measured).
+      // The file comes from the HTTP cache, where the <img> left it.
+      const file = await fetch(img.currentSrc || img.src, { cache: 'force-cache' })
+        .then((r) => (r.ok ? r.blob() : null))
+        .catch(() => null)
+      bitmap = await (file ? createImageBitmap(file, size).catch(() => createImageBitmap(img, size)) : createImageBitmap(img, size))
     } catch {
       return
     }

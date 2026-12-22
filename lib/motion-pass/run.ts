@@ -1,6 +1,7 @@
 import { SplitText } from 'gsap/SplitText'
 import { duration, magnet, magnetSpring, press3d, rise } from '@/lib/motion'
 import { Spring } from '@/lib/relief/spring'
+import { settled } from '@/lib/handoff'
 import { magnetOffset, pressTilt, type Box } from './math'
 
 // The motion pass of the site pages (D-058), loaded once the page is idle
@@ -126,14 +127,58 @@ export function startMotionPass(): MotionPass {
   const candidates = (selector: string, skip = SKIP) =>
     [...document.querySelectorAll<HTMLElement>(selector)].filter((el) => !el.matches(skip) && !el.parentElement?.closest(SKIP_INSIDE))
 
+  // What is far from the screen is cut later, a few elements per idle slice
+  // and only once a page change has landed (lib/handoff.ts): cutting a whole
+  // page at once held the main thread for 150 ms, during the flight.
+  let queue: [HTMLElement, Kind][] = []
+  let idle = 0
+  const onScreen = (r: DOMRect) => r.bottom > 0 && r.top < innerHeight
+  const pump = () => {
+    idle = 0
+    void settled().then(() => {
+      if (idle || !queue.length) return
+      const slice = (deadline?: IdleDeadline) => {
+        idle = 0
+        const until = performance.now() + (deadline ? Math.max(0, deadline.timeRemaining() - 2) : 6)
+        while (queue.length && performance.now() < until) {
+          const [el, kind] = queue.shift()!
+          // Scrolled to meanwhile: it is seen as it is.
+          if (el.isConnected && !items.has(el) && !onScreen(el.getBoundingClientRect())) arm(el, kind)
+        }
+        if (queue.length) idle = typeof requestIdleCallback === 'function' ? requestIdleCallback(slice, { timeout: 500 }) : window.setTimeout(slice, 50)
+      }
+      idle = typeof requestIdleCallback === 'function' ? requestIdleCallback(slice, { timeout: 500 }) : window.setTimeout(slice, 50)
+    })
+  }
+  const cancelIdle = () => {
+    if (typeof cancelIdleCallback === 'function') cancelIdleCallback(idle)
+    clearTimeout(idle)
+    idle = 0
+  }
+
   const scan = (fresh: boolean) => {
     for (const [el] of items) if (!el.isConnected) (items.delete(el), io.unobserve(el))
-    const below = (el: HTMLElement) => fresh || el.getBoundingClientRect().top > innerHeight
+    cancelIdle()
+    queue = []
+    const found: [HTMLElement, Kind][] = []
     const seen = new Set<HTMLElement>()
-    for (const el of candidates(RISE)) if (below(el)) (seen.add(el), arm(el, 'rise'))
-    for (const el of candidates(INK)) if (!seen.has(el) && below(el)) arm(el, 'ink')
-    for (const el of candidates(UNCOVER, '[data-handoff-target]')) if (below(el)) arm(el, 'uncover')
+    for (const el of candidates(RISE)) (seen.add(el), found.push([el, 'rise']))
+    for (const el of candidates(INK)) if (!seen.has(el)) found.push([el, 'ink'])
+    for (const el of candidates(UNCOVER, '[data-handoff-target]')) found.push([el, 'uncover'])
+    // Every box is read before anything is cut: one layout, not one per element.
+    const rects = found.map(([el]) => el.getBoundingClientRect())
+    found.forEach(([el, kind], i) => {
+      const r = rects[i]
+      if (!fresh) {
+        // The first page: what is on screen or above it has been seen.
+        if (r.top > innerHeight) queue.push([el, kind])
+      } else if (r.bottom > -innerHeight * 0.25 && r.top < innerHeight * 1.25) {
+        // Rendered by a client navigation and about to be painted: armed now.
+        arm(el, kind)
+      } else queue.push([el, kind])
+    })
     for (const [host] of pulls) if (!host.isConnected) pulls.delete(host)
+    if (queue.length) pump()
   }
 
   // A new width breaks the lines elsewhere: what has not come in yet is cut again.
@@ -260,6 +305,8 @@ export function startMotionPass(): MotionPass {
   return {
     scan,
     stop() {
+      cancelIdle()
+      queue = []
       io.disconnect()
       removeEventListener('resize', onResize)
       clearTimeout(resizeTimer)

@@ -2,7 +2,6 @@ import { BACKSTAGE_EVENT, isBackstage } from '@/lib/backstage'
 import { spring as presets } from '@/lib/motion'
 import { loadStage, type StageFrame } from '@/lib/stage/stage'
 import type { GL } from './engine/gl'
-import type { WallPainter } from './heightmap/rasterize'
 import { prewarmField, releaseField } from './heightmap/field'
 import { createInteraction, type InteractionState } from './interaction'
 import { cssColor, ReliefScene } from './scene'
@@ -38,8 +37,6 @@ export interface FrameInput {
   /** The Backstage lime, and 1 while Backstage is on (lib/backstage.ts). */
   accent: number[]
   backstage: number
-  /** How far the hero has scrolled out of view, 0 (in place) to 1 (gone). */
-  scroll: number
   /** Seconds since mount, for the few things that change over time. */
   time: number
   dt: number
@@ -54,8 +51,6 @@ export interface Renderer {
   set?(key: string, value: string | number | boolean): boolean
   extra?(): Record<string, string>
   dispose(): void
-  /** Redraw on scroll: the renderer reads FrameInput.scroll. */
-  scroll?: boolean
 }
 
 /**
@@ -63,11 +58,7 @@ export interface Renderer {
  * hero. Returns null when the tier says no WebGL: the server-rendered name
  * stays as it is.
  */
-export async function mountRelief(
-  o: MountOptions,
-  makeRenderer: (ctx: GL, scene: ReliefScene, tier: Tier) => Promise<Renderer>,
-  extra: { wall?: WallPainter } = {},
-): Promise<ReliefHandle | null> {
+export async function mountRelief(o: MountOptions, makeRenderer: (ctx: GL, scene: ReliefScene, tier: Tier) => Promise<Renderer>): Promise<ReliefHandle | null> {
   // The distance-field worker loads while the stage decides the tier. Not
   // when the answer is known already.
   const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
@@ -82,7 +73,7 @@ export async function mountRelief(
   const settings = settingsForTier(decision.tier)
   const buildDpr = () => renderDpr(devicePixelRatio, decision.tier)
 
-  const scene = new ReliefScene(ctx, extra.wall)
+  const scene = new ReliefScene(ctx)
   const [renderer] = await Promise.all([makeRenderer(ctx, scene, decision.tier), scene.build(o.hero, o.name, settings.heightmapScale, buildDpr(), o.onStage)])
 
   // The theme's colours, read again when Backstage turns on or off.
@@ -122,22 +113,6 @@ export async function mountRelief(
     request: () => stage.request(),
   })
 
-  // Scroll progress of the hero, for a renderer that wants it. Read on the
-  // scroll event, not per frame; frozen under reduced motion.
-  let scroll = 0
-  const readScroll = () => {
-    const r = o.hero.getBoundingClientRect()
-    scroll = Math.max(0, Math.min(1, -r.top / Math.max(1, r.height)))
-  }
-  const onScroll = () => {
-    readScroll()
-    stage.request()
-  }
-  if (renderer.scroll && !o.reducedMotion) {
-    readScroll()
-    addEventListener('scroll', onScroll, { passive: true })
-  }
-
   const input = (f: StageFrame): FrameInput => ({
     scene,
     state: interaction.state(),
@@ -158,7 +133,6 @@ export async function mountRelief(
     ink3,
     accent,
     backstage,
-    scroll,
     time: (performance.now() - t0) / 1000,
     dt: f.dt,
   })
@@ -285,7 +259,6 @@ export async function mountRelief(
       landed = null
       clearTimeout(rebuildTimer)
       removeEventListener(BACKSTAGE_EVENT, onTheme)
-      removeEventListener('scroll', onScroll)
       remove()
       interaction.destroy()
       if (!removed) {
