@@ -981,6 +981,19 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
   - JS de la home : 162,3 KB référencés (inchangé), 251,4 KB au `load` (+3,8 KB).
   - Lighthouse mobile : 100 partout sur `/` et `/fr`, LCP 753 ms, toujours le `<h1>`.
 
+## D-062
+
+**Le retour à l'accueil après la boucle, un lien retour dans la Press Room, l'ordre des expériences (22/12/2026).** Retours de Minh sur la prod.
+
+- **Retour après la boucle.** Ouvrir un projet puis revenir était fluide ; passer au projet suivant par le défilement, puis revenir, ne l'était pas. Trois causes, propres à ce parcours :
+  - *Le projet suivant s'ouvrait en bas de sa page* après un défilement rapide (`scrollY` 6274 au lieu de 0, Chrome et WebKit). Au changement de page, on demandait à Lenis d'aller là où la page était déjà ; au bout de la boucle, c'était déjà sa cible, donc il ignorait la demande et son élan entraînait la nouvelle page. Il est maintenant arrêté puis relancé (`ScrollProvider`).
+  - *La photo repassait en trame juste après s'être posée.* La carte d'un projet ouvert par la boucle n'avait jamais été imprimée, et D-061 avait repoussé l'impression après l'atterrissage. Une carte déjà visible en photo n'est plus réimprimée ; celles qui restent à venir s'impriment toujours en entrant (`lib/proofs/print.ts`).
+  - *Le cadrage de la photo sautait de 18,5 px à l'atterrissage.* Il visait la parallaxe d'avant le recentrage de la page. Il suit maintenant la photo de la carte (`lib/handoff.ts`) ; écart mesuré : 0.
+- **Press Room.** Un lien « ← Back to the home page » / « ← Retour à l'accueil » en haut de `/lab`, vers la section 04 de l'accueil.
+- **Ordre.** Crystal Morphing, Flow Globe et Flow Field d'abord. L'ordre vient de `content/lab.ts`, donc il vaut aussi pour `/lab`, les numéros des pages d'expérience et le filtre Lab de l'Index : un numéro désigne partout la même expérience.
+- Tests ajoutés : défilement rapide dans la boucle, retour à la carte, lien retour, ordre des trois expériences.
+- Lighthouse : à mesurer par Minh.
+
 ## D-061
 
 **Retour au hero précédent, transitions des case studies sans à-coups, pas de footer sous la boucle (22/12/2026).** Retours de Minh sur la prod.

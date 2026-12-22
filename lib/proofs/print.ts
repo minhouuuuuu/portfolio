@@ -138,6 +138,14 @@ function printView(stage: Stage, program: Program, c: ProofCard, parallax: Paral
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
     imageSize = [bitmap.width, bitmap.height]
     bitmap.close()
+    // Already on screen as a photo (a return that landed on it, a reload down
+    // the page): it is not taken back to dots to be printed under the reader's
+    // eyes. Only a card still to come prints as it enters.
+    const r = box.getBoundingClientRect()
+    if (!printing && r.bottom > 0 && r.top < innerHeight) {
+      progress = 1
+      printed.add(c.slug)
+    }
     stage.request()
   }
 

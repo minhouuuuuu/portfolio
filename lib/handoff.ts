@@ -389,11 +389,22 @@ export function landHandoff(slug: string, direction: Direction, box: HTMLElement
       // The photo's pan in the sheet eases to the target's.
       const img = sheet.querySelector('img')
       const target = box.querySelector('img')
-      img?.animate([{ transform: img.style.transform || 'none' }, { transform: target?.style.transform || 'none' }], {
+      const panFrom = img?.style.transform || 'none'
+      let panTo = target?.style.transform || 'none'
+      const pan = img?.animate([{ transform: panFrom }, { transform: panTo }], {
         duration: ms,
         easing: easeCss.page,
         fill: 'forwards',
       })
+      // The parallax follows the scroll above a frame later, and any scroll
+      // meanwhile: the pan aims at where the photo is now, or it would jump
+      // when the card takes over.
+      const aimPan = () => {
+        const now = target?.style.transform || 'none'
+        if (!pan || now === panTo) return
+        panTo = now
+        ;(pan.effect as KeyframeEffect).setKeyframes([{ transform: panFrom }, { transform: panTo }])
+      }
       const from = f.from
       const start = performance.now()
       const tick = (now: number) => {
@@ -401,6 +412,7 @@ export function landHandoff(slug: string, direction: Direction, box: HTMLElement
         const t = Math.min(1, (now - start) / ms)
         // Read live: a scroll or the parallax may move the target meanwhile.
         place(sheet, lerpRect(from, rectOf(box), pageEase(t)))
+        aimPan()
         if (t < 1) return void requestAnimationFrame(tick)
         void decoded(box).then(finish)
       }

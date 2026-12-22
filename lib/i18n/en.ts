@@ -173,6 +173,8 @@ export const en = {
     homeTitle: 'Experiments, with their bill',
     all: 'All experiments',
     back: 'Press Room',
+    /** From the Press Room to its section on the home. */
+    backHome: 'Back to the home page',
     start: 'Run the experiment',
     stop: 'Stop',
     running: 'Running.',

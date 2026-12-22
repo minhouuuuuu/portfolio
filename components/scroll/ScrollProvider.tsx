@@ -44,10 +44,17 @@ async function startSmoothScroll(): Promise<Teardown> {
   const offLock = onScrollLock(setLocked)
 
   // A page change (lib/handoff.ts) holds the wheel and moves the scroll
-  // itself. The target Lenis still eases toward belongs to the old page: pin
-  // it where the page is, so the handoff's own scroll is the last word. (Not
-  // lenis.stop(): its overflow: hidden would drop the scrollbar mid-flight.)
-  const onHold = () => lenis.scrollTo(lenis.actualScroll, { immediate: true, force: true })
+  // itself. The glide Lenis still runs belongs to the old page: end it, so the
+  // handoff's own scroll is the last word. Stopped and started in one go: only
+  // that ends it for sure (its overflow: hidden is never painted). A scrollTo
+  // to where the page is does nothing when that is already the glide's target,
+  // as at the end of the loop, and the glide then dragged the next case study
+  // down to its own end.
+  const onHold = () => {
+    if (lenis.isStopped) return
+    lenis.stop()
+    lenis.start()
+  }
   addEventListener('handoff:hold', onHold)
 
   return () => {

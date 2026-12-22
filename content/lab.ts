@@ -45,43 +45,8 @@ export const measuredOn: Localized = {
   fr: 'Mesuré sur un Mac Apple silicon à écran 120 Hz, dans Chrome 159, en décembre 2026. L’écran plafonne la fréquence d’images.',
 }
 
+/** In the Press Room's order; the home shows the first three. */
 export const experiments: readonly LabExperiment[] = [
-  {
-    slug: 'ascii-fluid',
-    title: 'ASCII Fluid',
-    stack: ['Canvas 2D'],
-    note: {
-      en: 'A grid of characters that heats up under the pointer: denser signs first, then the seal’s red. The heat spreads to the cells around and cools by 5% a frame.',
-      fr: 'Une grille de caractères qui chauffe sous le pointeur : des signes plus denses d’abord, puis le rouge du sceau. La chaleur gagne les cellules voisines et retombe de 5 % par image.',
-    },
-    hint: { en: 'Move the pointer over it.', fr: 'Passez le pointeur dessus.' },
-    tier: 'low',
-    budget: { fps: 120, kb: 5 },
-  },
-  {
-    slug: 'physics-particles',
-    title: 'Physics Particles',
-    stack: ['Matter.js', 'Canvas 2D'],
-    note: {
-      en: 'Paper discs, each carrying a tool from the projects’ stacks, in a Matter.js world. They fall and pile up.',
-      fr: 'Des disques de papier, chacun avec un outil tiré des stacks des projets, dans un monde Matter.js. Ils tombent et s’empilent.',
-    },
-    hint: { en: 'Drag one and throw it. Click empty space to scatter them.', fr: 'Attrapez-en un et lancez-le. Cliquez dans le vide pour les disperser.' },
-    tier: 'low',
-    budget: { fps: 120, kb: 31 },
-  },
-  {
-    slug: 'flow-field',
-    title: 'Flow Field',
-    stack: ['Canvas 2D', 'simplex-noise'],
-    note: {
-      en: '3,000 particles (1,800 on a phone) follow a field of simplex noise and leave ink trails that build up into a drawing. On a phone, a long press shares the picture.',
-      fr: '3 000 particules (1 800 sur téléphone) suivent un champ de bruit simplex et laissent des traînées d’encre qui finissent en dessin. Sur téléphone, un appui long partage l’image.',
-    },
-    hint: { en: 'Let it draw.', fr: 'Laissez-le dessiner.' },
-    tier: 'low',
-    budget: { fps: 120, kb: 6 },
-  },
   {
     slug: 'donut',
     title: 'Crystal Morphing',
@@ -106,6 +71,42 @@ export const experiments: readonly LabExperiment[] = [
     tier: 'mid',
     autostart: true,
     budget: { fps: 120, kb: 287 },
+  },
+  {
+    slug: 'flow-field',
+    title: 'Flow Field',
+    stack: ['Canvas 2D', 'simplex-noise'],
+    note: {
+      en: '3,000 particles (1,800 on a phone) follow a field of simplex noise and leave ink trails that build up into a drawing. On a phone, a long press shares the picture.',
+      fr: '3 000 particules (1 800 sur téléphone) suivent un champ de bruit simplex et laissent des traînées d’encre qui finissent en dessin. Sur téléphone, un appui long partage l’image.',
+    },
+    hint: { en: 'Let it draw.', fr: 'Laissez-le dessiner.' },
+    tier: 'low',
+    budget: { fps: 120, kb: 6 },
+  },
+  {
+    slug: 'ascii-fluid',
+    title: 'ASCII Fluid',
+    stack: ['Canvas 2D'],
+    note: {
+      en: 'A grid of characters that heats up under the pointer: denser signs first, then the seal’s red. The heat spreads to the cells around and cools by 5% a frame.',
+      fr: 'Une grille de caractères qui chauffe sous le pointeur : des signes plus denses d’abord, puis le rouge du sceau. La chaleur gagne les cellules voisines et retombe de 5 % par image.',
+    },
+    hint: { en: 'Move the pointer over it.', fr: 'Passez le pointeur dessus.' },
+    tier: 'low',
+    budget: { fps: 120, kb: 5 },
+  },
+  {
+    slug: 'physics-particles',
+    title: 'Physics Particles',
+    stack: ['Matter.js', 'Canvas 2D'],
+    note: {
+      en: 'Paper discs, each carrying a tool from the projects’ stacks, in a Matter.js world. They fall and pile up.',
+      fr: 'Des disques de papier, chacun avec un outil tiré des stacks des projets, dans un monde Matter.js. Ils tombent et s’empilent.',
+    },
+    hint: { en: 'Drag one and throw it. Click empty space to scatter them.', fr: 'Attrapez-en un et lancez-le. Cliquez dans le vide pour les disperser.' },
+    tier: 'low',
+    budget: { fps: 120, kb: 31 },
   },
   {
     slug: 'piano',

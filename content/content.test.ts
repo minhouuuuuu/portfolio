@@ -110,7 +110,7 @@ describe('the Index', () => {
 
   it('groups the projects by year, newest first, the Proofs in their order', () => {
     expect(byYear().map((g) => [g.year, g.entries.map((p) => p.slug)])).toEqual([
-      [2026, ['askar', 'our-future', 'ascii-fluid', 'physics-particles', 'flow-field', 'donut', 'flow-globe', 'piano', 'ink-diffusion', 'typeset']],
+      [2026, ['askar', 'our-future', 'donut', 'flow-globe', 'flow-field', 'ascii-fluid', 'physics-particles', 'piano', 'ink-diffusion', 'typeset']],
       [2025, ['brasserie-licorne', 'salpa', 'filedrop']],
       [2024, ['art', 'wattwiller']],
       [2023, ['epic-saas', 'grilli']],

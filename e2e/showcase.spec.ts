@@ -55,6 +55,26 @@ test('scrolling past the end of a case study opens the next one, and Back return
   await expect(page).toHaveURL(/\/work\/askar$/)
 })
 
+test('a fast scroll into the loop opens the next case study at its top, and the way back lands on its card', async ({ page }) => {
+  await page.goto('/work/askar')
+  await page.waitForLoadState('networkidle')
+  await page.mouse.move(200, 200)
+  // Fast enough that Lenis is still gliding when the page changes.
+  for (let i = 0; i < 400 && page.url().endsWith('/work/askar'); i++) {
+    await page.mouse.wheel(0, 300)
+    await page.waitForTimeout(16)
+  }
+  await expect(page).toHaveURL(/\/work\/brasserie-licorne$/, { timeout: 5_000 })
+  await expect(page.locator(leftovers)).toHaveCount(0, { timeout: 5_000 })
+  await page.waitForTimeout(500)
+  expect(await page.evaluate(() => scrollY)).toBe(0)
+
+  await page.getByRole('link', { name: /Back to the works/i }).click()
+  await expect(page).toHaveURL(/\/#work-brasserie-licorne$/)
+  await expect(page.locator(leftovers)).toHaveCount(0, { timeout: 5_000 })
+  await expect(page.locator('#work-brasserie-licorne h3 a')).toBeInViewport()
+})
+
 test('the Selected works link goes back to the home, at the next project', async ({ page }) => {
   await page.goto('/work/askar')
   await page.getByRole('link', { name: /Selected works/ }).click()
