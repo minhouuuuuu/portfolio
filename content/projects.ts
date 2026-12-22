@@ -4,8 +4,8 @@ import type { Lang } from '@/lib/i18n/config'
 // them from here; the long case-study text joins this model in slice S4.
 //
 // Facts come only from what Minh wrote (D-007): the CVs, the brief and the
-// case studies of the repo. Every number carries its source. Our Future shows
-// demo data only (D-008).
+// case studies of the repo. Every number carries its source. Our Future's
+// screenshots are real, with private details blurred (D-060).
 
 export type Localized = Record<Lang, string>
 
@@ -261,10 +261,32 @@ export const projects: readonly Project[] = [
       fr: 'Une douzaine d’apps pour deux personnes, sur une seule couche de données.',
     },
     stack: ['Next.js 16', 'React 19', 'TypeScript', 'PostgreSQL (Neon)', 'Cloudflare R2'],
-    // Private app: no link, and demo data only in its media (D-008). The
-    // demo poster and video come later.
+    // Private app: no link. Its screenshots are real, with faces, notes and
+    // personal photos blurred (D-060, replacing the demo-data rule of D-008).
     url: null,
-    media: [],
+    media: [
+      {
+        src: '/photo/our-future.png',
+        alt: {
+          en: 'The Our Future desktop: a Monet painting as wallpaper, weather, notes, a shared playlist and a dock of a dozen apps. Personal details are blurred.',
+          fr: 'Le bureau d’Our Future : un Monet en fond d’écran, la météo, les notes, une playlist partagée et un dock d’une douzaine d’apps. Les détails personnels sont floutés.',
+        },
+      },
+      {
+        src: '/photo/our-future-2.png',
+        alt: {
+          en: 'The wish list: folders with what is left to spend, and recently added wishes with their price and shop.',
+          fr: 'La liste d’envies : des dossiers avec ce qu’il reste à dépenser, et les dernières envies avec leur prix et leur boutique.',
+        },
+      },
+      {
+        src: '/photo/our-future-3.png',
+        alt: {
+          en: 'Cắm Hoa, the flower studio: a bouquet of nine stems in a celadon vase, next to the flowers in season in Hanoi in mid-winter.',
+          fr: 'Cắm Hoa, l’atelier de fleurs : un bouquet de neuf tiges dans un vase céladon, à côté des fleurs de saison à Hanoï en plein hiver.',
+        },
+      },
+    ],
     figures: [
       {
         value: 15,

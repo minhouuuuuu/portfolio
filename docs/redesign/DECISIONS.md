@@ -980,3 +980,11 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
   - fps, pointeur en mouvement 10 s, médiane : 122 en 1440 × 900 à DPR 2 (high), 123 (mid), 97 en 1920 × 1080 à DPR 2 (high), minimum 88.
   - JS de la home : 162,3 KB référencés (inchangé), 251,4 KB au `load` (+3,8 KB).
   - Lighthouse mobile : 100 partout sur `/` et `/fr`, LCP 753 ms, toujours le `<h1>`.
+
+## D-060
+
+**Our Future montre ses vraies captures, avec les détails privés floutés (22/12/2026).** Minh a envoyé trois captures de l'app : le bureau, la liste d'envies et Cắm Hoa. La règle de D-008 (données de démo seulement) cède sur ce point, à la demande de Minh, qui a choisi le flou plutôt que des captures de démo.
+
+- **Flouté** : sur le bureau, les avatars, le texte de la note, le post-it et la photo du restaurant ; sur la liste d'envies, les avatars. Les produits et les prix des envies restent visibles. Cắm Hoa n'a rien de personnel et reste tel quel.
+- **Fichiers** : PNG de 2000 px de large, palette quantifiée, sans métadonnées (1,17 Mo, 260 KB, 244 KB). `next/image` les sert en AVIF à la taille du cadre.
+- **Texte** : le brief du case study dit maintenant que les captures sont réelles, avec les visages, les notes et les photos personnelles floutés (EN et FR).
