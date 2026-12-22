@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { spring as presets, stampDrop } from '@/lib/motion'
 import { Spring } from '@/lib/relief/spring'
+import { settled } from '@/lib/handoff'
 import { play } from '@/lib/sound'
 import type { Mount, ReliefHandle, Stage, VariantId } from '@/lib/relief/types'
 import { createPrintRun, PrintRunCounter } from './PrintRun'
@@ -15,7 +16,6 @@ const loaders: Record<VariantId, () => Promise<{ mount: Mount }>> = {
   a: () => import('@/lib/relief/variants/a'),
   b: () => import('@/lib/relief/variants/b'),
   c: () => import('@/lib/relief/variants/c'),
-  d: () => import('@/lib/relief/variants/d'),
 }
 
 const PRINTED_KEY = 'relief:printed'
@@ -86,6 +86,10 @@ export function HeroCanvas({
       if (started || disposed) return
       started = true
       removeTriggers()
+      // Back from a case study, the home arrives under a flying picture:
+      // the relief starts once it has landed (lib/handoff.ts).
+      await settled()
+      if (disposed) return
       performance.mark('relief:start')
       const press = firstVisit && !reducedMotion
       const printRun = createPrintRun(counterRef.current!, press)

@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
-import { landHandoff, returning } from '@/lib/handoff'
+import { landHandoff, returning, settled } from '@/lib/handoff'
 import { createParallaxLoop } from '@/lib/proofs/parallax'
 
 // The moving part of the Proofs. The parallax list (lib/proofs/parallax.ts)
@@ -36,7 +36,7 @@ export function ProofsMotion() {
     let idleId = 0
 
     const mount = async () => {
-      const [{ loadStage }, print] = await Promise.all([import('@/lib/stage/stage'), import('@/lib/proofs/print')])
+      const [{ loadStage }, print] = await Promise.all([import('@/lib/stage/stage'), import('@/lib/proofs/print'), settled()])
       if (disposed) return
       // Without WebGL, the parallax loop above is the whole of it.
       const stage = await loadStage().catch(() => null)

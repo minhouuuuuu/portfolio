@@ -217,6 +217,7 @@ function abandon() {
   const f = flight
   if (!f) return
   flight = null
+  settle()
   release()
   fadeOut(f.sheet, duration.ui)
   fadeOut(f.title, duration.ui)
@@ -274,6 +275,25 @@ export function startHandoff(slug: string, box: HTMLElement | null, title: HTMLE
 /** Leaving a case study for its card on the home. */
 export function startReturn(slug: string, box: HTMLElement | null, title: HTMLElement | null, go?: () => void, center = false) {
   leave({ slug, direction: 'out', box, title, go, center })
+}
+
+/** Whatever waits for the page change to be over (`settled`). */
+let waiting: (() => void)[] = []
+function settle() {
+  const run = waiting
+  waiting = []
+  for (const fn of run) fn()
+}
+
+/**
+ * Resolves once no page change is in flight, at once when none is. The
+ * set-up work of a page that has just arrived (cutting its lines, uploading
+ * its pictures, starting the relief) waits for it: done during the flight,
+ * it held the main thread for up to 150 ms and the flying picture stuttered.
+ */
+export function settled(): Promise<void> {
+  if (!flight) return Promise.resolve()
+  return new Promise((resolve) => waiting.push(resolve))
 }
 
 /** The slug of a flight on its way to the home, if any. */
@@ -346,6 +366,7 @@ export function landHandoff(slug: string, direction: Direction, box: HTMLElement
     // `focusVisible` (Chrome, Firefox): no ring after a click or a scroll.
     landing.focus?.focus({ preventScroll: true, focusVisible: f.keyboard } as FocusOptions)
     dispatchEvent(new Event('handoff:landed'))
+    settle()
   }
 
   // Two frames: the new page has laid out and the scroll has been restored.

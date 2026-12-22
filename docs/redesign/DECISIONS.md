@@ -981,6 +981,25 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
   - JS de la home : 162,3 KB référencés (inchangé), 251,4 KB au `load` (+3,8 KB).
   - Lighthouse mobile : 100 partout sur `/` et `/fr`, LCP 753 ms, toujours le `<h1>`.
 
+## D-061
+
+**Retour au hero précédent, transitions des case studies sans à-coups, pas de footer sous la boucle (22/12/2026).** Retours de Minh sur la prod.
+
+- **Hero.** Minh préfère la version d'avant D-059 : on revient au nom en relief sous la lumière rasante (variante A, D-029), tel qu'en prod à `04256e1`. La variante D, l'atlas sculpté et `scripts/sculpt/` sont retirés. D-059 reste au journal, et son code reste dans l'historique (`03e2ed8`).
+- **« Back to the works » saccadait.** La trace d'un clic montrait trois blocs du main thread, pendant que la photo volait :
+  - la passe de mouvement de D-058 découpait toute la home avec SplitText : 145 ms, en relisant la mise en page après chaque titre découpé ;
+  - l'impression des cartes réduisait ses photos avec `createImageBitmap` depuis l'`<img>`, ce que Chrome fait sur le main thread : 88 ms ;
+  - la première image du relief du hero : 134 ms.
+- **Correctifs.**
+  - `settled()` (`lib/handoff.ts`) attend la fin d'un changement de page. Le relief du hero, la scène des cartes et l'envoi de leurs photos l'attendent.
+  - La passe de mouvement lit toutes les boîtes avant de découper, découpe tout de suite ce qui est près de l'écran, et le reste par tranches pendant les temps morts, une fois le changement de page atterri.
+  - Les photos des cartes sont décodées et réduites depuis le fichier (cache HTTP), donc hors du main thread.
+- **Mesure** (build de prod, Chrome for Testing 159, écran 120 Hz, 1440 × 900 à DPR 2, 3 passages) :
+  - « Back to the works » : pire image 133-167 ms → 25-34 ms ; tâches longues 130-151 ms → aucune ;
+  - boucle vers le projet suivant : pire image 42-50 ms → 9 ms, aucune image au-dessus de 20 ms.
+- **Footer.** Là où la boucle tourne, elle est la fin de la page : le footer n'y est plus affiché, donc on ne l'aperçoit plus en continuant à défiler. Sans JS et en reduced motion, la boucle est cachée et le footer reste. Le menu garde ses liens (email, réseaux, CV) ; Backstage reste sur la touche B.
+- Lighthouse : à mesurer par Minh.
+
 ## D-060
 
 **Our Future montre ses vraies captures, avec les détails privés floutés (22/12/2026).** Minh a envoyé trois captures de l'app : le bureau, la liste d'envies et Cắm Hoa. La règle de D-008 (données de démo seulement) cède sur ce point, à la demande de Minh, qui a choisi le flou plutôt que des captures de démo.

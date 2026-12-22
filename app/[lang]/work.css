@@ -369,3 +369,13 @@ html:not(.js) .index-views {
 .index-thumb-img[data-on='true'] {
   opacity: 1;
 }
+
+/* Where the loop runs, it is the end of the page: scrolling on opens the
+   next work, so the footer under it would only be glimpsed on the way.
+   Without JS and under reduced motion the loop is hidden and the footer
+   stays. The menu and the corners keep every link of the footer. */
+@media (prefers-reduced-motion: no-preference) {
+  html.js body:has(.loop-runway) .site-footer {
+    display: none;
+  }
+}
