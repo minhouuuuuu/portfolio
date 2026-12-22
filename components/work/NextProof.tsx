@@ -1,4 +1,5 @@
 import NextLink from 'next/link'
+import { Sorts } from '@/components/primitives/Sorts'
 import { Eyebrow } from '@/components/primitives/Eyebrow'
 import { ProofMedia } from '@/components/home/Proofs'
 import { HandoffLink } from '@/components/site/HandoffLink'
@@ -42,13 +43,17 @@ export function NextProof({ slug, lang, t }: { slug: string; lang: Lang; t: Dict
         </div>
         <ul className="ui col-span-full m-0 flex list-none flex-wrap gap-x-8 gap-y-3 p-0">
           <li>
-            <LoopLink next={project.slug} href={overview} className="ink-line [--ink-rest:transparent]">
-              {t.work.allProofs} →
+            <LoopLink next={project.slug} href={overview} className="ink-line [--ink-rest:transparent]" data-magnet="">
+              <span data-magnet-label="">
+                <Sorts>{t.work.allProofs}</Sorts> <span aria-hidden="true">→</span>
+              </span>
             </LoopLink>
           </li>
           <li>
-            <NextLink href={localePath(lang, '/work')} className="ink-line [--ink-rest:transparent]">
-              {t.work.allWork} →
+            <NextLink href={localePath(lang, '/work')} className="ink-line [--ink-rest:transparent]" data-magnet="">
+              <span data-magnet-label="">
+                <Sorts>{t.work.allWork}</Sorts> <span aria-hidden="true">→</span>
+              </span>
             </NextLink>
           </li>
         </ul>

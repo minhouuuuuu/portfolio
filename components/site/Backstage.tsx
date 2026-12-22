@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { Sorts } from '@/components/primitives/Sorts'
 import { BACKSTAGE_EVENT, configureBackstage, ignoresKey, isBackstage, loadBackstageTools, toggleBackstage, type BackstageLabels } from '@/lib/backstage'
 
 // Backstage on the normal path is only this: key B, the words of the HUD,
@@ -31,8 +32,8 @@ export function BackstageToggle({ label, className }: { label: string; className
     return () => removeEventListener(BACKSTAGE_EVENT, sync)
   }, [])
   return (
-    <button type="button" className={className} aria-pressed={on} aria-keyshortcuts="B" data-backstage-toggle="" onClick={toggleBackstage}>
-      {label}
+    <button type="button" className={className} aria-pressed={on} aria-keyshortcuts="B" data-backstage-toggle="" data-magnet="" onClick={toggleBackstage}>
+      <Sorts>{label}</Sorts>
     </button>
   )
 }

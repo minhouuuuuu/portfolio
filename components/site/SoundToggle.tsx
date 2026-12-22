@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { play, sound } from '@/lib/sound'
+import { Sorts } from '@/components/primitives/Sorts'
 
 // Sound off / on, in the bottom-right corner (BRIEF §Son). Off by default.
 // The name stays "Sound" and aria-pressed carries the state; on screen, a
@@ -24,6 +25,7 @@ export function SoundToggle({ label }: { label: string }) {
       className="sound-toggle press"
       aria-pressed={on}
       data-sound="none"
+      data-magnet=""
       onClick={async () => {
         const next = !sound.isOn()
         await sound.setOn(next)
@@ -31,7 +33,7 @@ export function SoundToggle({ label }: { label: string }) {
         if (next) play('type')
       }}
     >
-      {label}
+      <Sorts>{label}</Sorts>
       <span className="sound-mark" aria-hidden="true" />
     </button>
   )

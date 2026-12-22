@@ -1,6 +1,7 @@
 import { buttonClasses } from '@/components/primitives/Button'
 import { Eyebrow } from '@/components/primitives/Eyebrow'
 import { Link } from '@/components/primitives/Link'
+import { Sorts } from '@/components/primitives/Sorts'
 import { HanoiSentence } from '@/components/relief/HanoiClock'
 import { TrackedLink } from '@/components/site/TrackedLink'
 import { cv, person } from '@/content/site'
@@ -58,8 +59,9 @@ export function Contact({ lang, t, externalHint }: { lang: Lang; t: Dictionary['
                     type="application/pdf"
                     event={{ name: 'cv_download', locale: l }}
                     className={buttonClasses('outline')}
+                    data-magnet="shape"
                   >
-                    {t.cv} {l.toUpperCase()}
+                    <Sorts>{`${t.cv} ${l.toUpperCase()}`}</Sorts>
                     <span aria-hidden="true">↓</span>
                     <span className="sr-only"> {t.pdf}</span>
                   </TrackedLink>
@@ -75,7 +77,7 @@ export function Contact({ lang, t, externalHint }: { lang: Lang; t: Dictionary['
               {socials.map((s) => (
                 <li key={s.href}>
                   <Link variant="ui" href={s.href} externalHint={externalHint}>
-                    {s.label}
+                    <Sorts>{s.label}</Sorts>
                   </Link>
                 </li>
               ))}

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from 'react'
 import { lockScroll } from '@/lib/scroll-lock'
 import { play } from '@/lib/sound'
+import { Sorts } from '@/components/primitives/Sorts'
 
 // The menu: a drawer on the right edge. When it opens, the page slides left
 // by the drawer's width and the drawer is revealed where the page was, as if
@@ -105,14 +106,15 @@ export function Menu({ labels, children }: { labels: { open: string; close: stri
         aria-haspopup="dialog"
         aria-controls="site-menu"
         aria-expanded={expanded}
+        data-magnet=""
         onClick={open}
       >
-        {labels.open}
+        <Sorts>{labels.open}</Sorts>
       </button>
       <dialog ref={dialogRef} id="site-menu" className="menu-drawer" aria-label={labels.title} onClick={onDialogClick} onKeyDown={onKeyDown} onPointerMove={onPointerMove}>
         {/* Outside the scrolling body, so it stays where "Menu" was. */}
-        <button type="button" className="menu-close ui" data-sound="none" onClick={close}>
-          {labels.close}
+        <button type="button" className="menu-close ui" data-sound="none" data-magnet="" onClick={close}>
+          <Sorts>{labels.close}</Sorts>
         </button>
         <div className="menu-drawer-body">{children}</div>
       </dialog>

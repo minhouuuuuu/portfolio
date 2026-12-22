@@ -1,5 +1,6 @@
 import NextLink from 'next/link'
 import { Link } from '@/components/primitives/Link'
+import { Sorts } from '@/components/primitives/Sorts'
 import { cv, person } from '@/content/site'
 import { getDictionary, localePath, type Lang } from '@/lib/i18n'
 import { isPublished } from '@/lib/seo'
@@ -45,7 +46,7 @@ export function Footer({ lang }: { lang: Lang }) {
             {nav.map((l) => (
               <li key={l.href}>
                 <NextLink className="ui ink-line [--ink-rest:transparent]" href={l.href} prefetch={l.prefetch}>
-                  {l.label}
+                  <Sorts>{l.label}</Sorts>
                 </NextLink>
               </li>
             ))}
@@ -60,7 +61,7 @@ export function Footer({ lang }: { lang: Lang }) {
           {(['en', 'fr'] as const).map((l) => (
             <li key={l}>
               <Link variant="ui" href={cv[l]} hrefLang={l} type="application/pdf">
-                {t.contact.cv} {l.toUpperCase()}
+                <Sorts>{`${t.contact.cv} ${l.toUpperCase()}`}</Sorts>
                 <span className="sr-only"> {t.contact.pdf}</span>
               </Link>
             </li>
@@ -83,7 +84,7 @@ export function Footer({ lang }: { lang: Lang }) {
           {socials.map((s) => (
             <li key={s.href}>
               <Link variant="ui" href={s.href} externalHint={t.chrome.externalHint}>
-                {s.label}
+                <Sorts>{s.label}</Sorts>
               </Link>
             </li>
           ))}

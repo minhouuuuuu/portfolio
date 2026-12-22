@@ -1,4 +1,5 @@
 import NextLink from 'next/link'
+import { Sorts } from '@/components/primitives/Sorts'
 import { Eyebrow } from '@/components/primitives/Eyebrow'
 import { LabCard } from '@/components/lab/LabCard'
 import { experiments } from '@/content/lab'
@@ -29,8 +30,10 @@ export function PressRoom({ lang, t }: { lang: Lang; t: Dictionary['lab'] }) {
         ))}
       </ol>
       <p className="ui grid-page mt-12">
-        <NextLink href={localePath(lang, '/lab')} className="ink-line col-span-full justify-self-start [--ink-rest:transparent]">
-          {t.all} →
+        <NextLink href={localePath(lang, '/lab')} className="ink-line col-span-full justify-self-start [--ink-rest:transparent]" data-magnet="">
+          <span data-magnet-label="">
+            <Sorts>{t.all}</Sorts> <span aria-hidden="true">→</span>
+          </span>
         </NextLink>
       </p>
     </section>

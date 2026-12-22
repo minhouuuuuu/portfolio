@@ -3,6 +3,7 @@ import { Footer } from '@/components/site/Footer'
 import { BackstageKey } from '@/components/site/Backstage'
 import { InkCursor } from '@/components/site/InkCursor'
 import { SiteChrome } from '@/components/site/SiteChrome'
+import { SiteMotion } from '@/components/site/SiteMotion'
 import { getDictionary, hasLocale } from '@/lib/i18n'
 
 // The pages of the site, inside the fixed chrome. The layout stays mounted
@@ -26,6 +27,7 @@ export default async function SiteLayout({ children, params }: LayoutProps<'/[la
       </main>
       <Footer lang={lang} />
       <InkCursor />
+      <SiteMotion />
       <BackstageKey labels={t.backstage} />
     </>
   )

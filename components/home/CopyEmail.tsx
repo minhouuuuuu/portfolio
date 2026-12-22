@@ -76,9 +76,9 @@ export function CopyEmail({ email, labels }: { email: string; labels: CopyEmailL
 
   return (
     <div className="grid justify-items-start gap-4">
-      <a href={href} className="copy-email press" data-copied={copied ? '' : undefined} data-cursor={copied ? labels.copied : labels.copy} onClick={onCopy}>
+      <a href={href} className="copy-email press" data-magnet="" data-copied={copied ? '' : undefined} data-cursor={copied ? labels.copied : labels.copy} onClick={onCopy}>
         <span className="copy-email-address serif">{email}</span>
-        <span ref={stateRef} className="copy-email-state ui" aria-hidden="true">
+        <span ref={stateRef} className="copy-email-state ui" aria-hidden="true" data-magnet-shape="">
           <span className="copy-email-idle">{labels.copy}</span>
           <span className="copy-email-done">
             <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">

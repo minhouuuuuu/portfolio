@@ -1,6 +1,7 @@
 import NextLink from 'next/link'
 import type { ComponentPropsWithoutRef, ReactNode } from 'react'
 import { cx } from '@/lib/design/cx'
+import { Sorts } from './Sorts'
 
 // An action, or a link that reads as one (the CV download). It renders a
 // <button>, a client-side link for internal pages, or a plain <a> for files
@@ -44,20 +45,24 @@ export function buttonClasses(variant: ButtonVariant = 'solid', className?: stri
 }
 
 export function Button(props: ButtonProps) {
-  const { variant = 'solid', className, children } = props
+  const { variant = 'solid', className } = props
   const classes = buttonClasses(variant, className)
+  // A pill is pulled by the pointer as a whole, its label a little further;
+  // a quiet button is only its label (D-058).
+  const magnet = variant === 'quiet' ? '' : 'shape'
+  const children = <Sorts>{props.children}</Sorts>
 
   if (props.href !== undefined) {
     const { href, variant: _v, className: _c, children: _ch, ...rest } = props
     if (isInternal(href, rest.download)) {
       return (
-        <NextLink href={href} className={classes} {...rest}>
+        <NextLink href={href} className={classes} data-magnet={magnet} {...rest}>
           {children}
         </NextLink>
       )
     }
     return (
-      <a href={href} className={classes} {...rest}>
+      <a href={href} className={classes} data-magnet={magnet} {...rest}>
         {children}
       </a>
     )
@@ -65,7 +70,7 @@ export function Button(props: ButtonProps) {
 
   const { variant: _v, className: _c, children: _ch, type = 'button', ...rest } = props
   return (
-    <button type={type} className={classes} {...rest}>
+    <button type={type} className={classes} data-magnet={magnet} {...rest}>
       {children}
     </button>
   )

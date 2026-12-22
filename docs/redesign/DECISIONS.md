@@ -942,3 +942,24 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
 - **Redirection** : `/performancetest` mène de nouveau au globe (308 vers `/lab/flow-globe`).
 - **À confirmer par Minh** : les 120 fps affichés sur la carte. Un Chrome sans écran ne limite pas les images à l'écran et n'attend pas le GPU, donc je n'ai pas pu les mesurer. À vérifier sur le Mac à 120 Hz, dans le même protocole que les autres pièces.
 - **Vérifié** : `tsc` propre, Vitest 187/187, Playwright 61/61 sur le labo, l'index et le routage (2 ignorés), images à 1440 et 390.
+
+## D-058
+
+**Passe de mouvement du site et pile des Errata (22/12/2026).** Minh voulait les animations de texte et les boutons magnétiques de l'ancien site, et une entrée des Errata plus soignée que la carte qui monte.
+
+- **Ce qui bouge, et pourquoi** :
+  - Les titres et les lignes display montent hors de leur propre ligne, comme des caractères poussés dans la forme (SplitText, lignes masquées, 50 ms entre deux lignes, `ease.reveal`). Le masque déborde de 0,14 em pour ne jamais couper un accent vietnamien.
+  - Les grands paragraphes serif prennent l'encre du Foreword.
+  - Les images encadrées se découvrent par le bas, comme une feuille qu'on décolle de la planche.
+  - Les contrôles `data-magnet` penchent vers la souris sur un ressort (amortissement 1), leur libellé un peu plus loin que leur forme (10 px et 6 px au plus), et retombent sur le ressort de relâche.
+  - Les posters du Lab cèdent de 3° au plus du côté du pointeur.
+  - Les libellés UI (`Sorts`) roulent lettre par lettre au survol.
+  - Tous les réglages sont dans `lib/motion.ts` (`rise`, `magnet`, `magnetSpring`, `press3d`, `sortRoll`, `errataPile`).
+- **Pile des Errata** : chaque feuille arrive inclinée de 9° vers l'arrière, et se pose à plat au fil du défilement (ScrollTrigger sur l'horloge de Lenis, rien n'est minuté). Son ombre se resserre et son texte s'encre entre 30 et 80 % de sa course. Les feuilles dessous reculent de 3,5 % chacune et leur contenu s'efface. Il ne reste que leur ligne de label, comme des onglets. La marque de correction se trace quand la feuille est posée (`errata:settled`). Le focus dans une feuille couverte la ramène dessus.
+- **Contraste** : le contenu à demi encré (0,32 dans le premier jet) échouait au contraste AA d'axe. Le contenu passe donc de 0 à l'encre pleine, et la ligne de label reste à l'encre pleine.
+- **Chargement** : tout arrive après `load` et un moment idle, jamais avant le LCP. À la première page, seul ce qui est sous la ligne de flottaison est armé : rien de visible ne disparaît après la peinture. Après une navigation, la nouvelle page est armée avant d'être peinte. La cible du handoff, son titre, le hero, les éléments avec leur propre mouvement et le texte qu'un composant met à jour ne sont jamais touchés. Rien en reduced motion, ni au toucher pour le magnet et la pression. Sans le script, ou sur un écran court, la pile reste la pile sticky en CSS, avec les mêmes onglets.
+- **Poids** :
+  - Le JS référencé par le HTML de la home passe de 213,3 à 215,0 KB gzip (+1,7 KB : SiteMotion, ErrataPile, Sorts), sous la baseline de 240 KB.
+  - Le module de la passe pèse 5,5 KB gzip, chargé à l'idle. GSAP et SplitText étaient déjà chargés.
+  - Lighthouse reste à mesurer par Minh.
+- **Vérifié** : `tsc` propre, Vitest 194/194 (dont 7 pour `lib/motion-pass/math.ts`), Playwright 286 réussis et 9 ignorés, axe compris. Le passage d'un case study au suivant réussit 10 fois sur 10 (desktop et mobile).
