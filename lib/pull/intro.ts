@@ -88,6 +88,19 @@ function run(sheet: HTMLElement, hero: HTMLElement): Intro {
     land()
   }
 
+  /** A step run later, outside startIntro's own guard. */
+  const later = (step: () => void, wait: number) =>
+    timers.push(
+      window.setTimeout(() => {
+        try {
+          step()
+        } catch (err) {
+          console.error('[pull]', err)
+          clear()
+        }
+      }, wait),
+    )
+
   const skip = (e: Event) => {
     if (e instanceof KeyboardEvent && SILENT_KEYS.has(e.key)) return
     if (e.type === 'scroll' && scrollY <= SCROLLED) return
@@ -203,16 +216,16 @@ function run(sheet: HTMLElement, hero: HTMLElement): Intro {
     built.push(turn)
   }
 
-  const turnOver = async () => {
+  const turnOver = () => {
     if (over) return
     sheet.dataset.turning = ''
     play('paper')
     running.forEach((a) => a.play())
-    try {
-      await running[0].finished
-    } catch {
-      return // skipped
-    }
+    // Rejected when it is cancelled: something else cleared the sheet.
+    running[0].finished.then(landSheet, () => {})
+  }
+
+  const landSheet = () => {
     if (over) return
     clear()
     // The furniture comes back once the sheet is down.
@@ -234,15 +247,13 @@ function run(sheet: HTMLElement, hero: HTMLElement): Intro {
   // The strokes are transitions: they need a first position to leave from.
   ink(0)
   void sheet.offsetWidth
+  // In a task of its own: the first stroke is on its way by then.
+  later(cutSheet, CUT_AFTER)
   // Out of time: one last quick stroke, whatever is left to load.
-  timers.push(
-    // In a task of its own: the first stroke is on its way by then.
-    window.setTimeout(cutSheet, CUT_AFTER),
-    window.setTimeout(() => {
-      sheet.dataset.closing = ''
-      ink(1)
-    }, seconds(rub - t.strokeLast)),
-    window.setTimeout(turnOver, seconds(rub)),
-  )
+  later(() => {
+    sheet.dataset.closing = ''
+    ink(1)
+  }, seconds(rub - t.strokeLast))
+  later(turnOver, seconds(rub))
   return intro(ink)
 }

@@ -181,7 +181,7 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
 
 ## D-012
 
-**Le « Print run » se joue sur place.** Interview, Q11, conflit AUDIT §10.2.
+**Le « Print run » se joue sur place.** Interview, Q11, conflit AUDIT §10.2. Révisé par D-065 : à la première visite, une feuille couvre le hero 1,8 s.
 
 - Contexte : un nouveau visiteur, et donc Lighthouse, arrive toujours avec un `sessionStorage` vide. Un preloader plein écran retarderait le texte du hero pour tout le monde et referait le problème mesuré en Phase 0.
 - Décision :
@@ -980,6 +980,28 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
   - fps, pointeur en mouvement 10 s, médiane : 122 en 1440 × 900 à DPR 2 (high), 123 (mid), 97 en 1920 × 1080 à DPR 2 (high), minimum 88.
   - JS de la home : 162,3 KB référencés (inchangé), 251,4 KB au `load` (+3,8 KB).
   - Lighthouse mobile : 100 partout sur `/` et `/fr`, LCP 753 ms, toujours le `<h1>`.
+
+## D-065
+
+**Le preloader : la feuille frottée au dos, puis retournée (22/12/2026).** Demande de Minh : un preloader de niveau Awwwards, dans le style du site. Révise D-012, qui avait écarté le plein écran.
+
+- **L'idée.** Une estampe de Đông Hồ se tire en posant la feuille sur le bloc encré et en la frottant au dos. On voit donc d'abord le dos : le nom à l'envers, en relief à blanc. La main passe, l'encre traverse le papier. La feuille se décolle par la droite, se cintre, se retourne au-dessus du bloc sombre et se pose : le nom est à l'endroit, au pixel près là où la page l'affiche. Le relief le presse, le sceau tombe (inchangés), et les quatre coins reviennent.
+- **Durée.** 0,9 s de frottage et 0,9 s de retournement depuis le premier rendu, soit 1,8 s, le plafond du brief (§00) ; §14 interdit plus de 2 s. Une fois par session, seulement sur l'accueil ouvert en haut de page.
+- **Le compteur ne ment pas.** Chaque étape réelle du relief est un coup de main, et le chiffre la suit. Si le temps est écoulé avant 100, l'encre finit son passage, la feuille se retourne, et le compteur continue dans le hero jusqu'au vrai 100.
+- **Jamais dans le passage.** Une touche, un clic, la molette ou un défilement l'efface en 0,16 s. Pas de feuille en reduced motion, en couleurs forcées, en économie de données, sur une connexion lente, avec `?tier=low` ou sans JS. Si le script n'arrive pas, le CSS retire la feuille seul après 0,9 s ; si l'intro plante, elle s'efface.
+- **Technique** (`lib/pull/`, `app/[lang]/pull.css`). Du DOM et du CSS, pas de second contexte WebGL : la feuille est coupée en 18 lamelles (10 sur mobile), leurs positions sont calculées d'avance (`sheetFrames`, testé) et jouées par le compositeur, donc sans à-coup pendant que le relief se compile. Les mots des copies sont du contenu CSS : le texte de la page ne contient le nom qu'une fois.
+- **Alternatives écartées.**
+  - Garder le compteur sur place (D-012) : juste pour les chiffres, mais ce n'est pas un preloader.
+  - Une carte plate qui pivote : le retournement de Backstage le fait déjà, et le papier ne plie pas.
+  - Une feuille en WebGL : un second canvas, ou attendre celui du site, qui n'est pas toujours prêt.
+- **Conflit signalé.** CLAUDE.md veut le nom visible dès le HTML. Il l'est, et il est peint, mais une feuille le couvre 1,8 s à la première visite. Le LCP ne le voit pas, car il compte le nom en relief du premier rendu. L'indice de vitesse de Lighthouse, lui, devrait monter : Lighthouse arrive toujours avec une session vide.
+- **Safari et Chrome ne trient pas pareil.** Safari ordonne les calques par leur centre et cachait le bloc sous du noir : la face opposée y est masquée par `backface-visibility`. Chrome, avec la même règle, ne peint cette face qu'au milieu du retournement et perd 50 à 70 ms : la règle est réservée à Safari. À vérifier en vidéo, car les captures d'écran de WebKit aplatissent la 3D.
+- **Perf.** Build de prod local.
+  - LCP mobile, CPU ×4, 10 passages alternés : 100 ms avec la feuille, 108 sans, élément texte. Une première version donnait le LCP au masque d'encre, 200 à 300 ms plus tard ; un test l'interdit.
+  - Temps bloquant médian : 1 ms avec, 0 sans. CLS ≤ 0,0002.
+  - Retournement : aucune image au-dessus de 24 ms dans Chrome (1440, et 390 en CPU ×4), 19 ms au pire dans WebKit.
+  - Poids gzip : JS du HTML 219,8 → 220,2 Ko, HTML +1,5 Ko, CSS +1,0 Ko. L'intro (2,3 Ko) et son masque (2,9 Ko) ne se chargent que lorsqu'elle joue.
+- Pas testé : Firefox, un vrai iPhone, un vrai Android. Lighthouse : à mesurer par Minh.
 
 ## D-064
 
