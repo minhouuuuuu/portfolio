@@ -37,6 +37,8 @@ export interface FrameInput {
   /** The Backstage lime, and 1 while Backstage is on (lib/backstage.ts). */
   accent: number[]
   backstage: number
+  /** How far the hero has scrolled out of view, 0 (in place) to 1 (gone). */
+  scroll: number
   /** Seconds since mount, for the few things that change over time. */
   time: number
   dt: number
@@ -51,6 +53,8 @@ export interface Renderer {
   set?(key: string, value: string | number | boolean): boolean
   extra?(): Record<string, string>
   dispose(): void
+  /** Redraw on scroll: the renderer reads FrameInput.scroll. */
+  scroll?: boolean
 }
 
 /**
@@ -113,6 +117,22 @@ export async function mountRelief(o: MountOptions, makeRenderer: (ctx: GL, scene
     request: () => stage.request(),
   })
 
+  // Scroll progress of the hero, for a renderer that wants it. Read on the
+  // scroll event, not per frame; frozen under reduced motion.
+  let scroll = 0
+  const readScroll = () => {
+    const r = o.hero.getBoundingClientRect()
+    scroll = Math.max(0, Math.min(1, -r.top / Math.max(1, r.height)))
+  }
+  const onScroll = () => {
+    readScroll()
+    stage.request()
+  }
+  if (renderer.scroll && !o.reducedMotion) {
+    readScroll()
+    addEventListener('scroll', onScroll, { passive: true })
+  }
+
   const input = (f: StageFrame): FrameInput => ({
     scene,
     state: interaction.state(),
@@ -133,6 +153,7 @@ export async function mountRelief(o: MountOptions, makeRenderer: (ctx: GL, scene
     ink3,
     accent,
     backstage,
+    scroll,
     time: (performance.now() - t0) / 1000,
     dt: f.dt,
   })
@@ -259,6 +280,7 @@ export async function mountRelief(o: MountOptions, makeRenderer: (ctx: GL, scene
       landed = null
       clearTimeout(rebuildTimer)
       removeEventListener(BACKSTAGE_EVENT, onTheme)
+      removeEventListener('scroll', onScroll)
       remove()
       interaction.destroy()
       if (!removed) {

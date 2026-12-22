@@ -2,8 +2,9 @@ import { describe, expect, it } from 'vitest'
 import { engineSettings, hero, HERO_SETUPS } from './hero'
 
 describe('hero setup', () => {
-  it('uses the raking light, letterpress and Fraunces (D-029)', () => {
-    expect(hero).toBe(HERO_SETUPS.raking)
+  it('uses the deep relief, letterpress and Fraunces (D-043)', () => {
+    expect(hero).toBe(HERO_SETUPS.deep)
+    expect(hero.variant).toBe('d')
     expect(engineSettings(hero)).toEqual({ finish: 'letterpress', diep: '1' })
   })
 
