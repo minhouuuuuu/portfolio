@@ -78,6 +78,12 @@ export function cssMotionVars(): Record<string, string> {
   vars['--motion-rise-bleed'] = `${rise.maskBleed}em`
   vars['--motion-roll-stagger'] = `${sortRoll.stagger}s`
   vars['--motion-press3d-perspective'] = `${press3d.perspective}px`
+  vars['--motion-pull-rub'] = `${pullIntro.rub}s`
+  vars['--motion-pull-skip'] = `${pullIntro.skip}s`
+  vars['--motion-pull-stroke'] = `${pullIntro.stroke}s`
+  vars['--motion-pull-stroke-ease'] = `cubic-bezier(${pullIntro.strokeEase.join(', ')})`
+  vars['--motion-pull-stroke-last'] = `${pullIntro.strokeLast}s`
+  vars['--motion-pull-stroke-ghost'] = `${pullIntro.strokeGhost}s`
   vars['--motion-errata-tab'] = `${errataPile.tab}rem`
   vars['--motion-errata-perspective'] = `${errataPile.perspective}px`
   return vars
@@ -131,6 +137,50 @@ export const stampDrop = {
 
 /** The Print run counter only shows if loading takes longer than this (s). */
 export const printRunDelay = 0.4
+
+/**
+ * The press of a first visit (D-065): the sheet lies face down on the inked
+ * block, a hand rubs its back until the name shows through, reversed, then
+ * peels it off and turns it over. From the first paint to the sheet landing:
+ * `rub` + `turn`, 1.8 s, the limit of BRIEF §00; never 2 s (§14).
+ */
+export const pullIntro = {
+  /** The turn starts at the latest this long after the first paint, s. The
+   *  stylesheet alone clears the sheet then if the script never came. */
+  rub: 0.9,
+  /** A script later than this leaves the sheet to the stylesheet, s. */
+  takeOver: 0.6,
+  /** The shortest rub, for a script that came in just before that, s. */
+  rubMin: 0.45,
+  /** One stroke of the hand: the ghost of the ink, then the ink itself, s. */
+  strokeGhost: 0.4,
+  stroke: 0.6,
+  /** Already moving at its start: the strokes follow each other, and a slow
+   *  start would stop the hand at each one. */
+  strokeEase: [0.3, 0.25, 0.25, 1],
+  /** The last one, when the time is up. */
+  strokeLast: 0.3,
+  turn: duration.page,
+  /** Softer in the middle than `ease.page`: the bend is the thing to see, and
+   *  each strip already turns in less than the whole time. */
+  turnEase: [0.5, 0, 0.25, 1],
+  /** A key, a click or a scroll clears everything in this long, s. */
+  skip: 0.16,
+  /** The sheet is cut in this many strips to bend, by viewport width. */
+  strips: { narrow: 10, wide: 18 },
+  /** How far the edge in the hand is ahead of the edge still on the block,
+   *  as a share of the turn: the bend of the paper. */
+  lag: 0.3,
+  /** Perspective, in widths of the sheet. */
+  perspective: 1.9,
+  /** Keyframes of the turn. Linear between two, so enough to hide it. */
+  steps: 45,
+  /** Darkest shade on each side as the sheet stands on its edge. */
+  shadeBack: 0.16,
+  shadeFront: 0.38,
+  /** The corner furniture comes back this far from its place, CSS px. */
+  chromeRise: 10,
+} as const
 
 /**
  * The printer's corrections of the Errata (S7). Each stroke draws in

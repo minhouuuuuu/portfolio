@@ -8,6 +8,7 @@ import { PressRoom } from '@/components/home/PressRoom'
 import { Proofs } from '@/components/home/Proofs'
 import { Route } from '@/components/home/Route'
 import { HeroShell } from '@/components/relief/HeroShell'
+import { PullIntro } from '@/components/relief/PullIntro'
 import { JsonLd } from '@/components/site/JsonLd'
 import { alternates, getDictionary, hasLocale } from '@/lib/i18n'
 import { engineSettings, hero } from '@/lib/relief/hero'
@@ -35,6 +36,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
     <>
       <JsonLd data={personJsonLd(lang)} />
       <HeroShell lang={lang} variant={hero.variant} display={hero.display} settings={settings} />
+      <PullIntro lang={lang} />
       <Foreword t={t.foreword} />
       <Proofs lang={lang} t={t.proofs} motionLabels={{ open: t.proofs.open }} />
       <PressRoom lang={lang} t={t.lab} />

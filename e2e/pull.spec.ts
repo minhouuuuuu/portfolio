@@ -1,0 +1,155 @@
+import { expect, test, type Page } from '@playwright/test'
+import { pullIntro } from '../lib/motion'
+
+// The press of a first visit (D-065): once a session, under 2 s, out of the
+// way at the first gesture, and never in the way when it cannot run.
+
+const sheet = (page: Page) => page.locator('.pull')
+const pulled = (page: Page) => page.evaluate(() => document.documentElement.dataset.pull ?? null)
+
+/** Notes when the sheet came and went, against the first paint. */
+const watch = (page: Page) =>
+  page.addInitScript(() => {
+    const w = window as unknown as { __pull: Record<string, number> }
+    w.__pull = {}
+    new MutationObserver(() => {
+      const now = document.documentElement?.dataset.pull ?? 'off'
+      w.__pull[now] ??= performance.now()
+    }).observe(document, { attributes: true, subtree: true, attributeFilter: ['data-pull'] })
+  })
+
+/** A loaded machine hydrates late, and the intro then leaves the sheet to the
+ *  stylesheet: with no first paint on record it always takes over. */
+const always = (page: Page) =>
+  page.addInitScript(() => {
+    const real = performance.getEntriesByName.bind(performance)
+    performance.getEntriesByName = (name: string, type?: string) => (name === 'first-contentful-paint' ? [] : real(name, type))
+  })
+
+test('a first visit lands within 2 s of the first paint, then never plays again', async ({ page }) => {
+  await watch(page)
+  await page.goto('/')
+  await expect.poll(() => pulled(page)).toBe(null)
+  const took = await page.evaluate(() => {
+    const { off } = (window as unknown as { __pull: Record<string, number> }).__pull
+    return off - performance.getEntriesByName('first-contentful-paint')[0].startTime
+  })
+  // The budget is for a machine that keeps up; a loaded one gets some slack.
+  expect(took).toBeGreaterThan(pullIntro.rub * 1000 - 50)
+  expect(took).toBeLessThan((pullIntro.rub + pullIntro.turn) * 1000 + 700)
+  await expect(sheet(page)).toBeHidden()
+  await expect(page.locator('.pull-turn, .pull-block')).toHaveCount(0)
+  await expect(page.locator('.chrome-tl')).toHaveCSS('opacity', '1')
+
+  await page.reload()
+  expect(await pulled(page)).toBe(null)
+  await expect(sheet(page)).toBeHidden()
+})
+
+test('the sheet prints the name exactly where the page has it', async ({ page }) => {
+  await always(page)
+  await page.addInitScript(() => {
+    new MutationObserver((_, o) => {
+      if (!document.querySelector('.pull[data-turning]')) return
+      o.disconnect()
+      // Held on the last frame of the turn, before the sheet is taken away.
+      for (const a of document.getAnimations())
+        if ((a.effect as KeyframeEffect).target?.closest('.pull-turn')) {
+          a.pause()
+          a.currentTime = Number(a.effect!.getComputedTiming().endTime) - 0.01
+        }
+    }).observe(document, { attributes: true, subtree: true })
+  })
+  await page.goto('/')
+  await page.waitForSelector('.pull[data-turning]')
+  const off = await page.evaluate(() => {
+    const name = document.querySelector('#hero-name')!
+    const real = [...name.querySelectorAll('.line')].map((l) => l.getBoundingClientRect())
+    // Every strip holds the whole page behind its own window.
+    const strips = [...document.querySelectorAll('.pull-face-front')]
+    return strips.flatMap((s) =>
+      [...s.querySelectorAll('.line')].map((l, i) => {
+        const r = l.getBoundingClientRect()
+        return Math.max(Math.abs(r.left - real[i].left), Math.abs(r.top - real[i].top), Math.abs(r.right - real[i].right))
+      }),
+    )
+  })
+  expect(off.length).toBeGreaterThan(10)
+  expect(Math.max(...off)).toBeLessThan(1)
+})
+
+for (const [gesture, act] of [
+  ['a key', (page: Page) => page.keyboard.press('Tab')],
+  ['a click', (page: Page) => page.mouse.click(300, 300)],
+  ['the wheel', (page: Page) => page.mouse.wheel(0, 120)],
+  ['a scroll', (page: Page) => page.evaluate(() => scrollTo(0, 600))],
+] as const)
+  test(`${gesture} clears it at once`, async ({ page, isMobile }) => {
+    test.skip(isMobile && gesture === 'the wheel', 'no wheel on touch screens')
+    await always(page)
+    // Timed in the page, from the gesture to the sheet going.
+    await page.addInitScript(() => {
+      const w = window as unknown as { __took: number }
+      let from = 0
+      for (const type of ['keydown', 'pointerdown', 'wheel', 'scroll']) addEventListener(type, () => (from ||= performance.now()), { capture: true })
+      new MutationObserver(() => {
+        if (from && document.documentElement.dataset.pull === undefined) w.__took ??= performance.now() - from
+      }).observe(document, { attributes: true, subtree: true, attributeFilter: ['data-pull'] })
+    })
+    await page.goto('/')
+    await page.waitForFunction(() => document.documentElement.dataset.pull === 'run')
+    await act(page)
+    await expect(sheet(page)).toBeHidden()
+    expect(await page.evaluate(() => (window as unknown as { __took: number }).__took)).toBeLessThan(pullIntro.rub * 1000)
+    if (gesture === 'a key') await expect(page.locator('.skip-link')).toBeFocused()
+    await expect(page.locator('.pull-turn')).toHaveCount(0)
+  })
+
+test('the stylesheet clears it alone when the script never comes', async ({ page }) => {
+  await page.route(/_next\/static\/chunks\/.*\.js/, (r) => r.abort())
+  await page.goto('/', { waitUntil: 'commit' })
+  await expect(sheet(page)).toBeVisible()
+  await expect(sheet(page)).toBeHidden({ timeout: 3000 })
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+})
+
+test('a failure of the intro leaves the page in view', async ({ page }) => {
+  await always(page)
+  await page.addInitScript(() => {
+    Element.prototype.animate = () => {
+      throw new Error('no animations here')
+    }
+  })
+  await page.goto('/')
+  await expect(sheet(page)).toBeHidden({ timeout: 2500 })
+  expect(await pulled(page)).toBe(null)
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+})
+
+test('only the home opened at its top gets it', async ({ page }) => {
+  for (const path of ['/#work', '/work', '/lab', '/?tier=low']) {
+    await page.goto(path, { waitUntil: 'commit' })
+    await page.waitForSelector('h1', { state: 'attached' })
+    expect(await pulled(page), path).toBe(null)
+    // A hash alone would not load a new document.
+    await page.goto('about:blank')
+  }
+})
+
+test.describe('reduced motion', () => {
+  test.use({ reducedMotion: 'reduce' })
+  test('no sheet: the name is there', async ({ page }) => {
+    await page.goto('/')
+    expect(await pulled(page)).toBe(null)
+    await expect(sheet(page)).toBeHidden()
+  })
+})
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false })
+  test('no sheet: the name is there', async ({ page }) => {
+    await page.goto('/')
+    await expect(sheet(page)).toBeHidden()
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  })
+})
