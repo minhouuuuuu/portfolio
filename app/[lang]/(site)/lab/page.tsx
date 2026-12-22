@@ -42,6 +42,11 @@ export default async function LabPage({ params }: PageProps<'/[lang]/lab'>) {
   const live = getExperiment(LIVE)!
   return (
     <div className="pt-28 pb-section">
+      <p className="grid-page mb-10">
+        <NextLink href={`${localePath(lang, '/')}#lab`} className="ui ink-line col-span-full justify-self-start [--ink-rest:transparent]">
+          ← {t.lab.backHome}
+        </NextLink>
+      </p>
       <header className="grid-page mb-16 gap-y-4">
         <Eyebrow className="col-span-full">{t.lab.eyebrow}</Eyebrow>
         <h1 className="serif col-span-full m-0 text-hero">{t.lab.title}</h1>

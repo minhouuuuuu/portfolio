@@ -145,6 +145,7 @@ test('the home shows three stills and loads no experiment code', async ({ page }
   const section = page.locator('#lab')
   await expect(section.locator('h2')).toHaveText('Experiments, with their bill')
   await expect(section.locator('li')).toHaveCount(3)
+  await expect(section.locator('h3')).toHaveText(['Crystal Morphing', 'Flow Globe', 'Flow Field'])
   await section.scrollIntoViewIfNeeded()
   await expect(section.locator('img').first()).toBeVisible()
   await page.waitForLoadState('networkidle')
@@ -155,6 +156,15 @@ test('the home shows three stills and loads no experiment code', async ({ page }
     expect(body).not.toContain('Matter.Engine')
     expect(body).not.toContain('WebGPURenderer')
   }
+})
+
+test('the Press Room has a way back to its section of the home', async ({ page }) => {
+  await page.goto('/lab')
+  await page.getByRole('link', { name: 'Back to the home page' }).click()
+  await expect(page).toHaveURL(/\/#lab$/)
+  await expect(page.locator('#lab-title')).toBeInViewport()
+  await page.goto('/fr/lab')
+  await expect(page.getByRole('link', { name: 'Retour à l’accueil' })).toHaveAttribute('href', '/fr#lab')
 })
 
 test('/lab and an experiment page pass axe', async ({ page }) => {

@@ -158,6 +158,7 @@ export const fr: Dictionary = {
     homeTitle: 'Des expériences, avec leur facture',
     all: 'Toutes les expériences',
     back: 'Press Room',
+    backHome: 'Retour à l’accueil',
     start: 'Lancer l’expérience',
     stop: 'Arrêter',
     running: 'En cours.',
