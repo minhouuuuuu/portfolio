@@ -135,8 +135,11 @@
 }
 
 /* The stack: a plain column, and on screens tall enough to hold a whole card,
-   each card stops a little lower than the one before and the next slides
-   over it. */
+   a pile. Each card stops one tab lower than the one before, so a covered
+   card shows its label row ("Erratum 01") and nothing of its title, and the
+   next slides over it. ErrataPile adds the depth: the incoming sheet tipped
+   toward the eye settling flat, its shadow tightening as it lands, the
+   sheets under it sinking and fading (--tilt, --scale, --ink, --lift). */
 .errata-stack {
   row-gap: 2rem;
 }
@@ -148,7 +151,36 @@
 
   .errata-card {
     position: sticky;
-    top: calc(6.5rem + var(--i, 0) * 1.25rem);
+    top: calc(6.5rem + var(--i, 0) * var(--motion-errata-tab));
+  }
+
+  .errata-stack[data-pile] .errata-card {
+    transform-origin: 50% 0;
+    transform: perspective(var(--motion-errata-perspective)) rotateX(calc(var(--tilt, 0) * 1deg)) scale(var(--scale, 1));
+  }
+
+  /* The shadow of the shadow-lift token, longer and softer while the sheet
+     is still in the air. */
+  .errata-stack[data-pile] .errata-card > article {
+    box-shadow: calc(6px + 18px * var(--lift, 0)) calc(10px + 30px * var(--lift, 0)) calc(24px + 48px * var(--lift, 0)) -12px
+      rgb(58 44 28 / calc(0.25 - 0.07 * var(--lift, 0)));
+  }
+
+  /* The label row stays in full ink: it is the tab of the pile. */
+  .errata-stack[data-pile] .errata-card :is(dl, article > p) {
+    opacity: var(--ink, 1);
+  }
+
+  /* The title fades faster, so the edge of the next sheet never cuts
+     through a line of it that can still be read. */
+  .errata-stack[data-pile] .errata-card h3 {
+    opacity: calc(var(--ink, 1) * var(--ink, 1));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .errata-stack[data-pile] .errata-card {
+    transform: none;
   }
 }
 

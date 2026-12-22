@@ -4,6 +4,7 @@ import NextLink from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useCallback, useEffect, useState } from 'react'
 import { localePath, stripLocale, type Lang } from '@/lib/i18n/config'
+import { Sorts } from '@/components/primitives/Sorts'
 
 // The same page in the other language, keeping the anchor (SITEMAP §5).
 // The server cannot know the browser's path behind the rewrites, so it links
@@ -35,7 +36,7 @@ export function LangSwitch({ lang, short, name }: { lang: Lang; short: string; n
       onPointerEnter={update}
       onFocus={update}
     >
-      {short}
+      <Sorts>{short}</Sorts>
       <span className="sr-only"> ({name})</span>
     </NextLink>
   )

@@ -1,15 +1,18 @@
 import NextLink from 'next/link'
+import { Sorts } from '@/components/primitives/Sorts'
 import type { CSSProperties } from 'react'
 import { Eyebrow } from '@/components/primitives/Eyebrow'
 import { withCode } from '@/components/work/Prose'
 import { errata, splitTitle } from '@/content/errata'
 import { localePath, type Dictionary, type Lang } from '@/lib/i18n'
 import { ErrataMarks } from './ErrataMarks'
+import { ErrataPile } from './ErrataPile'
 import { ProofMark } from './ProofMark'
 
 // 05, the Errata (BRIEF §05): four things Minh deleted, reverted or got
-// wrong, as cards that pile up on each other as the page scrolls (home.css,
-// on screens tall enough to hold a whole card; a plain column elsewhere).
+// wrong, as sheets laid on a pile as the page scrolls (home.css and
+// ErrataPile, on screens tall enough to hold a whole card; a plain column
+// elsewhere).
 // Each says what he thought, what happened and what he took from it, and
 // links to the case study or Lab note that tells it in full. A printer's
 // correction is drawn over each title (ProofMark). Everything is in the
@@ -51,8 +54,10 @@ export function Errata({ lang, t }: { lang: Lang; t: Dictionary['errata'] }) {
                   ))}
                 </dl>
                 <p className="ui m-0">
-                  <NextLink href={localePath(lang, e.href)} aria-describedby={`erratum-${e.id}`} className="ink-line [--ink-rest:transparent]">
-                    {e.source === 'case' ? t.readCase : t.readNote} →
+                  <NextLink href={localePath(lang, e.href)} aria-describedby={`erratum-${e.id}`} className="ink-line [--ink-rest:transparent]" data-magnet="">
+                    <span data-magnet-label="">
+                      <Sorts>{e.source === 'case' ? t.readCase : t.readNote}</Sorts> <span aria-hidden="true">→</span>
+                    </span>
                   </NextLink>
                 </p>
               </article>
@@ -61,6 +66,7 @@ export function Errata({ lang, t }: { lang: Lang; t: Dictionary['errata'] }) {
         })}
       </ol>
       <ErrataMarks />
+      <ErrataPile />
     </section>
   )
 }

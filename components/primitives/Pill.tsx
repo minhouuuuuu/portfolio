@@ -1,6 +1,7 @@
 import NextLink from 'next/link'
 import { Children, type ComponentPropsWithoutRef, type ReactNode } from 'react'
 import { cx } from '@/lib/design/cx'
+import { Sorts } from './Sorts'
 
 // A filter of the Index: a label and, often, a count. With `href` it is a
 // link, marked as the current page when selected, so filters work without
@@ -32,7 +33,9 @@ export function Pill(props: PillProps) {
   )
   const content = (
     <>
-      <span>{label}</span>
+      <span>
+        <Sorts>{label}</Sorts>
+      </span>
       {/* A space, so screen readers say "Client 4", not "Client4". Flex drops it on screen. */}
       {count !== undefined ? ' ' : null}
       {count !== undefined ? (
@@ -46,14 +49,14 @@ export function Pill(props: PillProps) {
 
   if (props.href !== undefined) {
     return (
-      <NextLink href={props.href} className={classes} aria-current={selected ? 'page' : undefined}>
+      <NextLink href={props.href} className={classes} aria-current={selected ? 'page' : undefined} data-magnet="shape">
         {content}
       </NextLink>
     )
   }
   const { label: _l, count: _c, countLabel: _cl, selected: _s, className: _cn, type = 'button', ...rest } = props
   return (
-    <button type={type} className={classes} aria-pressed={selected} {...rest}>
+    <button type={type} className={classes} aria-pressed={selected} data-magnet="shape" {...rest}>
       {content}
     </button>
   )

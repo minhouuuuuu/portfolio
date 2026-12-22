@@ -1,5 +1,6 @@
 import NextLink from 'next/link'
 import { Link } from '@/components/primitives/Link'
+import { Sorts } from '@/components/primitives/Sorts'
 import { HanoiClock } from '@/components/relief/HanoiClock'
 import { Seal } from '@/components/relief/Seal'
 import { cv, person } from '@/content/site'
@@ -49,7 +50,7 @@ export function SiteChrome({ lang }: { lang: Lang }) {
           {nav.map((l) => (
             <li key={l.href}>
               <NextLink className="ink-line [--ink-rest:transparent]" href={l.href} prefetch={l.prefetch}>
-                {l.label}
+                <Sorts>{l.label}</Sorts>
               </NextLink>
             </li>
           ))}
@@ -90,7 +91,7 @@ export function SiteChrome({ lang }: { lang: Lang }) {
               {(['en', 'fr'] as const).map((l) => (
                 <li key={l}>
                   <Link variant="ui" className="menu-meta-link" href={cv[l]} hrefLang={l} type="application/pdf">
-                    {t.contact.cv} {l.toUpperCase()}
+                    <Sorts>{`${t.contact.cv} ${l.toUpperCase()}`}</Sorts>
                     <span className="sr-only"> {t.contact.pdf}</span>
                   </Link>
                 </li>
@@ -105,7 +106,7 @@ export function SiteChrome({ lang }: { lang: Lang }) {
               {socials.map((s) => (
                 <li key={s.href}>
                   <Link variant="ui" className="menu-meta-link" href={s.href} externalHint={t.chrome.externalHint}>
-                    {s.label}
+                    <Sorts>{s.label}</Sorts>
                   </Link>
                 </li>
               ))}
@@ -120,8 +121,10 @@ export function SiteChrome({ lang }: { lang: Lang }) {
         </p>
       </Menu>
 
-      <NextLink className="chrome-bl ui ink-line [--ink-rest:transparent]" href={work.href} prefetch={work.prefetch}>
-        {t.chrome.seeAllWork} <span aria-hidden="true">→</span>
+      <NextLink className="chrome-bl ui ink-line [--ink-rest:transparent]" href={work.href} prefetch={work.prefetch} data-magnet="">
+        <span data-magnet-label="">
+          <Sorts>{t.chrome.seeAllWork}</Sorts> <span aria-hidden="true">→</span>
+        </span>
       </NextLink>
 
       <div className="chrome-br ui">

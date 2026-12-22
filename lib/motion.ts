@@ -74,6 +74,12 @@ export function cssMotionVars(): Record<string, string> {
   vars['--motion-press-scale'] = String(pressScale)
   vars['--motion-drawer-lag'] = String(drawer.lag)
   vars['--motion-loopCommit'] = `${loopBack.commit}s`
+  vars['--motion-rise-from'] = `${rise.fromPercent}%`
+  vars['--motion-rise-bleed'] = `${rise.maskBleed}em`
+  vars['--motion-roll-stagger'] = `${sortRoll.stagger}s`
+  vars['--motion-press3d-perspective'] = `${press3d.perspective}px`
+  vars['--motion-errata-tab'] = `${errataPile.tab}rem`
+  vars['--motion-errata-perspective'] = `${errataPile.perspective}px`
   return vars
 }
 
@@ -355,4 +361,86 @@ export const backstageHud = {
   refresh: 0.5,
   /** Gap between the pointer and the label, CSS px. */
   offset: 16,
+} as const
+
+/**
+ * The motion pass (D-058). Titles and display lines rise into place out of
+ * the line they sit on, like sorts pushed up into the chase; large serif
+ * paragraphs soak in with the Foreword's ink; pictures in a frame are
+ * uncovered from the bottom, as a sheet is peeled off the plate.
+ */
+export const rise = {
+  /** Where a line starts, in % of its own height below its mask. */
+  fromPercent: 135,
+  /** Delay between two lines of one block, s. */
+  stagger: duration.stagger,
+  /** Extra room above and below the mask, em, so diacritics are never cut. */
+  maskBleed: 0.14,
+  /** Below this share of the viewport's height from its bottom, it starts. */
+  rootMargin: '0px 0px -10% 0px',
+  /** Waits this long after a resize before splitting the lines again, s. */
+  resplit: 0.2,
+} as const
+
+/**
+ * A magnetic control (D-058): pressed by the pointer, the control leans
+ * toward it on the `magnet` spring, its label a little further, as a paper
+ * cut-out lifted at one end; on leave it falls back on the `release` spring.
+ */
+export const magnet = {
+  /** Share of the pointer's offset from the centre the shape follows. */
+  pull: 0.22,
+  /** Share the label follows, on top of the shape. */
+  labelPull: 0.14,
+  /** Neither ever goes further than this, CSS px. */
+  max: 10,
+  labelMax: 6,
+} as const
+
+/** Springs of the magnet: following the pointer, then letting go. */
+export const magnetSpring = {
+  follow: { damping: 1, response: 0.3 },
+  release: spring.release,
+} as const satisfies Record<string, SpringPreset>
+
+/**
+ * A card pressed by the pointer (D-058): the side under the pointer gives
+ * a little, as a sheet on a soft blanket. Degrees at the card's edge.
+ */
+export const press3d = {
+  maxDeg: 3,
+  /** Perspective of the wall the card hangs on, CSS px. */
+  perspective: 900,
+} as const
+
+/**
+ * The fresh impression of a UI label (D-058): on hover each letter rolls up
+ * and the same letter, freshly inked, takes its place, one after the other.
+ */
+export const sortRoll = {
+  /** Delay between two letters, s. */
+  stagger: 0.018,
+} as const
+
+/**
+ * The Errata as sheets laid on a pile (D-058). Each sheet comes in tipped
+ * back from the hand and settles flat; the sheets under it sink a little
+ * and fade under the new one, so only their label rows show, like tabs.
+ */
+export const errataPile = {
+  /** Tilt of an incoming sheet, deg (rotateX, top edge away). */
+  tilt: 9,
+  /** Scale lost per sheet laid on top. */
+  scaleStep: 0.035,
+  /** Opacity of a covered sheet's content, and of an incoming one before it
+   *  inks in. Zero: half-inked text would be readable at a contrast below
+   *  AA (axe flags it); the label row stays in full ink as the tab. */
+  dim: 0,
+  /** An incoming sheet's content inks in between these shares of its way. */
+  inkFrom: 0.3,
+  inkTo: 0.8,
+  /** Space between the label rows of the pile, rem. */
+  tab: 4.25,
+  /** Perspective of the pile, CSS px. */
+  perspective: 1400,
 } as const

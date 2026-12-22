@@ -778,3 +778,107 @@ html:not(.js) .footer-backstage {
     transition: opacity var(--motion-fadeReduced) linear, visibility var(--motion-fadeReduced);
   }
 }
+
+/* ─── The motion pass (D-058, lib/motion-pass/run.ts) ────── */
+
+/* A label set in loose sorts (Sorts.tsx). On a mouse, each letter rolls up
+   out of its slot and the same letter, freshly inked, rolls in under it,
+   one after the other. The copy is the letter's own text-shadow, one line
+   below: nothing is added to the text, so the label is read and copied once.
+   The letters stay inline boxes moved by relative offsets (as inline-blocks,
+   or with a pseudo-element, Chrome reads the label letter by letter). Each
+   word is one box, which clips its letters. */
+.sorts,
+[data-magnet-label] {
+  display: inline-block;
+}
+
+.sorts-w {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.sorts-c {
+  position: relative;
+  top: 0;
+}
+
+@supports (top: 1lh) {
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .sorts-w {
+      clip-path: inset(-0.1em -0.15em 0);
+    }
+
+    .sorts-c {
+      text-shadow: 0 1lh currentColor;
+      transition: top var(--motion-ui) var(--motion-ease-reveal) calc(var(--i, 0) * var(--motion-roll-stagger));
+    }
+
+    :is(a, button):is(:hover, :focus-visible) .sorts-c {
+      top: -1lh;
+    }
+  }
+}
+
+/* Magnetic controls lean on their own `translate` (inline, from the
+   spring); the drawer's slide of the corners is on the parent. */
+[data-magnet] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Rise: titles come up out of their own line. The mask is a clip-path
+   that reaches a little past the line on every side, so no diacritic or
+   descender is cut on the way (SplitText's overflow: clip would cut them,
+   and padding would change the height of the title). */
+.rise-line-mask {
+  display: block;
+  overflow: visible !important;
+  clip-path: inset(calc(-1 * var(--motion-rise-bleed)) -0.1em);
+}
+
+.rise-line {
+  display: block;
+}
+
+[data-rise='armed'] .rise-line {
+  translate: 0 var(--motion-rise-from);
+}
+
+.rise-line[data-rise-on] {
+  animation: rise-in var(--motion-reveal) var(--motion-ease-reveal) var(--rise-delay, 0s) both;
+}
+
+@keyframes rise-in {
+  from {
+    translate: 0 var(--motion-rise-from);
+  }
+  to {
+    translate: 0 0;
+  }
+}
+
+/* Uncover: a framed picture appears from the bottom up, as the sheet that
+   covered it is peeled off. */
+[data-uncover='armed'] {
+  clip-path: inset(100% 0 0 0);
+}
+
+[data-uncover='on'] {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path var(--motion-reveal) var(--motion-ease-reveal);
+}
+
+/* The script never arms anything under reduced motion; if the preference
+   changes mid-reveal, the text is simply there. */
+@media (prefers-reduced-motion: reduce) {
+  [data-rise] .rise-line,
+  .rise-line[data-rise-on] {
+    translate: none;
+    animation: none;
+  }
+
+  [data-uncover] {
+    clip-path: none;
+    transition: none;
+  }
+}
