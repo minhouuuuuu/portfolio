@@ -42,7 +42,7 @@ export const rewrites: Rewrite[] = [
 export const redirects: Redirect[] = [
   { source: '/projects/:slug', destination: '/work/:slug', permanent: true },
   { source: '/donut', destination: '/lab/donut', permanent: true },
-  { source: '/performancetest', destination: '/lab', permanent: true },
+  { source: '/performancetest', destination: '/lab/flow-globe', permanent: true },
   { source: `/${defaultLocale}`, destination: '/', permanent: true },
   { source: `/${defaultLocale}/:path*`, destination: '/:path*', permanent: true },
 ]

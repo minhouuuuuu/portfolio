@@ -6,7 +6,7 @@ import { expect, test } from '@playwright/test'
 // their code.
 
 const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']
-const SLUGS = ['ascii-fluid', 'physics-particles', 'flow-field', 'donut', 'piano', 'ink-diffusion', 'typeset']
+const SLUGS = ['ascii-fluid', 'physics-particles', 'flow-field', 'donut', 'flow-globe', 'piano', 'ink-diffusion', 'typeset']
 
 test('the server HTML of /lab lists every experiment with its still', async ({ request }) => {
   const html = await (await request.get('/lab')).text()
@@ -25,7 +25,7 @@ test('an experiment page is in the server HTML, in English and in French', async
 })
 
 test('the old experiment routes move to the Press Room', async ({ request }) => {
-  for (const [from, to] of [['/donut', '/lab/donut'], ['/performancetest', '/lab']]) {
+  for (const [from, to] of [['/donut', '/lab/donut'], ['/performancetest', '/lab/flow-globe']]) {
     const res = await request.get(from, { maxRedirects: 0 })
     expect(res.status()).toBe(308)
     expect(res.headers().location).toBe(to)
@@ -88,6 +88,54 @@ test.describe('under reduced motion', () => {
   })
 })
 
+// D-057: the old /performancetest globe, back. It starts by itself on its
+// page; WebGPURenderer draws it with WebGPU, or WebGL2 where there is none
+// (the CI's Chrome has no GPU). If it cannot start, the still stays.
+test('Flow Globe has its page in the server HTML', async ({ request }) => {
+  const html = await (await request.get('/lab/flow-globe')).text()
+  expect(html).toContain('Flow Globe')
+  expect(html).toContain('3,072 trails of 80 points')
+  expect(html).toContain('src="/_next/image?url=%2Flab%2Fflow-globe.jpg')
+  const fr = await (await request.get('/fr/lab/flow-globe')).text()
+  expect(fr).toContain('3 072 traînées de 80 points')
+})
+
+test('Flow Globe starts by itself, without taking the focus, and stops', async ({ page }) => {
+  test.setTimeout(90_000)
+  await page.goto('/lab/flow-globe')
+  await page.waitForLoadState('load')
+  const stage = page.locator('.lab-stage')
+  await stage.scrollIntoViewIfNeeded()
+  await expect(stage).toHaveAttribute('data-state', /running|failed/, { timeout: 60_000 })
+  if ((await stage.getAttribute('data-state')) === 'failed') {
+    await expect(stage.locator('img')).toBeVisible()
+    return
+  }
+  await expect(stage.locator('canvas')).toHaveCount(1)
+  await expect(stage.locator('[data-backend]')).toHaveAttribute('data-backend', /^(webgpu|webgl2)$/)
+  await expect(page.getByRole('button', { name: 'Stop' })).not.toBeFocused()
+  await page.getByRole('button', { name: 'Stop' }).click()
+  await expect(stage).toHaveAttribute('data-state', 'idle')
+  await expect(stage.locator('canvas')).toHaveCount(0)
+  await expect(stage.locator('[data-backend]')).toHaveCount(0)
+})
+
+test.describe('Flow Globe under reduced motion', () => {
+  test.use({ reducedMotion: 'reduce' })
+
+  test('waits for Run', async ({ page }) => {
+    test.setTimeout(90_000)
+    await page.goto('/lab/flow-globe')
+    await page.waitForLoadState('load')
+    const stage = page.locator('.lab-stage')
+    await stage.scrollIntoViewIfNeeded()
+    await page.waitForTimeout(2500)
+    await expect(stage).toHaveAttribute('data-state', 'idle')
+    await page.getByRole('button', { name: 'Run the experiment' }).click()
+    await expect(stage).toHaveAttribute('data-state', /running|failed/, { timeout: 60_000 })
+  })
+})
+
 test('the home shows three stills and loads no experiment code', async ({ page }) => {
   const scripts: string[] = []
   page.on('request', (r) => {
@@ -110,7 +158,7 @@ test('the home shows three stills and loads no experiment code', async ({ page }
 })
 
 test('/lab and an experiment page pass axe', async ({ page }) => {
-  for (const path of ['/lab', '/lab/donut', '/lab/typeset']) {
+  for (const path of ['/lab', '/lab/donut', '/lab/flow-globe', '/lab/typeset']) {
     await page.goto(path)
     const { violations } = await new AxeBuilder({ page }).withTags(AXE_TAGS).analyze()
     expect(violations, `${path}: ${violations.map((v) => v.id).join(', ')}`).toEqual([])

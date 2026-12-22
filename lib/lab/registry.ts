@@ -8,5 +8,6 @@ export const loaders: Record<string, () => Promise<{ mount: Mount }>> = {
   'physics-particles': () => import('./experiments/physics-particles'),
   'flow-field': () => import('./experiments/flow-field'),
   donut: () => import('./experiments/donut'),
+  'flow-globe': () => import('./experiments/flow-globe'),
   piano: () => import('./experiments/piano'),
 }

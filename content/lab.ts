@@ -31,6 +31,11 @@ export interface LabExperiment {
    * home's hero.
    */
   relief?: 'b' | 'c'
+  /**
+   * Starts on its own page once the page has loaded and the stage is in view,
+   * never under reduced motion or Save-Data (ExperimentPlayer).
+   */
+  autostart?: boolean
   budget: Budget | null
 }
 
@@ -88,6 +93,19 @@ export const experiments: readonly LabExperiment[] = [
     hint: { en: 'Drag to turn it.', fr: 'Faites-le tourner en le glissant.' },
     tier: 'mid',
     budget: { fps: 120, kb: 286 },
+  },
+  {
+    slug: 'flow-globe',
+    title: 'Flow Globe',
+    stack: ['three.js', 'TSL', 'compute shaders'],
+    note: {
+      en: '3,072 trails of 80 points drift through curl noise inside a sphere, with bloom on a night sky. Compute shaders move all 245,760 points every frame. It was the old site’s /performancetest page. It runs on WebGPU, or on WebGL2 where the browser has none.',
+      fr: '3 072 traînées de 80 points dérivent dans un bruit de curl, à l’intérieur d’une sphère, avec un bloom sur un ciel de nuit. Des compute shaders déplacent les 245 760 points à chaque image. C’était la page /performancetest de l’ancien site. Le globe tourne en WebGPU, ou en WebGL2 si le navigateur n’a pas WebGPU.',
+    },
+    hint: { en: 'It turns slowly on its own. Drag to orbit around it.', fr: 'Il tourne lentement tout seul. Glissez pour en faire le tour.' },
+    tier: 'mid',
+    autostart: true,
+    budget: { fps: 120, kb: 287 },
   },
   {
     slug: 'piano',

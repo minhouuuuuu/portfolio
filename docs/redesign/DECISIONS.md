@@ -931,3 +931,14 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
 - **Décalage horaire de Strasbourg** : en direct (`Intl`, heure d'été comprise), comme aujourd'hui. Un UTC+1 fixe serait faux la moitié de l'année.
 - **Ville de BDR Thermea** : la ligne du CV ne nomme que le pays (« BDR Thermea France »). On garde le pays seul.
 - **Pied de page sur les case studies** : on garde le défilement qui enchaîne les projets. Le pied de page reste dans la page, après la piste, et on l'atteint au clavier (Fin), par les liens et en reduced motion, où la piste est masquée.
+
+## D-057
+
+**Le globe de /performancetest revient, sous le nom Flow Globe (`/lab/flow-globe`).** Minh l'a redemandé le 21/12/2026, ce qui annule le retrait de D-041.
+
+- **Ce qui revient** : le champ de flux de l'ancienne page `/performancetest`. 3 072 traînées de 80 points (245 760 points) suivent un bruit de curl dans une sphère, avec un bloom sur un fond de nuit. Il tourne lentement et se fait tourner à la souris. Le look de nuit est gardé : c'est une pièce de labo dans son propre cadre, et c'est ce que Minh a demandé.
+- **Backend** : WebGPU si le navigateur l'a, sinon WebGL2 (les compute passent en transform feedback). Testé dans Chrome for Testing 159 sans écran : WebGPU dessine, et avec `navigator.gpu` masqué, WebGL2 dessine le même globe. Jamais d'écran « non supporté » : en cas d'échec, le lecteur garde l'image fixe avec sa phrase.
+- **Chargement** : sur sa page seulement, en `autostart` (après `load` et un moment idle, jamais en reduced motion ni en Save-Data). `three/webgpu` pèse environ 287 KB gzip, au-dessus des 200 KB du §9. Même exception que D-011 et D-041 : rien de tout ça ne se charge sur les autres pages.
+- **Redirection** : `/performancetest` mène de nouveau au globe (308 vers `/lab/flow-globe`).
+- **À confirmer par Minh** : les 120 fps affichés sur la carte. Un Chrome sans écran ne limite pas les images à l'écran et n'attend pas le GPU, donc je n'ai pas pu les mesurer. À vérifier sur le Mac à 120 Hz, dans le même protocole que les autres pièces.
+- **Vérifié** : `tsc` propre, Vitest 187/187, Playwright 61/61 sur le labo, l'index et le routage (2 ignorés), images à 1440 et 390.

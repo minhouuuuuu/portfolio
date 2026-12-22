@@ -25,6 +25,8 @@ const plans = {
   'physics-particles': { wait: 4500 },
   'flow-field': { wait: 9000 },
   donut: { wait: 3500 },
+  // Starts by itself on its page (autostart).
+  'flow-globe': { wait: 3000, auto: true },
   piano: { wait: 2500, keys: ['KeyA', 'KeyD', 'KeyG'] },
   // The two reliefs start by themselves, like the home's hero.
   'ink-diffusion': { wait: 2500, relief: true, drops: 2 },
@@ -51,7 +53,7 @@ for (const slug of slugs) {
     // Pressed, and the seal down: the relief has played its entrance.
     await page.locator('.lab-relief .hero[data-relief="ready"][data-stamp="down"]').waitFor({ timeout: 30_000 })
   } else {
-    await page.getByRole('button', { name: 'Run the experiment' }).click()
+    if (!plan.auto) await page.getByRole('button', { name: 'Run the experiment' }).click()
     await page.locator('.lab-stage[data-state="running"]').waitFor({ timeout: 30_000 })
   }
   const box = await stage.boundingBox()

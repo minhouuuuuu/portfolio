@@ -14,7 +14,8 @@ import { socialMeta } from '@/lib/seo'
 
 // An experiment on its own page (SITEMAP §2): its still, Start, its bill, a
 // short note and the way back to the Press Room. It loads on the click, but
-// for the two reliefs, which load like the home's hero.
+// for the two reliefs, which load like the home's hero, and the ones marked
+// `autostart`, which start once the page has loaded (Flow Globe, D-057).
 
 export const dynamicParams = false
 
@@ -65,6 +66,7 @@ export default async function ExperimentPage({ params }: PageProps<'/[lang]/lab/
           slug={slug}
           needs={experiment.tier}
           words={stackWords(projects.map((p) => p.stack))}
+          autostart={experiment.autostart}
           labels={{
             start: t.lab.start,
             stop: t.lab.stop,

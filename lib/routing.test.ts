@@ -88,11 +88,16 @@ describe('redirects', () => {
     }
   })
 
-  it('send the old WebGPU pages to the Press Room', () => {
-    expect(apply(redirects, '/donut')).toBe('/lab/donut')
-    expect(experiments.some((e) => e.slug === 'donut')).toBe(true)
-    // The particles test was dropped (D-042): its old address goes to /lab.
-    expect(apply(redirects, '/performancetest')).toBe('/lab')
+  it('send the old WebGPU pages to their experiments in the Press Room', () => {
+    const slugs = new Set(experiments.map((e) => e.slug))
+    for (const [from, slug] of [
+      ['/donut', 'donut'],
+      // The globe came back (D-057).
+      ['/performancetest', 'flow-globe'],
+    ]) {
+      expect(apply(redirects, from)).toBe(`/lab/${slug}`)
+      expect(slugs.has(slug)).toBe(true)
+    }
   })
 
   it('are all permanent', () => {
