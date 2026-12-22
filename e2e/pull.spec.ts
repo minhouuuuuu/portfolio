@@ -105,6 +105,29 @@ for (const [gesture, act] of [
     await expect(page.locator('.pull-turn')).toHaveCount(0)
   })
 
+test('the LCP stays the name of the first paint, in type', async ({ page }) => {
+  await always(page)
+  await page.addInitScript(() => {
+    const w = window as unknown as { __lcp: { at: number; tag: string; image: boolean }[] }
+    w.__lcp = []
+    new PerformanceObserver((list) => {
+      for (const e of list.getEntries() as (PerformanceEntry & { element: Element | null; url: string; renderTime: number })[])
+        w.__lcp.push({ at: e.startTime, tag: e.element?.className ?? '', image: !!e.url })
+    }).observe({ type: 'largest-contentful-paint', buffered: true })
+  })
+  await page.goto('/')
+  await page.waitForFunction(() => document.documentElement.dataset.pull === 'run')
+  await expect(sheet(page)).toBeHidden()
+  const { lcp, fcp } = await page.evaluate(() => ({
+    lcp: (window as unknown as { __lcp: { at: number; tag: string; image: boolean }[] }).__lcp.at(-1)!,
+    fcp: performance.getEntriesByType('paint').find((e) => e.name === 'first-contentful-paint')!.startTime,
+  }))
+  expect(lcp.image).toBe(false)
+  expect(lcp.tag).toBe('line')
+  // Nothing the intro adds later outgrows it: not the ink, its mask or the block.
+  expect(lcp.at - fcp).toBeLessThan(20)
+})
+
 test('the stylesheet clears it alone when the script never comes', async ({ page }) => {
   await page.route(/_next\/static\/chunks\/.*\.js/, (r) => r.abort())
   await page.goto('/', { waitUntil: 'commit' })

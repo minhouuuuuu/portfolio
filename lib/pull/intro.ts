@@ -36,6 +36,9 @@ const SILENT_KEYS = new Set(['Shift', 'Control', 'Alt', 'Meta', 'CapsLock', 'Fn'
 /** Past this the page is not at its top any more, CSS px. */
 const SCROLLED = 4
 
+/** The strips are cut this long after the first stroke leaves, ms. */
+const CUT_AFTER = 60
+
 const seconds = (s: number) => s * 1000
 
 function div(className: string, ...children: Node[]) {
@@ -140,62 +143,65 @@ function run(sheet: HTMLElement, hero: HTMLElement): Intro {
   built.push(block, ...passes, hand)
 
   // ── The sheet cut in strips, ready under the flat one ──
-  const width = sheet.clientWidth
-  const strips = width < 768 ? t.strips.narrow : t.strips.wide
-  const stripWidth = width / strips
-  const front = side('pull-front', ...['.hero-name', '.hero-meta'].map((s) => hero.querySelector(s)!.cloneNode(true)))
-  front.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'))
-  front.querySelectorAll('.stamp').forEach((el) => el.remove())
-  const through = side('pull-back', div('pull-plate', name('pull-through')), meta())
-  const face = (content: Node, slice: number, kind: string) => {
-    const inner = div('pull-face-in', content)
-    inner.style.width = `${width}px`
-    // One pixel in: the face starts one pixel before its strip.
-    inner.style.left = `${1 - slice * stripWidth}px`
-    const shades = ['left', 'right'].map((edge) => {
-      const shade = div('pull-shade')
-      shade.dataset.edge = edge
-      return shade
-    })
-    return { el: div(`pull-face ${kind}`, inner, ...shades), shades }
-  }
-  const turn = div('pull-turn')
-  turn.style.perspective = `${Math.round(width * t.perspective)}px`
-  const cut = Array.from({ length: strips }, (_, i) => {
-    const under = face(through.cloneNode(true), i, 'pull-face-back')
-    // Seen from the other side, the strips run the other way.
-    const over = face(front.cloneNode(true), strips - 1 - i, 'pull-face-front')
-    const el = div('pull-strip', under.el, over.el)
-    el.style.width = `${stripWidth}px`
-    turn.append(el)
-    return { el, under, over }
-  })
-
-  // Under the flat sheet until then, held on their first frame, so both sides
-  // are painted while the hand rubs.
-  const frames = sheetFrames({ width, strips, steps: t.steps, lag: t.lag, ease: cubicBezier(...t.turnEase) })
-  const timing = { duration: seconds(t.turn), fill: 'both' } as const
-  cut.forEach(({ el, under, over: top }, i) => {
-    running.push(
-      el.animate(
-        frames[i].map((f) => ({ transform: `translate3d(${f.x.toFixed(2)}px, 0, ${f.z.toFixed(2)}px) rotateY(${-f.angle.toFixed(4)}rad)` })),
-        timing,
-      ),
-    )
-    // Between two strips the paper has the angle halfway between theirs.
-    for (const [edge, j] of [i - 1, i + 1].entries()) {
-      const next = frames[Math.min(strips - 1, Math.max(0, j))]
-      const shade = frames[i].map((f, s) => shadeOf((f.angle + next[s].angle) / 2))
-      running.push(
-        under.shades[edge].animate({ opacity: shade.map((v) => v * t.shadeBack) }, timing),
-        // The other side is mirrored: its left edge is this strip's right.
-        top.shades[1 - edge].animate({ opacity: shade.map((v) => v * t.shadeFront) }, timing),
-      )
+  const cutSheet = () => {
+    if (over) return
+    const width = sheet.clientWidth
+    const strips = width < 768 ? t.strips.narrow : t.strips.wide
+    const stripWidth = width / strips
+    const front = side('pull-front', ...['.hero-name', '.hero-meta'].map((s) => hero.querySelector(s)!.cloneNode(true)))
+    front.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'))
+    front.querySelectorAll('.stamp').forEach((el) => el.remove())
+    const through = side('pull-back', div('pull-plate', name('pull-through')), meta())
+    const face = (content: Node, slice: number, kind: string) => {
+      const inner = div('pull-face-in', content)
+      inner.style.width = `${width}px`
+      // One pixel in: the face starts one pixel before its strip.
+      inner.style.left = `${1 - slice * stripWidth}px`
+      const shades = ['left', 'right'].map((edge) => {
+        const shade = div('pull-shade')
+        shade.dataset.edge = edge
+        return shade
+      })
+      return { el: div(`pull-face ${kind}`, inner, ...shades), shades }
     }
-  })
-  running.forEach((a) => a.pause())
-  sheet.insertBefore(turn, back)
-  built.push(turn)
+    const turn = div('pull-turn')
+    turn.style.perspective = `${Math.round(width * t.perspective)}px`
+    const cut = Array.from({ length: strips }, (_, i) => {
+      const under = face(through.cloneNode(true), i, 'pull-face-back')
+      // Seen from the other side, the strips run the other way.
+      const top = face(front.cloneNode(true), strips - 1 - i, 'pull-face-front')
+      const el = div('pull-strip', under.el, top.el)
+      el.style.width = `${stripWidth}px`
+      turn.append(el)
+      return { el, under, top }
+    })
+
+    // Under the flat sheet until then, held on their first frame, so both sides
+    // are painted while the hand rubs.
+    const frames = sheetFrames({ width, strips, steps: t.steps, lag: t.lag, ease: cubicBezier(...t.turnEase) })
+    const timing = { duration: seconds(t.turn), fill: 'both' } as const
+    cut.forEach(({ el, under, top }, i) => {
+      running.push(
+        el.animate(
+          frames[i].map((f) => ({ transform: `translate3d(${f.x.toFixed(2)}px, 0, ${f.z.toFixed(2)}px) rotateY(${-f.angle.toFixed(4)}rad)` })),
+          timing,
+        ),
+      )
+      // Between two strips the paper has the angle halfway between theirs.
+      for (const [edge, j] of [i - 1, i + 1].entries()) {
+        const next = frames[Math.min(strips - 1, Math.max(0, j))]
+        const shade = frames[i].map((f, s) => shadeOf((f.angle + next[s].angle) / 2))
+        running.push(
+          under.shades[edge].animate({ opacity: shade.map((v) => v * t.shadeBack) }, timing),
+          // The other side is mirrored: its left edge is this strip's right.
+          top.shades[1 - edge].animate({ opacity: shade.map((v) => v * t.shadeFront) }, timing),
+        )
+      }
+    })
+    running.forEach((a) => a.pause())
+    sheet.insertBefore(turn, back)
+    built.push(turn)
+  }
 
   const turnOver = async () => {
     if (over) return
@@ -230,6 +236,8 @@ function run(sheet: HTMLElement, hero: HTMLElement): Intro {
   void sheet.offsetWidth
   // Out of time: one last quick stroke, whatever is left to load.
   timers.push(
+    // In a task of its own: the first stroke is on its way by then.
+    window.setTimeout(cutSheet, CUT_AFTER),
     window.setTimeout(() => {
       sheet.dataset.closing = ''
       ink(1)

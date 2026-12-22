@@ -61,13 +61,16 @@ html[data-pull='run'] .pull {
   --edge: calc(var(--text-hero) * 2.2);
 }
 
-/* The type under the paper, before any ink: the sheet takes its shape. The
-   light still comes from the upper left, so the offsets are mirrored too. */
+/* The type under the paper, before any ink: the sheet takes its shape, and
+   slopes softly around it. The light still comes from the upper left, so the
+   offsets are mirrored too. The slope is also the widest shadow of all the
+   copies: the first paint stays the LCP, and no later copy outgrows it. */
 .pull-blind {
   color: color-mix(in oklab, var(--color-paper) 96%, var(--color-ink));
   text-shadow:
     0.011em -0.011em 0.006em rgb(255 255 255 / 0.95),
-    -0.012em 0.014em 0.016em rgb(58 44 28 / 0.34);
+    -0.012em 0.014em 0.016em rgb(58 44 28 / 0.34),
+    -0.03em 0.04em 0.09em rgb(58 44 28 / 0.12);
 }
 
 .pull-back .hero-meta {

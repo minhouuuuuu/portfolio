@@ -174,7 +174,7 @@ export const pullIntro = {
   /** Perspective, in widths of the sheet. */
   perspective: 1.9,
   /** Keyframes of the turn. Linear between two, so enough to hide it. */
-  steps: 45,
+  steps: 32,
   /** Darkest shade on each side as the sheet stands on its edge. */
   shadeBack: 0.16,
   shadeFront: 0.38,
