@@ -988,3 +988,23 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
 - **Flouté** : sur le bureau, les avatars, le texte de la note, le post-it et la photo du restaurant ; sur la liste d'envies, les avatars. Les produits et les prix des envies restent visibles. Cắm Hoa n'a rien de personnel et reste tel quel.
 - **Fichiers** : PNG de 2000 px de large, palette quantifiée, sans métadonnées (1,17 Mo, 260 KB, 244 KB). `next/image` les sert en AVIF à la taille du cadre.
 - **Texte** : le brief du case study dit maintenant que les captures sont réelles, avec les visages, les notes et les photos personnelles floutés (EN et FR).
+
+## D-059
+
+**Le hero sculpté : des bas-reliefs de plâtre modelés pour le site, et une cigogne qui bat des ailes (22/12/2026).** Phase 4, suite de S2b (PR #27). Remplace les motifs dessinés en Canvas 2D de D-043, qui se lisaient comme des découpes embossées. Minh a choisi « plâtre sculpté » (le plus proche d'Immersive Garden).
+
+- **D'où viennent les formes.** D-042 veut nos propres modèles, donc pas de modèles CC0 téléchargés. `scripts/sculpt/` modèle chaque motif en champ de hauteur à partir de volumes arrondis : ellipsoïdes, tubes et plumes posées les unes sur les autres. Les plumes se chevauchent, le cou se fond dans le poitrail. Le résultat est un atlas de 2048 × 1720 (`public/hero/sculpt.avif`, 86 KB) : la hauteur en R, l'ombre de contact en G, tramées avant l'arrondi à 8 bits. Le manifeste typé est écrit dans `lib/relief/variants/d/atlas.ts`.
+- **Les motifs.** Une cigogne d'Alsace en vol vers l'est, avec ses deux ailes à part, une branche de hoa sữa, une feuille de bananier (26 nervures douces, deux déchirures) et du riz. Placés par `layout.ts` (testé) : sur écran large, le nom à gauche et la cigogne au-dessus de la moitié droite ; sur téléphone, la cigogne au-dessus du nom, la feuille et le riz en dessous. Aucun motif ne touche le nom, à aucune position d'aile.
+- **Rendu.** La passe de cuisson lit l'atlas aux places de la mise en page, au lieu de gonfler des dômes. La vue garde la marche en profondeur de D-043, avec quatre changements :
+  - une lumière enveloppée (le plâtre diffuse), la lumière directe ne donnant qu'un rendu métallique ;
+  - des ombres portées dont le bord s'adoucit avec la distance ;
+  - un départ de marche décalé par pixel, contre les bandes sur les flancs des lettres ;
+  - la hauteur du nom moyennée sur 8 points, contre l'escalier du champ de distance sur les diagonales.
+- **La cigogne bat des ailes.** Quand le pointeur s'approche, elle se réveille (ressort `storkWake`, amortissement 1) : les deux ailes tournent autour de l'épaule à 1,2 battement par seconde, et le corps monte un peu à chaque coup d'aile. Elle se rendort quand le pointeur s'éloigne. Pendant le battement, la cuisson ne refait que le rectangle de la cigogne (scissor). En reduced motion, elle reste en vol plané.
+- **Arrivée.** L'atlas se charge avec la variante, après le `load`. Les sculptures sortent du plâtre quand il arrive (ressort `sculptRise`). Avant, le mur reste nu. Sans JS et en palier low, le nom encré en CSS reste tel quel.
+- **Backstage.** Les courbes de niveau des sculptures et du nom, en lime.
+- **Impact** (build de prod, Chrome for Testing 159, Mac à écran 120 Hz, pointeur en mouvement 8 s, passage sur la cigogne compris) :
+  - fps : 120 en 1440 × 900 à DPR 2 en high (min 111) et en mid ; 87,6 en 1920 × 1080 à DPR 2 en high (min 84), contre 97 avant. C'est sous les 120 Hz de l'écran mais au-dessus du budget de 60.
+  - JS du HTML de la home : 215,0 → 215,1 KB. Chunk de la variante : 18,9-19,3 → 19,5-19,9 KB gzip. Atlas : +86,4 KB après le `load`.
+  - Lighthouse : à mesurer par Minh.
+- **Vérifié** : `tsc` propre, Vitest 204/204 (dont 10 pour la mise en page), Playwright 292 réussis et 9 ignorés. Captures à 1440 et 390 : au repos, en battement, Backstage, reduced motion.

@@ -48,7 +48,23 @@ export const spring = {
   release: { damping: 0.8, response: 0.4 },
   /** The seal falling on the print. */
   seal: { damping: 0.8, response: 0.3 },
+  /** The sculptures of the hero coming out of the plaster (D-059). */
+  sculptRise: { damping: 1, response: 1.1 },
+  /** The stork waking as the pointer comes near, and settling back. */
+  storkWake: { damping: 1, response: 0.9 },
 } as const satisfies Record<string, SpringPreset>
+
+/**
+ * The stork of the hero in flight (D-059): its near wing beats about the
+ * shoulder while it is awake, and the body rises a little on each
+ * downstroke. 1.2 beats a second: a slow, heavy bird, far from the 0.2 Hz
+ * of the flash and loop rule.
+ */
+export const storkFlight = {
+  beatHz: 1.2,
+  /** Rise of the body per beat, in body heights. */
+  bob: 0.025,
+} as const
 
 /**
  * A preset as a Motion transition (framer-motion 12.38). Motion would take
