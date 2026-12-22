@@ -30,6 +30,7 @@ Les colonnes :
 | S9 Colophon | +1,5 KB (gzip -9, A/B contre la base : 205 076 → 206 563 o) | +1,9 KB après le `load` (web-vitals, quand la section approche) | — | — | — | — |
 | S12 Backstage | +0,8 KB gzip (A/B sur le même build) | + 7,2 KB en Backstage seulement | — | — | — | — |
 | S13 Son | +1,0 KB | +1,0 KB son coupé | — | — | — | — |
+| S2b Hero en 3D | 162,3 KB | 251,4 KB | 100 / 100 / 100 / 100 | 753 ms | 5 ms | CI_S2B |
 
 Ce qui change :
 
@@ -44,6 +45,7 @@ Ce qui change :
 - **S7** : les Errata (D-044). +0,3 KB de JS (mesuré en A/B contre `b3be931` avec le même script, ajouté aux chiffres de S6b). Le HTML de la home passe de 11,5 à 16,0 KB gzip et dépasse la première fenêtre TCP : Lighthouse simule un aller-retour de plus, LCP 753 → 903 ms, toujours le `<h1>`, sous le budget de 2,0 s.
 - **S10** : le Contact (D-049). +0,7 KB gzip dans le HTML de la home (200,1 → 200,8 KB en gzip -9 fichier par fichier, A/B contre `redesign/relief`) : les îlots `CopyEmail` et `TrackedLink`. Rien après le `load`. Lighthouse à lancer à la main.
 - **S13** : le son (D-053). +1,0 KB dans le HTML de la home (le toggle et `lib/sound/index.ts`), mesuré en A/B contre `redesign/relief`. Son coupé, rien d'autre ne charge : le synthé (1,5 KB gzip) arrive au premier clic sur le toggle. Lighthouse à mesurer de ton côté.
+- **S2b** : le hero en profondeur (D-043). +3,8 KB après le `load` (la variante D, 4,1 KB gzip). 122 fps en 1440 × 900 et 97 en 1920 × 1080 à DPR 2 sur le palier high, en déplaçant le pointeur.
 
 ## Vérifications par tranche
 
@@ -67,3 +69,5 @@ Note S9 : `/lab`, `/work/salpa` et le gabarit court dépassent 30 s au `goto` su
 | S12 | 133 | 157 (+2 à la souris seulement) | 0 violation en Backstage (`/`, `/work`, `/lab`, desktop et mobile) | 1440 et 390 : normal, Backstage, reduced motion, milieu du retournement | fondu croisé de 320 ms au lieu du retournement | thème Backstage appliqué par le script de `<head>` seulement avec JS : sans JS, la page reste en papier |
 | S13 | 144 | 152 sur 155 (+12 dans `sound.spec.ts`) ; 3 en échec hors son : `/work/salpa` et `/lab/donut` attendent un `/_next/image` qui ne répond pas sur ce poste | pas de nouvelle passe axe ; toggle `aria-pressed`, nom fixe, focus visible | 1440 et 390 : toggle coupé et allumé, coin sur deux lignes de 320 à 390, `/styleguide#sound` | pas de répétition rapide (350 ms entre deux sons) | toggle masqué |
 | Passe de mouvement (D-058) | 194 | 286 passés, 9 ignorés | 0 violation (`/`, `/fr`, pile des Errata comprise) | 1440 : la pile en cours (onglets, feuille qui se pose), un case study avec les images découvertes | rien ne bouge, pile sticky en CSS | texte et images en place, pile sticky |
+| S2b | 133 | 143 (+2 à la souris seulement) | inchangé (`/`, `/fr`) | 1440 et 390 : trois positions du pointeur, après scroll, détail des flancs des lettres | scène fixe, lampe en haut à gauche | nom encré en CSS |
+| S2c Hero sculpté (D-059) | 204 | 292 passés, 9 ignorés | inchangé (`/`, `/fr`) | 1440 et 390 : au repos, cigogne en battement (4 temps), Backstage, reduced motion | cigogne en vol plané, aucun battement | nom encré en CSS, pas d'atlas |

@@ -158,11 +158,11 @@ export const caseStudies: readonly CaseStudy[] = [
     brief: {
       en: [
         'A private planning app, started in October 2026 as a side project and in production use by two people. It holds a calendar, notes, savings, photos and a restaurant journal: a dozen apps in a macOS-style desktop that turns into an iPhone home-screen web app.',
-        'The app holds a couple’s private life, so nothing from it is shown here. The pictures will use demo data only.',
+        'The app holds a couple’s private life. The screenshots below are real, with faces, notes and personal photos blurred.',
       ],
       fr: [
         'Une app de planification privée, commencée en octobre 2026 comme side-project, et utilisée en production par deux personnes. Elle réunit un calendrier, des notes, de l’épargne, des photos et un carnet de restaurants : une douzaine d’apps dans un bureau façon macOS, qui devient une web app d’écran d’accueil sur iPhone.',
-        'L’app contient la vie privée d’un couple, donc rien n’en est montré ici. Les images n’utiliseront que des données de démo.',
+        'L’app contient la vie privée d’un couple. Les captures ci-dessous sont réelles, avec les visages, les notes et les photos personnelles floutés.',
       ],
     },
     forWho: { en: 'A couple, the app’s only two users.', fr: 'Un couple, les deux seuls utilisateurs de l’app.' },

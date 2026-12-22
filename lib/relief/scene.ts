@@ -1,6 +1,6 @@
 import { bindTexture, createTexture, type GL, type Program } from './engine/gl'
 import { buildField } from './heightmap/field'
-import { rasterizeHero, type Box, type ReliefLayers } from './heightmap/rasterize'
+import { rasterizeHero, type Box, type ReliefLayers, type WallPainter } from './heightmap/rasterize'
 import type { InteractionState, Point } from './interaction'
 import type { FrameInput } from './runtime'
 import type { Stage } from './types'
@@ -39,14 +39,18 @@ export class ReliefScene {
   version = 0
   private building: Promise<void> | null = null
 
-  constructor(private readonly ctx: GL) {}
+  /** `wall` replaces the printer's marks of layer 1 (variant D's motifs). */
+  constructor(
+    private readonly ctx: GL,
+    private readonly wall?: WallPainter,
+  ) {}
 
   get nameCenter(): Point {
     return { x: this.nameBox.x + this.nameBox.w / 2, y: this.nameBox.y + this.nameBox.h / 2 }
   }
 
   build(hero: HTMLElement, name: HTMLElement, scale: number, inkScale: number, onStage?: (s: Stage) => void): Promise<void> {
-    return this.buildFrom(() => rasterizeHero(hero, name, scale, inkScale), onStage)
+    return this.buildFrom(() => rasterizeHero(hero, name, scale, inkScale, this.wall), onStage)
   }
 
   /**
