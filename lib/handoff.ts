@@ -1,6 +1,6 @@
 import { cubicBezier } from './easing'
 import { duration, ease, easeCss, handoffTiming } from './motion'
-import { lerpRect, type Rect } from './proofs/geometry'
+import { differenceInk, lerpRect, parseRgb, type Rect } from './proofs/geometry'
 import { play } from './sound'
 
 // The invisible page change (BRIEF §03, D-001, D-038, D-048).
@@ -144,6 +144,14 @@ function makeTitle(el: HTMLElement, at: Rect): HTMLElement {
   text.textContent = el.textContent
   const cs = getComputedStyle(el)
   for (const k of TYPE) text.style[k] = cs[k]
+  // It flies over the photo, often as dark as the ink: blended, it stays ink
+  // on the paper and turns light over a dark picture.
+  const ink = parseRgb(cs.color)
+  const paper = parseRgb(getComputedStyle(document.documentElement).getPropertyValue('--color-paper'))
+  if (ink && paper) {
+    text.style.color = `rgb(${differenceInk(ink, paper).join(' ')})`
+    wrap.style.mixBlendMode = 'difference'
+  }
   wrap.append(text)
   wrap.style.left = wrap.style.top = '0px'
   document.body.append(wrap)

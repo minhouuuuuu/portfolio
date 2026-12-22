@@ -981,6 +981,17 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
   - JS de la home : 162,3 KB référencés (inchangé), 251,4 KB au `load` (+3,8 KB).
   - Lighthouse mobile : 100 partout sur `/` et `/fr`, LCP 753 ms, toujours le `<h1>`.
 
+## D-064
+
+**Le titre reste lisible quand il passe sur la photo (22/12/2026).** Demande de Minh : faire passer le titre devant la photo pendant la transition.
+
+- **Constat.** Il y était déjà. En encre noire sur une photo presque noire (Askar), on ne le voyait pas.
+- **Choix.** Le titre en vol est fusionné en `difference` (`lib/handoff.ts`). Sa couleur est calculée pour redonner exactement l'encre sur le papier (`differenceInk`, `lib/proofs/geometry.ts`, testé) : rien ne change au départ ni à l'arrivée, et il devient clair là où il passe sur une photo sombre, à la limite exacte de la photo. Vaut dans les deux sens, pour la boucle et en Backstage.
+- **Alternatives écartées.** Une deuxième copie du titre en papier, découpée par la photo : illisible sur les photos claires (Brasserie Licorne, Salpa) ou mixtes (ART). Un simple changement de couleur en cours de route : faux d'un côté du bord de la photo.
+- **Limite.** Sur une photo de ton moyen (le ciel de Wattwiller), le titre prend une teinte brune et contraste moins, pendant moins de 0,3 s.
+- **Perf.** Chrome : inchangé (pire image 17-25 ms, déjà le cas avant). WebKit, A/B entrelacé, 13 passages avec et 12 sans : 8 images sur 467 au-dessus de 20 ms avec la fusion, 5 sur 431 sans ; une image isolée à 45 ms sur un passage avec, 29 ms au pire sur la série longue.
+- Lighthouse : à mesurer par Minh.
+
 ## D-063
 
 **L'accueil anglais répond par ses données aux navigations internes, plus par sa page HTML (22/12/2026).** Trouvé en rejouant sur la prod le parcours de D-062.

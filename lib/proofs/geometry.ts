@@ -78,3 +78,27 @@ export function lerpRect(a: Rect, b: Rect, t: number): Rect {
   const l = (p: number, q: number) => p + (q - p) * t
   return { x: l(a.x, b.x), y: l(a.y, b.y), width: l(a.width, b.width), height: l(a.height, b.height) }
 }
+
+export type Rgb = readonly [number, number, number]
+
+/** "#eae8e3" or "rgb(14, 14, 12)" as channels; null for anything else, see-through colours included. */
+export function parseRgb(value: string): Rgb | null {
+  const v = value.trim()
+  const hex = /^#([0-9a-f]{6})$/i.exec(v)
+  if (hex) {
+    const n = parseInt(hex[1], 16)
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255]
+  }
+  const rgb = /^rgb\(\s*(\d+)[\s,]+(\d+)[\s,]+(\d+)\s*\)$/.exec(v)
+  return rgb ? [Number(rgb[1]), Number(rgb[2]), Number(rgb[3])] : null
+}
+
+/**
+ * The colour that reads as `ink` on `paper` once blended with `difference`,
+ * |colour - paper|. Exact on the paper, so the flying title matches the two
+ * titles it goes between; over a dark photo the same colour comes out light.
+ */
+export function differenceInk(ink: Rgb, paper: Rgb): Rgb {
+  const channel = (i: 0 | 1 | 2) => (paper[i] >= ink[i] ? paper[i] - ink[i] : Math.min(255, paper[i] + ink[i]))
+  return [channel(0), channel(1), channel(2)]
+}

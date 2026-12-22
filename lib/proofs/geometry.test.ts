@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { clampLength, coverUv, layerOffsets, lerpRect, panShift, parallaxOffset } from './geometry'
+import { clampLength, coverUv, differenceInk, layerOffsets, lerpRect, panShift, parallaxOffset, parseRgb, type Rgb } from './geometry'
 
 describe('parallaxOffset', () => {
   const base = { height: 200, viewportH: 800, factor: 0.1 }
@@ -85,5 +85,28 @@ describe('panShift', () => {
     expect(panShift(1, 1.12)).toBeCloseTo(0.06)
     expect(panShift(-1, 1.12)).toBeCloseTo(-0.06)
     expect(panShift(0, 1.12)).toBe(0)
+  })
+})
+
+describe('the flying title', () => {
+  const blend = (a: Rgb, b: Rgb) => a.map((v, i) => Math.abs(v - b[i]))
+
+  it.each([
+    ['on paper', [14, 14, 12], [234, 232, 227]],
+    ['Backstage', [240, 237, 232], [5, 5, 5]],
+  ] as [string, Rgb, Rgb][])('is exactly the ink %s', (_, ink, paper) => {
+    expect(blend(differenceInk(ink, paper), paper)).toEqual([...ink])
+  })
+
+  it('turns light over a dark photo', () => {
+    const over = blend(differenceInk([14, 14, 12], [234, 232, 227]), [20, 18, 16])
+    expect(Math.min(...over)).toBeGreaterThan(180)
+  })
+
+  it('reads the colours a browser gives, and nothing see-through', () => {
+    expect(parseRgb(' #eae8e3')).toEqual([234, 232, 227])
+    expect(parseRgb('rgb(14, 14, 12)')).toEqual([14, 14, 12])
+    expect(parseRgb('rgba(14, 14, 12, 0.5)')).toBeNull()
+    expect(parseRgb('rgb(14 14 12 / 0.5)')).toBeNull()
   })
 })
