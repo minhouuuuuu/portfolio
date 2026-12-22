@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { experiments } from '@/content/lab'
 import { pages } from '@/content/projects'
-import { redirects, rewrites } from './routing'
+import nextConfig from '@/next.config'
+import { homeRewrites, redirects, rewrites } from './routing'
 
 // A small model of how Next matches `source` patterns: named params with an
 // optional (regex) group, and `:name*` for any number of segments. Enough for
@@ -48,10 +49,19 @@ function apply(rules: { source: string; destination: string }[], path: string): 
 
 describe('rewrites', () => {
   it('serve English pages from the bare URL', () => {
-    expect(apply(rewrites, '/')).toBe('/en')
+    expect(apply(homeRewrites, '/')).toBe('/en')
     expect(apply(rewrites, '/styleguide')).toBe('/en/styleguide')
     expect(apply(rewrites, '/work/askar')).toBe('/en/work/askar')
     expect(apply(rewrites, '/lab/donut')).toBe('/en/lab/donut')
+  })
+
+  // After the files, Vercel answers the home's data requests with its HTML
+  // and every way back to the home reloads the page (D-063).
+  it('rewrite the home before the files, and only there', async () => {
+    const all = await nextConfig.rewrites!()
+    if (Array.isArray(all)) throw new Error('expected the three lists')
+    expect(apply(all.beforeFiles as typeof rewrites, '/')).toBe('/en')
+    expect(apply(all.afterFiles as typeof rewrites, '/')).toBeNull()
   })
 
   it('leave language prefixes alone', () => {

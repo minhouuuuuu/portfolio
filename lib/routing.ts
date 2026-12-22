@@ -30,9 +30,17 @@ const reserved = locales.join('|')
  * matching [lang] = "work" (spike of D-016).
  */
 export const rewrites: Rewrite[] = [
-  { source: '/', destination: `/${defaultLocale}` },
   { source: `/:path((?!(?:${reserved})(?:/|$)).+)`, destination: `/${defaultLocale}/:path` },
 ]
+
+/**
+ * The home on its own, in `beforeFiles`: on Vercel, an `afterFiles` rewrite
+ * of `/` answers a client navigation with the page's HTML instead of its
+ * data (the builder turns `/index.rsc` back into `/` just before those
+ * rewrites), and the router then reloads the whole page: no transition, no
+ * flight back to the card (D-063). `next start` does not show it.
+ */
+export const homeRewrites: Rewrite[] = [{ source: '/', destination: `/${defaultLocale}` }]
 
 /**
  * A page exists at one address only: /en/… goes to the bare URL. The old
