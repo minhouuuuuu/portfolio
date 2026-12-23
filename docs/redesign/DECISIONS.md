@@ -988,7 +988,7 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
 - **Symptôme.** Sur nguyen-minh.dev, l'intro ne jouait en entier que 7 fois sur 12 premières visites (Chrome et WebKit). Les autres fois, la feuille s'effaçait sans se retourner, ou n'apparaissait pas.
 - **Causes.**
   - Le script de l'intro était un fichier à part, demandé par le hero une fois React démarré. En ligne, React arrive 97 à 459 ms après le premier rendu ; il fallait encore un aller-retour, et passé 0,6 s le CSS retire la feuille. En local, tout tenait dans ce délai.
-  - Une visite était classée « 3g » par le navigateur au moment du premier script, donc sans feuille.
+  - Deux visites n'ont jamais montré la feuille. L'explication probable, déduite et non observée : le navigateur classait la connexion « 3g » au moment du premier script.
 - **Correctif.** Le script est écrit dans la page, juste après la feuille (`PullScript`), et démarre au premier rendu. React retrouve l'intro en cours (`window.__pull`) et lui passe les étapes du relief. `scripts/build-pull.mjs` le compile depuis `lib/pull/` ; un test Vitest échoue si le fichier généré n'est plus à jour. La 3G joue l'intro aussi, 2G et économie de données restent exclues.
 - **Le compteur** suit d'abord la page (peinte 10, polices 20, chargée 30), puis le relief (40 à 100).
 - **Le bord de l'encre** est une image de 3 Ko. Sur une connexion lente elle arrivait après la main, et l'encre apparaissait d'un coup. Elle est demandée dès la tête du HTML, seulement quand l'intro va jouer ; en attendant, l'encre a un bord doux.
