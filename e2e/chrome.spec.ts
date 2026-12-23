@@ -143,6 +143,9 @@ test('the language link leads to the same page and keeps the anchor', async ({ p
   const fr = page.getByRole('link', { name: 'FR (Français)' })
   await expect(fr).toHaveAttribute('href', '/fr')
   await expect(fr).toHaveAttribute('hreflang', 'fr')
+  // Once hydrated: Next then rewrites the URL it was served, and drops an
+  // anchor set between the load event and that moment.
+  await expect(page.locator('.hero-press')).toBeAttached()
   await page.evaluate(() => (location.hash = 'contact'))
   await expect(fr).toHaveAttribute('href', '/fr#contact')
   await fr.click()

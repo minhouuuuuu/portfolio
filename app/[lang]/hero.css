@@ -7,17 +7,24 @@
 .hero {
   position: relative;
   isolation: isolate;
+  overflow: hidden;
+}
+
+/* The press's sheet (pull.css) is laid out like the hero, so the name it
+   prints is exactly where the page has it. */
+.hero,
+.pull-side {
   display: grid;
   align-content: center;
   min-height: 100svh;
   padding: 112px var(--spacing-margin) 96px;
-  overflow: hidden;
 }
 
 /* The relief is drawn on the site's one canvas (lib/stage), under the page,
    where the hero is. The hero has no background, so it shows through. */
 
-.hero-name {
+.hero-name,
+.pull-name {
   margin: 0;
   font-family: var(--font-display);
   font-size: clamp(3.5rem, 11vw, 13rem);
@@ -49,7 +56,8 @@ html:not(.js) .hero-name,
     0 -0.006em 0.008em rgb(14 14 12 / 0.22);
 }
 
-.hero-name .line {
+.hero-name .line,
+.pull-name .line {
   position: relative;
   display: block;
   width: fit-content;

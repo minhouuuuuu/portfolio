@@ -1,0 +1,277 @@
+/* RELIEF: the press of a first visit (lib/pull, D-065). A sheet of the
+   page's own paper lies face down over the home; it is rubbed, peeled off the
+   inked block and turned over. Shown only while <html> has data-pull, which
+   the head script sets before the first paint. The <h1> under it is painted
+   all along. Values come from tokens.css and lib/motion.ts. */
+
+.pull {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  display: none;
+  overflow: hidden;
+  contain: strict;
+  user-select: none;
+  /* The stylesheet's own way out: whatever happens to the script, the page
+     is in view once the time is up. */
+  animation: pull-out var(--motion-pull-skip) ease-out var(--motion-pull-rub) both;
+}
+
+html[data-pull] .pull {
+  display: block;
+}
+
+html[data-pull='run'] .pull {
+  animation: none;
+}
+
+@keyframes pull-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.pull [data-text]::before {
+  content: attr(data-text);
+}
+
+/* ─── The two sides of the sheet, and the block ─────────── */
+
+.pull-side {
+  position: absolute;
+  inset: 0;
+}
+
+/* The flat sheet, over the block. */
+.pull > .pull-back {
+  background: var(--color-paper) var(--paper-grain);
+}
+
+/* From the back, everything printed reads backwards. */
+.pull-back,
+.pull-block {
+  transform: scaleX(-1);
+}
+
+.pull-plate {
+  position: relative;
+  width: fit-content;
+  /* Width of the ink's leading edge (rub-mask.png). */
+  --edge: calc(var(--text-hero) * 2.2);
+}
+
+/* The type under the paper, before any ink: the sheet takes its shape, and
+   slopes softly around it. The light still comes from the upper left, so the
+   offsets are mirrored too. The slope is also the widest shadow of all the
+   copies: the first paint stays the LCP, and no later copy outgrows it. */
+.pull-blind {
+  color: color-mix(in oklab, var(--color-paper) 96%, var(--color-ink));
+  text-shadow:
+    0.011em -0.011em 0.006em rgb(255 255 255 / 0.95),
+    -0.012em 0.014em 0.016em rgb(58 44 28 / 0.34),
+    -0.03em 0.04em 0.09em rgb(58 44 28 / 0.12);
+}
+
+.pull-back .hero-meta {
+  opacity: 0.4;
+}
+
+/* Ink seen through the paper: a little of the sheet's own colour in it, and
+   the edges drink. */
+.pull-through {
+  color: color-mix(in oklab, var(--color-ink) 82%, var(--color-paper));
+  text-shadow: 0 0 0.018em color-mix(in oklab, var(--color-ink) 60%, transparent);
+}
+
+.pull-back .pull-through,
+.pull-rub-in {
+  position: static;
+}
+
+/* ─── The rub ───────────────────────────────────────────── */
+
+/* A window over the ink that slides open while its content slides the other
+   way: the ink stays put and the window's edge crosses it. Two transforms,
+   so the strokes run on the compositor while the relief compiles. The first
+   pass is the ghost of the ink, ahead of the hand's full pressure. */
+.pull-rub {
+  position: absolute;
+  inset: -0.42em -0.12em -0.16em calc(-0.12em - var(--edge));
+  font-size: var(--text-hero);
+  overflow: hidden;
+  transform: translateX(calc((1 - var(--pull-p, 0)) * 100%));
+  mask-image: url('/textures/rub-mask.png'), linear-gradient(#000, #000);
+  mask-repeat: no-repeat;
+  mask-position:
+    left top,
+    right top;
+  mask-size:
+    var(--edge) 100%,
+    calc(100% - var(--edge) + 1px) 100%;
+}
+
+.pull-rub-in {
+  position: absolute;
+  inset: 0;
+  padding: 0.42em 0.12em 0.16em calc(0.12em + var(--edge));
+  transform: translateX(calc((var(--pull-p, 0) - 1) * 100%));
+}
+
+.pull-rub-in .pull-name {
+  font-size: 1em;
+}
+
+.pull-rub,
+.pull-rub-in,
+.pull-hand {
+  will-change: transform;
+  transition: transform var(--motion-pull-stroke) var(--motion-pull-stroke-ease);
+}
+
+.pull-rub[data-pass='ghost'] {
+  opacity: 0.3;
+}
+
+.pull-rub[data-pass='ghost'],
+.pull-rub[data-pass='ghost'] .pull-rub-in {
+  transition-duration: var(--motion-pull-stroke-ghost);
+}
+
+.pull[data-closing] :is(.pull-rub, .pull-rub-in, .pull-hand) {
+  transition-duration: var(--motion-pull-stroke-last);
+}
+
+/* The hand's weight on the sheet: the paper dips under it and catches the
+   light just ahead. Its box moves like the ink's window, so the dip stays on
+   the ink's edge; it is as tall as the sheet, and past it at the end. */
+.pull-hand {
+  position: absolute;
+  inset: 0 -0.12em 0 calc(-0.12em - var(--edge));
+  font-size: var(--text-hero);
+  transform: translateX(calc((1 - var(--pull-p, 0)) * 100%));
+  /* It leans in with the first stroke. */
+  opacity: calc(var(--pull-p, 0) * 10);
+  transition-property: transform, opacity;
+}
+
+.pull-hand::before {
+  content: '';
+  position: absolute;
+  inset-block: -100vh;
+  left: calc(var(--edge) * 0.55);
+  width: 4.4em;
+  translate: -50% 0;
+  background: linear-gradient(
+    to left,
+    transparent,
+    rgb(58 44 28 / 0.03) 22%,
+    rgb(58 44 28 / 0.1) 44%,
+    rgb(58 44 28 / 0.12) 49%,
+    rgb(255 255 255 / 0.1) 53%,
+    rgb(255 255 255 / 0.55) 58%,
+    transparent 82%
+  );
+}
+
+/* ─── The block ─────────────────────────────────────────── */
+
+.pull-block {
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgb(255 236 210 / 0.1), transparent 60%),
+    var(--pull-block, #171411);
+}
+
+/* Type high, still wet: the ink catches the lamp along its upper edges. */
+.pull-type {
+  color: var(--pull-type, #070706);
+  text-shadow:
+    0.01em -0.01em 0 rgb(255 244 228 / 0.42),
+    -0.02em 0.03em 0.05em rgb(0 0 0 / 0.9);
+}
+
+.pull-block .hero-meta {
+  opacity: 0;
+}
+
+[data-theme='backstage'] {
+  --pull-block: #111;
+  --pull-type: #c8ff00;
+}
+
+/* ─── The turn ──────────────────────────────────────────── */
+
+.pull-turn {
+  position: absolute;
+  inset: 0;
+}
+
+.pull-strip {
+  position: absolute;
+  inset: 0 auto 0 0;
+  transform-origin: 0 50%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Both sides are one pixel wider than their strip, at each end: no line of
+   the block between two. The transparent outline is for Safari, which
+   smooths an edge only when the layer has a clear pixel around it. The sides
+   lie a hair apart, so the one facing the eye covers the other. */
+.pull-face {
+  position: absolute;
+  inset: 0 -1px;
+  overflow: hidden;
+  outline: 1px solid transparent;
+}
+
+/* Safari sorts layers by their centres and gets a bent sheet wrong, so there
+   the side facing away is hidden. Not in Chrome: it leaves a hidden side
+   unpainted until it turns up, and that cost 50 to 70 ms mid-turn. */
+@supports (font: -apple-system-body) {
+  .pull-face {
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+}
+
+.pull-face-front {
+  transform: translateZ(-0.5px) rotateY(180deg);
+}
+
+.pull-face-in {
+  position: absolute;
+  inset-block: 0;
+  background: var(--color-paper) var(--paper-grain);
+}
+
+/* Shade at each edge of a strip, fading to the other: together they run
+   smoothly from one strip to the next, so the bend shows no facets. The
+   stops follow an exponential, since two overlays multiply: with plain
+   linear fades every strip would be lighter in its middle. */
+.pull-shade {
+  --shade: 28 20 12;
+  position: absolute;
+  /* Past the face, which clips it: never short of an edge. */
+  inset: -2px;
+  outline: 1px solid transparent;
+  background: linear-gradient(
+    var(--toward, to right),
+    rgb(var(--shade)),
+    rgb(var(--shade) / 0.782) 25%,
+    rgb(var(--shade) / 0.544) 50%,
+    rgb(var(--shade) / 0.284) 75%,
+    rgb(var(--shade) / 0)
+  );
+  opacity: 0;
+}
+
+.pull-shade[data-edge='right'] {
+  --toward: to left;
+}
+
+/* The strips have taken the place of the flat sheet: the block shows. */
+.pull[data-turning] > .pull-back,
+.pull[data-turning] > .print-run {
+  visibility: hidden;
+}

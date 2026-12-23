@@ -10,8 +10,10 @@ import { color } from '@/lib/design/tokens'
 import { getDictionary, hasLocale, locales, SITE_URL } from '@/lib/i18n'
 import { socialMeta } from '@/lib/seo'
 import { backstageScript } from '@/lib/backstage'
+import { pullScript } from '@/lib/pull/boot'
 import './tokens.css'
 import './hero.css'
+import './pull.css'
 import './chrome.css'
 import './home.css'
 import './work.css'
@@ -103,8 +105,9 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
       <head>
         {/* Before the first paint: marks the page as scripted, so the CSS can
             offer the no-JS fallbacks (the visible nav instead of the menu),
-            and puts Backstage back if it was on (lib/backstage.ts). */}
-        <script dangerouslySetInnerHTML={{ __html: `document.documentElement.classList.add('js');${backstageScript}` }} />
+            puts Backstage back if it was on (lib/backstage.ts), and lays the
+            press's sheet over a first visit to the home (lib/pull). */}
+        <script dangerouslySetInnerHTML={{ __html: `document.documentElement.classList.add('js');${backstageScript};${pullScript}` }} />
       </head>
       <body>
         <ScrollProvider>{children}</ScrollProvider>
