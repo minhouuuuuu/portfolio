@@ -981,9 +981,31 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
   - JS de la home : 162,3 KB référencés (inchangé), 251,4 KB au `load` (+3,8 KB).
   - Lighthouse mobile : 100 partout sur `/` et `/fr`, LCP 753 ms, toujours le `<h1>`.
 
+## D-066
+
+**L'intro part avec le HTML, plus avec React (23/12/2026).** Trouvé en rejouant D-065 sur la prod, juste après son déploiement.
+
+- **Symptôme.** Sur nguyen-minh.dev, l'intro ne jouait en entier que 7 fois sur 12 premières visites (Chrome et WebKit). Les autres fois, la feuille s'effaçait sans se retourner, ou n'apparaissait pas.
+- **Causes.**
+  - Le script de l'intro était un fichier à part, demandé par le hero une fois React démarré. En ligne, React arrive 97 à 459 ms après le premier rendu ; il fallait encore un aller-retour, et passé 0,6 s le CSS retire la feuille. En local, tout tenait dans ce délai.
+  - Deux visites n'ont jamais montré la feuille. L'explication probable, déduite et non observée : le navigateur classait la connexion « 3g » au moment du premier script.
+- **Correctif.** Le script est écrit dans la page, juste après la feuille (`PullScript`), et démarre au premier rendu. React retrouve l'intro en cours (`window.__pull`) et lui passe les étapes du relief. `scripts/build-pull.mjs` le compile depuis `lib/pull/` ; un test Vitest échoue si le fichier généré n'est plus à jour. La 3G joue l'intro aussi, 2G et économie de données restent exclues.
+- **Le compteur** suit d'abord la page (peinte 10, polices 20, chargée 30), puis le relief (40 à 100).
+- **Le bord de l'encre** est une image de 3 Ko. Sur une connexion lente elle arrivait après la main, et l'encre apparaissait d'un coup. Elle est demandée dès la tête du HTML, seulement quand l'intro va jouer ; en attendant, l'encre a un bord doux.
+- **Alternatives écartées.**
+  - Allonger le délai de 0,6 s : la feuille resterait plus longtemps immobile, et le total passerait les 2 s de §14.
+  - Précharger le fichier : il dépendrait toujours de React.
+- **Mesures.** Build de prod local, Chrome for Testing.
+  - Intro complète 28 fois sur 28 : sans limite, 4G lente, et 3G avec CPU ×4. En 3G, React arrive 3,7 s après le premier rendu et la feuille est déjà posée.
+  - LCP mobile, CPU ×4, passages alternés : 80 ms avec la feuille, 112 sans ; en 4G lente, 592 et 600 ms. Temps bloquant médian : 9 et 4 ms ; en 4G lente, 17 et 14 ms.
+  - Retournement : une image à 27 ms sur 4 passages, les autres sous 24 ms.
+  - Poids gzip par rapport à D-065 : HTML +3,7 Ko, JS du HTML −0,5 Ko, et le fichier de l'intro (2,3 Ko) disparaît. Les 3,7 Ko sont payés à chaque chargement de l'accueil, même quand l'intro ne joue pas.
+- **Dépendance.** `rolldown` (dev seulement), déjà installé par Vitest, est déclaré à sa version exacte.
+- Pas testé : Firefox, un vrai iPhone, un vrai Android. Lighthouse : à mesurer par Minh. À rejouer sur la prod après le déploiement.
+
 ## D-065
 
-**Le preloader : la feuille frottée au dos, puis retournée (22/12/2026).** Demande de Minh : un preloader de niveau Awwwards, dans le style du site. Révise D-012, qui avait écarté le plein écran.
+**Le preloader : la feuille frottée au dos, puis retournée (22/12/2026).** Demande de Minh : un preloader de niveau Awwwards, dans le style du site. Révise D-012, qui avait écarté le plein écran. Le chargement de son script est révisé par D-066.
 
 - **L'idée.** Une estampe de Đông Hồ se tire en posant la feuille sur le bloc encré et en la frottant au dos. On voit donc d'abord le dos : le nom à l'envers, en relief à blanc. La main passe, l'encre traverse le papier. La feuille se décolle par la droite, se cintre, se retourne au-dessus du bloc sombre et se pose : le nom est à l'endroit, au pixel près là où la page l'affiche. Le relief le presse, le sceau tombe (inchangés), et les quatre coins reviennent.
 - **Durée.** 0,9 s de frottage et 0,9 s de retournement depuis le premier rendu, soit 1,8 s, le plafond du brief (§00) ; §14 interdit plus de 2 s. Une fois par session, seulement sur l'accueil ouvert en haut de page.
