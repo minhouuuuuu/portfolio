@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { spring as presets, stampDrop } from '@/lib/motion'
 import { Spring } from '@/lib/relief/spring'
 import { PRINTED_KEY } from '@/lib/pull/boot'
-import type { Intro } from '@/lib/pull/intro'
+import { pageSteps } from '@/lib/pull/api'
 import { settled } from '@/lib/handoff'
 import { play } from '@/lib/sound'
 import type { Mount, ReliefHandle, Stage, VariantId } from '@/lib/relief/types'
@@ -19,12 +19,6 @@ const loaders: Record<VariantId, () => Promise<{ mount: Mount }>> = {
   b: () => import('@/lib/relief/variants/b'),
   c: () => import('@/lib/relief/variants/c'),
 }
-
-/** The press of a first visit, asked for before the first paint. Its script
- *  leaves with the page's own, ahead of hydration: the sheet is waiting. */
-const loadIntro = () => import('@/lib/pull/intro').catch(() => null)
-const introWanted = () => document.documentElement.dataset.pull !== undefined
-let introModule = typeof document !== 'undefined' && introWanted() ? loadIntro() : null
 
 function dropStamp(hero: HTMLElement) {
   const el = hero.querySelector<HTMLElement>('.stamp')
@@ -81,26 +75,17 @@ export function HeroCanvas({
     const hero = counterRef.current!.closest<HTMLElement>('.hero')!
     const name = hero.querySelector<HTMLElement>('.hero-name')!
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
-    const firstVisit = !sessionStorage.getItem(PRINTED_KEY)
+    // The press of a first visit started at the first paint, and may have
+    // landed already (lib/pull): the relief still has to press the name.
+    const pull = window.__pull
+    const firstVisit = !!pull || !sessionStorage.getItem(PRINTED_KEY)
     if (!firstVisit) hero.dataset.stamp = 'down'
 
     let disposed = false
     let started = false
     let idleId = 0
-    let inked = 0
-    let intro: Intro | null = null
-    const sheet = introWanted() ? document.querySelector<HTMLElement>('.pull') : null
     // Resolves once nothing covers the hero any more.
-    let uncovered: Promise<unknown> = Promise.resolve()
-    if (sheet) {
-      introModule ??= loadIntro()
-      uncovered = introModule.then((m) => {
-        if (disposed || !m) return
-        intro = m.startIntro(sheet, hero)
-        intro.progress(inked)
-        return intro.landed.then(() => sessionStorage.setItem(PRINTED_KEY, '1'))
-      })
-    }
+    const uncovered = pull?.landed ?? Promise.resolve()
 
     const start = async () => {
       if (started || disposed) return
@@ -112,15 +97,14 @@ export function HeroCanvas({
       if (disposed) return
       performance.mark('relief:start')
       const press = firstVisit && !reducedMotion
-      const printRun = createPrintRun(counterRef.current!, press && !sheet, sheet?.querySelector<HTMLElement>('.print-run'))
+      const printRun = createPrintRun(counterRef.current!, press && !pull, pull ? pageSteps.loaded * 100 : 0)
       // Still loading once the sheet is down: the count goes on in the hero.
-      if (sheet) void uncovered.then(() => !disposed && printRun.show())
+      if (pull) void uncovered.then(() => !disposed && printRun.show())
       let frameDrawn: () => void = () => {}
       const firstFrame = new Promise<void>((r) => (frameDrawn = r))
       const onStage = (stage: Stage) => {
         printRun.stage(stage)
-        inked = STEPS[stage] / 100
-        intro?.progress(inked)
+        pull?.progress(STEPS[stage] / 100)
         if (stage === 'frame') {
           // The canvas has drawn the inked name where the text is: swap.
           hero.dataset.relief = 'ready'
@@ -159,6 +143,7 @@ export function HeroCanvas({
         await uncovered
         await handle.play(press ? 'press' : 'fade')
         if (disposed || tooSlow) return
+        delete window.__pull
         printRun.end()
         if (press) {
           dropStamp(hero)
@@ -185,14 +170,15 @@ export function HeroCanvas({
     for (const t of triggers) window.addEventListener(t, start, { once: true, passive: true })
     // The press's count is the relief loading: it starts at once then. The
     // name is painted already, so the LCP is behind us.
-    if (sheet) void start()
+    if (pull) void start()
     else if (document.readyState === 'complete') onIdle()
     else window.addEventListener('load', onIdle, { once: true })
 
     return () => {
       disposed = true
       removeTriggers()
-      intro?.cancel()
+      pull?.cancel()
+      delete window.__pull
       if (typeof cancelIdleCallback === 'function') cancelIdleCallback(idleId)
       clearTimeout(idleId)
       handleRef.current?.destroy()

@@ -1,6 +1,8 @@
 import { cubicBezier } from '@/lib/easing'
-import { duration, easeCss, pullIntro as t } from '@/lib/motion'
-import { play } from '@/lib/sound'
+import { duration, easeCss, pullIntro as t, spring as presets } from '@/lib/motion'
+import { Spring } from '@/lib/relief/spring'
+import type { Pull } from './api'
+import { PRINTED_KEY } from './boot'
 import { shadeOf, sheetFrames } from './sheet'
 
 // The press of a first visit (D-065), after the way Đông Hồ prints are pulled:
@@ -16,17 +18,7 @@ import { shadeOf, sheetFrames } from './sheet'
 //    (HeroCanvas), and the corner furniture comes in.
 //
 // Everything that moves is a transform or an opacity on the compositor, so
-// the relief can load and compile meanwhile without a jerk. Loaded only when
-// `data-pull` is on <html> (lib/pull/boot.ts).
-
-export interface Intro {
-  /** How much of the page's loading is done, 0 to 1. */
-  progress(p: number): void
-  /** The sheet is down, or cleared away: the page is in view. */
-  landed: Promise<void>
-  /** The page is going away. */
-  cancel(): void
-}
+// React and the relief can start meanwhile without a jerk.
 
 const root = document.documentElement
 const CHROME = ['.chrome-tl', '.chrome-tr', '.chrome-bl', '.chrome-br']
@@ -55,7 +47,7 @@ function sinceFirstPaint() {
 }
 
 /** Never leaves the sheet over the page: if anything fails, it is cleared. */
-export function startIntro(sheet: HTMLElement, hero: HTMLElement): Intro {
+export function startIntro(sheet: HTMLElement, hero: HTMLElement): Pull {
   try {
     return run(sheet, hero)
   } catch (err) {
@@ -65,7 +57,7 @@ export function startIntro(sheet: HTMLElement, hero: HTMLElement): Intro {
   }
 }
 
-function run(sheet: HTMLElement, hero: HTMLElement): Intro {
+function run(sheet: HTMLElement, hero: HTMLElement): Pull {
   const built: Element[] = []
   const running: Animation[] = []
   const timers: number[] = []
@@ -80,6 +72,10 @@ function run(sheet: HTMLElement, hero: HTMLElement): Intro {
     removeSkip()
     timers.forEach(clearTimeout)
     delete root.dataset.pull
+    // Once a session, however it ended. Storage may be blocked.
+    try {
+      sessionStorage.setItem(PRINTED_KEY, '1')
+    } catch {}
     running.forEach((a) => a.cancel())
     built.forEach((el) => el.remove())
     sheet.removeAttribute('style')
@@ -117,7 +113,7 @@ function run(sheet: HTMLElement, hero: HTMLElement): Intro {
   function removeSkip() {
     for (const type of skipOn) removeEventListener(type, skip, { capture: true })
   }
-  const intro = (progress: Intro['progress'] = () => {}): Intro => ({ progress, landed, cancel: clear })
+  const intro = (progress: Pull['progress'] = () => {}): Pull => ({ progress, landed, cancel: clear })
 
   // Opened in a background tab, or restored further down: nothing to show.
   if (document.hidden || scrollY > SCROLLED) {
@@ -219,7 +215,6 @@ function run(sheet: HTMLElement, hero: HTMLElement): Intro {
   const turnOver = () => {
     if (over) return
     sheet.dataset.turning = ''
-    play('paper')
     running.forEach((a) => a.play())
     // Rejected when it is cancelled: something else cleared the sheet.
     running[0].finished.then(landSheet, () => {})
@@ -244,6 +239,27 @@ function run(sheet: HTMLElement, hero: HTMLElement): Intro {
     inked = Math.max(inked, p)
     sheet.style.setProperty('--pull-p', String(inked))
   }
+  // The count says what is loaded, and only that; the ink may finish without it.
+  const digits = sheet.querySelector('.print-run span')!
+  const counter = new Spring(presets.default, 0, { delta: 0.2, speed: 1 })
+  let last = 0
+  let counting = false
+  const count = (now: number) => {
+    const moving = counter.step(last ? Math.min((now - last) / 1000, 1 / 20) : 1 / 60)
+    last = now
+    digits.textContent = String(Math.round(counter.value)).padStart(3, '0')
+    counting = moving && !over
+    if (counting) requestAnimationFrame(count)
+  }
+  const progress = (p: number) => {
+    if (over) return
+    ink(p)
+    counter.setTarget(p * 100)
+    if (counting) return
+    counting = true
+    last = 0
+    requestAnimationFrame(count)
+  }
   // The strokes are transitions: they need a first position to leave from.
   ink(0)
   void sheet.offsetWidth
@@ -255,5 +271,5 @@ function run(sheet: HTMLElement, hero: HTMLElement): Intro {
     ink(1)
   }, seconds(rub - t.strokeLast))
   later(turnOver, seconds(rub))
-  return intro(ink)
+  return intro(progress)
 }

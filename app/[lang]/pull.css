@@ -101,6 +101,11 @@ html[data-pull='run'] .pull {
   font-size: var(--text-hero);
   overflow: hidden;
   transform: translateX(calc((1 - var(--pull-p, 0)) * 100%));
+  mask-image: linear-gradient(to right, transparent, #000 var(--edge));
+}
+
+/* The loofah's edge, once it has loaded (lib/pull/main.ts). */
+.pull[data-edge] .pull-rub {
   mask-image: url('/textures/rub-mask.png'), linear-gradient(#000, #000);
   mask-repeat: no-repeat;
   mask-position:

@@ -158,8 +158,9 @@ export const pullIntro = {
   /** Already moving at its start: the strokes follow each other, and a slow
    *  start would stop the hand at each one. */
   strokeEase: [0.3, 0.25, 0.25, 1],
-  /** The last one, when the time is up. */
-  strokeLast: 0.3,
+  /** The last one, when the time is up: on a slow connection it covers most
+   *  of the name. */
+  strokeLast: 0.45,
   turn: duration.page,
   /** Softer in the middle than `ease.page`: the bend is the thing to see, and
    *  each strip already turns in less than the whole time. */
