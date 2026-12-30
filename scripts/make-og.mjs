@@ -28,7 +28,7 @@ for (const [lang, path] of process.env.SLUGS ? [] : [
   // rasterises the name where the DOM puts it, so it is set before it starts.
   await page.addInitScript((css) => {
     addEventListener('DOMContentLoaded', () => document.head.append(Object.assign(document.createElement('style'), { textContent: css })))
-  }, '.hero { justify-items: center; text-align: center } .hero-name .line { margin-inline: auto }')
+  }, '.hero { justify-items: center; text-align: center } .hero-meta { justify-items: center } .hero-name .line { margin-inline: auto }')
   await page.goto(base + path, { waitUntil: 'load' })
   await page.waitForFunction(() => document.querySelector('.hero')?.dataset.relief, null, { timeout: 20_000 })
   const relief = await page.evaluate(() => document.querySelector('.hero').dataset.relief)
@@ -44,7 +44,7 @@ for (const [lang, path] of process.env.SLUGS ? [] : [
 // aside, and the two sit side by side.
 const slugs = process.env.SLUGS?.split(',') ?? ['art', 'wattwiller', 'askar', 'brasserie-licorne', 'salpa', 'our-future', 'filedrop']
 const card = `
-  .chrome, .skip-link, .next-proof, article > :not(header):not(.frame), header > p { display: none !important }
+  .chrome, .skip-link, .next-proof, article > :not(header):not(.frame), header > p, .case-gist { display: none !important }
   main { padding: 0 !important }
   article { grid-template-columns: 1fr 1.15fr !important; align-items: center; align-content: center; column-gap: 56px !important; height: 630px; padding: 0 56px !important; box-sizing: border-box }
   article > header { grid-column: 1 !important; grid-row: 1; gap: 20px }
