@@ -43,6 +43,7 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
 | [D-035](#d-035) | Pas de WebGL sur un rendu logiciel, et un filet pour les appareils lents | 4 | adoptée |
 | [D-036](#d-036) | Un seul canvas, ancré dans le document | 4 | adoptée |
 | [D-037](#d-037) | Sans WebGL, le nom est imprimé en CSS, pas par une image | 4 | adoptée, révise D-012 |
+| [D-067](#d-067) | Le site se repositionne : Web & 3D Engineer, la livraison en preuve, plus de CV | 5 | adoptée, remplace D-005 et D-006 |
 
 ---
 
@@ -1106,3 +1107,17 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
   - JS du HTML de la home : 215,0 → 215,1 KB. Chunk de la variante : 18,9-19,3 → 19,5-19,9 KB gzip. Atlas : +86,4 KB après le `load`.
   - Lighthouse : à mesurer par Minh.
 - **Vérifié** : `tsc` propre, Vitest 204/204 (dont 10 pour la mise en page), Playwright 292 réussis et 9 ignorés. Captures à 1440 et 390 : au repos, en battement, Backstage, reduced motion.
+
+## D-067
+
+**Le site se repositionne : « Web & 3D Engineer », la livraison en preuve, plus de CV (30/12/2026).** Demande de Minh. Remplace D-005 (« Creative Developer ») et D-006 (« Available now », les deux PDF).
+
+- **Le message** : Minh construit des produits web et 3D, et sait aussi cadrer et livrer un projet avec des clients. Le site ne dit plus qu'il cherche un poste. Il ne lui donne pas non plus de titre de gestion de projet.
+- **Hero** : le rôle, puis une phrase. La feuille de la presse (D-065) porte les deux, pour que le nom reste au même endroit au retournement.
+- **Section 03, « How I deliver »** : quatre points, chacun avec sa preuve. Les sections suivantes passent de 04 à 09. Le hero reste le 01 sans numéro affiché.
+- **Projets** : Askar, Brasserie Licorne, Our Future, Wattwiller, Salpa, ART. Chaque étude commence par le rôle, le problème et le résultat. Salpa et ART n'ont que le rôle : aucun fait écrit pour le reste.
+- **FileDrop** : « Additional case study », hors des projets choisis. Son lien retour mène à `/work` : l'ancre `#work-filedrop` n'existait pas.
+- **Les CV** : retirés à la demande de Minh, PDF compris (ils portaient son numéro de téléphone). Les deux adresses redirigent en 308 vers la section À propos. Les chiffres tirés du CV gardent leur source dans le code, mais la page ne la montre plus. L'événement `cv_download` disparaît.
+- **« ~60 projets clients »** devient « projets sur le starter partagé », ce que dit la source.
+- **Fin du master** : octobre ou novembre selon les documents, donc « à l'automne » en attendant la réponse de Minh.
+- **Impact perf** : une section de HTML statique en plus, un îlot client en moins (`TrackedLink`), aucune dépendance. Lighthouse à mesurer par Minh.
