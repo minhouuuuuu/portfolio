@@ -75,6 +75,17 @@ function rectOf(el: Element): Rect {
   return { x: r.left, y: r.top, width: r.width, height: r.height }
 }
 
+/**
+ * The top of an element in the document as laid out, without transforms: the
+ * parallax moves a card further the further it is from the screen's centre,
+ * and lets go of it once it gets there.
+ */
+function layoutTop(el: HTMLElement): number {
+  let top = 0
+  for (let e: Element | null = el; e instanceof HTMLElement; e = e.offsetParent) top += e.offsetTop
+  return top
+}
+
 /** The box of an element's text itself, not of its block. */
 function textRect(el: Element): Rect {
   const range = document.createRange()
@@ -385,7 +396,7 @@ export function landHandoff(slug: string, direction: Direction, box: HTMLElement
       // case study: bring it to the middle, under the veil.
       if (direction === 'out') {
         const r = rectOf(box)
-        if (f.center || r.y + r.height < 0 || r.y > innerHeight) scrollTo({ top: scrollY + r.y + r.height / 2 - innerHeight / 2, behavior: 'instant' })
+        if (f.center || r.y + r.height < 0 || r.y > innerHeight) scrollTo({ top: layoutTop(box) + box.offsetHeight / 2 - innerHeight / 2, behavior: 'instant' })
       }
       const seconds = motion ? handoffTiming.flight : duration.fadeReduced
       const ms = seconds * 1000
