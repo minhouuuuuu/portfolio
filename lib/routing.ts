@@ -25,7 +25,7 @@ const reserved = locales.join('|')
 /**
  * The bare URL is English. Rewrites rather than redirects, so the address
  * stays bare. `afterFiles` runs after public files and static routes, so
- * /CV_NGUYEN_EN.pdf, /sitemap.xml or /opengraph-image are never rewritten,
+ * /og/home-en.jpg, /sitemap.xml or /opengraph-image are never rewritten,
  * and before dynamic routes, so /work reaches [lang] as /en/work rather than
  * matching [lang] = "work" (spike of D-016).
  */
@@ -48,6 +48,9 @@ export const homeRewrites: Rewrite[] = [{ source: '/', destination: `/${defaultL
  * WebGPU pages into the Press Room (slice S6a); each has a page there.
  */
 export const redirects: Redirect[] = [
+  // The CVs are gone (D-067); links already sent lead to the About section.
+  { source: '/CV_NGUYEN_EN.pdf', destination: '/#about', permanent: true },
+  { source: '/CV_NGUYEN.pdf', destination: '/fr#about', permanent: true },
   { source: '/projects/:slug', destination: '/work/:slug', permanent: true },
   { source: '/donut', destination: '/lab/donut', permanent: true },
   { source: '/performancetest', destination: '/lab/flow-globe', permanent: true },

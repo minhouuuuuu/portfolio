@@ -6,7 +6,7 @@ import { localePath, type Dictionary, type Lang } from '@/lib/i18n'
 import { cx } from '@/lib/design/cx'
 import { ProofsMotion } from './ProofsMotion'
 
-// 03, the Proofs (BRIEF §03): the six projects as sheets pinned on the wall,
+// 04, the Proofs (BRIEF §03): the six projects as sheets pinned on the wall,
 // off a straight grid, each at one of three depths for the parallax. Every
 // card is a plain link with its picture in the server HTML; the print, the
 // parallax and the handoff come with ProofsMotion.
@@ -44,7 +44,7 @@ export function Proofs({ lang, t, motionLabels }: { lang: Lang; t: Dictionary['p
       {/* The old site's anchor, kept for links to /#projects (SITEMAP §3). */}
       <span id="projects" aria-hidden="true" />
       <header className="grid-page mb-16 gap-y-4">
-        <Eyebrow index="03" className="col-span-full">
+        <Eyebrow index="04" className="col-span-full">
           {t.eyebrow}
         </Eyebrow>
         <h2 id="work-title" className="serif col-span-full m-0 text-h2">

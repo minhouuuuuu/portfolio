@@ -3,7 +3,7 @@ import { Link } from '@/components/primitives/Link'
 import { Sorts } from '@/components/primitives/Sorts'
 import { HanoiClock } from '@/components/relief/HanoiClock'
 import { Seal } from '@/components/relief/Seal'
-import { cv, person } from '@/content/site'
+import { person } from '@/content/site'
 import { getDictionary, localePath, type Lang } from '@/lib/i18n'
 import { isPublished } from '@/lib/seo'
 import { LangSwitch } from './LangSwitch'
@@ -82,21 +82,6 @@ export function SiteChrome({ lang }: { lang: Lang }) {
                 {person.email}
               </Link>
             </p>
-          </section>
-          <section aria-labelledby="menu-cv">
-            <h2 id="menu-cv" className="menu-meta-label">
-              {t.contact.cv}
-            </h2>
-            <ul>
-              {(['en', 'fr'] as const).map((l) => (
-                <li key={l}>
-                  <Link variant="ui" className="menu-meta-link" href={cv[l]} hrefLang={l} type="application/pdf">
-                    <Sorts>{`${t.contact.cv} ${l.toUpperCase()}`}</Sorts>
-                    <span className="sr-only"> {t.contact.pdf}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
           </section>
           <section aria-labelledby="menu-elsewhere">
             <h2 id="menu-elsewhere" className="menu-meta-label">

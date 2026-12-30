@@ -6,15 +6,23 @@ import { expect, test } from '@playwright/test'
 
 const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']
 
-test('the full template has its sections, sourced figures and code excerpt', async ({ page }) => {
+test('the full template has its sections, figures and code excerpt', async ({ page }) => {
   await page.goto('/work/brasserie-licorne')
   for (const id of ['brief', 'craft', 'engineering', 'numbers']) {
     await expect(page.locator(`section[aria-labelledby="${id}-title"]`), id).toHaveCount(1)
   }
   const figures = page.locator('section[aria-labelledby="numbers-title"] dd, section[aria-labelledby="numbers-title"] li')
   expect(await figures.count()).toBeGreaterThan(0)
-  await expect(page.locator('section[aria-labelledby="numbers-title"]')).toContainText(/Source/i)
   await expect(page.locator('figure pre code, figure pre').first()).toContainText('strpos')
+})
+
+test('a case study opens on the role, the problem and the result; figures cite public sources only', async ({ page }) => {
+  await page.goto('/work/wattwiller')
+  await expect(page.locator('.case-gist dt')).toHaveText(['Role', 'Problem', 'Result'])
+  await expect(page.locator('section[aria-labelledby="numbers-title"]')).toContainText(/Source/i)
+  // The CV is no longer on the site (D-067): its figures stand without it.
+  await page.goto('/work/brasserie-licorne')
+  await expect(page.locator('section[aria-labelledby="numbers-title"]')).not.toContainText(/Source|CV,/)
 })
 
 test('the short template keeps to the pictures and the facts', async ({ page }) => {
@@ -36,12 +44,12 @@ test('the case study describes itself as a CreativeWork by the site owner', asyn
 test('Next work leads to the next project, and the last to the first', async ({ page }) => {
   await page.goto('/work/brasserie-licorne')
   const next = page.getByRole('navigation', { name: 'Next work' })
-  await next.getByRole('link', { name: /SALPA/ }).click()
-  await expect(page).toHaveURL(/\/work\/salpa$/)
-  await page.goto('/fr/work/our-future')
-  await expect(page.getByRole('navigation', { name: 'Projet suivant' }).getByRole('link', { name: /ART/ }).first()).toHaveAttribute(
+  await next.getByRole('link', { name: /OUR FUTURE/ }).click()
+  await expect(page).toHaveURL(/\/work\/our-future$/)
+  await page.goto('/fr/work/art')
+  await expect(page.getByRole('navigation', { name: 'Projet suivant' }).getByRole('link', { name: /ASKAR/ }).first()).toHaveAttribute(
     'href',
-    '/fr/work/art',
+    '/fr/work/askar',
   )
 })
 

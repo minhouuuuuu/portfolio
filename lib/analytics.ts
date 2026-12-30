@@ -12,7 +12,6 @@ import { track as vercelTrack } from '@vercel/analytics'
 export type AnalyticsEvent =
   | { name: 'scroll_past_hero' }
   | { name: 'case_study_open'; slug: string }
-  | { name: 'cv_download'; locale: string }
   /** copy: the address went to the clipboard; mailto: the mail app opened. */
   | { name: 'contact_click'; method: 'copy' | 'mailto' }
   | { name: 'lab_enter' }

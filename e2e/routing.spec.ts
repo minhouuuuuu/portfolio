@@ -30,13 +30,23 @@ test('/en redirects permanently to the bare URL', async ({ request }) => {
 
 test('files and unknown URLs are left alone', async ({ request }) => {
   const expectations: [string, number][] = [
-    ['/CV_NGUYEN_EN.pdf', 200],
-    ['/CV_NGUYEN.pdf', 200],
+    ['/og/home-en.jpg', 200],
     ['/nope', 404],
     ['/fr/nope', 404],
     ['/fr/styleguide', 404],
   ]
   for (const [path, status] of expectations) expect((await request.get(path, noFollow)).status(), path).toBe(status)
+})
+
+test('the old CV addresses lead to the About section', async ({ request }) => {
+  for (const [from, to] of [
+    ['/CV_NGUYEN_EN.pdf', '/#about'],
+    ['/CV_NGUYEN.pdf', '/fr#about'],
+  ]) {
+    const res = await request.get(from, noFollow)
+    expect(res.status(), from).toBe(308)
+    expect(res.headers().location, from).toBe(to)
+  }
 })
 
 test('robots.txt keeps the tools out and points to the sitemap', async ({ request }) => {

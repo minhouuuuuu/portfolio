@@ -1,13 +1,12 @@
-import type { Lang } from '@/lib/i18n/config'
 import type { Figure } from './projects'
 
-// Facts about Minh shared by several sections: contact, links, CVs, stats.
+// Facts about Minh shared by several sections: contact, links, stats.
 // Every number carries its source (D-007).
 
 export const person = {
   name: 'Nguyễn Minh',
-  /** The site's title; the CV keeps "Full-Stack Engineer" (D-005). */
-  jobTitle: 'Creative Developer',
+  /** The site's title (D-067). */
+  jobTitle: { en: 'Web & 3D Engineer', fr: 'Développeur web & 3D' },
   /** For searches without diacritics or in Western order (D-004). */
   alternateNames: ['Nguyen Minh', 'Minh Nguyen'],
   email: 'minhstrasbourg@gmail.com',
@@ -21,12 +20,6 @@ export const person = {
   },
 } as const
 
-/** The CVs keep their addresses (D-006). */
-export const cv: Record<Lang, string> = {
-  en: '/CV_NGUYEN_EN.pdf',
-  fr: '/CV_NGUYEN.pdf',
-}
-
 /** The three stats of the Colophon (D-007), at their value from the SSR on. */
 export const stats: Figure[] = [
   {
@@ -37,7 +30,7 @@ export const stats: Figure[] = [
   {
     value: 60,
     prefix: '~',
-    label: { en: 'Client projects', fr: 'Projets clients' },
+    label: { en: 'Projects on the shared starter', fr: 'Projets sur le starter partagé' },
     source: { doc: 'cv-2026-12', at: 'Izhak Interact: shared codebase behind ~60 client projects' },
   },
   {
@@ -62,4 +55,4 @@ export const labMetrics = {
 } as const
 
 /** Last change to the home's content, for the sitemap (ISO date). */
-export const homeUpdated = '2026-12-17'
+export const homeUpdated = '2026-12-30'

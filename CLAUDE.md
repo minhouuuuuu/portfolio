@@ -60,6 +60,6 @@ Refonte « RELIEF » sur la branche `redesign/relief`. Source complète : [docs/
 - Budgets tenus, mesures dans `docs/redesign/QA.md`.
 - Testé sur Chrome, Safari macOS et iOS, Firefox, un Android milieu de gamme ; fallback WebGL2 et tier low vérifiés.
 - Testé en reduced-motion, reduced-transparency, contrast-more, no-JS et clavier seul.
-- 301 des anciennes routes (`/projects/*`, `/donut`, `/performancetest`) ; CV EN et FR téléchargeables.
+- 301 des anciennes routes (`/projects/*`, `/donut`, `/performancetest`) ; anciennes adresses des CV vers À propos (D-067, plus de CV sur le site).
 - Une trace Performance de la home **lue**, avec les 3 plus gros coûts du main thread expliqués.
 - Auto-évaluation Awwwards notée sur 10 et justifiée avant de présenter : Design 40 %, Usability 30 % (un projet en moins de 2 clics, l'email en 1 clic), Creativity 20 % (au moins 3 interactions jamais vues), Content 10 % (histoires vraies, chiffres réels).

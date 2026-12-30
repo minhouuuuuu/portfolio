@@ -46,14 +46,13 @@ test.describe('the menu', () => {
     await expect(page).toHaveURL(/\/#about$/)
   })
 
-  test('has the links, the email and the CVs, without axe violations', async ({ page }) => {
+  test('has the links and the email, without axe violations', async ({ page }) => {
     await page.goto('/')
     await page.getByRole('button', { name: 'Menu' }).click()
     const dialog = page.getByRole('dialog', { name: 'Menu' })
     for (const name of ['Work', 'Lab', 'About', 'Contact']) await expect(dialog.getByRole('link', { name, exact: true })).toBeVisible()
     await expect(dialog.getByRole('link', { name: 'minhstrasbourg@gmail.com' })).toHaveAttribute('href', 'mailto:minhstrasbourg@gmail.com')
-    await expect(dialog.getByRole('link', { name: 'CV EN (PDF)' })).toHaveAttribute('href', '/CV_NGUYEN_EN.pdf')
-    await expect(dialog.getByRole('link', { name: 'CV FR (PDF)' })).toHaveAttribute('href', '/CV_NGUYEN.pdf')
+    await expect(dialog.getByRole('link', { name: /CV/ })).toHaveCount(0)
     // Let the sheet finish arriving before axe reads the colours.
     await page.waitForTimeout(1000)
     const { violations } = await new AxeBuilder({ page }).include('#site-menu').withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()

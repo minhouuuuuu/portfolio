@@ -22,7 +22,7 @@ export function Errata({ lang, t }: { lang: Lang; t: Dictionary['errata'] }) {
   return (
     <section id="errata" aria-labelledby="errata-title" className="py-section">
       <header className="grid-page mb-16 gap-y-4">
-        <Eyebrow index="05" className="col-span-full">
+        <Eyebrow index="06" className="col-span-full">
           {t.eyebrow}
         </Eyebrow>
         <h2 id="errata-title" className="serif col-span-full m-0 max-w-[18ch] text-h2">

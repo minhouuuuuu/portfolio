@@ -15,7 +15,7 @@ export function PressRoom({ lang, t }: { lang: Lang; t: Dictionary['lab'] }) {
   return (
     <section id="lab" aria-labelledby="lab-title" className="py-section">
       <header className="grid-page mb-16 gap-y-4">
-        <Eyebrow index="04" className="col-span-full">
+        <Eyebrow index="05" className="col-span-full">
           {t.eyebrow}
         </Eyebrow>
         <h2 id="lab-title" className="serif col-span-full m-0 text-h2">

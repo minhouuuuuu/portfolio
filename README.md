@@ -1,6 +1,6 @@
 # Portfolio — Nguyen Minh
 
-Portfolio de développeur créatif construit avec **Next.js 16** (App Router) et **React 19**.
+Portfolio de développeur web & 3D construit avec **Next.js 16** (App Router) et **React 19**.
 L'objectif : dépasser la simple page de présentation pour livrer une expérience interactive,
 performante et bilingue (FR / EN), avec des animations et des simulations écrites à la main.
 

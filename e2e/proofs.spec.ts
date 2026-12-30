@@ -4,7 +4,7 @@ import { expect, test, type Page } from '@playwright/test'
 // Slice S3: the Foreword, the Proofs, the minimal case study and the handoff
 // between them (D-038).
 
-const SLUGS = ['art', 'wattwiller', 'askar', 'brasserie-licorne', 'salpa', 'our-future']
+const SLUGS = ['askar', 'brasserie-licorne', 'our-future', 'wattwiller', 'salpa', 'art']
 const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']
 
 const proofLink = (page: Page, slug: string) => page.locator(`#work-${slug} h3 a`)

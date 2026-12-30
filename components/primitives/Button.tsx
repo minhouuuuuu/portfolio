@@ -3,7 +3,7 @@ import type { ComponentPropsWithoutRef, ReactNode } from 'react'
 import { cx } from '@/lib/design/cx'
 import { Sorts } from './Sorts'
 
-// An action, or a link that reads as one (the CV download). It renders a
+// An action, or a link that reads as one. It renders a
 // <button>, a client-side link for internal pages, or a plain <a> for files
 // and other sites. Pressing gives a little (the `press` utility, tokens from
 // lib/motion.ts); the focus ring is the global one.

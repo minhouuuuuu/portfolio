@@ -1,8 +1,8 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 
-// Section 08, Contact (slice S10): the email in one click, the CVs in one
-// click, the Hanoi clock and the analytics events.
+// Section 09, Contact (slice S10): the email in one click,
+// the Hanoi clock and the analytics events.
 
 const EMAIL = 'minhstrasbourg@gmail.com'
 
@@ -55,35 +55,19 @@ test.describe('contact', () => {
     await expect.poll(width).toBeGreaterThan(idle + 10)
   })
 
-  test('the CVs are one click away, in both languages, and the click is counted', async ({ page }) => {
-    await page.goto('/')
-    const cvs = page.locator('#contact').getByRole('link', { name: /^CV (EN|FR)/ })
-    await expect(cvs).toHaveCount(2)
-    await expect(cvs.nth(0)).toHaveAttribute('href', '/CV_NGUYEN_EN.pdf')
-    await expect(cvs.nth(1)).toHaveAttribute('href', '/CV_NGUYEN.pdf')
-    for (const href of ['/CV_NGUYEN_EN.pdf', '/CV_NGUYEN.pdf']) {
-      const res = await page.request.get(href)
-      expect(res.status()).toBe(200)
-      expect(res.headers()['content-type']).toContain('application/pdf')
-    }
-    // Follow the link without leaving the page: the event fires on click.
-    await page.route('**/*.pdf', (route) => route.fulfill({ status: 204 }))
-    await cvs.nth(1).click()
-    await expect.poll(() => events(page)).toContainEqual({ name: 'cv_download', data: { locale: 'fr' } })
-  })
-
-  test('the French page puts the French CV first, with the status and the clock', async ({ page }) => {
+  test('the French page has the status, the clock and where Minh is based, and no CV', async ({ page }) => {
     await page.goto('/fr')
     const section = page.locator('#contact')
-    await expect(section.getByRole('link', { name: /^CV (EN|FR)/ }).first()).toHaveAttribute('href', '/CV_NGUYEN.pdf')
-    await expect(section.getByText('Auparavant chez Izhak Interact · Disponible dès maintenant')).toBeVisible()
+    await expect(section.getByRole('link', { name: /CV/ })).toHaveCount(0)
+    await expect(section.getByText('Auparavant chez Izhak Interact', { exact: true })).toBeVisible()
+    await expect(section.getByText('Basé à Hanoï (GMT+7). Toujours partant pour parler web, 3D et gestion de projet.')).toBeVisible()
     await expect(section.getByText(/^Il est \d\d:\d\d à Hanoï\./)).toBeVisible()
   })
 
   test('shows the status, the time in Hanoi and the socials', async ({ page }) => {
     await page.goto('/')
     const section = page.locator('#contact')
-    await expect(section.getByText('Previously at Izhak Interact · Available now')).toBeVisible()
+    await expect(section.getByText('Previously at Izhak Interact', { exact: true })).toBeVisible()
     await expect(section.getByText(/^It's \d\d:\d\d in Hanoi\.$/)).toBeVisible()
     for (const name of ['GitHub', 'LinkedIn', 'Instagram']) await expect(section.getByRole('link', { name: new RegExp(`^${name}`) })).toBeVisible()
     await expect(section.getByRole('link', { name: 'Open in your mail app' })).toHaveAttribute('href', `mailto:${EMAIL}`)
@@ -127,15 +111,14 @@ test.describe('contact under reduced motion', () => {
 test.describe('contact without JavaScript', () => {
   test.use({ javaScriptEnabled: false })
 
-  test('the email is a mailto link, the CVs are plain links, the sentence needs no clock', async ({ page }) => {
+  test('the email is a mailto link, the sentence needs no clock', async ({ page }) => {
     await page.goto('/')
     const section = page.locator('#contact')
     const email = section.getByRole('link', { name: EMAIL, exact: true })
     await expect(email).toHaveAttribute('href', `mailto:${EMAIL}`)
     // No "Copy" promise when nothing can copy.
     await expect(section.locator('.copy-email-state')).toBeHidden()
-    await expect(section.getByRole('link', { name: /^CV EN/ })).toHaveAttribute('href', '/CV_NGUYEN_EN.pdf')
-    await expect(section.getByRole('link', { name: /^CV FR/ })).toHaveAttribute('href', '/CV_NGUYEN.pdf')
-    await expect(section.getByText('I live in Hanoi (GMT+7).')).toBeVisible()
+    await expect(section.getByText('Hanoi is 7 hours ahead of UTC.')).toBeVisible()
+    await expect(section.getByText('Based in Hanoi (GMT+7). Happy to talk about web, 3D and delivery.')).toBeVisible()
   })
 })
