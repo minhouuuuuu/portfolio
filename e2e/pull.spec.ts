@@ -105,7 +105,7 @@ for (const [gesture, act] of [
     await expect(page.locator('.pull-turn')).toHaveCount(0)
   })
 
-test('the LCP stays the name of the first paint, in type', async ({ page }) => {
+test('the LCP stays the text of the first paint, in type', async ({ page }) => {
   await always(page)
   await page.addInitScript(() => {
     const w = window as unknown as { __lcp: { at: number; tag: string; image: boolean }[] }
@@ -123,7 +123,8 @@ test('the LCP stays the name of the first paint, in type', async ({ page }) => {
     fcp: performance.getEntriesByType('paint').find((e) => e.name === 'first-contentful-paint')!.startTime,
   }))
   expect(lcp.image).toBe(false)
-  expect(lcp.tag).toBe('line')
+  // The name, or on a phone the sentence under it (D-067): both are in the first paint.
+  expect(['line', 'hero-line']).toContain(lcp.tag)
   // Nothing the intro adds later outgrows it: not the ink, its mask or the block.
   expect(lcp.at - fcp).toBeLessThan(20)
 })

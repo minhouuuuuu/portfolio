@@ -1120,4 +1120,6 @@ Une décision remplacée reste dans le journal. On ajoute une nouvelle entrée e
 - **Les CV** : retirés à la demande de Minh, PDF compris (ils portaient son numéro de téléphone). Les deux adresses redirigent en 308 vers la section À propos. Les chiffres tirés du CV gardent leur source dans le code, mais la page ne la montre plus. L'événement `cv_download` disparaît.
 - **« ~60 projets clients »** devient « projets sur le starter partagé », ce que dit la source.
 - **Fin du master** : octobre ou novembre selon les documents, donc « à l'automne » en attendant la réponse de Minh.
+- **Retour vers une carte** : le centrage lisait la position de la carte avec son décalage de parallaxe et la posait 140 à 285 px trop bas (déjà vrai avant, visible avec le nouvel ordre). `lib/handoff.ts` lit maintenant la position de mise en page.
+- **LCP** : sur mobile, l'élément LCP peut être la phrase du hero au lieu du nom. C'est du texte du premier rendu, vérifié par `pull.spec.ts`.
 - **Impact perf** : une section de HTML statique en plus, un îlot client en moins (`TrackedLink`), aucune dépendance. Lighthouse à mesurer par Minh.
