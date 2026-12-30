@@ -101,7 +101,7 @@ describe('socialMeta', () => {
 describe('personJsonLd', () => {
   it('names the person with and without diacritics, in each language', () => {
     const en = personJsonLd('en')
-    expect(en).toMatchObject({ '@type': 'Person', name: 'Nguyễn Minh', alternateName: ['Nguyen Minh', 'Minh Nguyen'], jobTitle: 'Creative Developer', url: 'https://nguyen-minh.dev' })
+    expect(en).toMatchObject({ '@type': 'Person', name: 'Nguyễn Minh', alternateName: ['Nguyen Minh', 'Minh Nguyen'], jobTitle: 'Web & 3D Engineer', url: 'https://nguyen-minh.dev' })
     expect(personJsonLd('fr')).toMatchObject({ url: 'https://nguyen-minh.dev/fr', address: { addressLocality: 'Hanoï', addressCountry: 'VN' } })
   })
 

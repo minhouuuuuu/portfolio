@@ -108,7 +108,7 @@ export const caseStudies: readonly CaseStudy[] = [
         "Le plus grave, c'était une faille de sécurité que j'avais moi-même créée lors d'une passe de certification précédente. Les règles de sécurité Firebase exigeaient `request.auth.uid`, mais l'authentification passait par Clerk et rien ne reliait les deux : chaque requête Firestore arrivait anonyme. Le dépôt n'avait ni `firebase.json` ni `.firebaserc`, donc les règles étaient des fichiers dans le code, jamais déployés. Et mon propre dossier de certification affirmait par écrit que le contrôle d'accès (OWASP A01) était traité.",
       ],
     },
-    forWho: { en: "Anyone checking whether I can find and close a real security hole in code I wrote myself while believing it was fine. It's also my answer to feedback from a scale-up engineer who screens candidates: side projects matter less than showing you can read inherited decisions, justify priorities and stay pragmatic. Auditing my own old work made me do all three.", fr: "Quiconque veut savoir si je sais trouver et refermer une vraie faille dans du code que j'ai écrit en le croyant correct. C'est aussi ma réponse au retour d'un ingénieur de scale-up qui fait passer des entretiens : les side projects comptent moins que la capacité à lire des décisions héritées, justifier des priorités et rester pragmatique. Auditer mon ancien travail m'a obligé à faire les trois." },
+    forWho: { en: "Anyone checking whether I can find and close a real security hole in code I wrote myself while believing it was fine.", fr: "Quiconque veut savoir si je sais trouver et refermer une vraie faille dans du code que j'ai écrit en le croyant correct." },
     craft: [
 
     ],

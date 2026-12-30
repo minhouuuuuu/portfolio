@@ -13,11 +13,12 @@ import { PullScript } from './PullScript'
 // leaves alone what it did not render.
 
 export function PullIntro({ lang }: { lang: Lang }) {
-  const role = getDictionary(lang).hero.role.replace(/&/g, '&amp;').replace(/"/g, '&quot;')
+  const { hero } = getDictionary(lang)
+  const attr = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;')
   const back =
     '<div class="pull-side pull-back">' +
     '<div class="pull-plate"><p class="pull-name pull-blind" lang="vi"><span class="line" data-text="Nguyễn"></span><span class="line" data-text="Minh"></span></p></div>' +
-    `<div class="hero-meta ui"><p data-text="${role}"></p></div>` +
+    `<div class="hero-meta ui"><p data-text="${attr(hero.role)}"></p><p class="hero-line" data-text="${attr(hero.line)}"></p></div>` +
     '</div>' +
     '<p class="print-run mono" data-visible="true">PRINT RUN <span>000</span>/100</p>'
   return (

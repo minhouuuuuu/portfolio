@@ -46,7 +46,7 @@ export function Route({ lang, t }: { lang: Lang; t: Dictionary['route'] }) {
       <div className="route-frame">
         <div className="route-head grid-page gap-y-10">
           <header className="col-span-full grid content-start gap-4 md:col-span-5">
-            <Eyebrow index="06">{t.eyebrow}</Eyebrow>
+            <Eyebrow index="07">{t.eyebrow}</Eyebrow>
             <h2 id="route-title" className="serif m-0 text-h2">
               {t.title}
             </h2>

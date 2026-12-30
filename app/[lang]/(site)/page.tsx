@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { Errata } from '@/components/home/Errata'
 import { Contact } from '@/components/home/Contact'
 import { Colophon } from '@/components/home/Colophon'
+import { Delivery } from '@/components/home/Delivery'
 import { Foreword } from '@/components/home/Foreword'
 import { PressRoom } from '@/components/home/PressRoom'
 import { Proofs } from '@/components/home/Proofs'
@@ -38,12 +39,13 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
       <HeroShell lang={lang} variant={hero.variant} display={hero.display} settings={settings} />
       <PullIntro lang={lang} />
       <Foreword t={t.foreword} />
+      <Delivery t={t.delivery} />
       <Proofs lang={lang} t={t.proofs} motionLabels={{ open: t.proofs.open }} />
       <PressRoom lang={lang} t={t.lab} />
       <Errata lang={lang} t={t.errata} />
       <Route lang={lang} t={t.route} />
-      <Colophon lang={lang} t={t.colophon} pdf={t.contact.pdf} />
-      <Contact lang={lang} t={t.contact} externalHint={t.chrome.externalHint} />
+      <Colophon lang={lang} t={t.colophon} />
+      <Contact t={t.contact} externalHint={t.chrome.externalHint} />
     </>
   )
 }

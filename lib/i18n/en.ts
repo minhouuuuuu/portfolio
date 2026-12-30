@@ -4,13 +4,13 @@
 
 export const en = {
   meta: {
-    title: 'Nguyễn Minh · Creative Developer in Hanoi',
+    title: 'Nguyễn Minh · Web & 3D Engineer in Hanoi',
     description:
-      'Nguyễn Minh, creative developer based in Hanoi. Motion and WebGL in React and Next.js, and the unglamorous side too: data imports, tests and production monitoring.',
-    ogDescription: 'Creative developer in Hanoi. Case studies that show the decisions behind each project.',
+      'Web and 3D engineer in Hanoi. React, TypeScript, Three.js, and project delivery: scoping, risks, validation. English, French, Vietnamese.',
+    ogDescription: 'I build web and 3D products, and help teams deliver them.',
     ogLocale: 'en_US',
     /** What the home's card shows, for those who can't see it. */
-    ogImageAlt: 'The name Nguyễn Minh pressed into paper, with a red NM seal, and the words Creative Developer · Hanoi.',
+    ogImageAlt: 'The name Nguyễn Minh pressed into paper, with a red NM seal, and the words Web & 3D Engineer · Hanoi. I build web and 3D products, and help teams deliver them.',
   },
   chrome: {
     skip: 'Skip to content',
@@ -59,19 +59,17 @@ export const en = {
   },
   contact: {
     email: 'Email',
-    cv: 'CV',
-    pdf: '(PDF)',
     elsewhere: 'Elsewhere',
     /** Section 08 of the home (slice S10). */
     eyebrow: 'Imprint',
-    title: 'Have a site to build, or a team that needs a creative developer? Write to me.',
-    /** D-006. */
-    status: 'Previously at Izhak Interact · Available now',
-    terms: 'Remote, full-time or freelance.',
+    title: 'Have a web or 3D project in mind? Write to me.',
+    /** D-067. */
+    status: 'Previously at Izhak Interact',
+    terms: 'Based in Hanoi (GMT+7). Happy to talk about web, 3D and delivery.',
     /** {time} is the time in Hanoi, HH:MM. */
     time: "It's {time} in Hanoi.",
     /** Before the clock is known, and without JavaScript. */
-    timeFallback: 'I live in Hanoi (GMT+7).',
+    timeFallback: 'Hanoi is 7 hours ahead of UTC.',
     copy: 'Copy',
     copied: 'Copied',
     /** Read out by screen readers once the address is on the clipboard. */
@@ -93,7 +91,8 @@ export const en = {
     hold: 'Hold',
   },
   hero: {
-    role: 'Creative Developer · Hanoi',
+    role: 'Web & 3D Engineer · Hanoi',
+    line: 'I build web and 3D products, and help teams deliver them.',
     hold: 'Hold Space to press the plate',
     tilt: 'Light with tilt',
   },
@@ -102,8 +101,23 @@ export const en = {
     title: 'From the scroll animation to the cron job.',
     body: [
       'I build what moves on the screen, and what keeps it running behind: data imports, tests, monitoring in production.',
+      'Before writing any code for Askar, I rated nine risks and estimated 36 person-days.',
       'Each project below says what I decided, and what I would do differently.',
     ],
+  },
+  /** Section 03: how Minh delivers, each point with its proof (D-067). */
+  delivery: {
+    /** Setting a press up before the run. */
+    eyebrow: 'Make-ready',
+    title: 'How I deliver',
+    items: [
+      { title: 'Scope before building.', proof: 'Askar: stakeholder map, 9 risks rated by criticality, MoSCoW scope, 36 person-days estimated with budget.' },
+      { title: 'Decide with the people concerned.', proof: 'BDR Thermea: co-ran a 5-day Design Sprint with 6 stakeholders; the leaner prototype was approved for production.' },
+      { title: 'Prove that it works.', proof: 'Two years of validation plans, test reports and defect tickets in English, with a team in the Netherlands.' },
+      { title: 'Admit what was wrong.', proof: 'Deleted 1,501 lines of my own API integration 13 days after release.' },
+    ],
+    /** The link of the last item, to section 06. */
+    errata: 'Read the Errata',
   },
   proofs: {
     eyebrow: 'Works',
@@ -116,6 +130,10 @@ export const en = {
   work: {
     back: 'Back to the works',
     role: 'Role',
+    problem: 'Problem',
+    result: 'Result',
+    /** Over a case study outside the Selected work (FileDrop). */
+    additional: 'Additional case study',
     year: 'Year',
     credit: 'Made',
     stack: 'Stack',
@@ -137,7 +155,6 @@ export const en = {
     },
     /** Where each number comes from (content/projects.ts, Source). */
     sources: {
-      'cv-2026-12': 'CV, December 2026',
       'case-study': 'This case study',
       decision: 'Decision log',
     },
@@ -182,8 +199,8 @@ export const en = {
     failed: 'This experiment could not start in this browser. The picture shows what it draws.',
     sound: 'This one makes sound.',
     tierNote: 'Your GPU is below the tier it needs: it may run slowly.',
-    budget: { fps: 'fps', kb: 'KB', tier: { low: 'any GPU', mid: 'mid GPU', high: 'strong GPU' } },
-    budgetLabel: 'Budget',
+    budget: { fps: 'fps measured', kb: 'KB', tier: { low: 'any GPU', mid: 'mid GPU', high: 'strong GPU' } },
+    budgetLabel: 'What it costs',
     stack: 'Stack',
     use: 'How to use it',
     poster: 'A still of the experiment',
@@ -201,7 +218,7 @@ export const en = {
   route: {
     eyebrow: 'Itinerary',
     title: 'Strasbourg to Hanoi',
-    intro: 'I’m Vietnamese. I spent eight years in France, in Strasbourg, and I now live in Hanoi. These are the stops in between, as my CV lists them.',
+    intro: 'I’m Vietnamese. I spent eight years in France, in Strasbourg, and I now live in Hanoi. The stops below start with my degree, in 2021.',
     distance: 'km as the crow flies',
     distanceNote: 'The great-circle distance between the two city centres, worked out from their coordinates.',
     clocks: 'Local time',
@@ -227,7 +244,7 @@ export const en = {
       },
       hanoi: {
         title: 'Hanoi',
-        body: 'The work-study ended in September 2026 and the Master’s in October. I live in Hanoi now and can start right away.',
+        body: 'The work-study ended in September 2026, and the Master’s that autumn. I now live in Hanoi.',
       },
     },
   },
@@ -240,7 +257,7 @@ export const en = {
       'I’m Minh, from Vietnam. I spent eight years in Strasbourg, France, and now live in Hanoi.',
       'Until September 2026 I was a creative front-end developer at Izhak Interact, an agency in Strasbourg. Before that, I spent two years at BDR Thermea as a front-end developer and test engineer, so I tend to start with how a feature can fail.',
       'I studied web development at the University of Strasbourg, then did a work-study Master’s in software development at Ynov Strasbourg.',
-      'I speak Vietnamese, French and English. I’m available now, for remote work from anywhere.',
+      'I speak Vietnamese, French and English. Happy to talk about web, 3D and delivery.',
     ],
     statsLabel: 'In figures',
     madeLabel: 'How this site is made',
@@ -254,7 +271,7 @@ export const en = {
     js: 'JavaScript loaded',
     ms: 'ms',
     kb: 'KB',
-    lab: 'Figures from the last lab run, on a simulated phone. 60 fps is the target.',
+    lab: 'Figures from the last lab run, on a simulated phone. 60 fps is this site’s target, not a measurement.',
     live: 'Measured in your browser, on this visit.',
     /** After a figure this browser cannot measure, which keeps the lab one. */
     labTag: '(lab)',
@@ -266,9 +283,8 @@ export const en = {
       /** Only shown once the line can move. */
       hint: 'Drag the line, or use the arrow keys.',
       oldAlt: 'The old home page: the name in white capitals on black, lime wireframe shapes, and the title Product Engineer.',
-      newAlt: 'This home page: the name Nguyễn Minh pressed into pale paper, with a red NM seal and the words Creative Developer · Hanoi.',
+      newAlt: 'This home page: the name Nguyễn Minh pressed into pale paper, with a red NM seal and the words Web & 3D Engineer · Hanoi.',
     },
-    cv: 'The rest is in my CV',
   },
 }
 

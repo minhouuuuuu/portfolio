@@ -1,15 +1,14 @@
 import Image from 'next/image'
 import type { CSSProperties } from 'react'
 import { Eyebrow } from '@/components/primitives/Eyebrow'
-import { Link } from '@/components/primitives/Link'
 import { Seal } from '@/components/relief/Seal'
-import { cv, labMetrics, stats } from '@/content/site'
+import { labMetrics, stats } from '@/content/site'
 import type { Dictionary, Lang } from '@/lib/i18n'
 import { ImageCompare } from './ImageCompare'
 import { PrintedAt } from './PrintedAt'
 import { StatRoll } from './StatRoll'
 
-// 07, the Colophon (BRIEF §07): who made the site and how. The portrait is
+// 08, the Colophon (BRIEF §07): who made the site and how. The portrait is
 // printed on the paper, with the seal stamped on its corner (D-055). The three stats are in the
 // server HTML at their real value (D-007); StatRoll only rolls them into
 // place when they come into view. "Printed at" shows the last lab run until
@@ -20,11 +19,11 @@ function figure(value: (typeof stats)[number]['value'], prefix = '') {
   return prefix + (typeof value === 'number' ? String(value) : value.join('–'))
 }
 
-export function Colophon({ lang, t, pdf }: { lang: Lang; t: Dictionary['colophon']; pdf: string }) {
+export function Colophon({ lang, t }: { lang: Lang; t: Dictionary['colophon'] }) {
   return (
     <section id="about" aria-labelledby="colophon-title" className="py-section">
       <header className="grid-page mb-16 gap-y-4">
-        <Eyebrow index="07" className="col-span-full">
+        <Eyebrow index="08" className="col-span-full">
           {t.eyebrow}
         </Eyebrow>
         <h2 id="colophon-title" className="serif col-span-full m-0 max-w-[18ch] text-h2">
@@ -54,12 +53,6 @@ export function Colophon({ lang, t, pdf }: { lang: Lang; t: Dictionary['colophon
               {p}
             </p>
           ))}
-          <p className="m-0">
-            <Link href={cv[lang]} hrefLang={lang} type="application/pdf">
-              {t.cv}
-              <span className="sr-only"> {pdf}</span>
-            </Link>
-          </p>
         </div>
       </div>
 

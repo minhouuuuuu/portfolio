@@ -16,8 +16,8 @@ describe('projects', () => {
     for (const slug of slugs) expect(slug).toMatch(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
   })
 
-  it('put the six Proofs in the brief’s order', () => {
-    expect(proofs.map((p) => p.slug)).toEqual(['art', 'wattwiller', 'askar', 'brasserie-licorne', 'salpa', 'our-future'])
+  it('put the six Proofs in the order of D-067', () => {
+    expect(proofs.map((p) => p.slug)).toEqual(['askar', 'brasserie-licorne', 'our-future', 'wattwiller', 'salpa', 'art'])
     expect(proofs.map((p) => p.proof)).toEqual([1, 2, 3, 4, 5, 6])
   })
 
@@ -112,7 +112,7 @@ describe('the Index', () => {
     expect(byYear().map((g) => [g.year, g.entries.map((p) => p.slug)])).toEqual([
       [2026, ['askar', 'our-future', 'donut', 'flow-globe', 'flow-field', 'ascii-fluid', 'physics-particles', 'piano', 'ink-diffusion', 'typeset']],
       [2025, ['brasserie-licorne', 'salpa', 'filedrop']],
-      [2024, ['art', 'wattwiller']],
+      [2024, ['wattwiller', 'art']],
       [2023, ['epic-saas', 'grilli']],
     ])
   })

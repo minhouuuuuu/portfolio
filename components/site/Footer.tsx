@@ -1,7 +1,7 @@
 import NextLink from 'next/link'
 import { Link } from '@/components/primitives/Link'
 import { Sorts } from '@/components/primitives/Sorts'
-import { cv, person } from '@/content/site'
+import { person } from '@/content/site'
 import { getDictionary, localePath, type Lang } from '@/lib/i18n'
 import { isPublished } from '@/lib/seo'
 import { BackstageToggle } from './Backstage'
@@ -58,14 +58,6 @@ export function Footer({ lang }: { lang: Lang }) {
               {person.email}
             </Link>
           </li>
-          {(['en', 'fr'] as const).map((l) => (
-            <li key={l}>
-              <Link variant="ui" href={cv[l]} hrefLang={l} type="application/pdf">
-                <Sorts>{`${t.contact.cv} ${l.toUpperCase()}`}</Sorts>
-                <span className="sr-only"> {t.contact.pdf}</span>
-              </Link>
-            </li>
-          ))}
         </ul>
       </div>
 

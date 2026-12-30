@@ -44,10 +44,11 @@ export function HeroShell({
             </span>
           </span>
         </Name>
-        {/* Only the role in the hero: the status moves to the Contact (D-006). */}
+        {/* What Minh does and where, then for whom (D-067). */}
         {Name === 'h1' ? (
           <div className="hero-meta ui">
             <p>{t.hero.role}</p>
+            <p className="hero-line">{t.hero.line}</p>
           </div>
         ) : null}
         <HeroCanvas variant={variant} settings={settings} labels={{ ...t.hero, cursor: t.cursor.hold }} />

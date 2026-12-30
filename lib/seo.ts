@@ -18,7 +18,7 @@ export interface SitePage {
 }
 
 /** The Press Room's content changed last with slice S6a. */
-const labUpdated = '2026-12-19'
+const labUpdated = '2026-12-30'
 
 /** The Index changes whenever a project does. */
 const workUpdated = projects.map((p) => p.updated).sort().at(-1)!
@@ -126,7 +126,7 @@ export function projectJsonLd(project: Project, lang: Lang) {
   }
 }
 
-/** Who the site is about, as schema.org reads it (D-004, D-005). */
+/** Who the site is about, as schema.org reads it (D-004, D-067). */
 export function personJsonLd(lang: Lang) {
   return {
     '@context': 'https://schema.org',
@@ -135,7 +135,7 @@ export function personJsonLd(lang: Lang) {
     name: person.name,
     alternateName: [...person.alternateNames],
     url: absolute(localePath(lang, '/')),
-    jobTitle: person.jobTitle,
+    jobTitle: person.jobTitle[lang],
     email: `mailto:${person.email}`,
     address: { '@type': 'PostalAddress', addressLocality: person.city[lang], addressCountry: person.country },
     sameAs: Object.values(person.links),

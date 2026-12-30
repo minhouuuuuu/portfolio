@@ -5,13 +5,13 @@ import type { Dictionary } from './en'
 
 export const fr: Dictionary = {
   meta: {
-    title: 'Nguyễn Minh · Creative Developer à Hanoï',
+    title: 'Nguyễn Minh · Développeur web & 3D à Hanoï',
     description:
-      'Nguyễn Minh, creative developer installé à Hanoï. Du motion et du WebGL en React et Next.js, et le côté moins visible aussi : imports de données, tests et suivi en production.',
-    ogDescription: 'Creative developer à Hanoï. Des études de cas qui montrent les décisions derrière chaque projet.',
+      'Développeur web et 3D à Hanoï. React, TypeScript, Three.js et pilotage de projet : cadrage, risques, validation. Français, anglais, vietnamien.',
+    ogDescription: 'Je conçois des produits web et 3D, et j’aide les équipes à les livrer.',
     ogLocale: 'fr_FR',
     /** What the home's card shows, for those who can't see it. */
-    ogImageAlt: 'Le nom Nguyễn Minh imprimé en creux dans le papier, avec un sceau NM rouge, et les mots Creative Developer · Hanoï.',
+    ogImageAlt: 'Le nom Nguyễn Minh imprimé en creux dans le papier, avec un sceau NM rouge, et les mots Développeur web & 3D · Hanoï. Je conçois des produits web et 3D, et j’aide les équipes à les livrer.',
   },
   chrome: {
     skip: 'Aller au contenu',
@@ -57,15 +57,13 @@ export const fr: Dictionary = {
   },
   contact: {
     email: 'E-mail',
-    cv: 'CV',
-    pdf: '(PDF)',
     elsewhere: 'Ailleurs',
     eyebrow: 'Imprint',
-    title: 'Un site à construire, ou une équipe qui cherche un creative developer ? Écrivez-moi.',
-    status: 'Auparavant chez Izhak Interact · Disponible dès maintenant',
-    terms: 'En remote, en CDI ou en freelance.',
+    title: 'Un projet web ou 3D en tête ? Écrivez-moi.',
+    status: 'Auparavant chez Izhak Interact',
+    terms: 'Basé à Hanoï (GMT+7). Toujours partant pour parler web, 3D et gestion de projet.',
     time: 'Il est {time} à Hanoï.',
-    timeFallback: 'J’habite à Hanoï (GMT+7).',
+    timeFallback: 'Hanoï a 7 heures d’avance sur UTC.',
     copy: 'Copier',
     copied: 'Copié',
     announce: 'Adresse e-mail copiée',
@@ -86,7 +84,8 @@ export const fr: Dictionary = {
     hold: 'Maintenir',
   },
   hero: {
-    role: 'Creative Developer · Hanoï',
+    role: 'Développeur web & 3D · Hanoï',
+    line: 'Je conçois des produits web et 3D, et j’aide les équipes à les livrer.',
     hold: 'Maintenez Espace pour presser la plaque',
     tilt: 'Éclairer en inclinant',
   },
@@ -95,8 +94,20 @@ export const fr: Dictionary = {
     title: 'De l’animation au scroll à la tâche cron.',
     body: [
       'Je construis ce qui bouge à l’écran, et ce qui le fait tourner derrière : imports de données, tests, suivi en production.',
+      'Avant d’écrire du code pour Askar, j’ai noté neuf risques et estimé 36 jours-homme.',
       'Chaque projet ci-dessous dit ce que j’ai décidé, et ce que je ferais autrement.',
     ],
+  },
+  delivery: {
+    eyebrow: 'Make-ready',
+    title: 'Ma façon de livrer',
+    items: [
+      { title: 'Cadrer avant de construire.', proof: 'Askar : cartographie des parties prenantes, 9 risques notés par criticité, périmètre MoSCoW, 36 jours-homme estimés avec budget.' },
+      { title: 'Décider avec les personnes concernées.', proof: 'BDR Thermea : Design Sprint de 5 jours co-animé avec 6 parties prenantes ; le prototype le plus simple a été validé pour la production.' },
+      { title: 'Prouver que ça marche.', proof: 'Deux ans de plans de validation, rapports de test et tickets de défaut en anglais, avec une équipe aux Pays-Bas.' },
+      { title: 'Reconnaître ses erreurs.', proof: '1 501 lignes de ma propre intégration d’API supprimées 13 jours après la mise en production.' },
+    ],
+    errata: 'Lire les Errata',
   },
   proofs: {
     eyebrow: 'Projets',
@@ -107,6 +118,9 @@ export const fr: Dictionary = {
   work: {
     back: 'Retour aux projets',
     role: 'Rôle',
+    problem: 'Problème',
+    result: 'Résultat',
+    additional: 'Étude de cas complémentaire',
     year: 'Année',
     credit: 'Réalisé',
     stack: 'Stack',
@@ -127,7 +141,6 @@ export const fr: Dictionary = {
       media: 'Images',
     },
     sources: {
-      'cv-2026-12': 'CV, décembre 2026',
       'case-study': 'Cette étude de cas',
       decision: 'Journal des décisions',
     },
@@ -166,8 +179,8 @@ export const fr: Dictionary = {
     failed: 'Cette expérience n’a pas pu démarrer dans ce navigateur. L’image montre ce qu’elle dessine.',
     sound: 'Celle-ci fait du son.',
     tierNote: 'Votre GPU est en dessous du palier demandé : elle risque d’être lente.',
-    budget: { fps: 'i/s', kb: 'Ko', tier: { low: 'tout GPU', mid: 'GPU moyen', high: 'GPU puissant' } },
-    budgetLabel: 'Budget',
+    budget: { fps: 'i/s mesurées', kb: 'Ko', tier: { low: 'tout GPU', mid: 'GPU moyen', high: 'GPU puissant' } },
+    budgetLabel: 'Ce que ça coûte',
     stack: 'Stack',
     use: 'Comment s’en servir',
     poster: 'Une image de l’expérience',
@@ -184,7 +197,7 @@ export const fr: Dictionary = {
   route: {
     eyebrow: 'Itinerary',
     title: 'De Strasbourg à Hanoï',
-    intro: 'Je suis vietnamien. J’ai passé huit ans en France, à Strasbourg, et je vis maintenant à Hanoï. Voici les étapes entre les deux, telles que mon CV les donne.',
+    intro: 'Je suis vietnamien. J’ai passé huit ans en France, à Strasbourg, et je vis maintenant à Hanoï. Les étapes ci-dessous commencent avec mon BUT, en 2021.',
     distance: 'km à vol d’oiseau',
     distanceNote: 'La distance orthodromique entre les deux centres-villes, calculée à partir de leurs coordonnées.',
     clocks: 'Heure locale',
@@ -206,11 +219,11 @@ export const fr: Dictionary = {
       },
       izhak: {
         title: 'Izhak Interact et Ynov',
-        body: 'Deux ans comme creative front-end developer chez Izhak Interact, une agence strasbourgeoise, en parallèle d’un master en développement logiciel à Ynov.',
+        body: 'Deux ans comme développeur front-end créatif chez Izhak Interact, une agence strasbourgeoise, en parallèle d’un master en développement logiciel à Ynov.',
       },
       hanoi: {
         title: 'Hanoï',
-        body: 'L’alternance s’est terminée en septembre 2026, le master en octobre. Je vis à Hanoï et je peux commencer tout de suite.',
+        body: 'L’alternance s’est terminée en septembre 2026, et le master à l’automne. Je vis maintenant à Hanoï.',
       },
     },
   },
@@ -220,9 +233,9 @@ export const fr: Dictionary = {
     portraitAlt: 'Minh, souriant, en lunettes et t-shirt noir, devant un fond jaune.',
     about: [
       'Je m’appelle Minh, je suis vietnamien. J’ai passé huit ans à Strasbourg et je vis maintenant à Hanoï.',
-      'Jusqu’en septembre 2026, j’étais creative front-end developer chez Izhak Interact, une agence strasbourgeoise. Avant, j’ai passé deux ans chez BDR Thermea comme développeur front-end et ingénieur test, si bien que je commence souvent par chercher comment une fonctionnalité peut casser.',
+      'Jusqu’en septembre 2026, j’étais développeur front-end créatif chez Izhak Interact, une agence strasbourgeoise. Avant, j’ai passé deux ans chez BDR Thermea comme développeur front-end et ingénieur test, si bien que je commence souvent par chercher comment une fonctionnalité peut casser.',
       'J’ai étudié le développement web à l’Université de Strasbourg, puis fait un master en développement logiciel en alternance chez Ynov Strasbourg.',
-      'Je parle vietnamien, français et anglais. Je suis disponible tout de suite, en remote, où que vous soyez.',
+      'Je parle vietnamien, français et anglais. Toujours partant pour parler web, 3D et gestion de projet.',
     ],
     statsLabel: 'En chiffres',
     madeLabel: 'Comment ce site est fait',
@@ -236,7 +249,7 @@ export const fr: Dictionary = {
     js: 'JavaScript chargé',
     ms: 'ms',
     kb: 'Ko',
-    lab: 'Chiffres du dernier test en labo, sur un téléphone simulé. 60 i/s, c’est l’objectif.',
+    lab: 'Chiffres du dernier test en labo, sur un téléphone simulé. 60 i/s, c’est l’objectif de ce site, pas une mesure.',
     live: 'Mesuré dans votre navigateur, pendant cette visite.',
     labTag: '(labo)',
     compare: {
@@ -245,8 +258,7 @@ export const fr: Dictionary = {
       caption: 'L’ancien site à gauche, celui-ci à droite.',
       hint: 'Faites glisser le trait, ou utilisez les flèches du clavier.',
       oldAlt: 'L’ancienne page d’accueil : le nom en capitales blanches sur fond noir, des formes en fil de fer vert citron et le titre Product Engineer.',
-      newAlt: 'Cette page d’accueil : le nom Nguyễn Minh imprimé en creux dans un papier clair, avec un sceau NM rouge et les mots Creative Developer · Hanoï.',
+      newAlt: 'Cette page d’accueil : le nom Nguyễn Minh imprimé en creux dans un papier clair, avec un sceau NM rouge et les mots Développeur web & 3D · Hanoï.',
     },
-    cv: 'La suite est dans mon CV',
   },
 }

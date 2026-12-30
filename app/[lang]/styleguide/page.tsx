@@ -400,8 +400,8 @@ export default async function StyleguidePage({ params }: PageProps<'/[lang]/styl
           <h3 className="ui m-0 text-ink-muted">Button</h3>
           <div className="flex flex-wrap items-center gap-4">
             <Button>Solid</Button>
-            <Button variant="outline" href="/CV_NGUYEN_EN.pdf" download>
-              Download CV
+            <Button variant="outline" href="/work">
+              The works
             </Button>
             <Button variant="quiet" href="/">
               The hero

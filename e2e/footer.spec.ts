@@ -37,14 +37,13 @@ test('is in the server HTML, with the name once for screen readers', async ({ re
   expect(html).toContain('Ễ')
 })
 
-test('has the pages, the email, the CVs and the networks, without axe violations', async ({ page }) => {
+test('has the pages, the email and the networks, without axe violations', async ({ page }) => {
   await page.goto('/')
   const footer = page.getByRole('contentinfo')
   const nav = footer.getByRole('navigation', { name: 'Footer' })
   for (const name of ['Work', 'Lab', 'About', 'Contact']) await expect(nav.getByRole('link', { name, exact: true })).toHaveCount(1)
   await expect(footer.getByRole('link', { name: 'minhstrasbourg@gmail.com' })).toHaveAttribute('href', 'mailto:minhstrasbourg@gmail.com')
-  await expect(footer.getByRole('link', { name: 'CV EN (PDF)' })).toHaveAttribute('href', '/CV_NGUYEN_EN.pdf')
-  await expect(footer.getByRole('link', { name: 'CV FR (PDF)' })).toHaveAttribute('href', '/CV_NGUYEN.pdf')
+  await expect(footer.getByRole('link', { name: /CV/ })).toHaveCount(0)
   await expect(footer.getByRole('link', { name: /^GitHub/ })).toHaveAttribute('href', 'https://github.com/minhouuuuuu')
   await expect(footer.getByRole('link', { name: /^LinkedIn/ })).toHaveAttribute('href', 'https://www.linkedin.com/in/nguyen-minh-dev')
   await expect(footer.getByRole('link', { name: /^Instagram/ })).toHaveAttribute('href', 'https://www.instagram.com/nguyen__minh/')
@@ -57,7 +56,7 @@ test('has the pages, the email, the CVs and the networks, without axe violations
 
 test('the links take the keyboard focus, visibly', async ({ page }) => {
   await page.goto('/')
-  const link = page.getByRole('contentinfo').getByRole('link', { name: 'CV EN (PDF)' })
+  const link = page.getByRole('contentinfo').getByRole('link', { name: 'minhstrasbourg@gmail.com' })
   await link.focus()
   await expect(link).toBeFocused()
   expect(await link.evaluate((el) => getComputedStyle(el).outlineStyle)).not.toBe('none')

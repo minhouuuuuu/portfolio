@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import NextLink from 'next/link'
 import { notFound } from 'next/navigation'
 import type { ReactNode } from 'react'
 import { Eyebrow } from '@/components/primitives/Eyebrow'
@@ -68,17 +69,34 @@ export default async function CaseStudyPage({ params }: PageProps<'/[lang]/work/
     <>
       <JsonLd data={projectJsonLd(project, lang)} />
       <article className="grid-page gap-y-16 pt-28 pb-section">
-        <HandoffBack slug={slug} href={`${home}#work-${slug}`} className="ui ink-line col-span-full justify-self-start [--ink-rest:transparent]">
-          ← {t.work.back}
-        </HandoffBack>
+        {project.proof ? (
+          <HandoffBack slug={slug} href={`${home}#work-${slug}`} className="ui ink-line col-span-full justify-self-start [--ink-rest:transparent]">
+            ← {t.work.back}
+          </HandoffBack>
+        ) : (
+          // Outside the Proofs there is no card to fly back to.
+          <NextLink href={localePath(lang, '/work')} className="ui ink-line col-span-full justify-self-start [--ink-rest:transparent]">
+            ← {t.work.allWork}
+          </NextLink>
+        )}
 
         <header className="col-span-full grid gap-4 md:col-span-9">
-          {project.proof ? <Eyebrow index={String(project.proof).padStart(2, '0')}>{t.proofs.eyebrow}</Eyebrow> : null}
+          {project.proof ? <Eyebrow index={String(project.proof).padStart(2, '0')}>{t.proofs.eyebrow}</Eyebrow> : <Eyebrow>{t.work.additional}</Eyebrow>}
           {/* The card's title lands here and the focus follows it (lib/handoff.ts). */}
           <h1 className="serif m-0 text-hero focus:outline-none" tabIndex={-1} data-handoff-title="">
             {project.title}
           </h1>
           {project.line ? <p className="serif m-0 max-w-[30ch] text-h3">{project.line[lang]}</p> : null}
+          <dl className="case-gist m-0 mt-4 grid gap-4">
+            {([['role', project.role], ['problem', project.problem], ['result', project.result]] as const).map(([key, value]) =>
+              value ? (
+                <div key={key} className="grid gap-1 md:grid-cols-[8rem_1fr] md:items-baseline">
+                  <dt className="ui text-ink-muted">{t.work[key]}</dt>
+                  <dd className="m-0 max-w-[60ch]">{value[lang]}</dd>
+                </div>
+              ) : null,
+            )}
+          </dl>
         </header>
 
         <Frame className="col-span-full">
@@ -177,10 +195,6 @@ function Facts({ project, lang, t }: { project: Project; lang: Lang; t: Dictiona
     <div className="col-span-full grid gap-10 md:grid-cols-12 md:gap-x-(--gutter)">
       <dl className="m-0 grid grid-cols-2 content-start gap-6 md:col-span-5">
         <div className="grid gap-1">
-          <dt className="ui text-ink-muted">{t.work.role}</dt>
-          <dd className="m-0">{project.role[lang]}</dd>
-        </div>
-        <div className="grid gap-1">
           <dt className="ui text-ink-muted">{t.work.year}</dt>
           <dd className="mono m-0 text-body">{project.year}</dd>
         </div>
@@ -238,9 +252,12 @@ function Figures({ project, lang, t }: { project: Project; lang: Lang; t: Dictio
         <div key={f.label.en} className="grid content-start gap-2 border-t border-rule pt-4">
           <dt className="order-2 m-0">{f.label[lang]}</dt>
           <dd className="mono order-1 m-0 text-[2.5rem] leading-none">{formatFigure(f, lang)}</dd>
-          <dd className="ui order-3 m-0 text-ink-muted">
-            {t.work.source} {t.work.sources[f.source.doc]}
-          </dd>
+          {/* The CV is no longer public: its figures are shown without a source. */}
+          {f.source.doc !== 'cv-2026-12' ? (
+            <dd className="ui order-3 m-0 text-ink-muted">
+              {t.work.source} {t.work.sources[f.source.doc]}
+            </dd>
+          ) : null}
         </div>
       ))}
     </dl>

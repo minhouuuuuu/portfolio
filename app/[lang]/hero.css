@@ -74,6 +74,16 @@ html:not(.js) .hero-name,
   margin: 0;
 }
 
+/* The one sentence under the role, in the text face at reading size. */
+.hero-meta .hero-line {
+  max-width: 34ch;
+  font-size: var(--text-body);
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--color-ink);
+}
+
 /* The seal stamped after the name at the end of the Print run (D-012). */
 .stamp {
   position: absolute;

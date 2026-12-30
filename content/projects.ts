@@ -44,11 +44,14 @@ export interface Project {
   year: number
   types: readonly ProjectType[]
   template: Template
-  /** Place in the Proofs on the home, 1 to 6, in the brief's order. */
+  /** Place in the Proofs on the home, 1 to 6, in the order of D-067. */
   proof?: number
   role: Localized
   /** Agency work is credited to the agency (D-008). */
   credit?: Localized
+  /** One line each at the top of the case study; left out where no fact is written down (D-067). */
+  problem?: Localized
+  result?: Localized
   summary: Localized
   /** The serif sentence beside the card in the Proofs. */
   line?: Localized
@@ -79,7 +82,7 @@ export const projects: readonly Project[] = [
     year: 2024,
     types: ['personal'],
     template: 'short',
-    proof: 1,
+    proof: 6,
     role: { en: 'Creative R&D', fr: 'R&D créative' },
     summary: {
       en: 'Personal art direction study where typography and scroll animation are the whole subject.',
@@ -93,7 +96,7 @@ export const projects: readonly Project[] = [
     url: 'https://nguyen-minh-fashion.vercel.app',
     media: shots('art', 1, 'the ART site'),
     figures: [],
-    updated: '2026-12-17',
+    updated: '2026-12-30',
   },
   {
     slug: 'wattwiller',
@@ -101,9 +104,11 @@ export const projects: readonly Project[] = [
     year: 2024,
     types: ['client'],
     template: 'full',
-    proof: 2,
+    proof: 4,
     role: { en: 'Front-end & motion architecture', fr: 'Front-end & architecture motion' },
     credit: izhak,
+    problem: { en: 'Other developers had to add animation to new templates without learning the cleanup rules it needs.', fr: 'Les autres développeurs devaient pouvoir animer un nouveau gabarit sans apprendre les règles de nettoyage que ça demande.' },
+    result: { en: '10 custom elements, used 90+ times across 32 templates.', fr: '10 éléments personnalisés, utilisés plus de 90 fois dans 32 gabarits.' },
     summary: {
       en: 'Animation layer written as custom elements and used 90+ times across 32 templates. Each element cleans up its own GSAP and ScrollTrigger instances when it leaves the page.',
       fr: 'Couche d’animation écrite en éléments personnalisés, utilisée plus de 90 fois dans 32 gabarits. Chaque élément nettoie ses propres instances GSAP et ScrollTrigger quand il quitte la page.',
@@ -133,7 +138,7 @@ export const projects: readonly Project[] = [
         source: { doc: 'case-study', at: 'wattwiller' },
       },
     ],
-    updated: '2026-12-17',
+    updated: '2026-12-30',
   },
   {
     slug: 'askar',
@@ -142,8 +147,10 @@ export const projects: readonly Project[] = [
     // A live site for a family tour operator: a client (D-008, 17 Dec).
     types: ['client'],
     template: 'full',
-    proof: 3,
+    proof: 1,
     role: { en: 'Product scoping & lead front-end', fr: 'Cadrage produit & lead front-end' },
+    problem: { en: 'A family trekking agency in Kyrgyzstan lost 40 to 60% of each booking to platforms, and its old site had no way to book.', fr: 'Une agence de trek familiale au Kirghizistan perdait 40 à 60 % de chaque réservation en commissions, et son ancien site ne permettait pas de réserver.' },
+    result: { en: 'A live site in 11 languages, with booking over WhatsApp. It has no booking figures to show yet.', fr: 'Un site en ligne en 11 langues, avec réservation par WhatsApp. Il n’a pas encore de chiffres de réservation à montrer.' },
     summary: {
       en: 'Site for a family trekking agency in Kyrgyzstan: 11 languages, prices in 11 currencies, and booking over WhatsApp so the family stops paying platform commissions.',
       fr: 'Site pour une agence de trek familiale au Kirghizistan : 11 langues, prix en 11 devises, et réservation par WhatsApp pour que la famille arrête de payer des commissions aux plateformes.',
@@ -174,11 +181,11 @@ export const projects: readonly Project[] = [
       },
       {
         value: 36,
-        label: { en: 'Man-days estimated', fr: 'Jours-homme estimés' },
+        label: { en: 'Person-days estimated', fr: 'Jours-homme estimés' },
         source: { doc: 'cv-2026-12', at: 'Askar, first bullet' },
       },
     ],
-    updated: '2026-12-17',
+    updated: '2026-12-30',
   },
   {
     slug: 'brasserie-licorne',
@@ -186,9 +193,11 @@ export const projects: readonly Project[] = [
     year: 2025,
     types: ['client'],
     template: 'full',
-    proof: 4,
+    proof: 2,
     role: { en: 'Front-end & data pipeline', fr: 'Front-end & pipeline de données' },
     credit: izhak,
+    problem: { en: 'The retailer map had to come out of 50,000+ rows of ERP exports, for a marketing team that never touches a database.', fr: 'Tirer la carte des revendeurs de plus de 50 000 lignes d’export ERP, pour une équipe marketing qui ne touche jamais à une base de données.' },
+    result: { en: '2,250 linked retailers on the map, updated by uploading a CSV.', fr: '2 250 revendeurs reliés sur la carte, mise à jour par simple envoi d’un CSV.' },
     summary: {
       en: 'Site for an Alsatian brewery with 150 years of history. Besides the GSAP animations, I built the retailer map: 50,000+ rows of ERP exports turned into 2,250 geolocated points of sale.',
       fr: 'Site d’une brasserie alsacienne vieille de 150 ans. En plus des animations GSAP, j’ai construit la carte des revendeurs : plus de 50 000 lignes d’export ERP transformées en 2 250 points de vente géolocalisés.',
@@ -219,7 +228,7 @@ export const projects: readonly Project[] = [
         source: { doc: 'cv-2026-12', at: 'Izhak Interact, first bullet' },
       },
     ],
-    updated: '2026-12-17',
+    updated: '2026-12-30',
   },
   {
     slug: 'salpa',
@@ -242,7 +251,7 @@ export const projects: readonly Project[] = [
     url: 'https://salpa-restauration.fr/',
     media: shots('salpa', 1, 'the Salpa site'),
     figures: [],
-    updated: '2026-12-17',
+    updated: '2026-12-30',
   },
   {
     slug: 'our-future',
@@ -250,8 +259,10 @@ export const projects: readonly Project[] = [
     year: 2026,
     types: ['personal', 'engineering'],
     template: 'full',
-    proof: 6,
+    proof: 3,
     role: { en: 'Full-stack', fr: 'Full-stack' },
+    problem: { en: 'Two people wanted a calendar, notes, savings, photos and restaurants in one private app.', fr: 'Réunir le calendrier, les notes, l’épargne, les photos et les restaurants de deux personnes dans une seule app privée.' },
+    result: { en: 'In production use by both, with 241 automated tests.', fr: 'Utilisée en production par les deux, avec 241 tests automatisés.' },
     summary: {
       en: 'A private planning app for two people: a dozen apps in a macOS-style desktop that turns into an iPhone home-screen web app, on one generic data layer.',
       fr: 'Une app de planification privée, pour deux personnes : une douzaine d’apps dans un bureau façon macOS qui devient une web app d’écran d’accueil sur iPhone, sur une seule couche de données générique.',
@@ -304,7 +315,7 @@ export const projects: readonly Project[] = [
         source: { doc: 'cv-2026-12', at: 'Our Future, heading: in production use by two people' },
       },
     ],
-    updated: '2026-12-17',
+    updated: '2026-12-30',
   },
   {
     slug: 'filedrop',
@@ -313,6 +324,8 @@ export const projects: readonly Project[] = [
     types: ['engineering'],
     template: 'full',
     role: { en: 'Maintainer · audit, security & ops', fr: 'Mainteneur · audit, sécurité & exploitation' },
+    problem: { en: 'My audit found that access between users was not protected, because of a hole I had created myself.', fr: 'Mon audit a montré que l’accès entre utilisateurs n’était pas protégé, à cause d’une faille que j’avais créée moi-même.' },
+    result: { en: 'The hole is closed. Of the 7 isolation tests, 5 fail when the rule is broken on purpose.', fr: 'La faille est fermée. Sur les 7 tests d’isolation, 5 échouent quand la règle est cassée exprès.' },
     summary: {
       en: 'Dropbox-style file storage app that started as a tutorial. I audited it later, fixed a cross-user access bug I had introduced myself, and added isolation tests and a health check that sends alerts.',
       fr: 'Application de stockage de fichiers façon Dropbox, partie d’un tutoriel. Je l’ai auditée ensuite, j’ai corrigé une faille d’accès entre utilisateurs que j’avais moi-même introduite, puis ajouté des tests d’isolation et une sonde de santé qui envoie des alertes.',
@@ -338,7 +351,7 @@ export const projects: readonly Project[] = [
         source: { doc: 'cv-2026-12', at: 'FileDrop, third bullet' },
       },
     ],
-    updated: '2026-12-17',
+    updated: '2026-12-30',
   },
   {
     slug: 'epic-saas',
@@ -355,7 +368,7 @@ export const projects: readonly Project[] = [
     url: 'https://nguyen-minh-saas-project.vercel.app/',
     media: shots('epic-saas', 1, 'Epic SaaS'),
     figures: [],
-    updated: '2026-12-17',
+    updated: '2026-12-30',
   },
   {
     slug: 'grilli',
@@ -372,7 +385,7 @@ export const projects: readonly Project[] = [
     url: 'https://nguyen-minh-restaurant.vercel.app/',
     media: shots('grilli', 1, 'the Grilli site'),
     figures: [],
-    updated: '2026-12-17',
+    updated: '2026-12-30',
   },
 ]
 
